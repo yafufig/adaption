@@ -20,7 +20,7 @@ def sha256(path):
 def download(entry, staged):
     for url in [entry["url"], *entry.get("mirrors", [])]:
         result = run(["curl", "--fail", "--location", "--silent", "--show-error", "--retry", "1",
-                      "--connect-timeout", "30", "--max-time", "900" if entry["group"] == "models" else "90",
+                      "--connect-timeout", "30", "--max-time", "7200" if entry["group"] == "models" else "90",
                       "--output", str(staged), url])
         if result.returncode == 0 and sha256(staged) == entry["sha256"]:
             return
