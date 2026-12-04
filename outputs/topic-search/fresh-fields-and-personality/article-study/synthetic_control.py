@@ -38,6 +38,9 @@ A7. C(P2): domain scores of the history (adapter_identity_r6.domain_scores) -> r
 A8. S1(P4) = adapter_identity_r4.correlations(d, y - P4) with d = P4(real) - mean P4(shuffled), the two
     histories concatenated as in R4; R4 verdict, threshold 0.02. Bootstrap over people: 2 000 draws
     (seed 42) instead of 10 000 for speed (deviation, recorded).
+A10. Supplementary (added after the smoke test, not pre-registered, descriptive only): N0 loadings +
+    nuance at lambda=1, and the share of N2 sets whose C(P4) exceeds the 95th percentile of C(P4) under N1
+    (power against the loading-only null rather than against zero).
 A9. Synthetic sets are independent: seed = SeedSequence([20261204, condition, set]).
 """
 
@@ -73,7 +76,9 @@ PERMUTATIONS = 4
 S1_DRAWS = 2000
 ROOT_SEED = 20261204
 CONDITIONS = {"N0": ("equal", 0.0), "N1": ("empirical", 0.0), "N2_lambda0.5": ("empirical", 0.5),
-              "N2_lambda1": ("empirical", 1.0), "N2_lambda2": ("empirical", 2.0)}
+              "N2_lambda1": ("empirical", 1.0), "N2_lambda2": ("empirical", 2.0),
+              # supplementary, NOT pre-registered: power of C for nuance alone, without loading heterogeneity
+              "SUPP_N0_plus_nuance_lambda1": ("equal", 1.0)}
 GROUPS = [np.flatnonzero((DOMAIN == d) & (KEYS == k)) for d in range(5) for k in (-1.0, 1.0)]
 
 
@@ -115,6 +120,27 @@ def simulate(gen, n, rng, nuance_scale, hist):
     cuts = gen["probit"] * np.sqrt(var)[:, None]                                  # 50 x 4
     y = 1 + (z[:, :, None] > cuts[None]).sum(axis=2)
     return y.astype(np.int64), B
+
+
+def fidelity(gen, gen0, train, histories):
+    """Assumption check: marginals and inter-item correlations of a large N1 / N0 sample vs real training."""
+    hist = history_items(histories)
+    real = np.corrcoef(train.astype(float), rowvar=False)
+    off = ~np.eye(50, dtype=bool)
+    out = {}
+    for name, g in (("N1", gen), ("N0", gen0)):
+        data, _ = simulate(g, 200_000, np.random.default_rng([ROOT_SEED, 97, int(name[1])]), 0.0, hist)
+        shares = np.stack([(data == c).mean(0) for c in range(1, 6)], axis=1)
+        syn = np.corrcoef(data.astype(float), rowvar=False)
+        hc = np.ix_(hist, TARGET)
+        out[name] = {"max_abs_category_share_diff_vs_real": float(np.abs(shares - gen["shares"]).max()),
+                     "rms_corr_diff_all_pairs": float(np.sqrt(np.mean((syn - real)[off] ** 2))),
+                     "mean_abs_corr_real": float(np.abs(real[off]).mean()),
+                     "mean_abs_corr_synthetic": float(np.abs(syn[off]).mean()),
+                     "history_target_rms_corr_diff": float(np.sqrt(np.mean((syn[hc] - real[hc]) ** 2))),
+                     "history_target_mean_abs_corr_real": float(np.abs(real[hc]).mean()),
+                     "history_target_mean_abs_corr_synthetic": float(np.abs(syn[hc]).mean())}
+    return out
 
 
 # ---- empirical nuance scale ---------------------------------------------------------------------
@@ -277,6 +303,7 @@ def main():
 
     gen = fit_generator(train)
     gen0 = equalise(gen)
+    checks = fidelity(gen, gen0, train, histories)
     empirical_nuance = residual_coefficients(train, histories)
     scale, trace, n1_estimator = calibrate_nuance(gen, histories, empirical_nuance["signal_sd"])
 
@@ -301,6 +328,7 @@ def main():
     by = {name: aggregate([r for r in rows if r["condition"] == name]) for name in CONDITIONS}
     n0, n2 = by["N0"]["share_C_P4_lower_bound_gt0"], by["N2_lambda1"]["share_C_P4_lower_bound_gt0"]
     n1_mean = by["N1"]["C_P4"]["mean"]
+    n1_q95 = float(np.quantile([r["C_P4"] for r in rows if r["condition"] == "N1"], 0.95))
     result = {
         "task": "3' / E1 synthetic calibration of the pairing contrast C (text-vs-cohort-plan-v3 §4)",
         "status": "generator fitted on IPIP-4 training people only; IPIP-4 test used only for the already "
@@ -339,15 +367,23 @@ def main():
         },
         "empirical_ipip4_test": {
             "C_P4": {"mean": emp["C_P4"], "ci95": [emp["C_P4_lo"], emp["C_P4_hi"]]},
+            "C_P4_world_shuffle": emp["C_P4_world"], "ridge_centered_assignment": emp["ridge_centered"],
             "C_P2": emp["C_P2"], "C_P2_max_abs_pair_value": emp["C_P2_maxabs"],
             "S1_P4": {"mean": emp["S1"], "ci95": [emp["S1_lo"], emp["S1_hi"]], "verdict": emp["S1_verdict"]},
             "mirror_code_path_vs_ridge_reference_max_abs_diff": mirror_check,
         },
+        "generator_fidelity_checks": checks,
         "conditions": by,
         "criteria": {
             "N0_share_lower_bound_gt0": n0, "N0_threshold": 0.075, "N0_pass": bool(n0 <= 0.075),
             "N2_lambda1_share_lower_bound_gt0": n2, "N2_threshold": 0.80, "N2_pass": bool(n2 >= 0.80),
             "scenario_G_triggered": bool(n0 > 0.075),
+            "note": "N1 (lambda=0, empirical loadings) already gives the N2 share; see power_against_N1_null",
+        },
+        "power_against_N1_null_descriptive": {
+            "N1_C_P4_q95": n1_q95,
+            **{f"{k}_share_C_P4_gt_N1_q95": float(np.mean([r["C_P4"] > n1_q95 for r in rows if r["condition"] == k]))
+               for k in CONDITIONS if k.startswith("N2") or k.startswith("SUPP")},
         },
         "decomposition_empirical_C_P4": {
             "empirical": emp["C_P4"], "from_loadings_C_under_N1": n1_mean,
@@ -362,6 +398,7 @@ def main():
                       "nuance_scale": scale, "empirical": result["empirical_ipip4_test"],
                       "C_P4": {k: v["C_P4"] for k, v in by.items()},
                       "share": {k: v["share_C_P4_lower_bound_gt0"] for k, v in by.items()},
+                      "power_vs_N1": result["power_against_N1_null_descriptive"], "fidelity": checks,
                       "timing": result["timing"]}, indent=1))
 
 
