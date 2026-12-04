@@ -290,6 +290,33 @@ On the already-opened IPIP sample 3 (exploratory), S0 = 0.058 [0.045, 0.072] and
 
 To remove group-level offsets from training, we trained adapters with a pairwise conditional likelihood: for two items of the same domain and key with different observed answers, the loss compares the summed log-probabilities of the observed assignment with the swapped one. Any per-group shift of the answer logits cancels, which we verified programmatically. On validation data the conditional adapter's pairing contrast was +0.081 [−0.065, +0.229] (Twin) and +0.074 [+0.002, +0.144] (HEXACO), but MSE rose from 1.482 to 3.139 and from 1.744 to 2.546. The objective is uncalibrated by construction, and we did not carry it into the confirmation. We report it as a negative result.
 
+## 4.8 Visual channel: screening of image-generation methods
+
+### 4.8.1 Stage 1: which channels can the models see
+
+Both VLMs returned parseable JSON for all 260 synthetic images: 520 calls, 233,740 prompt and 54,200 completion tokens in total (`prototypes/perception-pilot.json`). Figure V-1 (`prototypes/perception-matrix.png`) shows the perceptibility matrices.
+
+**Diagonal.** Ten of the 13 channels pass the visibility rule, reaching ρ ≥ 0.6 for both models in at least one rendering mode:
+- in both modes: count (0.97–1.00), fur (0.90–0.97), saturation (0.91–0.98) and background lightness (0.97–1.00);
+- in 3D only: roundness (0.75 and 0.89), irregularity (0.96, 0.87) and gloss (0.87, 0.85);
+- in 2.5D only: number of lobes (0.97, 1.00), colour variety (0.71, 0.71) and object size (0.86, 0.93).
+
+Three channels fail in every cell: object lightness, warmth and merging.
+
+The failures are partly properties of the renderer rather than of the readers. In 2.5D the roundness parameter barely changes the drawn contour, and in 3D the lobes of a supershape are hard to see even by eye (`perception-sheet-3d.png`). The palette-phase manipulation of warmth and the lightness offset are largely overridden by shading. Stage 2's pixel decodability (C4) separates these renderer losses from reader losses.
+
+**Crosstalk.** The pre-specified separability rule (largest absolute off-diagonal ρ below 0.4) passes no channel. A permutation null shows that the rule was ill-posed for this design. With 10 images per channel, the 95% quantile of the largest of 12 off-diagonal |ρ| under random relabelling of levels is 0.71–0.87 (median 0.77; `prototypes/perception-crosstalk-null.json`), so the threshold of 0.4 is below the chance level.
+
+Against its own null, the observed largest crosstalk exceeds chance in 54% of channel-by-model-by-mode cells. Much of it is physical coupling in the renderer, not reader confusion:
+- more objects raise fill and colour variety;
+- fur changes the perceived roundness and gloss of the same surface.
+
+**Amendment.** We record the following change before any respondent image is rendered and report it as an amendment of the Stage 1 rule. Separability will be judged against the permutation null and against the pixel-level coupling measured on the same images, with 10 seeds per level (50 images per channel) instead of 2. The visibility criterion is unchanged.
+
+### 4.8.2 Stage 2: formal audit of generation methods (synthetic profiles)
+
+[Filled from `prototypes/mapping-audit.json` when the audit finishes.]
+
 # 5 Discussion
 
 **What the adapter keeps.** Against a permutation that holds every within-group response frequency fixed, the personal adapter on Qwen3-0.6B separates matched respondents better with the true history in three disjoint IPIP-50 samples and on a retest occasion of a different instrument. The pairing signal is therefore not only a by-product of response style. It is small: about 0.04–0.05 MSE units of centered assignment gain, about half of ridge's like-for-like contrast on IPIP, and it is detectable after rescaling profiles to unit variance in only one sample and never on ranks.
@@ -329,6 +356,79 @@ All local computation ran on a 4-core CPU with 15 GB of memory, without a GPU. [
 
 Code, frozen protocols, input hashes and aggregate results: repository directory `outputs/topic-search/fresh-fields-and-personality/article-study`. Raw responses and weights are fetched from their original sources by `tools/fetch_inputs.py`; individual answers are not redistributed.
 
+# Appendix V. Formal criteria for image-generation methods
+
+**Setting.** Let $\mathcal X$ be the encoded input:
+- $\mathcal X \subset [-1,1]^6$ for holistic methods (two domain scores, extremity, acquiescence);
+- $\mathcal X = \{1,\dots,5\}^{20}$ for item-level methods.
+
+A generation method is a map
+$$G:\mathcal X\times\Omega\to\mathcal I,\qquad G(x,\omega)=R(\varphi(x),\omega),$$
+with the following parts:
+- an encoding $\varphi:\mathcal X\to\Theta\subset\mathbb R^p$ (the *mapping*: which visual parameter carries which trait, in which direction);
+- a renderer $R$;
+- nuisance $\omega\in\Omega$ (placement seed, phases, per-object jitter of amplitude $\nu$);
+- the image space $\mathcal I=[0,1]^{H\times W\times 3}$.
+
+A reader is a feature map $F:\mathcal I\to\mathbb R^q$. We use three:
+- pixel features (no model): a lower bound on what any reader can use;
+- a local image encoder;
+- the VLM's own ratings.
+
+Write $d_{\mathcal X}$ for the Euclidean distance on standardised inputs and $d_F$ for the Euclidean distance on standardised features. The reversed mapping is $\varphi^{-}=\varphi\circ(-\mathrm{id})$, a reflection of $\mathcal X$. It is an isometry of the input space, so every criterion below takes the same population value under $\varphi$ and $\varphi^{-}$ for a reader without semantics. A congruent–reversed difference in *prediction* can therefore come only from the reader's semantics. A trait-to-channel reassignment $\varphi\circ P$ (with $P$ a permutation) does not have this property, because channels differ in salience.
+
+The generator is judged on the eight criteria below. Each is defined as a property, estimated on synthetic profiles, and given a pass rule fixed before any respondent image is rendered.
+
+**C1 Determinism.** $G$ is a function: repeated evaluation at the same $(x,\omega)$ gives the same image.
+- *Estimate:* SHA-256 equality of the encoded image bytes across repeated calls and across processes.
+- *Pass:* equality in every tested case.
+
+**C2 Injectivity of the encoding.** The encoding is injective: $\varphi(x)=\varphi(x')\Rightarrow x=x'$.
+- *Linear or monotone case:* for $\varphi(x)=Wx+b$, injectivity is equivalent to $\operatorname{rank}W=\dim\mathcal X$, and $W^{+}$ is a left inverse. This is checked symbolically.
+- *Item-level methods:* injectivity follows from composition. Each item has its own object with a distinct identity, and each answer maps to a distinct level of a parameter.
+- *Empirical estimate:* the number of pairs of distinct profiles whose features coincide within $10^{-9}$.
+- *Pass:* zero collisions.
+
+**C3 Fibre separation: the relation is left-unique up to nuisance.** With nuisance, $G$ defines the binary relation $\mathcal R=\{(x,G(x,\omega))\}\subset\mathcal X\times\mathcal I$. A reader can invert it only if the fibres $G(x,\Omega)$ of different $x$ do not overlap.
+- *Empirical version.* For person $i$:
+  - nuisance diameter $\delta_i=d_F(G(x_i,\omega_1),G(x_i,\omega_2))$;
+  - separation $\sigma_i=\min_{j\ne i}d_F(G(x_i,\omega_1),G(x_j,\omega_2))$.
+- *Report:* the re-render identification rate $\Pr[\delta_i<\sigma_i]$ (top-1 retrieval of a person's own re-render) and the median of $\sigma_i/\delta_i$.
+- *Pass:* identification rate at least 0.5 at the chosen $\nu$.
+- *Without nuisance* ($\delta_i=0$), C3 reduces to C2.
+
+**C4 Nuisance-invariant identifiability.** There exists a decoder $D$ with $D(F(G(x,\omega)))\approx x$ for all $\omega$.
+- *Estimate:* a ridge decoder is trained on people A rendered with seed $\omega_1$ and tested on disjoint people B rendered with seed $\omega_2$ (5-fold), giving $R^2_k$ per input dimension.
+- *Information:* by the Gaussian channel bound, $I(x_k;F)\ge-\tfrac12\log_2(1-R^2_k)$ bits per dimension; we report the sum.
+- *Pass:* $R^2_k\ge 0.5$ for every encoded dimension, with pixel features (does the renderer keep the information?) and, separately, with the VLM's legend-based readout (does the reader recover it?; this is V2).
+
+**C5 Bi-Lipschitz distortion.** $G$ preserves geometry if there are constants $0<a\le b$ with
+$$a\,d_{\mathcal X}(x,x')\le d_F\big(G(x,\omega),G(x',\omega')\big)\le b\,d_{\mathcal X}(x,x')$$
+outside the nuisance scale.
+- *Estimate:* the robust distortion $\kappa=q_{0.95}/q_{0.05}$ of the ratios $d_F/d_{\mathcal X}$ over all pairs ($\kappa=1$ is an isometry up to scale); and, as an order-only version, the representational-similarity correlation $\rho_S(d_{\mathcal X},d_F)$.
+- *Pass:* $\rho_S\ge0.5$; $\kappa$ is reported without a threshold.
+
+**C6 Neighbourhood preservation.**
+- *Estimate:* trustworthiness $T(k)$ (image-space neighbours that are false) and continuity $C(k)$ (profile-space neighbours that are lost), with $k=10$ (Venna & Kaski 2006).
+- *Pass:* $T(10)\ge0.8$ and $C(10)\ge0.8$.
+
+**C7 Signal share.** For each feature, the share of variance due to the person rather than the nuisance is $\mathrm{ICC}(1)=\frac{\mathrm{MS_B}-\mathrm{MS_W}}{\mathrm{MS_B}+(m-1)\mathrm{MS_W}}$ over $m=2$ renders per person.
+- *Report:* the median over features, at each $\nu\in\{0.1,0.5,0.95\}$.
+- This is the quantity that $\nu$ manipulates.
+
+**C8 Disentanglement and monotonicity.**
+- *Disentanglement and completeness:* DCI (Eastwood & Williams 2018), with random-forest importances of features for each input dimension.
+- *Perceptual counterpart:* the Stage 1 perceptibility matrix $M_{cj}=\rho_S(\text{level of channel }c,\ \text{rating of property }j)$. A channel is *monotone and visible* if $M_{cc}\ge0.6$, and *separable* if $\max_{j\ne c}|M_{cj}|<0.4$.
+
+**K. Do clusters of images show explicit differences?** Clusters must agree with the structure of the people, be stable, and be describable in named terms. Clustering is $k$-means on $F$, with $k$ equal to the number of profile types.
+- **K1 Agreement:** adjusted Rand index and normalised mutual information between image clusters and profile types. Significance comes from a permutation null in which type labels are shuffled across people (999 permutations).
+- **K2 Stability:** mean best-match Jaccard similarity of clusters over 30 bootstrap resamples (Hennig 2007); values above 0.75 indicate stable clusters.
+- **K3 Explicit differences:** for each cluster against the rest, Welch tests on every profile dimension and on named image features (foreground share, edge density, mean hue, saturation and value, background level), with Benjamini–Hochberg control of the false discovery rate at 0.05. The output is a list of effects of the form "cluster 2: higher agreeableness (+0.9 SD), larger foreground share (+1.1 SD)".
+- **K4 Rules:** a depth-2 decision tree that predicts the cluster from the named features, with its cross-validated fidelity. A cluster structure counts as *explicit* if the fidelity is at least 0.8.
+- **K5 Null controls:** the same pipeline on images of a fixed profile with nuisance only, and on images assigned to shuffled people, must give ARI near zero (below the 95% quantile of the permutation null).
+
+**Use in the paper.** Stage 2 of Section 3.7 applies C1–C7 and K1–K5 to every method with the thresholds above. A method failing C1 or C2 is excluded as defective. A method failing C4 (pixel), C6 or K1 is reported and not taken to Stage 3. The audit code is `prototypes/mapping_audit.py`.
+
 # References
 
 - Andrews (1972). Plots of high-dimensional data. Biometrics 28. [To verify.]
@@ -339,15 +439,18 @@ Code, frozen protocols, input hashes and aggregate results: repository directory
 - Cleveland & McGill (1984). Graphical perception. JASA 79. [To verify.]
 - Ćwiek et al. (2022). The bouba/kiki effect is robust across cultures and writing systems. Phil. Trans. R. Soc. B. doi:10.1098/rstb.2020.0390.
 - Daswani et al. (2024). Plots unlock time-series understanding in multimodal models. arXiv:2410.02637.
+- Eastwood & Williams (2018). A framework for the quantitative evaluation of disentangled representations. ICLR. [To verify.]
 - Gerlach, Farb, Revelle, Amaral (2018). A robust data-driven approach identifies four personality types across four large data sets. Nature Human Behaviour 2. [To verify.]
 - Jonauskaite et al. (2020). Universal patterns in color-emotion associations. Psychological Science. doi:10.1177/0956797620948810.
 - Jonauskaite, Thalmayer, Müller, Mohr (2021). What does your favourite colour say about your personality? Not much. Personality Science 2. doi:10.5964/ps.6297.
 - Larson, Aronoff, Stearns (2007). The shape of threat. Emotion. doi:10.1037/1528-3542.7.3.526.
 - Lilienfeld, Wood, Garb (2000). The scientific status of projective techniques. Psychological Science in the Public Interest 1. doi:10.1111/1529-1006.002.
 - Masry et al. (2022). ChartQA. Findings of ACL. [To verify.]
+- Venna & Kaski (2006). Local multidimensional scaling. Neural Networks 19. [To verify.]
 - Valdez & Mehrabian (1994). Effects of color on emotions. JEP: General 123. doi:10.1037/0096-3445.123.4.394.
 - Ahn, Mao, Lee (2026). Item-mean surrogates for LLM digital twins. arXiv:2608.29455v2.
 - Grimmond, Brown, Hawkins (2025). Response-style model of questionnaire answers. PNAS. doi:10.1073/pnas.2412807122. [Full text not re-checked.]
+- Hennig (2007). Cluster-wise assessment of cluster stability. Computational Statistics & Data Analysis 52. [To verify.]
 - HEXACO-100 retest data: PLOS ONE (2022), doi:10.1371/journal.pone.0262465, supplement S2.
 - Hu et al. (2021). LoRA: Low-rank adaptation of large language models. arXiv:2106.09685.
 - Kuhn (1955). The Hungarian method for the assignment problem. Naval Research Logistics Quarterly 2.
