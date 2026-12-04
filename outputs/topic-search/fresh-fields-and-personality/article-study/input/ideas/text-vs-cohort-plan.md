@@ -3,7 +3,7 @@ title: "Текст против когорты — план исследован
 type: plan
 created: 2026-12-04
 updated: 2026-12-04
-status: draft
+status: pre-registered
 methodology: quantitative
 author: mixed
 design: "[[text-vs-cohort-design]]"
