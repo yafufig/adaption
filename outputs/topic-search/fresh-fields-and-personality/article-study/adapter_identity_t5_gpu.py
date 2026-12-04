@@ -36,19 +36,30 @@ def prompt(statements, history_cols, answers, target_statement):
     return f"{INSTRUCTION}\n\n" + "\n".join(lines) + f"\n\nFinal statement: {' '.join(target_statement.split())}\nRating:"
 
 
+def _adapter_keys(adapter):
+    from safetensors import safe_open
+    with safe_open(str(Path(adapter) / "adapter_model.safetensors"), "pt") as f:
+        return list(f.keys())
+
+
 def merge(base, adapter, out):
+    """Merge LoRA into the base. The base class must match the adapter's key names: Adaption trains Qwen3.5/3.6
+    and Gemma-3 as multimodal wrappers (keys '...model.language_model.layers...'); loading them as a text-only
+    CausalLM leaves the LoRA unmatched and PEFT silently keeps B = 0 (bug found 2026-12-05). We pick the class by
+    the adapter keys and then assert that the loaded lora_B weights are non-zero."""
     import torch
     from peft import PeftModel
-    from transformers import AutoTokenizer
-    try:
-        from transformers import AutoModelForCausalLM
-        model = AutoModelForCausalLM.from_pretrained(base, dtype=torch.bfloat16, device_map="cuda")
-    except (ValueError, KeyError):
-        from transformers import AutoModelForImageTextToText
-        model = AutoModelForImageTextToText.from_pretrained(base, dtype=torch.bfloat16, device_map="cuda")
+    from transformers import AutoTokenizer, AutoModelForCausalLM, AutoModelForImageTextToText
+    keys = _adapter_keys(adapter)
+    multimodal = any(".language_model." in k for k in keys)
+    cls = AutoModelForImageTextToText if multimodal else AutoModelForCausalLM
+    model = cls.from_pretrained(base, dtype=torch.bfloat16, device_map="cuda")
     model = PeftModel.from_pretrained(model, adapter)
-    n_lora = sum(1 for n, _ in model.named_parameters() if "lora_" in n)
-    assert n_lora > 0, "adapter loaded no LoRA weights"
+    lora_b = [p for n, p in model.named_parameters() if "lora_B" in n]
+    assert lora_b, "adapter loaded no LoRA modules"
+    b_abs = float(sum(p.detach().abs().sum().item() for p in lora_b))
+    assert b_abs > 0, "LoRA B weights are all zero after loading: adapter keys did not match the base model"
+    n_lora = len(lora_b)
     model = model.merge_and_unload()
     model.save_pretrained(out, safe_serialization=True)
     tok_src = adapter if (Path(adapter) / "tokenizer_config.json").exists() else base
@@ -59,7 +70,7 @@ def merge(base, adapter, out):
                 shutil.copy(src, Path(out) / extra)
     del model
     gc.collect(); torch.cuda.empty_cache()
-    return n_lora
+    return {"lora_B_tensors": n_lora, "lora_B_abs_sum": b_abs, "loader": cls.__name__}
 
 
 class Reader:
@@ -121,7 +132,7 @@ def run(args):
     model_dir = args.base
     if args.adapter:
         model_dir = str(Path(args.workdir) / f"merged-{args.name}")
-        record["lora_tensors"] = merge(args.base, args.adapter, model_dir)
+        record["merge"] = merge(args.base, args.adapter, model_dir)
         record["merge_seconds"] = round(time.time() - t0, 1)
     reader = Reader(model_dir)
     record["load_seconds"] = round(time.time() - t0, 1)
