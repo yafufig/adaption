@@ -6,7 +6,8 @@
 |---|---|
 | Итоговая архитектура статьи | `manuscript/outline/manuscript.md` |
 | Черновик рукописи | `manuscript/manuscript.md` |
-| Предрегистрированный план, гипотезы v2 | `input/ideas/text-vs-cohort-plan.md` |
+| Действующий план, гипотезы v3 (до IPIP‑5) | `input/ideas/text-vs-cohort-plan-v3.md` |
+| Предрегистрированный план v2 (история, не меняется) | `input/ideas/text-vs-cohort-plan.md` |
 | Дизайн | `input/ideas/text-vs-cohort-design.md` |
 | Дизайн картинок | `input/ideas/psychotype-images-design.md` |
 | Пред-тесты гипотез | `hypothesis-pretests.md`, `hypothesis-pretests.json`, `pretests/` |
