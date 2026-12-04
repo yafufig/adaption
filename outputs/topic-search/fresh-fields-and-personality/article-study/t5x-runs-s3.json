@@ -1,0 +1,23 @@
+{
+  "t5-hp-9b": {
+    "created_utc": "2026-12-04T19:11:25Z",
+    "csv_sha256": "5109315f2f1f9632eaa202f97b4b0ce49d1daa5f857f7b8f0e3fef1707f6c14f",
+    "dataset_id": "61c0e181-46bf-4954-8a9b-ed97f069189d",
+    "hyperparams_requested": {
+      "learning_rate": 0.0002,
+      "lora_alpha": 128,
+      "lora_dropout": 0.05,
+      "lora_r": 64,
+      "lora_trainable_modules": "all-linear",
+      "lr_scheduler_type": "cosine",
+      "n_epochs": 4,
+      "train_on_inputs": false,
+      "training_type": "lora",
+      "warmup_ratio": 0.03
+    },
+    "idempotency_key": "t5-hp-9b-v3.5",
+    "max_iterations": 1,
+    "model": "Qwen/Qwen3.5-9B",
+    "run_id": "90b2d1b5-9409-448d-84ac-b33ffdc0087d"
+  }
+}

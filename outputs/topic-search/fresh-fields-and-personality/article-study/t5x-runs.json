@@ -1,0 +1,28 @@
+{
+  "t5-auto-9b": {
+    "created_utc": "2026-12-04T18:54:21Z",
+    "csv_sha256": "5109315f2f1f9632eaa202f97b4b0ce49d1daa5f857f7b8f0e3fef1707f6c14f",
+    "dataset_id": "3dcab15c-d772-4e14-8524-47171db2b811",
+    "hyperparams_requested": null,
+    "idempotency_key": "t5-auto-9b-v3.5",
+    "max_iterations": 3,
+    "model": "Qwen/Qwen3.5-9B",
+    "run_id": "f9ebbaf6-68cc-44e7-9218-9f5f1ad409be"
+  },
+  "t5-g4b": {
+    "error": "ConflictError(\"Error code: 409 - {'statusCode': 409, 'error': 'Conflict', 'message': 'A training run is already in progress for this dataset', 'code': 'TRAINING_LAUNCH_IN_FLIGHT'}\")",
+    "hyperparams_requested": {
+      "learning_rate": 0.0001,
+      "lora_alpha": 32,
+      "lora_dropout": 0.05,
+      "lora_r": 16,
+      "lora_trainable_modules": "all-linear",
+      "lr_scheduler_type": "cosine",
+      "n_epochs": 2,
+      "train_on_inputs": false,
+      "training_type": "lora",
+      "warmup_ratio": 0.03
+    },
+    "model": "google/gemma-3-4b-pt"
+  }
+}
