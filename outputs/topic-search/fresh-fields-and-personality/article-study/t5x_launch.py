@@ -29,26 +29,45 @@ VARIANTS = {
 def main():
     csv, names = Path(sys.argv[1]), sys.argv[2:]
     client = Adaption()
-    out = HERE / "t5x-runs.json"
+    import os as _os
+    out = HERE / _os.environ.get("T5X_OUT", "t5x-runs.json")
     records = json.loads(out.read_text()) if out.exists() else {}
     digest = hashlib.sha256(csv.read_bytes()).hexdigest()
-    dataset = client.datasets.upload_file(str(csv), processing_mode="raw",
-                                          column_mapping={"prompt": "prompt", "completion": "completion"})
-    client.datasets.wait_for_completion(dataset.dataset_id)
+    import os
+    import re
+    dataset_id = os.environ.get("T5X_DATASET")
+    if not dataset_id:
+        dataset = client.datasets.upload_file(str(csv), processing_mode="raw",
+                                              column_mapping={"prompt": "prompt", "completion": "completion"})
+        client.datasets.wait_for_completion(dataset.dataset_id)
+        dataset_id = dataset.dataset_id
     for name in names:
         model, hyper, iters = VARIANTS[name]
-        kwargs = dict(dataset_id=dataset.dataset_id, model=model, training_method="instruction",
+        kwargs = dict(dataset_id=dataset_id, model=model, training_method="instruction",
                       max_iterations=iters, idempotency_key=f"{name}-v3.5")
         if hyper:
             kwargs["hyperparams"] = hyper
-        try:
-            run = client.autoscientist.create(**kwargs)
-            records[name] = {"model": model, "run_id": run.id, "dataset_id": dataset.dataset_id,
+        if records.get(name, {}).get("run_id"):
+            continue
+        run, failure = None, None
+        for attempt in range(12):
+            try:
+                run = client.autoscientist.create(**kwargs)
+                break
+            except Exception as error:
+                wait = re.search(r"Retry after (\d+) seconds", str(error))
+                failure = error
+                if not wait:
+                    break
+                print(name, "rate limited, waiting", wait.group(1), flush=True)
+                time.sleep(int(wait.group(1)) + 5)
+        if run is not None:
+            records[name] = {"model": model, "run_id": run.id, "dataset_id": dataset_id,
                              "hyperparams_requested": hyper, "max_iterations": iters, "csv_sha256": digest,
                              "idempotency_key": kwargs["idempotency_key"],
                              "created_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
-        except Exception as error:
-            records[name] = {"model": model, "error": repr(error)[:500], "hyperparams_requested": hyper}
+        else:
+            records[name] = {"model": model, "error": repr(failure)[:500], "hyperparams_requested": hyper}
         print(name, json.dumps(records[name]), flush=True)
         out.write_text(json.dumps(records, indent=2, sort_keys=True) + "\n")
 

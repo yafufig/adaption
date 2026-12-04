@@ -1,12 +1,15 @@
 """V-M1: mixture of response manners as a forecast (H13), exploratory evaluation on opened IPIP-4.
 
-Protocol: adapter-identity-vm1-protocol.md v1.0 (plan v3.2 par. 5; E9-M1 of the experiments spec).
+Protocol: adapter-identity-vm1-protocol.md v1.1 (v1.0 + review fixes and exploratory additions) (plan v3.2 par. 5; E9-M1 of the experiments spec).
 Metrics, pairs, permutations and bootstraps are imported from adapter_identity_r7 (R7 v1.0) unchanged.
 IPIP-5 is not touched here (ipip5_access is not imported).
 
 Assumptions (stated; checked in code where possible):
   A1. People are independent (person bootstrap 10 000, seed 42); matched pairs are the unit for C.
-  A2. Answers 1..5 are treated as rounded continuous values: reg_covar = Psi floor = 1/12 (Sheppard).
+  A2. reg_covar = 1/12 (and the MFA Psi floor) is a fixed covariance regularization against components
+      collapsing onto the 1..5 lattice. With K = 1 the GMM conditional expectation equals Ridge(alpha = n/12)
+      on raw (unstandardized) items, i.e. stronger shrinkage than P4 (alpha = 30 on standardized items);
+      checked numerically in evaluate (v1.1).
   A3. Mixture of ridge regressions with K = 1 is exactly P4 (checked, tolerance 1e-8).
   A4. Model selection uses training people only (the select stage drops the test matrix on load).
 
@@ -18,8 +21,9 @@ Reusable for IPIP-5 (fit on a cohort -> predict from a history):
   select_history, fit_predict
 
 Subcommands:
-  select   ROOT SELECTION.json                 CV on training people only
-  evaluate ROOT SELECTION.json OUT.json LOCAL_DIR
+  select   ROOT SELECTION.json                 CV on training people only (v1.0, frozen)
+  select11 ROOT SELECTION11.json               v1.1 additions, training only: P4 alpha curve, GMM full/tied x reg_covar x K, BIC
+  evaluate ROOT SELECTION.json OUT.json LOCAL_DIR [--extra SELECTION11.json]
 """
 
 import argparse
@@ -58,6 +62,12 @@ LCA_GRID = (1, 2, 4, 6, 8, 12, 16, 24, 32)
 TARGET = r7.COLS["CSN"]
 SHUFFLES = 4
 H13_MARGIN = -0.01
+# v1.1 additions (review 2026-12-04), training-only CV, outside H13
+ALPHA_GRID = (1.0, 3.0, 10.0, 30.0, 100.0, 300.0, 1000.0, 3000.0)
+REG_GRID = (1.0 / 12.0, 0.25, 0.5, 1.0)
+X_GRID = tuple((k, r) for k in K_GRID for r in REG_GRID)
+PS_LABEL = ("PS — манера по гистограммам (мотивировано Austin 2006; модель Grimmond et al. 2025 "
+            "не воспроизводится)")
 
 
 # ---- shared Gaussian conditional expectation ---------------------------------------------------
@@ -93,17 +103,19 @@ class _GaussianConditional:
 class GMMConditional(_GaussianConditional):
     """V-M1 (a): full-covariance GMM on (history, target); conditional expectation of the target."""
 
-    def __init__(self, k):
-        self.k = k
+    def __init__(self, k, reg=REG, cov="full"):
+        self.k, self.reg, self.cov = k, reg, cov
 
     def fit(self, hist, y):
         z = np.hstack([hist, y]).astype(float)
         with warnings.catch_warnings():
             warnings.simplefilter("ignore", ConvergenceWarning)
-            g = GaussianMixture(self.k, covariance_type="full", reg_covar=REG, n_init=N_INIT, max_iter=500,
+            g = GaussianMixture(self.k, covariance_type=self.cov, reg_covar=self.reg, n_init=N_INIT, max_iter=500,
                                 random_state=0).fit(z)
         self.converged = bool(g.converged_)
-        self._set(g.weights_, g.means_, g.covariances_, hist.shape[1])
+        self.bic = float(g.bic(z))
+        covs = g.covariances_ if self.cov == "full" else np.broadcast_to(g.covariances_, (self.k,) + g.covariances_.shape)
+        self._set(g.weights_, g.means_, np.asarray(covs), hist.shape[1])
         return self
 
 
@@ -272,7 +284,7 @@ class LatentClass:
 
 
 class Rival:
-    """P1, P4, PS (= Grimmond 2025 in our setting), PS+P4, P5 kNN; fit(hist, y) -> predict(x)."""
+    """P1, P4, P4 with CV alpha, PS (response style by histograms), PS+P4, P5 kNN; fit(hist, y) -> predict(x)."""
 
     def __init__(self, name, groups, param=None):
         self.name, self.groups, self.param = name, groups, param
@@ -297,6 +309,9 @@ class Rival:
             return np.broadcast_to(self.y.mean(0), (len(x), self.y.shape[1])).copy()
         if self.name == "P5_knn":
             return r7.knn_pred(self.sc.transform(self.hist), self.y, self.sc.transform(x), self.param)
+        if self.name == "P4_alpha":       # v1.1: P4 with alpha tuned by CV on training people
+            sc = StandardScaler().fit(self.hist)
+            return Ridge(alpha=self.param).fit(sc.transform(self.hist), self.y).predict(sc.transform(x))
         return predict(self._feat(self.hist), self._feat(x), self.y)
 
 
@@ -323,6 +338,8 @@ def make_model(family, param, groups):
         return KMeansRidge(param)
     if family == "E3_latent_class":
         return LatentClass(param)
+    if family in ("X_gmm_full", "X_gmm_tied"):          # v1.1 exploratory: param = (K, reg_covar)
+        return GMMConditional(param[0], param[1], "full" if family == "X_gmm_full" else "tied")
     return Rival(family, groups, param)
 
 
@@ -386,6 +403,51 @@ def cmd_select(args):
         f.write(json.dumps(res, indent=1) + "\n")
 
 
+def cmd_select11(args):
+    """v1.1: P4 alpha curve; GMM full/tied x reg_covar x K (CV-MSE and BIC on all training people)."""
+    train, test, *_ = load_ipip(args.root / "ipip50.zip", offset=OFFSET)
+    del test                                                    # A4: the test matrix is dropped here
+    res = {"protocol": "adapter-identity-vm1-protocol.md v1.1", "stage": "select11 (training people only)",
+           "offset": OFFSET, "train_sha256": sha(train), "alpha_grid": ALPHA_GRID, "reg_grid": REG_GRID,
+           "K_grid": K_GRID, "folds": "KFold(5, shuffle=True, random_state=0)", "histories": {}}
+    for cols, groups, label in r7.histories_for("CSN"):
+        hist, y = train[:, cols], train[:, TARGET].astype(float)
+        out = {}
+        err, _ = cv_curve(hist, y, groups, "P4_alpha", ALPHA_GRID)
+        best = min(ALPHA_GRID, key=lambda a: err[a])
+        out["P4_alpha"] = {"cv_mse": {str(a): err[a] for a in ALPHA_GRID}, "selected": best, "selected_cv_mse": err[best]}
+        print(label, "P4 alpha", best, f"{err[best]:.5f}", flush=True)
+        for fam in ("X_gmm_full", "X_gmm_tied"):
+            t0 = time.time()
+            err, conv = cv_curve(hist, y, groups, fam, X_GRID)
+            bic = {p: make_model(fam, p, groups).fit(hist, y).bic for p in X_GRID}
+            b_all = min(X_GRID, key=lambda p: (round(err[p], 12), p))
+            b_k2 = min((p for p in X_GRID if p[0] >= 2), key=lambda p: (round(err[p], 12), p))
+            out[fam] = {"cv_mse": {_key(p): err[p] for p in X_GRID}, "bic_full_training": {_key(p): bic[p] for p in X_GRID},
+                        "all_folds_converged": {_key(p): conv[p] for p in X_GRID},
+                        "selected": list(b_all), "selected_cv_mse": err[b_all],
+                        "selected_K2plus": list(b_k2), "selected_K2plus_cv_mse": err[b_k2],
+                        "bic_argmin": list(min(X_GRID, key=lambda p: bic[p]))}
+            print(f"  {fam}: best {b_all} {err[b_all]:.5f}; best K>=2 {b_k2} {err[b_k2]:.5f} ({time.time() - t0:.0f}s)", flush=True)
+        f = min(("X_gmm_full", "X_gmm_tied"), key=lambda fm: out[fm]["selected_K2plus_cv_mse"])
+        out["X_mix_best_K2plus"] = {"family": f, "param": out[f]["selected_K2plus"], "cv_mse": out[f]["selected_K2plus_cv_mse"]}
+        res["histories"][label] = out
+    with Path(args.selection).open("x") as fh:
+        fh.write(json.dumps(res, indent=1) + "\n")
+
+
+def extra_specs(sel11):
+    t = lambda v: tuple(v)  # noqa: E731
+    return {
+        "P4_cv": ("P4_alpha", sel11["P4_alpha"]["selected"]),
+        "X_gmm_full_best": ("X_gmm_full", t(sel11["X_gmm_full"]["selected"])),
+        "X_gmm_full_K2plus": ("X_gmm_full", t(sel11["X_gmm_full"]["selected_K2plus"])),
+        "X_gmm_tied_best": ("X_gmm_tied", t(sel11["X_gmm_tied"]["selected"])),
+        "X_gmm_tied_K2plus": ("X_gmm_tied", t(sel11["X_gmm_tied"]["selected_K2plus"])),
+        "X_mix_best_K2plus": (sel11["X_mix_best_K2plus"]["family"], t(sel11["X_mix_best_K2plus"]["param"])),
+    }
+
+
 def _param(sel, family):
     p = sel[family]["selected"]
     return tuple(p) if isinstance(p, list) else p
@@ -411,6 +473,7 @@ def model_specs(sel):
 
 
 EXPLORATORY = ("E1_mfa", "E2_kmeans_onehot_P4", "E3_latent_class")
+EXPLORATORY_V11 = ("X_gmm_full_best", "X_gmm_full_K2plus", "X_gmm_tied_best", "X_gmm_tied_K2plus", "X_mix_best_K2plus")
 
 
 def h13_verdict(ci, k_per_history):
@@ -425,8 +488,10 @@ def h13_verdict(ci, k_per_history):
 
 def cmd_evaluate(args):
     sel_all = json.loads(Path(args.selection).read_text())
+    sel11 = json.loads(Path(args.extra).read_text()) if args.extra else None
     train, test, *_ = load_ipip(args.root / "ipip50.zip", offset=OFFSET)
     assert sha(train) == sel_all["train_sha256"], "training matrix differs from the one used for selection"
+    assert sel11 is None or sha(train) == sel11["train_sha256"], "training matrix differs (select11)"
     hist = r7.histories_for("CSN")
     truth = test[:, TARGET].astype(float)
     y_train = train[:, TARGET].astype(float)
@@ -439,6 +504,8 @@ def cmd_evaluate(args):
         known = test[:, cols]
         perms = [shuffle_within_key(known, groups, rng) for _ in range(SHUFFLES)]
         specs = model_specs(sel)
+        if sel11 is not None:
+            specs.update(extra_specs(sel11["histories"][label]))
         r_h, p_h, c_h, info = {}, [{} for _ in perms], {}, {}
         for name, (family, param) in specs.items():
             preds, m = fit_predict(family, param, groups, train[:, cols], y_train, [known] + perms)
@@ -473,7 +540,7 @@ def cmd_evaluate(args):
         trp = [c[nm] for c in cf]
         dec = r7.mse_decomposition(tp, trp, cohort_mean, truth)
         vals, s_vals = r7.pairing_values(tp, pp, truth, u, v)
-        kk = 1.0 if nm == "P4_item_ridge" else r7.scale_factor([c["P4_item_ridge"] for c in cf], trp)
+        kk = r7.rival_k(nm, cf)          # v1.1: P4 -> 1, P1 constant -> None (k undefined, C~ = 0)
         c_sum = r7.contrast_summary(vals, draws)
         out[nm] = {
             "mse": float(per_person[nm].mean()),
@@ -481,6 +548,7 @@ def cmd_evaluate(args):
             "delta_P4": r7.person_boot(per_person[nm] - per_person["P4_item_ridge"], pdraws),
             "delta_PS_plus_P4": r7.person_boot(per_person[nm] - per_person["PS_plus_P4"], pdraws),
             "delta_P5": r7.person_boot(per_person[nm] - per_person["P5_knn"], pdraws),
+            **({"delta_P4_cv": r7.person_boot(per_person[nm] - per_person["P4_cv"], pdraws)} if "P4_cv" in per_person else {}),
             "L_level": r7.person_boot(dec["L"], pdraws),
             "D_deviations": r7.person_boot(dec["D"], pdraws),
             "C": c_sum,
@@ -493,23 +561,50 @@ def cmd_evaluate(args):
             "crossfit_train_mse": float(np.mean([np.square(c - y_train).mean() for c in trp])),
             "fit": [fi[nm] for fi in fitted_info],
             "role": ("H13" if nm == "VM1" else "exploratory, outside registration" if nm in EXPLORATORY
+                     else "exploratory v1.1 (review), outside registration" if nm in EXPLORATORY_V11
+                     else "rival v1.1 (P4 with alpha by training CV)" if nm == "P4_cv"
                      else "code check" if nm == "VM1b_K1_equals_P4" else
                      "secondary V-M1 variant" if nm.startswith("VM1") else "rival"),
         }
         checks[nm] = {"L_plus_D_minus_(mse-P1)": float(np.max(np.abs(dec["L"] + dec["D"] - (dec["mse_x"] - dec["mse_p1"]))))}
-    bundle = (real, perm, truth, u, v, draws, cf)
+    bundle = (real, perm, truth, u, v, draws, cf, hist)      # R7 v1.1+ bundle format
     c_p4 = out["P4_item_ridge"]["C"]["mean"]
     neg = r7.negative_control(test, bundle, c_p4)
+    neg_null = r7.negative_control_null(bundle, c_p4)       # descriptive: power of the R7 criterion
     k_vm1 = [sel_all["histories"][h[2]]["VM1"]["K"] for h in hist]
     verdicts = {"VM1": h13_verdict(out["VM1"]["delta_P4"]["ci95"], k_vm1)}
     for nm in ("VM1a_gmm_conditional", "VM1b_mixture_ridge"):
         verdicts[nm] = h13_verdict(out[nm]["delta_P4"]["ci95"],
                                    [sel_all["histories"][h[2]][nm]["selected"] for h in hist]) + " (описательно)"
     beats = {nm: bool(out[nm]["delta_P4"]["ci95"][1] < 0) for nm in EXPLORATORY}
+    # v1.1: GMM K = 1, reg_covar = 1/12 equals Ridge(alpha = n/12) on raw items
+    eq, alpha_std = {}, {}
+    for cols, groups, label in hist:
+        g1 = GMMConditional(1).fit(train[:, cols], y_train).predict(test[:, cols])
+        rr = Ridge(alpha=len(train) * REG).fit(train[:, cols].astype(float), y_train).predict(test[:, cols].astype(float))
+        eq[label] = float(np.max(np.abs(g1 - rr)))
+        var = train[:, cols].astype(float).var(0)
+        alpha_std[label] = [float((len(train) * REG / var).min()), float((len(train) * REG / var).max())]
+    import platform
+    import scipy
+    import sklearn
+    import subprocess
+    try:
+        commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=HERE, capture_output=True, text=True).stdout.strip()
+        dirty = subprocess.run(["git", "status", "--porcelain", "--", "adapter_identity_vm1.py", "adapter_identity_r7.py"],
+                               cwd=HERE, capture_output=True, text=True).stdout.strip().splitlines()
+    except OSError:
+        commit, dirty = None, None
+    environment = {"python": platform.python_version(), "numpy": np.__version__, "scipy": scipy.__version__,
+                   "sklearn": sklearn.__version__, "git_head": commit, "uncommitted_code_files": dirty,
+                   "sha256_adapter_identity_vm1_py": hashlib.sha256((HERE / "adapter_identity_vm1.py").read_bytes()).hexdigest(),
+                   "sha256_adapter_identity_r7_py": hashlib.sha256((HERE / "adapter_identity_r7.py").read_bytes()).hexdigest()}
     global_checks = {
         "selection_train_sha_matches": True,
         "selection_stage_had_no_test_matrix": True,
-        "VM1_forecast_change_when_test_targets_randomized_maxabs": leak,
+        "structural_check_VM1_forecast_unchanged_when_test_targets_randomized_maxabs": leak,
+        "GMM_K1_minus_Ridge_alpha_n_over_12_raw_maxabs_test": eq,
+        "GMM_K1_equivalent_standardized_alpha_range": alpha_std,
         "VM1b_K1_minus_P4_maxabs_test": float(max(np.max(np.abs(r_["VM1b_K1_equals_P4"] - r_["P4_item_ridge"])) for r_ in real)),
         "VM1b_K1_minus_P4_maxabs_crossfit": float(max(np.max(np.abs(c["VM1b_K1_equals_P4"] - c["P4_item_ridge"])) for c in cf)),
         "C_P1": out["P1_item_mean"]["C"]["mean"],
@@ -518,7 +613,17 @@ def cmd_evaluate(args):
         "here": {"mse_P4": out["P4_item_ridge"]["mse"], "mse_P1": out["P1_item_mean"]["mse"], "C_P4": c_p4},
         "negative_control_all_equivalent_to_zero": neg["all_equivalent_to_zero"],
     }
-    result = {"protocol": "adapter-identity-vm1-protocol.md v1.0", "corpus": "ipip4", "offset": OFFSET,
+    v11 = {}
+    if sel11 is not None:
+        mix = out["X_mix_best_K2plus"]
+        v11 = {"selection11_file_sha256": hashlib.sha256(Path(args.extra).read_bytes()).hexdigest(), "selection11": sel11,
+               "P4_cv_alpha_per_history": [sel11["histories"][h[2]]["P4_alpha"]["selected"] for h in hist],
+               "best_mixture_K2plus_vs_P4_cv": mix["delta_P4_cv"], "best_mixture_K2plus_vs_P4": mix["delta_P4"],
+               "VM1_vs_P4_cv": out["VM1"]["delta_P4_cv"],
+               "exploratory_v11_beats_P4_cv_upper_ci_below_0": {nm: bool(out[nm]["delta_P4_cv"]["ci95"][1] < 0)
+                                                                for nm in EXPLORATORY_V11}}
+    result = {"protocol": "adapter-identity-vm1-protocol.md v1.1", "corpus": "ipip4", "offset": OFFSET,
+              "environment": environment, "v1_1": v11,
               "status": "разведочная оценка на открытом тесте IPIP-4 (не подтверждение); IPIP-5 не использовался",
               "author_forecast_H13": "отказ",
               "people": {"train": int(len(train)), "test": int(len(test))}, "pairs": int(len(u)),
@@ -531,9 +636,10 @@ def cmd_evaluate(args):
               "exploratory_beats_P4_upper_ci_below_0": beats,
               "exploratory_note": "E1-E3 вне регистрации; выигрыш у P4 здесь — разведка на открытом тесте, требует "
                                   "подтверждения на IPIP-5 отдельной версией плана",
-              "labels": {"PS_style_ridge": "PS = «Grimmond 2025» в нашей постановке (манера ответа без порядка ответов)"},
+              "labels": {"PS_style_ridge": PS_LABEL},
               "models": out, "checks": checks, "checks_global": global_checks,
-              "negative_control_CSN": {"seed": 4040, "margin": 0.25, "C_P4_real": c_p4, "rivals": neg}}
+              "negative_control_CSN": {"seed": 4040, "margin": 0.25, "C_P4_real": c_p4, "rivals": neg},
+              "negative_control_CSN_null": neg_null}
     with Path(args.output).open("x") as f:
         f.write(json.dumps(result, indent=1, ensure_ascii=False) + "\n")
     os.makedirs(args.local, exist_ok=True)
@@ -549,5 +655,7 @@ if __name__ == "__main__":
     s = sub.add_parser("select"); s.add_argument("root", type=Path); s.add_argument("selection", type=Path)
     e = sub.add_parser("evaluate"); e.add_argument("root", type=Path); e.add_argument("selection", type=Path)
     e.add_argument("output", type=Path); e.add_argument("local", type=Path)
+    e.add_argument("--extra", type=Path, default=None)
+    s11 = sub.add_parser("select11"); s11.add_argument("root", type=Path); s11.add_argument("selection", type=Path)
     a = parser.parse_args()
-    {"select": cmd_select, "evaluate": cmd_evaluate}[a.command](a)
+    {"select": cmd_select, "select11": cmd_select11, "evaluate": cmd_evaluate}[a.command](a)
