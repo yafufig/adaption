@@ -100,6 +100,88 @@ Ridge uses the joint answers of other respondents to history and target items, a
 
 Tests were run in this order: Twin and HEXACO (frozen after development runs, before held-out evaluation); IPIP sample 1; 100NP; IPIP sample 2 with Qwen2.5-1.5B added; R1; R2 on IPIP sample 3; R4 (Section 4.5.2). New corpora were added after the joint Twin/HEXACO criterion failed. A replication required, in each corpus, a positive point estimate in both histories and a 95% lower bound above zero. An interval inside [−0.02, 0.02] was pre-declared as a negligible effect (equivalence band). The early protocols were committed to the repository together with their results; their timing rests on protocol text and manifest hashes rather than on separate commits. R1, R2, R3 and R4 were each committed before their results. IPIP sample 1 was frozen from the codebook before parsing the response file; the 100NP analysis and IPIP sample 2 were frozen before their models were run. The ridge reference (R1) was frozen as a re-analysis of already-opened data. Its rule: the adapter extracts less pairing information than ridge if the paired difference (ridge contrast minus adapter contrast) is positive in all three corpora where it was computed (IPIP samples 1 and 2, 100NP) and its lower bound is above zero in at least two. The stacking test (R2) was frozen before IPIP sample 3 was opened. Its rules on P1 = MSE(stack) − MSE(ridge), with margin 0.005: reading B (the adapter adds pairing-dependent information) if the upper bound of P1 is below −0.005 and the upper bound of P2 below zero; partial B if the upper bound of P1 is below zero otherwise; reading A (no practically relevant addition) if the P1 interval lies inside [−0.005, 0.005] or above zero; insufficient precision otherwise. MSE intervals are percentile intervals from 10,000 bootstrap resamples of respondents; we use 95% intervals for the equivalence decision, which is more conservative than the usual 90% (TOST) convention. Its exploratory counterpart on 100NP uses opened data. The history-conditioned fine-tuning test (R3, Section 4.6) was frozen before the training dataset was built. Sensitivity analyses on unit/rank profiles and the T2-calibrated pooled adapter were added after the first results and are reported as such.
 
+## 3.7 A visual channel: comparing image-generation methods
+
+Text is one way to give a model a person's answers; an image is another. We use the image channel as a second test of the paper's question. If a vision-language model (VLM) predicts held-out answers from an image built from the same history, how much of the person survives the trip through pixels? And does a mapping that follows published form- and colour-meaning norms help, relative to the same information mapped against those norms? The image is a code for the respondent's own answers. It is not a measurement of personality, and nothing in this section treats drawings or colour preferences as diagnostic (cf. Lilienfeld et al. 2000; Jonauskaite et al. 2021). All analyses use open questionnaire data and synthetic profiles. No participants were recruited and no human rated any image.
+
+**What is encoded.** Unless stated otherwise, every method receives the same six numbers from the 20-item history:
+- the keyed scores of the two history domains, with absent domains set to neutral;
+- an extremity index: the share of answers 1 or 5;
+- an acquiescence index: the mean unkeyed answer.
+
+All six are scaled to [−1, 1]. Item-level variants (see the list of methods below) encode all 20 answers. Because a holistic image carries only six numbers, its fair same-information rival is a ridge regression on those six numbers, not item ridge (P4). Item-level images are compared with P4.
+
+**A staged screening reported in full.** We do not pre-select channels or methods outside the paper. Every candidate enters a three-stage screen, and the paper reports every candidate's numbers at each stage, including those that drop out. The thresholds were fixed before any respondent image was rendered.
+
+- *Stage 1: can the models see the channel?* Thirteen renderer parameters are candidate channels: object count, roundness, number of lobes, irregularity, gloss, fur, lightness, saturation, colour variety, warmth, object size, merging and background lightness.
+  - Design: each channel is varied over five levels with all other parameters at neutral defaults, in a 3D and a 2.5D rendering, with two placement seeds (260 synthetic images, 256 px).
+  - Raters: the two hosted models that accept images, `qwen3.5-397b` (reasoning disabled) and `gemma-4-31b-it`. Each rates all 13 properties of every image in JSON at temperature 0.
+  - Output: a perceptibility matrix of Spearman correlations between the manipulated level and every rated property. The diagonal is how visible a channel is; the off-diagonal is crosstalk.
+  - A channel passes if its diagonal correlation is at least 0.6 for both models in at least one mode and its largest absolute crosstalk is below 0.4.
+  - Failing channels stay in the renderer as nuisance and are listed in the table with their values.
+- *Stage 2: does the method carry and deliver the information?* Every generation method below is scored on synthetic profiles:
+  - pixel decodability (V1);
+  - VLM readability with a legend (V2);
+  - between-image separability of psychotypes (B1–B2).
+
+  A method passes if V2 has r ≥ 0.5 for at least one model, and if its B2 type accuracy exceeds chance with the lower bound above chance.
+- *Stage 3: does it predict?* Only methods that pass Stage 2 are run on respondents. They are evaluated on the fresh sample with the confirmatory contrast below.
+
+Methods that fail an earlier stage are not tested on respondents. The paper reports at which stage, and on which metric, each one stopped.
+
+**Methods compared.** Generation methods form a ladder from plain to elaborate. Each draws on an established technique. All of them enter Stage 2.
+
+- *L0, text in the image.* The six numbers are printed in the image. This controls for the cost of the visual route itself: the model only has to read.
+- *L1, charts.* A horizontal bar chart and a radar plot. Position along a common scale is the most accurately decoded graphical attribute for human readers (Cleveland & McGill 1984), and current multimodal models read charts and plots well (Masry et al. 2022; Daswani et al. 2024).
+- *L2, statistical glyphs.* A Chernoff face (Chernoff 1973) and an Andrews curve (Andrews 1972). In the face, mouth curvature carries agreeableness, an anxious brow carries low emotional stability, eye openness and head size carry extraversion, and hair complexity carries openness. The face is the one glyph whose features have an affective reading that models are known to recognise.
+- *L3, colour field.* Lightness and saturation follow the pleasure–arousal regressions of Valdez and Mehrabian (1994); colour–emotion associations are broadly shared across countries (Jonauskaite et al. 2020).
+- *L4, single shape on the round–angular axis.* Agreeableness sets roundness and emotional stability sets contour smoothness, following the bouba/kiki correspondence (Ćwiek et al. 2022) and the threat reading of angular forms (Bar & Neta 2006; Larson et al. 2007).
+- *L5, composition.* Emotional stability sets balance (the displacement of the centre of mass; Arnheim 1954), extraversion sets density, and openness sets complexity (Berlyne 1971).
+- *L6, procedural scene.* A deterministic renderer combines all 13 channels; for Stage 3 the channels that failed Stage 1 carry nuisance only:
+  - 3D Gielis supershapes rendered by sphere tracing of a signed-distance field with smooth domain warping;
+  - smooth-union overlaps;
+  - Blinn–Phong gloss with a Fresnel rim;
+  - strand fur, with glossy and furry regions mixed by a smooth noise mask;
+  - cosine colour palettes;
+  - a 2.5D variant built from Fourier contours.
+
+  Every image is a deterministic function of the profile and a placement seed. Positions, rotations, warp phases and per-object hue are nuisance; their amplitude ν ∈ {0.1, 0.5, 0.95} is an experimental factor.
+- *L6-item, item scene.* Twenty objects, one per history item. The item is identified by a fixed object "species" (symmetry order and base hue), the answer is encoded in material and roundness, and positions are random. This is the only image method to which the paper's within-key permutation control applies.
+- *L7, model-generated images.* Adaption's documentation warns that multimodal context makes a dataset unusable for fine-tuning. We therefore let a text model choose image parameters, and the deterministic renderer draws them.
+  - In *G1*, Qwen3-4B-Base is fine-tuned on the training cohort with the R3 recipe. Its input is the 20-item history and its target is the renderer parameter vector computed from the person's full 50-item profile, so the model must infer unseen traits before drawing them. Comparing G1's image route with the same model's direct text prediction measures the cost of the visual bottleneck.
+  - In *G2*, the history text is embedded (Qwen3-Embedding-0.6B), mapped to the 50-item profile by ridge fitted on the training cohort, and rendered.
+  - In *G3* (exploratory), the profile-to-parameter matrix is searched by CMA-ES to maximise how differently a local image encoder represents different people. The searched mapping is then compared with the psychological norms behind L2–L5.
+- *Generated SVG (exploratory).* A hosted LLM writes an SVG "abstract composition expressing this person" from the 20 answers. The SVG is rendered locally and read by a different VLM. This round trip measures what an LLM "artist" adds as stereotype.
+
+**Congruent and reversed mappings.** Each semantic method (L2a, L3–L6) is rendered twice: with the congruent mapping above, and with a *reversed* mapping that keeps every channel and flips every sign (for example, a high-agreeableness person becomes spiky and frowning). Reversal keeps channel salience fixed, so a difference between the two isolates semantics. A synthetic check showed that this control matters: a mapping that reassigns traits to different channels changes cheap pixel separability (adjusted Rand index of image clusters with true types 0.39 congruent vs 0.18 reassigned), which confounds semantics with salience. A reassigned mapping is reported as secondary.
+
+**How images are used for prediction.** We compare five uses of the same image:
+- *U1, zero-shot, without a legend:* the image and the ten target statements;
+- *U2, with a legend:* the mapping is described in the prompt;
+- *U3, few-shot:* k ∈ {1, 4, 8, 16} training images with their target answers;
+- *U6, image retrieval:* the mean target answers of the k nearest training people in a local image-embedding space, compared with kNN on the answers themselves (P5);
+- *U8, pairwise judgement:* "which of these two people agrees more with statement t?", scored with a Bradley–Terry model, which maps directly onto the paper's paired assignment metric.
+
+In every VLM use, the output is a JSON distribution over the five answer options per target item; the forecast is its expectation, with temperature 0, seed 0 and storage disabled.
+
+**Evaluation.** Each method is evaluated on three levels.
+1. *Within an image:*
+   - V1, pixel-level decodability by a VLM-free decoder (does the renderer keep the information?);
+   - V2, VLM readability with a legend (r between decoded and true numbers on 200 synthetic profiles; H5 is interpretable only if r ≥ 0.5).
+2. *Between images:* do different people, and different psychotypes, get different pictures?
+   - Psychotypes are taken from the data: a Gaussian mixture on the training cohort's domain scores, with the number of types chosen by BIC (cf. the four-type solution of Gerlach et al. 2018).
+   - We report representational similarity (Spearman correlation between profile distances and image distances) in three spaces: pixel features, a local image encoder, and VLM judgements.
+   - We also report type separability (silhouette, kNN type accuracy, adjusted Rand index of image clusters) relative to the same metrics on the profiles themselves.
+   - Re-render identification checks whether an image of the same person with new nuisance is closer to that person's image than to anyone else's.
+   - Two VLM tasks complete this level: odd-one-out triplets (two images of one type, one of another) and sorting 12 images into groups.
+3. *Prediction:*
+   - MSE against the same-information ridge and against P4;
+   - the congruent-minus-reversed MSE difference (H5) with a paired bootstrap over respondents;
+   - for L6-item, the permutation contrast;
+   - the cohort-equivalent N\* of Section 4 for each method.
+
+The confirmatory comparison (H5: congruent minus reversed, U1, two VLMs) uses the fresh IPIP sample 5. Every other contrast in this section is secondary or exploratory.
+
 # 4 Results
 
 ## 4.1 Primary pairing effect
@@ -249,6 +331,21 @@ Code, frozen protocols, input hashes and aggregate results: repository directory
 
 # References
 
+- Andrews (1972). Plots of high-dimensional data. Biometrics 28. [To verify.]
+- Arnheim (1954). Art and Visual Perception. University of California Press. [To verify.]
+- Bar & Neta (2006). Humans prefer curved visual objects. Psychological Science. doi:10.1111/j.1467-9280.2006.01759.x.
+- Berlyne (1971). Aesthetics and Psychobiology. Appleton-Century-Crofts. [To verify.]
+- Chernoff (1973). The use of faces to represent points in k-dimensional space graphically. JASA 68. doi:10.1080/01621459.1973.10482434.
+- Cleveland & McGill (1984). Graphical perception. JASA 79. [To verify.]
+- Ćwiek et al. (2022). The bouba/kiki effect is robust across cultures and writing systems. Phil. Trans. R. Soc. B. doi:10.1098/rstb.2020.0390.
+- Daswani et al. (2024). Plots unlock time-series understanding in multimodal models. arXiv:2410.02637.
+- Gerlach, Farb, Revelle, Amaral (2018). A robust data-driven approach identifies four personality types across four large data sets. Nature Human Behaviour 2. [To verify.]
+- Jonauskaite et al. (2020). Universal patterns in color-emotion associations. Psychological Science. doi:10.1177/0956797620948810.
+- Jonauskaite, Thalmayer, Müller, Mohr (2021). What does your favourite colour say about your personality? Not much. Personality Science 2. doi:10.5964/ps.6297.
+- Larson, Aronoff, Stearns (2007). The shape of threat. Emotion. doi:10.1037/1528-3542.7.3.526.
+- Lilienfeld, Wood, Garb (2000). The scientific status of projective techniques. Psychological Science in the Public Interest 1. doi:10.1111/1529-1006.002.
+- Masry et al. (2022). ChartQA. Findings of ACL. [To verify.]
+- Valdez & Mehrabian (1994). Effects of color on emotions. JEP: General 123. doi:10.1037/0096-3445.123.4.394.
 - Ahn, Mao, Lee (2026). Item-mean surrogates for LLM digital twins. arXiv:2608.29455v2.
 - Grimmond, Brown, Hawkins (2025). Response-style model of questionnaire answers. PNAS. doi:10.1073/pnas.2412807122. [Full text not re-checked.]
 - HEXACO-100 retest data: PLOS ONE (2022), doi:10.1371/journal.pone.0262465, supplement S2.
