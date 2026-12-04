@@ -28,32 +28,32 @@ def analyze(a):
     people = train[ROWS]; rest = np.delete(train, np.arange(20, 80), axis=0)
     y = people[:, r5.TARGET].astype(float); n = len(people)
     rng = np.random.default_rng(7)
-    boot = lambda x: np.quantile(x[rng.integers(len(x), size=(5000, len(x)))].mean(1), [.025, .975]).round(4).tolist()
+    boot = lambda x: (lambda x: np.quantile(x[rng.integers(len(x), size=(5000, len(x)))].mean(1), [.025, .975]).round(4).tolist())(x[np.isfinite(x)])
     out = {}
     item_mean = rest[:, r5.TARGET].mean(0)
     for cache in a.caches:
         recs = {json.loads(l)["key"]: json.loads(l) for l in Path(cache).read_text().splitlines()}
-        ev = lambda k: (np.asarray(recs[k]["probs"]) @ np.arange(1, 6)) if recs.get(k, {}).get("probs") else None
-        res = {"invalid": sum(r["probs"] is None for r in recs.values()), "calls": len(recs),
+        ev = lambda k: (np.asarray(recs[k]["probs"]) @ np.arange(1, 6)) if recs.get(k, {}).get("probs") else np.full(10, np.nan)
+        res = {"invalid": sum(r["probs"] is None for r in recs.values()), "calls": len(recs), "expected_calls": 660,
                "tokens_in": sum(u["in"] for r in recs.values() for u in r["usage"]),
                "tokens_out": sum(u["out"] for r in recs.values() for u in r["usage"])}
         m_real, m_none, m_ridge, m_item, c_real, c_perm, shift_corr = [], [], [], [], [], [], []
         for h, (cols, groups) in enumerate(histories):
             real = np.array([ev(f"{ID0+i}|h{h}|real") for i in range(n)], dtype=float)
-            perm = np.array([np.mean([ev(f"{ID0+i}|h{h}|perm{d}") for d in range(4)], 0) for i in range(n)], dtype=float)
+            perm = np.array([np.nanmean([ev(f"{ID0+i}|h{h}|perm{d}") for d in range(4)], 0) for i in range(n)], dtype=float)
             none = np.array([ev(f"{ID0+i}|none") for i in range(n)], dtype=float)
             ridge = predict(rest[:, cols], people[:, cols], rest[:, r5.TARGET].astype(float))
-            m_real.append(np.square(real - y).mean(1)); m_none.append(np.square(none - y).mean(1))
+            m_real.append(np.nanmean(np.square(real - y), 1)); m_none.append(np.nanmean(np.square(none - y), 1))
             m_ridge.append(np.square(ridge - y).mean(1)); m_item.append(np.square(item_mean - y).mean(1))
             a_ = real - real.mean(0); b_ = ridge - ridge.mean(0)
             shift_corr.append(np.nanmean([np.corrcoef(a_[:, k], b_[:, k])[0, 1] for k in range(10)]))
             # pairing: real vs perm, simple version (squared error difference), per person
-            c_real.append(np.square(perm - y).mean(1) - np.square(real - y).mean(1))
-        f = lambda L: np.mean(L, 0)
+            c_real.append(np.nanmean(np.square(perm - y), 1) - np.nanmean(np.square(real - y), 1))
+        f = lambda L: np.nanmean(L, 0)
         R, N, G, I = f(m_real), f(m_none), f(m_ridge), f(m_item)
-        res.update({"mse_real": R.mean(), "mse_none": N.mean(), "mse_ridge": G.mean(), "mse_item_mean": I.mean(),
-                    "real_minus_ridge": [float((R-G).mean()), boot(R-G)], "real_minus_none": [float((R-N).mean()), boot(R-N)],
-                    "perm_minus_real_mse": [float(f(c_real).mean()), boot(f(c_real))],
+        res.update({"mse_real": np.nanmean(R), "mse_none": np.nanmean(N), "mse_ridge": G.mean(), "mse_item_mean": I.mean(),
+                    "real_minus_ridge": [float(np.nanmean(R-G)), boot(R-G)], "real_minus_none": [float(np.nanmean(R-N)), boot(R-N)],
+                    "perm_minus_real_mse": [float(np.nanmean(f(c_real))), boot(f(c_real))],
                     "corr_person_variation_with_ridge": float(np.mean(shift_corr)),
                     "sd_of_forecasts_across_people": float(np.nanmean([np.nanstd(np.array([ev(f'{ID0+i}|h0|real') for i in range(n)], dtype=float), 0).mean()]))})
         out[Path(cache).stem] = {k: (float(v) if isinstance(v, (np.floating, float)) else v) for k, v in res.items()}
