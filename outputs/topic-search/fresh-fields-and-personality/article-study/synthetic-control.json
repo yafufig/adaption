@@ -1,0 +1,508 @@
+{
+  "task": "3' / E1 synthetic calibration of the pairing contrast C (text-vs-cohort-plan-v3 \u00a74)",
+  "status": "generator fitted on IPIP-4 training people only; IPIP-4 test used only for the already published empirical C; IPIP-5 not read",
+  "assumptions": [
+    "A1. Generator = 5-factor sklearn FactorAnalysis on the 50 items standardised with training means/SDs.",
+    "Continuous responses z = f\u00b7W + e, f ~ N(0, I5), e_j ~ N(0, psi_j) (FA uniquenesses).",
+    "A2. Rounding: each item's continuous value is cut into 1..5 at sigma_j\u00b7Phi^-1(cumulative category share),",
+    "shares from the training IPIP-4 responses; sigma_j is the model-implied SD (incl. nuance in N2), so the",
+    "synthetic marginals equal the empirical ones in expectation. FA is fitted to Pearson correlations of",
+    "5-point data and then re-discretised (double attenuation); accepted as in the plan/premortem.",
+    "A3. Groups \"domain x key\" = 10 groups (5 domains x keyed +/-), POSITIVE codebook of adapter_identity_ipip.",
+    "N0 replaces, within each group, the loading rows (all 5 factors, incl. cross-loadings), the uniqueness",
+    "and the probit cut points by the group mean -> items of a group are exchangeable, the within-key",
+    "shuffle is an exact symmetry of the joint law.",
+    "A4. N2 nuance: target_t += sum_i B[i,t]\u00b7e_i over the 40 history items (E, A, ES, O), e_i = the item's",
+    "UNIQUE part (pure item-specific, factor structure unchanged). B ~ N(0, s^2) iid, a fresh B per",
+    "synthetic set (seeded). s = lambda x s_emp.",
+    "A5. Empirical nuance scale (proposal; justification written to JSON): on the real training IPIP-4,",
+    "for each history h, residual r = z_C - E_FA[z_C | z_h] (FA conditional expectation, as rival P3) is",
+    "OLS-regressed on z_h. Signal SD of the 2x20x10 coefficients = sqrt(mean(beta^2) - mean(SE^2))",
+    "(sampling noise removed). s_emp is the B scale for which the SAME estimator, applied to a large",
+    "synthetic sample (n=100 000, rounded, re-standardised, FA refitted) under N1+nuance, returns the same",
+    "signal SD (two fixed-point iterations, analytic start).",
+    "A6. C(P4) = adapter_identity_ridge_reference.ridge_reference -> r1a_increment (ridge alpha=30 with",
+    "standardisation; real history minus mean of within-key shuffles, rng 1974; histogram pairs, seed 8149;",
+    "centred score; pair bootstrap seed 42, 10 000 draws as frozen). SHUFFLES is patched 8 -> 4 (plan: 4).",
+    "A7. C(P2): domain scores of the history (adapter_identity_r6.domain_scores) -> ridge alpha=30 (predict),",
+    "scored by the R6-ladder code path (experiment.scores, same shuffles/pairs/draws). Domain scores are",
+    "invariant under within-key shuffles, so C(P2) = 0 up to float rounding: an exact-zero code check.",
+    "The mirror path is verified against ridge_reference on P4 (max abs difference reported).",
+    "A8. S1(P4) = adapter_identity_r4.correlations(d, y - P4) with d = P4(real) - mean P4(shuffled), the two",
+    "histories concatenated as in R4; R4 verdict, threshold 0.02. Bootstrap over people: 2 000 draws",
+    "(seed 42) instead of 10 000 for speed (deviation, recorded).",
+    "A10. Supplementary (added after the smoke test, not pre-registered, descriptive only): N0 loadings +",
+    "nuance at lambda=1, and the share of N2 sets whose C(P4) exceeds the 95th percentile of C(P4) under N1",
+    "(power against the loading-only null rather than against zero).",
+    "A9. Synthetic sets are independent: seed = SeedSequence([20261204, condition, set])."
+  ],
+  "design": {
+    "sets_per_condition": 200,
+    "people": 3600,
+    "train": 2000,
+    "test": 1600,
+    "permutations": 4,
+    "ridge_alpha": 30,
+    "C_bootstrap": "10 000 pair draws, seed 42 (frozen ridge_reference)",
+    "S1_bootstrap": "2000 person draws, seed 42 (deviation from 10 000, speed)",
+    "seeds": "numpy default_rng(SeedSequence([20261204, condition_index, set_index])), condition_index = position in ['N0', 'N1', 'N2_lambda0.5', 'N2_lambda1', 'N2_lambda2', 'SUPP_N0_plus_nuance_lambda1']",
+    "conditions": {
+      "N0": {
+        "loadings": "equal",
+        "lambda": 0.0,
+        "nuance_scale_s": 0.0
+      },
+      "N1": {
+        "loadings": "empirical",
+        "lambda": 0.0,
+        "nuance_scale_s": 0.0
+      },
+      "N2_lambda0.5": {
+        "loadings": "empirical",
+        "lambda": 0.5,
+        "nuance_scale_s": 0.02296202960218856
+      },
+      "N2_lambda1": {
+        "loadings": "empirical",
+        "lambda": 1.0,
+        "nuance_scale_s": 0.04592405920437712
+      },
+      "N2_lambda2": {
+        "loadings": "empirical",
+        "lambda": 2.0,
+        "nuance_scale_s": 0.09184811840875425
+      },
+      "SUPP_N0_plus_nuance_lambda1": {
+        "loadings": "equal",
+        "lambda": 1.0,
+        "nuance_scale_s": 0.04592405920437712
+      }
+    }
+  },
+  "generator": {
+    "factor_analysis": "sklearn FactorAnalysis(n_components=5, random_state=0) on z-scored items",
+    "mean_uniqueness": 0.5958410743028223,
+    "target_C_loading_rows_sd_within_groups": 0.06993999486699845,
+    "groups": [
+      [
+        1,
+        3,
+        5,
+        7,
+        9
+      ],
+      [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      [
+        10,
+        12,
+        14,
+        16
+      ],
+      [
+        11,
+        13,
+        15,
+        17,
+        18,
+        19
+      ],
+      [
+        21,
+        23,
+        25,
+        27
+      ],
+      [
+        20,
+        22,
+        24,
+        26,
+        28,
+        29
+      ],
+      [
+        30,
+        32,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      [
+        31,
+        33
+      ],
+      [
+        41,
+        43,
+        45
+      ],
+      [
+        40,
+        42,
+        44,
+        46,
+        47,
+        48,
+        49
+      ]
+    ]
+  },
+  "nuance_scale": {
+    "definition": "Empirical estimate = signal SD of OLS coefficients of the FA-residual of the 10 standardised C items on each standardised 20-item history (real IPIP-4 training, 2x20x10 coefficients), noise-corrected: sqrt(mean beta^2 - mean SE^2). The generator scale s_emp is calibrated so that the same estimator on a 100 000-person synthetic sample (N1 + nuance through item unique parts, rounded) returns the same value.",
+    "justification": "Residualising on the FA conditional expectation removes what the 5-factor model (the N1 generator) already explains, so what remains in the coefficients is the item-to-item link beyond factors - exactly the component N2 adds. Noise correction removes the part of the coefficient spread due to n = 2 000 sampling error; matching on the same estimator under the generator removes rounding attenuation and FA refitting absorption. Injecting through unique parts keeps the factor structure (and thus the N1 part of C) unchanged.",
+    "empirical_estimator_ipip4_train": {
+      "rms_coefficient": 0.04388916886322187,
+      "rms_standard_error": 0.028789702220563904,
+      "signal_sd": 0.03312721222130926,
+      "mean_coefficient": 0.010456521404882757,
+      "n_coefficients": 400
+    },
+    "estimator_under_N1_large_sample": {
+      "rms_coefficient": 0.0033562788902819496,
+      "rms_standard_error": 0.0036770632010332295,
+      "signal_sd": 0.0,
+      "mean_coefficient": -0.0001665047832720848,
+      "n_coefficients": 400
+    },
+    "calibration_trace": [
+      {
+        "iteration": 0,
+        "scale": 0.03581223160712375,
+        "source": "analytic population coefficient, continuous scale"
+      },
+      {
+        "iteration": 1,
+        "scale_tested": 0.03581223160712375,
+        "synthetic_signal_sd": 0.025485565857504895
+      },
+      {
+        "iteration": 2,
+        "scale_tested": 0.0465502474302925,
+        "synthetic_signal_sd": 0.03357891162701873
+      }
+    ],
+    "s_emp": 0.04592405920437712
+  },
+  "empirical_ipip4_test": {
+    "C_P4": {
+      "mean": 0.0902383422476008,
+      "ci95": [
+        0.07038015718930758,
+        0.11099708289053159
+      ]
+    },
+    "C_P4_world_shuffle": 0.08065144276733725,
+    "ridge_centered_assignment": 0.11841149902877453,
+    "C_P2": 0.0,
+    "C_P2_max_abs_pair_value": 0.0,
+    "S1_P4": {
+      "mean": -0.03723284857417579,
+      "ci95": [
+        -0.05700341151642627,
+        -0.017333088653030047
+      ],
+      "verdict": "subset within precision: no own pairing signal beyond ridge detected"
+    },
+    "mirror_code_path_vs_ridge_reference_max_abs_diff": 0.0
+  },
+  "generator_fidelity_checks": {
+    "N1": {
+      "max_abs_category_share_diff_vs_real": 0.0029900000000000204,
+      "rms_corr_diff_all_pairs": 0.04083067205483088,
+      "mean_abs_corr_real": 0.13512476524551478,
+      "mean_abs_corr_synthetic": 0.11857150950285224,
+      "history_target_rms_corr_diff": 0.025956239271905348,
+      "history_target_mean_abs_corr_real": 0.07957352633808534,
+      "history_target_mean_abs_corr_synthetic": 0.07009912909992173
+    },
+    "N0": {
+      "max_abs_category_share_diff_vs_real": 0.19138,
+      "rms_corr_diff_all_pairs": 0.08145370242563532,
+      "mean_abs_corr_real": 0.13512476524551478,
+      "mean_abs_corr_synthetic": 0.11015653788420283,
+      "history_target_rms_corr_diff": 0.06930109271181396,
+      "history_target_mean_abs_corr_real": 0.07957352633808534,
+      "history_target_mean_abs_corr_synthetic": 0.056052731835575326
+    }
+  },
+  "conditions": {
+    "N0": {
+      "sets": 200,
+      "C_P4": {
+        "mean": -3.688393153072126e-05,
+        "sd": 0.002699936465820512,
+        "q025_q50_q975": [
+          -0.005356517452583449,
+          -0.00013215556303817217,
+          0.004985007136752962
+        ],
+        "mc_se_of_mean": 0.0001909143383754525
+      },
+      "share_C_P4_lower_bound_gt0": 0.01,
+      "share_C_P4_lower_bound_gt0_mc_se": 0.007035623639735145,
+      "share_C_P4_upper_bound_lt0": 0.015,
+      "C_P4_world_shuffle": {
+        "mean": 4.289230573526728e-05,
+        "share_lower_bound_gt0": 0.02
+      },
+      "ridge_centered_assignment_mean": 0.044646368280924456,
+      "C_P2": {
+        "mean": 0.0,
+        "max_abs_pair_value_any_set": 0.0,
+        "share_lower_bound_gt0": 0.0
+      },
+      "S1_P4": {
+        "mean": -0.07695007803997937,
+        "sd": 0.007919836124081066,
+        "q025_q50_q975": [
+          -0.0905665734750236,
+          -0.0773921906720288,
+          -0.06094641557347006
+        ],
+        "share_lower_bound_gt0": 0.0,
+        "R4_verdict_counts": {
+          "subset within precision: no own pairing signal beyond ridge detected": 200
+        }
+      },
+      "seconds_per_set_mean": 1.594334728717804
+    },
+    "N1": {
+      "sets": 200,
+      "C_P4": {
+        "mean": 0.10022697731674374,
+        "sd": 0.01136920214790629,
+        "q025_q50_q975": [
+          0.07891541693901277,
+          0.09999015194320995,
+          0.12221059779723852
+        ],
+        "mc_se_of_mean": 0.0008039239935465199
+      },
+      "share_C_P4_lower_bound_gt0": 1.0,
+      "share_C_P4_lower_bound_gt0_mc_se": 0.0,
+      "share_C_P4_upper_bound_lt0": 0.0,
+      "C_P4_world_shuffle": {
+        "mean": 0.09379090118012363,
+        "share_lower_bound_gt0": 1.0
+      },
+      "ridge_centered_assignment_mean": 0.14808248227251689,
+      "C_P2": {
+        "mean": 0.0,
+        "max_abs_pair_value_any_set": 0.0,
+        "share_lower_bound_gt0": 0.0
+      },
+      "S1_P4": {
+        "mean": -0.028528022991266767,
+        "sd": 0.012053528578588444,
+        "q025_q50_q975": [
+          -0.052164901841790796,
+          -0.027575704903708448,
+          -0.0037743533438963704
+        ],
+        "share_lower_bound_gt0": 0.0,
+        "R4_verdict_counts": {
+          "subset within precision: no own pairing signal beyond ridge detected": 197,
+          "insufficient precision: write 'largely overlaps' with estimate": 3
+        }
+      },
+      "seconds_per_set_mean": 1.632919842004776
+    },
+    "N2_lambda0.5": {
+      "sets": 200,
+      "C_P4": {
+        "mean": 0.10705261377802149,
+        "sd": 0.011964391362268071,
+        "q025_q50_q975": [
+          0.08348934882050699,
+          0.10713726982292185,
+          0.13180811484645127
+        ],
+        "mc_se_of_mean": 0.0008460102265029507
+      },
+      "share_C_P4_lower_bound_gt0": 1.0,
+      "share_C_P4_lower_bound_gt0_mc_se": 0.0,
+      "share_C_P4_upper_bound_lt0": 0.0,
+      "C_P4_world_shuffle": {
+        "mean": 0.10157109224348129,
+        "share_lower_bound_gt0": 1.0
+      },
+      "ridge_centered_assignment_mean": 0.15672279300378325,
+      "C_P2": {
+        "mean": 0.0,
+        "max_abs_pair_value_any_set": 0.0,
+        "share_lower_bound_gt0": 0.0
+      },
+      "S1_P4": {
+        "mean": -0.027127431077260344,
+        "sd": 0.010433199527418948,
+        "q025_q50_q975": [
+          -0.046987609586568294,
+          -0.026599084789666348,
+          -0.008308428007222956
+        ],
+        "share_lower_bound_gt0": 0.0,
+        "R4_verdict_counts": {
+          "subset within precision: no own pairing signal beyond ridge detected": 200
+        }
+      },
+      "seconds_per_set_mean": 2.232731020450592
+    },
+    "N2_lambda1": {
+      "sets": 200,
+      "C_P4": {
+        "mean": 0.1282319946697648,
+        "sd": 0.014085205308079277,
+        "q025_q50_q975": [
+          0.10379940065821036,
+          0.1265831194632197,
+          0.15557161834527317
+        ],
+        "mc_se_of_mean": 0.0009959744187747611
+      },
+      "share_C_P4_lower_bound_gt0": 1.0,
+      "share_C_P4_lower_bound_gt0_mc_se": 0.0,
+      "share_C_P4_upper_bound_lt0": 0.0,
+      "C_P4_world_shuffle": {
+        "mean": 0.12259633064089517,
+        "share_lower_bound_gt0": 1.0
+      },
+      "ridge_centered_assignment_mean": 0.1775431154758205,
+      "C_P2": {
+        "mean": 0.0,
+        "max_abs_pair_value_any_set": 0.0,
+        "share_lower_bound_gt0": 0.0
+      },
+      "S1_P4": {
+        "mean": -0.023717841110746995,
+        "sd": 0.010653672633023917,
+        "q025_q50_q975": [
+          -0.04571138555204882,
+          -0.024091674845078105,
+          -0.0033278402905628076
+        ],
+        "share_lower_bound_gt0": 0.0,
+        "R4_verdict_counts": {
+          "subset within precision: no own pairing signal beyond ridge detected": 200
+        }
+      },
+      "seconds_per_set_mean": 1.5919812142848968
+    },
+    "N2_lambda2": {
+      "sets": 200,
+      "C_P4": {
+        "mean": 0.1972252087021392,
+        "sd": 0.018533122683713456,
+        "q025_q50_q975": [
+          0.1647861275971097,
+          0.19478761932388078,
+          0.23432550793257975
+        ],
+        "mc_se_of_mean": 0.0013104896726216012
+      },
+      "share_C_P4_lower_bound_gt0": 1.0,
+      "share_C_P4_lower_bound_gt0_mc_se": 0.0,
+      "share_C_P4_upper_bound_lt0": 0.0,
+      "C_P4_world_shuffle": {
+        "mean": 0.19235367889955818,
+        "share_lower_bound_gt0": 1.0
+      },
+      "ridge_centered_assignment_mean": 0.2524714004509808,
+      "C_P2": {
+        "mean": 0.0,
+        "max_abs_pair_value_any_set": 0.0,
+        "share_lower_bound_gt0": 0.0
+      },
+      "S1_P4": {
+        "mean": -0.01754332388813213,
+        "sd": 0.009270545177604242,
+        "q025_q50_q975": [
+          -0.0341523032327534,
+          -0.017416986759138102,
+          0.0025956590069312925
+        ],
+        "share_lower_bound_gt0": 0.0,
+        "R4_verdict_counts": {
+          "subset within precision: no own pairing signal beyond ridge detected": 200
+        }
+      },
+      "seconds_per_set_mean": 1.6142251348495484
+    },
+    "SUPP_N0_plus_nuance_lambda1": {
+      "sets": 200,
+      "C_P4": {
+        "mean": 0.037547559242208046,
+        "sd": 0.0050497877136366385,
+        "q025_q50_q975": [
+          0.027176456515542794,
+          0.03811910231356889,
+          0.04573101267009663
+        ],
+        "mc_se_of_mean": 0.00035707391358649786
+      },
+      "share_C_P4_lower_bound_gt0": 1.0,
+      "share_C_P4_lower_bound_gt0_mc_se": 0.0,
+      "share_C_P4_upper_bound_lt0": 0.0,
+      "C_P4_world_shuffle": {
+        "mean": 0.037372124172576474,
+        "share_lower_bound_gt0": 1.0
+      },
+      "ridge_centered_assignment_mean": 0.08349612270928584,
+      "C_P2": {
+        "mean": 0.0,
+        "max_abs_pair_value_any_set": 0.0,
+        "share_lower_bound_gt0": 0.0
+      },
+      "S1_P4": {
+        "mean": -0.04334326819262438,
+        "sd": 0.008159229107538418,
+        "q025_q50_q975": [
+          -0.058627166539285784,
+          -0.04287691061251736,
+          -0.027225161513295126
+        ],
+        "share_lower_bound_gt0": 0.0,
+        "R4_verdict_counts": {
+          "subset within precision: no own pairing signal beyond ridge detected": 200
+        }
+      },
+      "seconds_per_set_mean": 1.496696879863739
+    }
+  },
+  "criteria": {
+    "N0_share_lower_bound_gt0": 0.01,
+    "N0_threshold": 0.075,
+    "N0_pass": true,
+    "N2_lambda1_share_lower_bound_gt0": 1.0,
+    "N2_threshold": 0.8,
+    "N2_pass": true,
+    "scenario_G_triggered": false,
+    "note": "N1 (lambda=0, empirical loadings) already gives the N2 share; see power_against_N1_null"
+  },
+  "power_against_N1_null_descriptive": {
+    "N1_C_P4_q95": 0.11862192049417221,
+    "N2_lambda0.5_share_C_P4_gt_N1_q95": 0.165,
+    "N2_lambda1_share_C_P4_gt_N1_q95": 0.73,
+    "N2_lambda2_share_C_P4_gt_N1_q95": 1.0,
+    "SUPP_N0_plus_nuance_lambda1_share_C_P4_gt_N1_q95": 0.0
+  },
+  "decomposition_empirical_C_P4": {
+    "empirical": 0.0902383422476008,
+    "from_loadings_C_under_N1": 0.10022697731674374,
+    "from_nuance_empirical_minus_N1": -0.009988635069142937,
+    "N1_mean_premortem_reference": 0.098
+  },
+  "timing": {
+    "wall_seconds_synthetic": 685.3696398735046,
+    "total_seconds": 706.4075000286102,
+    "processes": 3
+  }
+}
