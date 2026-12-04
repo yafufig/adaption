@@ -16,6 +16,18 @@
 2. Контекст прежней статьи про выбор текстового свидетельства хранится в [плане v0.6](outputs/topic-search/fresh-fields-and-personality/article-study/plan.md), [журнале замечаний](outputs/topic-search/fresh-fields-and-personality/article-study/review-ledger.md) и [аудите литературы](outputs/topic-search/fresh-fields-and-personality/article-study/prior-art-audit.md). Разведочные пилоты оставлены вместе с кодом и версиями протокола. Результаты из этой линии проверяют другой вопрос.
 3. Для работы на платформе открой [аудит возможностей Adaption](outputs/topic-search/fresh-fields-and-personality/article-study/adaption-docs-check.md). Эксперименты LoRA из актуального отчёта выполнены локально. Снимки API исторические. Перед использованием Adaption проверь текущие ограничения, доступную модель, смету и условия обработки исходных ответов.
 
+## Ключи Adaption на машине агента
+
+Каждый аккаунт занимает свой слот от 1 до 4. На macOS для каждого слота вызови команду в интерактивном терминале и введи ключ в скрытом запросе Keychain. В Linux или контейнере передай `ADAPTION_API_KEY_1` через локальный менеджер секретов. Для остальных слотов используй суффиксы `_2`, `_3`, `_4`. Если уже задан `ADAPTION_API_KEY`, он доступен через первый слот.
+
+```bash
+python3 tools/adaption_env.py --store 1
+python3 tools/adaption_env.py --check
+python3 tools/adaption_env.py --slot 1 -- python3 path/to/adaption_job.py
+```
+
+Запускатель передаёт `ADAPTION_API_KEY` только выбранной команде. `--check` показывает наличие локальных записей. Действительность ключа проверяется при обращении к API. В другом рабочем окружении нужно подключить его собственный менеджер секретов или Keychain.
+
 ## Скиллы
 
 | Задача | Скилл |
