@@ -26,7 +26,7 @@ from adapter_identity_ipip import load_ipip  # noqa: E402
 from adapter_identity_r5 import OFFSET, build_prompt, jobs_for, parse  # noqa: E402
 from adapter_identity_r5x import VariantCaller, jobs as variant_jobs, parse_point  # noqa: E402
 
-ROOT = Path("/home/user/adaption/work")
+ROOT = Path(__file__).resolve().parents[4] / "work"
 
 
 class Bucket:
