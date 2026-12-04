@@ -3,6 +3,8 @@
 Subcommands:
   pilot    20 training respondents, LLM-real only (technical check)
   run      test respondents, all LLM conditions (cached, resumable)
+  train    training respondents [start, end): real, 4 perm, none; real repeated for the first --repeat people
+           (plan v3, task 6'; protocol amendment v1.1)
   analyze  statistics from the cached responses
 Responses are cached in work/ only; individual answers never enter the repository.
 """
@@ -167,6 +169,24 @@ def pilot(args):
     args.out.write_text(json.dumps(summary, indent=1) + "\n")
 
 
+def train_block(args):
+    train, *_ = load_ipip(args.root / "ipip50.zip", offset=OFFSET)
+    people = train[args.start:args.end]
+    summary = execute(args, people, 100000 + args.start, ("real", "perm", "none"))
+    if args.repeat:
+        _, _, statements, histories, *_ = load_ipip(args.root / "ipip50.zip", offset=OFFSET)
+        caller = Caller(args.model, args.cache, args.reasoning, args.max_tokens)
+        jobs = [(f"{key}|rep", prompt) for key, prompt in
+                jobs_for(people[:args.repeat], statements, histories, ("real",), 100000 + args.start)]
+        todo = [j for j in jobs if j[0] not in caller.cache]
+        with ThreadPoolExecutor(args.workers) as pool:
+            list(pool.map(lambda job: caller.call(*job), todo))
+        summary["repeat_jobs"] = len(jobs)
+        summary["repeat_invalid"] = sum(caller.cache[k]["probs"] is None for k, _ in jobs)
+    summary.update(start=args.start, end=args.end)
+    args.out.write_text(json.dumps(summary, indent=1) + "\n")
+
+
 def run(args):
     _, test, *_ = load_ipip(args.root / "ipip50.zip", offset=OFFSET)
     summary = execute(args, test[: args.test_people], 0, ("real", "perm", "none"))
@@ -253,7 +273,7 @@ def analyze(args):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
-    for name in ("pilot", "run", "analyze"):
+    for name in ("pilot", "run", "train", "analyze"):
         p = sub.add_parser(name)
         p.add_argument("root", type=Path); p.add_argument("model"); p.add_argument("cache", type=Path)
         p.add_argument("out", type=Path)
@@ -261,5 +281,8 @@ if __name__ == "__main__":
         p.add_argument("--workers", type=int, default=16); p.add_argument("--test-people", type=int, default=1600)
         if name == "analyze":
             p.add_argument("--local", type=Path, required=True)
+        if name == "train":
+            p.add_argument("--start", type=int, default=0); p.add_argument("--end", type=int, default=2000)
+            p.add_argument("--repeat", type=int, default=0)
     args = parser.parse_args()
-    {"pilot": pilot, "run": run, "analyze": analyze}[args.command](args)
+    {"pilot": pilot, "run": run, "train": train_block, "analyze": analyze}[args.command](args)
