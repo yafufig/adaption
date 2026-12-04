@@ -142,6 +142,8 @@ def run(args):
         if key not in data:
             continue
         shown = data[key]
+        if args.max_people and split in ("test4", "ipip5"):
+            shown = shown[:args.max_people]   # rule of 800 / first 400 (journal, before reading predictions)
         n, H, C, _ = shown.shape
         ts = time.time()
         p = reader.probs(texts_for(statements, hcols, shown), fmt).reshape(n, H, C, 10, 5)
@@ -170,4 +172,5 @@ if __name__ == "__main__":
     ap.add_argument("--workdir", default="/workspace")
     ap.add_argument("--splits", nargs="+", default=["train", "test4", "ipip5"])
     ap.add_argument("--keep-merged", action="store_true")
+    ap.add_argument("--max-people", type=int, default=0, help="first N test people of test4/ipip5 (0 = all)")
     run(ap.parse_args())
