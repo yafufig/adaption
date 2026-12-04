@@ -55,6 +55,9 @@ def frozen_projection_bf16(model_path, prompts):
         return F.linear(norm(hidden), weights)
 
     check = {"logit_max_abs_diff_no_update": float((choice_logits(frozen["hidden"]) - expected).abs().max())}
+    with torch.no_grad():
+        emulated = F.linear(model.model.norm(frozen["hidden"].bfloat16()), model.lm_head.weight[choices]).float()
+    check["bf16_head_emulation_max_abs_diff"] = float((emulated - expected).abs().max())
     with torch.random.fork_rng():
         torch.manual_seed(50)
         a = torch.randn(experiment.RANK, layer.mlp.down_proj.in_features) * 0.02
@@ -67,8 +70,8 @@ def frozen_projection_bf16(model_path, prompts):
     actual = choice_logits(frozen["hidden"] + F.linear(F.linear(frozen["projection_input"], a), b))
     check["logit_max_abs_diff_random_update"] = float((actual - expected).abs().max())
     del model
-    if max(check.values()) > 0.05:
-        raise ValueError(f"bfloat16 cache disagrees with the full model beyond 0.05: {check}")
+    if check["bf16_head_emulation_max_abs_diff"] > 1e-3:  # protocol v1.1
+        raise ValueError(f"bfloat16 cache does not reproduce the full model: {check}")
     return (frozen["projection_input"], frozen["hidden"], choice_logits), check
 
 

@@ -30,7 +30,13 @@ Contributions. (i) A within-person, within-key permutation control for personal 
 
 # 2 Related work
 
-[To be filled from the novelty review: OPPU and personal PEFT; history-conditioned fine-tuning; digital twins and Twin-2K-500; GEMS; Item-Mean Surrogates; WASP; Meta-LoRA; response-style models; personality nuances and item-level prediction; missing-response imputation.]
+**Personal adapters.** OPPU gives each user a parameter-efficient module trained on that user's history and compares it with prompting and retrieval [Tan et al., arXiv 2402.04401]. Aplaud adapts this idea to survey respondents on Pew ATP and GSS with 7B models; its experiments include OPPU and a shared LoRA, while its own method adds a compact user-specific correction rather than a full per-user adapter [Li et al., arXiv 2609.04738, §3.1]. In the parts of Aplaud we could read, the baselines are other LoRA variants and LLM profile/RAG methods; we did not find an item-mean, ridge or collaborative-filtering baseline, nor a shuffled-history control. These works establish that per-user adapters can help; they do not ask which part of the history the adapter uses.
+
+**Simple baselines for individual prediction.** Item-Mean Surrogates reports that the per-item population mean beats LLM surrogates on all four datasets it studies, that stable person-by-item signal is about 8.5 times the person-level signal, and that earlier answers to the same items recover 58% of it against about 10% for the LLM [Ahn, Mao, Lee, arXiv 2608.29455v2, §2.1–2.2]. Their LLMs receive personas in the prompt; no per-respondent adapter is trained. GEMS compares LLM fine-tuning with graph models and classical methods for close-ended human simulation [Suh, Moon, Chang, ACL 2026]. In its imputation setting on Twin-2K-500, where 60% of a held-out respondent's answers are hidden and the rest plus all training respondents are available, few-shot fine-tuned 7–8B LLMs reach 66.36% exact-option accuracy against 62.77% for matrix factorization (Tables 1 and 5). That result runs opposite to our accuracy finding, with a different metric, a larger pooled model and a broader question set; Section 4.6 tests the closest analogue we could run.
+
+**Item-level information in psychometrics.** Personality nuances — item variance not shared with facets — show rank-order stability and cross-rater agreement [Mõttus et al., JPSP 2019; full text not re-checked for this draft]. Response-style models predict a person's answers in a held-out domain from how they use the scale [Grimmond, Brown, Hawkins, PNAS 2025; full text not re-checked for this draft]. Our permutation is designed against exactly that alternative: it keeps every response-style statistic computable within a domain-by-key group and destroys only the item assignment.
+
+**Controls for personalization.** Whether each user needs private adapter weights at all is itself under study: LINEUP decouples personalization from per-user LoRA [Sui et al., arXiv 2610.02353], and VISTA maps a latent profile inferred from a few survey answers to a steering intervention in a frozen LLM [Xu et al., arXiv 2610.23702]. Owner-swap controls, which give a model another person's history, are a common check. To our knowledge, no prior study applies a within-person, within-key permutation to a per-person adapter's input and pairs it with an absolute-error baseline on the same input. We read the methodological contribution narrowly: it is a control, and the substantive results concern one adaptation recipe.
 
 # 3 Design
 
@@ -137,7 +143,19 @@ A personalized model can therefore separate respondents in the assignment metric
 
 ## 4.4 How much pairing does a linear model extract? (R1)
 
-[R1 table and text.]
+The adapter's positive contrast says that it uses the pairing; it does not say how much of the available pairing information it uses. We froze a re-analysis (R1) that applies the same contrast to ridge. Ridge is fitted once on training respondents' true histories; we apply it to each held-out respondent's true history and to the same eight permutations the adapters saw, and score the centered assignment gain exactly as for the adapter (R1a). A second version refits ridge in a world where training and test histories are both permuted (R1b). For IPIP-1, IPIP-2 and 100NP we re-ran the frozen Qwen3-0.6B code, which reproduced the published contrasts to within 4·10⁻⁴ (largest gap, 100NP: 0.0544 vs 0.0548), and computed the paired difference.
+
+| Corpus | Pairs | Ridge contrast (R1a) | LoRA contrast | Ridge − LoRA (paired) |
+|---|---:|---:|---:|---:|
+| Twin | 97 | +0.069 [+0.023, +0.114] | +0.032 [−0.023, +0.083] | — |
+| HEXACO T1→T2 | 52 | −0.003 [−0.045, +0.043] | +0.006 [−0.029, +0.043] | — |
+| IPIP-50, sample 1 | 800 | +0.092 [+0.074, +0.112] | +0.041 [+0.021, +0.060] | **+0.052 [+0.030, +0.073]** |
+| IPIP-50, sample 2 | 800 | +0.097 [+0.080, +0.114] | +0.046 [+0.029, +0.064] | **+0.050 [+0.031, +0.070]** |
+| 100NP T1→T2 | 122 | +0.093 [+0.059, +0.131] | +0.054 [+0.011, +0.100] | +0.039 [−0.018, +0.099] |
+
+*Centered assignment gain, true minus permuted history, same pairs and permutations for both models. R1b gives the same picture (IPIP-1 +0.088, IPIP-2 +0.093, 100NP +0.073). Twin and HEXACO LoRA values are from the frozen run; no paired difference was computed there.*
+
+The frozen decision rule (lower bound above zero in at least two of the three corpora, all point estimates positive) was met: in this regime the adapter extracts less pairing information than a ridge model that reads the same items and has seen other respondents, roughly half on IPIP. Two further readings follow. First, the HEXACO null is not specific to the adapter: ridge shows no pairing contrast on that retest either, so the HEXACO test had little pairing signal to detect. Second, on the 100NP retest the adapter's contrast is closer to ridge's, and the paired difference is not resolved.
 
 ## 4.5 A conditional training objective (validation only)
 
