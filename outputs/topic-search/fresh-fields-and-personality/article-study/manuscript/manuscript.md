@@ -75,7 +75,7 @@ Models: Qwen3-0.6B (primary, all tests), SmolLM2-135M-Instruct (Twin, HEXACO, IP
 
 ## 3.3 Permutation control
 
-Within each held-out respondent and each domain-by-key group of a history, responses are permuted among the group's items. Each permuted history has exactly the respondent's histogram in every group. Eight independent permutations are drawn per history. Their predictions are averaged before scoring; because the primary metric is linear in the predictions, this equals averaging the eight scores. In a group whose answers are all equal, or a group with a single item, the permutation changes nothing; such groups bias the contrast toward zero.
+Within each held-out respondent and each domain-by-key group of a history, responses are permuted among the group's items. Each permuted history has exactly the respondent's histogram in every group. Eight independent permutations are drawn per history. Their predictions are averaged before scoring; because the primary metric is linear in the predictions, this equals averaging the eight scores. Because respondents often give the same answer to several items of a group, about half of all answers keep their value after permutation (IPIP sample 3: 51–52% per history; 100NP: 45–52%), while a fully unchanged history is rare (at most 0.5%). Unchanged answers bias the contrast toward zero (post hoc count, 8 draws with the frozen seed).
 
 ## 3.4 Matching and metric
 
@@ -226,7 +226,7 @@ To remove group-level offsets from training, we trained adapters with a pairwise
 - Target items were available on the training cohort; the comparison with ridge concerns that regime. Fully new items were not tested.
 - Intervals are conditional on the fitted models, the permutation draws and the matching; training-seed variation is not included.
 - Twin and HEXACO were underpowered for effects of the size seen in IPIP. The IPIP samples are disjoint blocks of one archive drawn with the same seeds; repeat respondents with different network addresses cannot be excluded, so they are not fully independent.
-- No-op permutations (single-item or uniform groups) are not counted; they bias contrasts toward zero.
+- About half of the permuted answers equal the original ones, which biases contrasts toward zero.
 - The recipe was not tuned for accuracy; the personal step was already worse than the pooled adapter on development data.
 - The 100NP keying is estimated empirically, only three openness items passed, and its scale was transformed.
 - Outcomes are questionnaire answers. Nothing here concerns personality beyond the questionnaire.
