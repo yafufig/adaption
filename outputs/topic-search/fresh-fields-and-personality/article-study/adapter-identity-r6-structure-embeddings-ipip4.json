@@ -1,0 +1,28 @@
+{
+ "protocol": "adapter-identity-r6-protocol.md v1.0",
+ "part": "C",
+ "corpus": "ipip4",
+ "pairs": 1225,
+ "results": {
+  "embedding_signed": {
+   "pearson": 0.6390068708000975,
+   "spearman": 0.6512814261104115,
+   "pearson_item_bootstrap_ci95": [
+    0.5819151071760038,
+    0.6944713183432368
+   ],
+   "pearson_within_domain": 0.9586208784904076,
+   "pearson_between_domain": 0.5502914414377582
+  },
+  "embedding_unsigned": {
+   "pearson": 0.29008306656941146,
+   "spearman": 0.22561198051814527,
+   "pearson_item_bootstrap_ci95": [
+    0.19181152069432347,
+    0.40101452044492886
+   ],
+   "pearson_within_domain": 0.4613952265219711,
+   "pearson_between_domain": 0.2045012380019862
+  }
+ }
+}
