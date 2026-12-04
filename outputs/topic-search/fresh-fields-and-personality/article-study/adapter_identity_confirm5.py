@@ -14,7 +14,8 @@ Subcommands
       Full confirmatory analysis with frozen rules: H1 / H1+, H2a / H2b, H3 (S1p along the ridge path, three outcomes,
       priority "refuted", Holm, placebo gates), H4 (N* from the cohort curve), H9, H10a/b/c (R5-mc, R5-cal, R5-stack;
       beta by cross-fit on training 0-399), H11a-c (T5-9B; v3.2 substitution 9B -> 4B), H12a-c (R5-icl), H13 (V-M1);
-      negative control (a), (a'), (b) and the registered v3 single permutation; training-target permutation leak
+      H14-H16 (v3.10; H16 as amended by v3.14: slope shrunk to 1 by N/(N + 20), candidates R5 / R5-icl / T1, grid
+      to 200, median Delta_N); negative control (a), (a'), (b) and the registered v3 single permutation; training-target permutation leak
       control; P4-CV qualifier; technical gate (training people); S-dup(a/b) sensitivity (v3.1).
       ipip4: targets = opened IPIP-4 test (EXPLORATION / dry run, verdicts are "as if"); forecasts work/ipip4/*,
              T5 `test4` arrays, R5 test caches work/r5/test-<model>.jsonl (absent -> "нет данных").
@@ -41,7 +42,7 @@ ASSUMPTIONS (stated before running; checked in code where possible)
      same-people variant reported). R5-cal = a_j + b_j R5 (OLS on training 0-399, per item and history).
      X-stack = P4 + beta_j (X - P4), beta_j = OLS without intercept of (y - P4_cf) on (X - P4_cf) on the training
      people (P4_cf = P4 5-fold cross-fit forecasts); training stack forecasts for k by KFold(5, shuffle, 0) cross-fit.
- A7. Three outcomes. Confirmed: the 95 % CI bound on the confirming side passes the threshold (for every X:
+ A7. Three outcomes (v3 par. 5 as clarified by v3.14 par. 5). Confirmed: the 95 % CI bound on the confirming side passes the threshold (for every X:
      intersection). Refuted: the 95 % CI bound on the refuting side passes the threshold AND the Holm-adjusted
      one-sided bootstrap p (share of bootstrap means on the null side, (c + 1)/(B + 1)) is < 0.05 within the
      hypothesis. H3 follows v3.4 par. 2.3 literally (refuted = Holm p < 0.05 on p = 1 - Phi(S1p / SE_total);
@@ -589,7 +590,7 @@ def cmd_manifest_draft(args):
                         st = {"status": "есть", "files": files, "n_people": n_r5, "detail": info}
                     else:
                         st = {"status": "ожидается", "files": files, "detail": info,
-                              "reason": f"полных людей с начала: {info['complete_prefix']} (нужно ≥ 800 к отсечке 05:00)"}
+                              "reason": f"полных людей с начала: {info['complete_prefix']} (нужно ≥ 800 к отсечке 2026-12-06 15:00, v3.11)"}
             elif fam == "R5-derived":
                 m = x.split(":", 1)[1]
                 tr = train_cache_entry("base", m, R5_TRAIN_PEOPLE)
@@ -638,16 +639,26 @@ def cmd_manifest_draft(args):
            "task": "v3 §10, задача 15: закрытый список X (v3.6 §4)",
            "code": rel(HERE / "adapter_identity_confirm5.py"), "code_sha256": code_hashes(), "environment": environment(),
            "registered_manifest_committed": committed,
+           "plan_versions": {v: sha256_file(HERE / "input" / "ideas" / f"text-vs-cohort-plan-{v}.md")
+                             for v in ("v3", "v3.1", "v3.2", "v3.3", "v3.4", "v3.5", "v3.5.1", "v3.6", "v3.7", "v3.8", "v3.9",
+                                       "v3.10", "v3.11", "v3.12", "v3.13", "v3.14")
+                             if (HERE / "input" / "ideas" / f"text-vs-cohort-plan-{v}.md").exists()},
            "r5_arrays_written": write_arrays,
            "rules_recorded_in_advance": {
                "T5_substitution_v3.2": "если прогнозы T5-9B на IPIP-5 не сохранены к задаче 15, H11 проверяется на T5-4B "
                                        "и сообщается как «класс 4B»",
                "rule_800_v2_v3.3_v3.7": "если блок R5 IPIP-5 800–1599 не завершён у всех 4 моделей к отсечке "
-                                        "2026-12-06 05:00, подтверждающий анализ R5 — на первых 800; прочие X — на 1 600 и, "
+                                        "2026-12-06 15:00 (v3.11 §1; было 05:00 по v3.7), подтверждающий анализ R5 — на первых 800; прочие X — на 1 600 и, "
                                         "для сравнения, на тех же 800",
                "R5_icl_v3.7": "H12 — на людях, у которых R5-icl есть у всех 4 моделей (≥ 400), иначе «не проверена (срок)»; "
                               "k и stack icl — по обучающим 0–99",
-               "cutoff_v3.7": "2026-12-06 05:00 MSK для вызовов IPIP-5",
+               "cutoff_v3.11": "2026-12-06 15:00 MSK для прогнозов IPIP-5 (v3.11 §1; заменяет 05:00 из v3.7 §3)",
+               "unblinding_v3.11": "вскрытие IPIP-5 (коммит манифеста прогнозов) — только по явному решению пользователя после "
+                                   "отсечки; до этого load_ipip5_targets не вызывается никем (v3.11 §2)",
+               "H16_v3.14": "наклон X-cal сжат к 1: b = 1 + (b_OLS − 1)·N/(N + 20), N ≤ 2 — сдвиг; кандидаты R5, R5-icl, T1; "
+                            "сетка до 200; ΔN — медиана по подвыборкам",
+               "refutation_rule_v3.14": "«опровергнута» = 95 % граница по ту сторону порога И Holm-p < 0,05 внутри гипотезы; "
+                                        "H3 — по v3.4",
                "post_opening": "SD бутстрэпа обучающих для S1p (B = 1 000, rng 4343), LOO-калибровка S1c, конверсия кэшей "
                                "R5 по r5arr-файлам этого манифеста; ротация целей на IPIP-5 невозможна по построению"},
            "r5_common_N": {"N": n_r5, "rule": rule,
@@ -1401,7 +1412,9 @@ def load_curve(data):
 
 # ---- H16 (v3.10 Q3): hybrid X-cal_N ------------------------------------------------------------------------
 
-H16_GRID = (2, 5, 10, 20, 50, 100, 200, 400)
+H16_GRID = (2, 5, 10, 20, 50, 100, 200)               # v3.14 par. 3 (N = 400 dropped: no v3.6 curve point)
+H16_SHRINK = 20.0                                      # v3.14 par. 1: b = 1 + (b_OLS - 1) N / (N + 20)
+H16_CANDIDATES = ("R5", "R5-icl", "T1")                # v3.14 par. 2: external training forecasts only
 H16_SEED, H16_SUBSAMPLES, H16_BOOT_SEED, H16_B = 6061, 200, 6062, 1000
 
 
@@ -1412,12 +1425,14 @@ def h16_subsamples(pool):
 
 
 def xcal_fit(xs_, ys_, n):
-    """Per item: a + b x by OLS on the subsample; N <= 2: shift only (b = 1); degenerate variance: shift only."""
+    """Per item (v3.14 par. 1): slope shrunk towards 1, b = 1 + (b_OLS - 1) N / (N + 20); intercept by OLS given the
+    shrunk slope (a = ybar - b xbar); N <= 2: shift only (b = 1); degenerate variance of X: b_OLS := 1 (shift only)."""
     xm, ym = xs_.mean(0), ys_.mean(0)
     if n <= 2:
         return ym - xm, np.ones_like(xm)
     vx = ((xs_ - xm) ** 2).sum(0)
-    b = np.where(vx > 1e-12, ((xs_ - xm) * (ys_ - ym)).sum(0) / np.where(vx > 1e-12, vx, 1.0), 1.0)
+    b_ols = np.where(vx > 1e-12, ((xs_ - xm) * (ys_ - ym)).sum(0) / np.where(vx > 1e-12, vx, 1.0), 1.0)
+    b = 1.0 + (b_ols - 1.0) * n / (n + H16_SHRINK)
     return ym - b * xm, b
 
 
@@ -1445,21 +1460,26 @@ def h16_for_x(data, x, pos, s, curve, subs, pool):
 
 
 def h16_delta(s, M, curve_n, idx_pos, rng):
-    """Delta_N = mean_s MSE(X-cal_N) - mean_s' MSE(envelope_N); CI by bootstrap of people (first 1 000 draws, seed 42)
-    x subsamples of both sets (resampled with replacement, rng 6062)."""
+    """v3.14 par. 4: primary Delta_N = median_s MSE(X-cal_N) - median_s' MSE(envelope_N) over the 200 subsamples; the mean
+    difference is reported beside it. CI: bootstrap of people (first 1 000 draws, seed 42) x subsamples of both sets
+    (resampled with replacement, rng 6062); the envelope min(P1, P4) is recomputed on every draw."""
     w = s.w[:H16_B]
     m1 = curve_n["M1"][:, idx_pos]
     env = np.minimum(m1.mean(1), curve_n["M4"][:, idx_pos].mean(1)) if curve_n["M4"] is not None else m1.mean(1)
-    point = float(M.mean() - env.mean())
-    px = w @ M.T / s.n
+    mx = M.mean(1)
+    px = w @ M.T / s.n                                                       # (B, S) person-bootstrap MSE per subsample
     p1 = w @ m1.T / s.n
     pe = np.minimum(p1, w @ curve_n["M4"][:, idx_pos].T / s.n) if curve_n["M4"] is not None else p1
-    cx = cv.counts(rng.integers(M.shape[0], size=(H16_B, M.shape[0])), M.shape[0])
-    ce = cv.counts(rng.integers(pe.shape[1], size=(H16_B, pe.shape[1])), pe.shape[1])
-    boot = (px * cx).sum(1) / M.shape[0] - (pe * ce).sum(1) / pe.shape[1]
-    lo, hi = np.quantile(boot, [.025, .975])
-    return {"delta": point, "ci95": [float(lo), float(hi)], "median_mse_xcal": float(np.median(M.mean(1))),
-            "median_mse_envelope": float(np.median(env)), "mean_mse_xcal": float(M.mean()), "mean_mse_envelope": float(env.mean())}
+    ix = rng.integers(M.shape[0], size=(H16_B, M.shape[0]))
+    ie = rng.integers(pe.shape[1], size=(H16_B, pe.shape[1]))
+    rx, re_ = np.take_along_axis(px, ix, 1), np.take_along_axis(pe, ie, 1)
+    b_med = np.median(rx, 1) - np.median(re_, 1)
+    b_mean = rx.mean(1) - re_.mean(1)
+    q = lambda b: [float(v) for v in np.quantile(b, [.025, .975])]  # noqa: E731
+    return {"delta": float(np.median(mx) - np.median(env)), "ci95": q(b_med), "statistic": "median over subsamples (v3.14)",
+            "delta_mean": float(mx.mean() - env.mean()), "ci95_mean": q(b_mean),
+            "median_mse_xcal": float(np.median(mx)), "median_mse_envelope": float(np.median(env)),
+            "mean_mse_xcal": float(mx.mean()), "mean_mse_envelope": float(env.mean())}
 
 
 def h4_outcome(nstar):
@@ -1846,7 +1866,10 @@ def run_analysis(data, xs, b_train, keep=None, sd_train=None, light=False, explo
             row["N_x"] = hit[0] if hit else f"> {max(ok)}" if ok else None
             row["train_mse_xcal20"] = row["curve"].get(20, {}).get("train_mse_out_of_subsample")
             h16[nm] = row
-        cand = {nm: r["train_mse_xcal20"] for nm, r in h16.items() if r.get("train_mse_xcal20") is not None}
+        for nm in h16:
+            h16[nm]["candidate_v314"] = xs[nm].family in H16_CANDIDATES
+        cand = {nm: r["train_mse_xcal20"] for nm, r in h16.items()
+                if r.get("train_mse_xcal20") is not None and r["candidate_v314"]}
         best = min(cand, key=cand.get) if cand else None
         if best:
             small = [n for n in (2, 5, 10, 20) if h16[best]["curve"].get(n, {}).get("delta") is not None]
@@ -1857,16 +1880,19 @@ def run_analysis(data, xs, b_train, keep=None, sd_train=None, light=False, explo
             else:
                 verdict = "недостаточная точность"
         else:
-            verdict = "не проверена (нет LLM-X с прогнозами на обучающих)"
-        V["H16"] = {"rule": "X-cal_N = a_j + b_j·E[X] на N обучающих из 0–399 (default_rng(6061), 200 подвыборок; N ≤ 2 — только сдвиг); "
+            verdict = "не проверена (нет кандидатов R5 / R5-icl / T1 с прогнозами на обучающих)"
+        V["H16"] = {"rule": "X-cal_N = a_j + b̂_j·E[X], b̂ = 1 + (b_OLS − 1)·N/(N + 20), свободный член по OLS при сжатом наклоне, "
+                            "на N обучающих из 0–399 (default_rng(6061), 200 подвыборок; N ≤ 2 — только сдвиг); сетка N до 200; "
                             "соперник — огибающая min(P1_N, P4_N) кривой v3.6 (подвыборки из 2 000, зерно 6060); "
-                            "подтверждение: у лучшего X (MSE X-cal_20 на обучающих вне подвыборки) есть N ≤ 20 с верхней "
+                            "ΔN — медиана по подвыборкам (среднее рядом); кандидаты — R5, R5-icl, T1 (v3.14), T5/T2 описательно; "
+                            "подтверждение: у лучшего кандидата (MSE X-cal_20 на обучающих вне подвыборки) есть N ≤ 20 с верхней "
                             "границей ΔN < 0; опровержение: при всех N ≤ 20 нижняя > 0",
+                    "plan": "v3.10 Q3 с уточнениями v3.14 §1–§4",
                     "best_X": best, "train_mse_xcal20": cand, "X": h16, "verdict": verdict,
                     "notes": ["огибающая — из кривой v3.6 (подвыборки из всех 2 000 обучающих, rng 6060), X-cal — из 0–399 "
                               "(rng 6061), как в тексте v3.10; наборы людей когорты у X-cal и огибающей разные",
-                              "N = 400 нет в сетке кривой v3.6 → Δ_400 не определена, если нет curve-N0400",
-                              "T5/T2: прогнозы на обучающих 0–399 — в выборке обучения адаптера (выбор лучшего X смещён в пользу T5)",
+                              "v3.14: сетка до 200 (N = 400 исключено); T5/T2 не кандидаты (прогнозы на обучающих — в выборке "
+                              "обучения адаптера), считаются описательно",
                               "R5-icl: пул обучающих 0–99 (v3.7), N ≤ 100; ИИ: 1 000 выборок людей (seed 42) × подвыборки (rng 6062)"]}
     else:
         V["H16"] = {"verdict": "не пересчитывалась в S-dup", "note": "light mode"}
@@ -2078,14 +2104,15 @@ def markdown(out):
         L.append("")
     h16 = V.get("H16", {})
     if h16.get("X"):
-        L.append(f"### H16 (v3.10 Q3): гибрид X-cal_N — вердикт **{h16['verdict']}**, лучший X {h16['best_X']}\n")
+        L.append(f"### H16 (v3.10 Q3, v3.14): гибрид X-cal_N — вердикт **{h16['verdict']}**, лучший кандидат {h16['best_X']}\n\n"
+                 "ΔN — медиана по подвыборкам [95 % ИИ, бутстрэп людей × подвыборок]; среднее — в JSON (`delta_mean`).\n")
         L.append("| X | N_x | " + " | ".join(f"Δ{n}" for n in H16_GRID) + " |\n|---|---|" + "---|" * len(H16_GRID))
         for nm, r in h16["X"].items():
             cells = []
             for n in H16_GRID:
                 c = r["curve"].get(str(n), r["curve"].get(n))
                 cells.append("—" if not c or c.get("delta") is None else f"{fmt(c['delta'], 3)} {fci(c['ci95'], 3)}")
-            L.append(f"| {nm} | {r['N_x']} | " + " | ".join(cells) + " |")
+            L.append(f"| {nm}{'' if r.get('candidate_v314') else ' (опис.)'} | {r['N_x']} | " + " | ".join(cells) + " |")
         L.append("")
     # all X descriptive
     L.append("## Все X (описательно)\n\n| X | семья | n | MSE | Δ к P4 [95 %] | Δ к P4-CV | C̃̄ [95 % влияние] | k | L / D | S1p по пути [полный ИИ] |\n|---|---|---|---|---|---|---|---|---|---|")
