@@ -1,0 +1,23 @@
+{
+ "protocol": "adapter-identity-r4-protocol.md v1.0",
+ "status": "primary confirmatory (R4 v1.0), fresh IPIP-4",
+ "corpus": "ipip4",
+ "forecasts": "r2-ipip4-qwen3-0.6b.npy",
+ "people": 1600,
+ "S1_corr_d_with_ridge_residual": {
+  "mean": 0.0021171826154499614,
+  "ci95": [
+   -0.010881143576939725,
+   0.015257763514454044
+  ]
+ },
+ "S0_corr_d_with_outcome": {
+  "mean": 0.04081984926894377,
+  "ci95": [
+   0.027249976320816046,
+   0.054326019375951495
+  ]
+ },
+ "S1_over_S0": 0.05186649763209046,
+ "verdict": "subset within precision: no own pairing signal beyond ridge detected"
+}
