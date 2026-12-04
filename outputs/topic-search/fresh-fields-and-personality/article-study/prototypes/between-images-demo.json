@@ -1,0 +1,30 @@
+{
+ "congruent": {
+  "rsa_spearman": 0.4166873826466788,
+  "silhouette_true_types": 0.0589477622545045,
+  "knn_type_accuracy_cv": 0.6666666666666667,
+  "ari_kmeans4": 0.39005265519422955,
+  "rerender_identification_top1": 0.11666666666666667
+ },
+ "arbitrary": {
+  "rsa_spearman": 0.3144721651085527,
+  "silhouette_true_types": -0.004288801951535836,
+  "knn_type_accuracy_cv": 0.5666666666666667,
+  "ari_kmeans4": 0.18464387742220667,
+  "rerender_identification_top1": 0.13333333333333333
+ },
+ "anti": {
+  "rsa_spearman": 0.26574204818146996,
+  "silhouette_true_types": 0.001212714049443259,
+  "knn_type_accuracy_cv": 0.575,
+  "ari_kmeans4": 0.3238198514039368,
+  "rerender_identification_top1": 0.18333333333333332
+ },
+ "reference_profiles_themselves": {
+  "silhouette_true_types": 0.3348001163968686,
+  "knn_type_accuracy_cv": 0.95,
+  "ari_kmeans4": 0.901591145797356
+ },
+ "chance_type_accuracy": 0.25,
+ "note": "synthetic people, cheap pixel features, no VLM; illustrates the metrics only"
+}
