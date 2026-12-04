@@ -1,0 +1,90 @@
+{
+  "twin": {
+    "path": "work/twin-bfi-wave1_3.csv",
+    "sha256": "fc227b1682e2654fd4b2a8152294b68118c0e3be4d83f4a9af5f3e96df56d3f0"
+  },
+  "bfi_items": {
+    "path": "work/adapter-evidence/brockbank-pinned.zip",
+    "sha256": "4a1eb7f8a08c76ed00d3c70d0dc7286cffb7ba426f6ef4144afe7581c28ec700"
+  },
+  "hexaco": {
+    "path": "work/adapter-evidence/hexaco100-retest.xlsx",
+    "sha256": "8ecf2fffcb92e9a6e61263ce7694557cc9036590af416e37fcd814184712e204"
+  },
+  "hexaco_items": {
+    "path": "work/adapter-evidence/hexaco100-properties.csv",
+    "sha256": "e27f49155d8cedc35b7038d7b07a3e2eb3c59b43b75b4106c184fe85a6c2d695"
+  },
+  "twin_split": {
+    "path": "outputs/topic-search/fresh-fields-and-personality/data-expansion/prepare.py",
+    "sha256": "98c53e76c1f8ba2284d4d3aaab6efddf18ea5215a663c5d6c2e65cbee38dfd43"
+  },
+  "protocol": {
+    "path": "outputs/topic-search/fresh-fields-and-personality/article-study/adapter-identity-confirmation.md",
+    "sha256": "4d8a527bbd36077f4a98f9a586b978d16620b0b7b0082d159a6b4feb673265c5"
+  },
+  "adapter_identity_confirm.py": {
+    "path": "outputs/topic-search/fresh-fields-and-personality/article-study/adapter_identity_confirm.py",
+    "sha256": "68ce89b7c102347cf7dcab0f78c15cfd16df3209d1cc90b778ae4fc5a2268d19"
+  },
+  "adapter_identity_lora.py": {
+    "path": "outputs/topic-search/fresh-fields-and-personality/article-study/adapter_identity_lora.py",
+    "sha256": "b5630c3eacc4968e70c533fb69bd0f7927e56a195f9265a2a5c004418b8586a4"
+  },
+  "adapter_identity_hexaco.py": {
+    "path": "outputs/topic-search/fresh-fields-and-personality/article-study/adapter_identity_hexaco.py",
+    "sha256": "ef6b798f9213dbb90dfd35322cfb8d38fd6e1e39b603bc4f57919a43c1ff3f19"
+  },
+  "adapter_identity_audit.py": {
+    "path": "outputs/topic-search/fresh-fields-and-personality/article-study/adapter_identity_audit.py",
+    "sha256": "5b0954ef7842cf6b2b53af31cf1409bf3160d31fe5e1f1e824c330234fdd62d1"
+  },
+  "adapter_identity_qwen_probe.py": {
+    "path": "outputs/topic-search/fresh-fields-and-personality/article-study/adapter_identity_qwen_probe.py",
+    "sha256": "3e27f58e120b19879ba6518121cfa52446350f56b458dae89bc7b447caab6d1c"
+  },
+  "brockbank2025_audit.py": {
+    "path": "outputs/topic-search/fresh-fields-and-personality/article-study/brockbank2025_audit.py",
+    "sha256": "577a6e2f9a5c5ecd761b630e0cdc093fe80158eba3c5f1ad16c8b7a70690f6a0"
+  },
+  "view_pilot.py": {
+    "path": "outputs/topic-search/fresh-fields-and-personality/article-study/view_pilot.py",
+    "sha256": "3b046a2467ff078d722f982e6aac180739f5157c9290e76b7da5a3a2391110fa"
+  },
+  "qwen3_weights": {
+    "path": "work/adapter-evidence/qwen3-0.6b/model.safetensors",
+    "sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b"
+  },
+  "qwen3_model_config": {
+    "path": "work/adapter-evidence/qwen3-0.6b/config.json",
+    "sha256": "660db3b73d788119c04535e48cf9be5f55bc3100841a718637ae695b442f27dd"
+  },
+  "qwen3_tokenizer": {
+    "path": "work/adapter-evidence/qwen3-0.6b/tokenizer.json",
+    "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+  },
+  "qwen3_tokenizer_config": {
+    "path": "work/adapter-evidence/qwen3-0.6b/tokenizer_config.json",
+    "sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
+  },
+  "smollm2_weights": {
+    "path": "work/adapter-evidence/smollm2-135m/model.safetensors",
+    "sha256": "5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c"
+  },
+  "smollm2_model_config": {
+    "path": "work/adapter-evidence/smollm2-135m/config.json",
+    "sha256": "8eb740e8bbe4cff95ea7b4588d17a2432deb16e8075bc5828ff7ba9be94d982a"
+  },
+  "smollm2_tokenizer": {
+    "path": "work/adapter-evidence/smollm2-135m/tokenizer.json",
+    "sha256": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c"
+  },
+  "smollm2_tokenizer_config": {
+    "path": "work/adapter-evidence/smollm2-135m/tokenizer_config.json",
+    "sha256": "4ec77d44f62efeb38d7e044a1db318f6a939438425312dfa333b8382dbad98df"
+  },
+  "smollm2_special_tokens": {
+    "path": "work/adapter-evidence/smollm2-135m/special_tokens_map.json",
+    "sha256": "2b7379f3ae813529281a5c602bc5a11c1d4e0a99107aaa597fe936c1e813ca52"
+  }
+}

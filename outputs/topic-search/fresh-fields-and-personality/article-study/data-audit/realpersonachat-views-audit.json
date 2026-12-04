@@ -1,0 +1,37 @@
+{
+  "attestation": "Counts only; no questionnaire outcomes, source texts or participant IDs exported.",
+  "unit": "normalized Unicode letter/number characters; verify with each model tokenizer before evaluation",
+  "seed_source": "four persona statements assigned by fixed author-salted hash over original indices",
+  "held_back_self_source": "four disjoint persona statements from the same ordering",
+  "held_back_dialogue_source": "own utterances from a different conversation; partner in same fold; exclude text with >=60% trigram containment against any of ten self-statements",
+  "session_choice": "smallest author-salted hash of eligible dialogue IDs",
+  "partition_coverage": {
+    "train": {
+      "people": 150,
+      "with_at_least_one_same_fold_session": 142,
+      "fully_eligible_by_equal_character_budget": {
+        "32": 132,
+        "48": 100,
+        "64": 63
+      }
+    },
+    "development": {
+      "people": 35,
+      "with_at_least_one_same_fold_session": 30,
+      "fully_eligible_by_equal_character_budget": {
+        "32": 28,
+        "48": 19,
+        "64": 14
+      }
+    },
+    "held_out": {
+      "people": 48,
+      "with_at_least_one_same_fold_session": 38,
+      "fully_eligible_by_equal_character_budget": {
+        "32": 35,
+        "48": 25,
+        "64": 12
+      }
+    }
+  }
+}

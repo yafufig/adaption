@@ -1,0 +1,1380 @@
+{
+  "scope": "Development only. Person outcomes in locked splits are excluded.",
+  "budget": "Equal-budget: 30 seed words plus 30 words of either evidence type. Full Twin: cap 40 seed and continuation, matched continuation length within author.",
+  "estimand": "Participant-paired gains with a training-OOF fixed action. Intervals are conditional and descriptive. Same-person draws bootstrap the average over the two identical-evidence counterfactuals.",
+  "alternative_form_key": {
+    "assertiveness": [
+      [
+        -31,
+        26,
+        -21
+      ],
+      [
+        1,
+        -6
+      ]
+    ],
+    "activity": [
+      [
+        16
+      ],
+      [
+        11
+      ]
+    ],
+    "altruism": [
+      [
+        -27,
+        7
+      ],
+      [
+        32,
+        22
+      ]
+    ],
+    "compliance": [
+      [
+        -12,
+        -2
+      ],
+      [
+        17
+      ]
+    ],
+    "order": [
+      [
+        -18
+      ],
+      [
+        -8
+      ]
+    ],
+    "self_discipline": [
+      [
+        28,
+        -43,
+        38
+      ],
+      [
+        13,
+        -23
+      ]
+    ],
+    "anxiety": [
+      [
+        19,
+        -9
+      ],
+      [
+        39,
+        -34
+      ]
+    ],
+    "depression": [
+      [
+        4
+      ],
+      [
+        29
+      ]
+    ],
+    "aesthetics": [
+      [
+        44,
+        -41
+      ],
+      [
+        30
+      ]
+    ],
+    "ideas": [
+      [
+        40,
+        15,
+        -35
+      ],
+      [
+        10,
+        25
+      ]
+    ]
+  },
+  "twin": {
+    "train_people": 872,
+    "dev_people": 120,
+    "confidence": 0.95,
+    "bfi_anchor_inputs": true,
+    "partitions": {
+      "published_order": {
+        "genre_specific": {
+          "training_fixed_action_index": 1,
+          "real": {
+            "same_percent": {
+              "estimate": 1.4515135916244832,
+              "conditional_person_bootstrap_95_interval": [
+                1.1141509270387355,
+                1.81650600426416
+              ]
+            },
+            "cross_percent": {
+              "estimate": 0.8992448194880489,
+              "conditional_person_bootstrap_95_interval": [
+                0.5147861808191991,
+                1.3024267961850946
+              ]
+            },
+            "gap_pp": {
+              "estimate": 0.5522687721364344,
+              "conditional_person_bootstrap_95_interval": [
+                0.3729679688959403,
+                0.7615057826174925
+              ]
+            }
+          },
+          "identical_evidence": {
+            "same_percent": {
+              "estimate": 1.0695089906730306,
+              "conditional_person_bootstrap_95_interval": [
+                0.8566156911789711,
+                1.297548703649353
+              ]
+            },
+            "cross_percent": {
+              "estimate": 0.5361838584285102,
+              "conditional_person_bootstrap_95_interval": [
+                0.2895039635582312,
+                0.796079839743183
+              ]
+            },
+            "gap_pp": {
+              "estimate": 0.5333251322445206,
+              "conditional_person_bootstrap_95_interval": [
+                0.3904624020686159,
+                0.6954764333594567
+              ]
+            }
+          }
+        },
+        "shared": {
+          "training_fixed_action_index": 1,
+          "real": {
+            "same_percent": {
+              "estimate": 1.131067257099583,
+              "conditional_person_bootstrap_95_interval": [
+                0.9015633936319563,
+                1.368769898215511
+              ]
+            },
+            "cross_percent": {
+              "estimate": 0.5760166665798591,
+              "conditional_person_bootstrap_95_interval": [
+                0.2874754498917711,
+                0.8634108472505896
+              ]
+            },
+            "gap_pp": {
+              "estimate": 0.5550505905197239,
+              "conditional_person_bootstrap_95_interval": [
+                0.38494858112804997,
+                0.74144327886743
+              ]
+            }
+          },
+          "identical_evidence": {
+            "same_percent": {
+              "estimate": 0.0,
+              "conditional_person_bootstrap_95_interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "cross_percent": {
+              "estimate": 0.0,
+              "conditional_person_bootstrap_95_interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "gap_pp": {
+              "estimate": 0.0,
+              "conditional_person_bootstrap_95_interval": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "development_form_correlations": {
+          "assertiveness": 0.645122338801983,
+          "activity": 0.6698892398303578,
+          "altruism": 0.5383414310784207,
+          "compliance": 0.4771754102708734,
+          "order": 0.5726119321635459,
+          "self_discipline": 0.6968216668544153,
+          "anxiety": 0.6854041456135125,
+          "depression": 0.6105564490228138,
+          "aesthetics": 0.4778861205736501,
+          "ideas": 0.5741626892530947
+        }
+      },
+      "hashed_item_order": {
+        "genre_specific": {
+          "training_fixed_action_index": 1,
+          "real": {
+            "same_percent": {
+              "estimate": 1.43605469265767,
+              "conditional_person_bootstrap_95_interval": [
+                1.1066892674729807,
+                1.7991813593697603
+              ]
+            },
+            "cross_percent": {
+              "estimate": 0.8544358720579025,
+              "conditional_person_bootstrap_95_interval": [
+                0.489714138246599,
+                1.2501156995018317
+              ]
+            },
+            "gap_pp": {
+              "estimate": 0.5816188205997679,
+              "conditional_person_bootstrap_95_interval": [
+                0.3849451191397514,
+                0.7948555341249598
+              ]
+            }
+          },
+          "identical_evidence": {
+            "same_percent": {
+              "estimate": 1.0507564222416221,
+              "conditional_person_bootstrap_95_interval": [
+                0.8438033756692753,
+                1.2730316753161592
+              ]
+            },
+            "cross_percent": {
+              "estimate": 0.6827506306701799,
+              "conditional_person_bootstrap_95_interval": [
+                0.4491413995418213,
+                0.9258274547821526
+              ]
+            },
+            "gap_pp": {
+              "estimate": 0.36800579157144203,
+              "conditional_person_bootstrap_95_interval": [
+                0.2723697675242525,
+                0.47773110164927435
+              ]
+            }
+          }
+        },
+        "shared": {
+          "training_fixed_action_index": 1,
+          "real": {
+            "same_percent": {
+              "estimate": 1.1570354988093552,
+              "conditional_person_bootstrap_95_interval": [
+                0.9208607826205664,
+                1.4030797306828546
+              ]
+            },
+            "cross_percent": {
+              "estimate": 0.5526780228648789,
+              "conditional_person_bootstrap_95_interval": [
+                0.248982364362803,
+                0.8683324378267407
+              ]
+            },
+            "gap_pp": {
+              "estimate": 0.6043574759444762,
+              "conditional_person_bootstrap_95_interval": [
+                0.4277710600776424,
+                0.7987481296451591
+              ]
+            }
+          },
+          "identical_evidence": {
+            "same_percent": {
+              "estimate": 0.0,
+              "conditional_person_bootstrap_95_interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "cross_percent": {
+              "estimate": 0.0,
+              "conditional_person_bootstrap_95_interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "gap_pp": {
+              "estimate": 0.0,
+              "conditional_person_bootstrap_95_interval": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "development_form_correlations": {
+          "assertiveness": 0.6448302380922242,
+          "activity": 0.6698892398303578,
+          "altruism": 0.5383414310784207,
+          "compliance": 0.530704488448134,
+          "order": 0.5726119321635459,
+          "self_discipline": 0.642430489714598,
+          "anxiety": 0.8044313156470556,
+          "depression": 0.6105564490228138,
+          "aesthetics": 0.6426183647938688,
+          "ideas": 0.6496391157776634
+        }
+      }
+    }
+  },
+  "twin_full": {
+    "train_people": 1655,
+    "dev_people": 208,
+    "confidence": 0.975,
+    "bfi_anchor_inputs": true,
+    "partitions": {
+      "published_order": {
+        "genre_specific": {
+          "training_fixed_action_index": 0,
+          "real": {
+            "same_percent": {
+              "estimate": 1.4973587145912255,
+              "conditional_person_bootstrap_97.5_interval": [
+                1.1995256680714073,
+                1.822215431029812
+              ]
+            },
+            "cross_percent": {
+              "estimate": 0.536939535441198,
+              "conditional_person_bootstrap_97.5_interval": [
+                0.15966436705851336,
+                0.932830525443431
+              ]
+            },
+            "gap_pp": {
+              "estimate": 0.9604191791500278,
+              "conditional_person_bootstrap_97.5_interval": [
+                0.7209166481144443,
+                1.2306010347391179
+              ]
+            },
+            "precision_195_people": {
+              "development_people": 208,
+              "future_people": 195,
+              "two_sided_interval_level": 0.975,
+              "power": 0.8,
+              "practical_threshold_pp": 1.0,
+              "paired_linearized_influence_sd_pp": 1.6497609271751195,
+              "future_standard_error_pp": 0.11814183385591887,
+              "mde_above_threshold_pp": 0.36423410459529165,
+              "minimum_true_gap_for_planned_power_pp": 1.3642341045952917,
+              "approximate_power_at_development_estimate": 0.004991310474654287,
+              "scope": "Normal approximation conditional on fitted scorer and frozen ideal-or-ought comparator. The delta-method influence for 100*mean(change)/mean(reference) is 100*(change - fitted_ratio*reference)/mean(reference)."
+            }
+          },
+          "identical_evidence": {
+            "same_percent": {
+              "estimate": 1.3436368817148456,
+              "conditional_person_bootstrap_97.5_interval": [
+                1.1385688107925502,
+                1.5626962810855773
+              ]
+            },
+            "cross_percent": {
+              "estimate": 0.5041077702236143,
+              "conditional_person_bootstrap_97.5_interval": [
+                0.2471895962423588,
+                0.7745768180812975
+              ]
+            },
+            "gap_pp": {
+              "estimate": 0.8395291114912311,
+              "conditional_person_bootstrap_97.5_interval": [
+                0.6780830175266443,
+                1.0109410087698665
+              ]
+            }
+          }
+        },
+        "shared": {
+          "training_fixed_action_index": 0,
+          "real": {
+            "same_percent": {
+              "estimate": 0.9789705747536432,
+              "conditional_person_bootstrap_97.5_interval": [
+                0.759433557990494,
+                1.2293915006523146
+              ]
+            },
+            "cross_percent": {
+              "estimate": 0.4112829247346741,
+              "conditional_person_bootstrap_97.5_interval": [
+                0.14602919531993078,
+                0.705214654279131
+              ]
+            },
+            "gap_pp": {
+              "estimate": 0.5676876500189691,
+              "conditional_person_bootstrap_97.5_interval": [
+                0.4043909815125778,
+                0.7506149151528325
+              ]
+            },
+            "precision_195_people": {
+              "development_people": 208,
+              "future_people": 195,
+              "two_sided_interval_level": 0.975,
+              "power": 0.8,
+              "practical_threshold_pp": 1.0,
+              "paired_linearized_influence_sd_pp": 1.1132507613708529,
+              "future_standard_error_pp": 0.07972154287533911,
+              "mde_above_threshold_pp": 0.24578342690673866,
+              "minimum_true_gap_for_planned_power_pp": 1.2457834269067387,
+              "approximate_power_at_development_estimate": 8.992806499463768e-15,
+              "scope": "Normal approximation conditional on fitted scorer and frozen ideal-or-ought comparator. The delta-method influence for 100*mean(change)/mean(reference) is 100*(change - fitted_ratio*reference)/mean(reference)."
+            }
+          },
+          "identical_evidence": {
+            "same_percent": {
+              "estimate": 0.0,
+              "conditional_person_bootstrap_97.5_interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "cross_percent": {
+              "estimate": 0.0,
+              "conditional_person_bootstrap_97.5_interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "gap_pp": {
+              "estimate": 0.0,
+              "conditional_person_bootstrap_97.5_interval": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "development_form_correlations": {
+          "assertiveness": 0.710803539158674,
+          "activity": 0.6487524544835405,
+          "altruism": 0.5461060986294757,
+          "compliance": 0.355325377851147,
+          "order": 0.5869384757370792,
+          "self_discipline": 0.7044244566327504,
+          "anxiety": 0.6567605039717584,
+          "depression": 0.5453933917624421,
+          "aesthetics": 0.4522520573571968,
+          "ideas": 0.5555560956048379
+        }
+      },
+      "hashed_item_order": {
+        "genre_specific": {
+          "training_fixed_action_index": 0,
+          "real": {
+            "same_percent": {
+              "estimate": 1.542114419013848,
+              "conditional_person_bootstrap_97.5_interval": [
+                1.231933309484343,
+                1.8764079473978597
+              ]
+            },
+            "cross_percent": {
+              "estimate": 0.7243856269123893,
+              "conditional_person_bootstrap_97.5_interval": [
+                0.35352897178940745,
+                1.1195802345367607
+              ]
+            },
+            "gap_pp": {
+              "estimate": 0.817728792101459,
+              "conditional_person_bootstrap_97.5_interval": [
+                0.5895682266484181,
+                1.0846655508507472
+              ]
+            },
+            "precision_195_people": {
+              "development_people": 208,
+              "future_people": 195,
+              "two_sided_interval_level": 0.975,
+              "power": 0.8,
+              "practical_threshold_pp": 1.0,
+              "paired_linearized_influence_sd_pp": 1.5676971930401136,
+              "future_standard_error_pp": 0.11226512779258935,
+              "mde_above_threshold_pp": 0.34611607898924757,
+              "minimum_true_gap_for_planned_power_pp": 1.3461160789892475,
+              "approximate_power_at_development_estimate": 5.554895286929984e-05,
+              "scope": "Normal approximation conditional on fitted scorer and frozen ideal-or-ought comparator. The delta-method influence for 100*mean(change)/mean(reference) is 100*(change - fitted_ratio*reference)/mean(reference)."
+            }
+          },
+          "identical_evidence": {
+            "same_percent": {
+              "estimate": 1.3158122902149678,
+              "conditional_person_bootstrap_97.5_interval": [
+                1.115462388616695,
+                1.5288320976599392
+              ]
+            },
+            "cross_percent": {
+              "estimate": 0.6078879161527992,
+              "conditional_person_bootstrap_97.5_interval": [
+                0.3740216501936135,
+                0.854349367072341
+              ]
+            },
+            "gap_pp": {
+              "estimate": 0.7079243740621686,
+              "conditional_person_bootstrap_97.5_interval": [
+                0.554714893673162,
+                0.8746754729959627
+              ]
+            }
+          }
+        },
+        "shared": {
+          "training_fixed_action_index": 0,
+          "real": {
+            "same_percent": {
+              "estimate": 1.0523256069511073,
+              "conditional_person_bootstrap_97.5_interval": [
+                0.8148846513230446,
+                1.3113044895053
+              ]
+            },
+            "cross_percent": {
+              "estimate": 0.42566106900291517,
+              "conditional_person_bootstrap_97.5_interval": [
+                0.1445551640646284,
+                0.7378930017769966
+              ]
+            },
+            "gap_pp": {
+              "estimate": 0.626664537948192,
+              "conditional_person_bootstrap_97.5_interval": [
+                0.4548401734057501,
+                0.8130858660305786
+              ]
+            },
+            "precision_195_people": {
+              "development_people": 208,
+              "future_people": 195,
+              "two_sided_interval_level": 0.975,
+              "power": 0.8,
+              "practical_threshold_pp": 1.0,
+              "paired_linearized_influence_sd_pp": 1.148119849625236,
+              "future_standard_error_pp": 0.08221857014965486,
+              "mde_above_threshold_pp": 0.25348182182516876,
+              "minimum_true_gap_for_planned_power_pp": 1.2534818218251687,
+              "approximate_power_at_development_estimate": 5.919154055789022e-12,
+              "scope": "Normal approximation conditional on fitted scorer and frozen ideal-or-ought comparator. The delta-method influence for 100*mean(change)/mean(reference) is 100*(change - fitted_ratio*reference)/mean(reference)."
+            }
+          },
+          "identical_evidence": {
+            "same_percent": {
+              "estimate": 0.0,
+              "conditional_person_bootstrap_97.5_interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "cross_percent": {
+              "estimate": 0.0,
+              "conditional_person_bootstrap_97.5_interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "gap_pp": {
+              "estimate": 0.0,
+              "conditional_person_bootstrap_97.5_interval": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "development_form_correlations": {
+          "assertiveness": 0.6789461512179602,
+          "activity": 0.6487524544835404,
+          "altruism": 0.5461060986294757,
+          "compliance": 0.4553975710772994,
+          "order": 0.5869384757370794,
+          "self_discipline": 0.6383247077173254,
+          "anxiety": 0.7953217642402165,
+          "depression": 0.5453933917624421,
+          "aesthetics": 0.6032801514460604,
+          "ideas": 0.673374139039452
+        }
+      }
+    }
+  },
+  "twin_full_text_only": {
+    "train_people": 1655,
+    "dev_people": 208,
+    "confidence": 0.975,
+    "bfi_anchor_inputs": false,
+    "partitions": {
+      "published_order": {
+        "genre_specific": {
+          "training_fixed_action_index": 0,
+          "real": {
+            "same_percent": {
+              "estimate": 2.872996913497909,
+              "conditional_person_bootstrap_97.5_interval": [
+                2.1613841222601766,
+                3.6438944007768375
+              ]
+            },
+            "cross_percent": {
+              "estimate": 2.272061531926941,
+              "conditional_person_bootstrap_97.5_interval": [
+                1.5080536519625383,
+                3.093899446395932
+              ]
+            },
+            "gap_pp": {
+              "estimate": 0.6009353815709679,
+              "conditional_person_bootstrap_97.5_interval": [
+                0.3952749694124412,
+                0.8446016333603121
+              ]
+            },
+            "precision_195_people": {
+              "development_people": 208,
+              "future_people": 195,
+              "two_sided_interval_level": 0.975,
+              "power": 0.8,
+              "practical_threshold_pp": 1.0,
+              "paired_linearized_influence_sd_pp": 1.465220354355466,
+              "future_standard_error_pp": 0.10492660894992778,
+              "mde_above_threshold_pp": 0.3234912495577667,
+              "minimum_true_gap_for_planned_power_pp": 1.3234912495577666,
+              "approximate_power_at_development_estimate": 7.485504438520252e-10,
+              "scope": "Normal approximation conditional on fitted scorer and frozen ideal-or-ought comparator. The delta-method influence for 100*mean(change)/mean(reference) is 100*(change - fitted_ratio*reference)/mean(reference)."
+            }
+          },
+          "identical_evidence": {
+            "same_percent": {
+              "estimate": 2.55665571709411,
+              "conditional_person_bootstrap_97.5_interval": [
+                2.0904720377577157,
+                3.0569355255726847
+              ]
+            },
+            "cross_percent": {
+              "estimate": 2.0282732019054723,
+              "conditional_person_bootstrap_97.5_interval": [
+                1.523579925524374,
+                2.5578713635053423
+              ]
+            },
+            "gap_pp": {
+              "estimate": 0.5283825151886377,
+              "conditional_person_bootstrap_97.5_interval": [
+                0.3891163623397947,
+                0.6861780347304383
+              ]
+            }
+          }
+        },
+        "shared": {
+          "training_fixed_action_index": 0,
+          "real": {
+            "same_percent": {
+              "estimate": 1.904759966209064,
+              "conditional_person_bootstrap_97.5_interval": [
+                1.4137188746318232,
+                2.466160520104659
+              ]
+            },
+            "cross_percent": {
+              "estimate": 1.4801084955422248,
+              "conditional_person_bootstrap_97.5_interval": [
+                0.950383584271132,
+                2.084059604632332
+              ]
+            },
+            "gap_pp": {
+              "estimate": 0.4246514706668389,
+              "conditional_person_bootstrap_97.5_interval": [
+                0.26208588474112715,
+                0.6146399030090568
+              ]
+            },
+            "precision_195_people": {
+              "development_people": 208,
+              "future_people": 195,
+              "two_sided_interval_level": 0.975,
+              "power": 0.8,
+              "practical_threshold_pp": 1.0,
+              "paired_linearized_influence_sd_pp": 1.14885174756857,
+              "future_standard_error_pp": 0.08227098245000489,
+              "mde_above_threshold_pp": 0.25364341020300835,
+              "minimum_true_gap_for_planned_power_pp": 1.2536434102030083,
+              "approximate_power_at_development_estimate": 0.0,
+              "scope": "Normal approximation conditional on fitted scorer and frozen ideal-or-ought comparator. The delta-method influence for 100*mean(change)/mean(reference) is 100*(change - fitted_ratio*reference)/mean(reference)."
+            }
+          },
+          "identical_evidence": {
+            "same_percent": {
+              "estimate": 0.0,
+              "conditional_person_bootstrap_97.5_interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "cross_percent": {
+              "estimate": 0.0,
+              "conditional_person_bootstrap_97.5_interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "gap_pp": {
+              "estimate": 0.0,
+              "conditional_person_bootstrap_97.5_interval": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "text_only_direct_vs_fixed_percent": {
+            "estimate": -0.5216683987148519,
+            "conditional_person_bootstrap_97.5_interval": [
+              -1.058254978856572,
+              0.03370012944545898
+            ]
+          }
+        },
+        "development_form_correlations": {
+          "assertiveness": 0.710803539158674,
+          "activity": 0.6487524544835405,
+          "altruism": 0.5461060986294757,
+          "compliance": 0.355325377851147,
+          "order": 0.5869384757370792,
+          "self_discipline": 0.7044244566327504,
+          "anxiety": 0.6567605039717584,
+          "depression": 0.5453933917624421,
+          "aesthetics": 0.4522520573571968,
+          "ideas": 0.5555560956048379
+        }
+      },
+      "hashed_item_order": {
+        "genre_specific": {
+          "training_fixed_action_index": 0,
+          "real": {
+            "same_percent": {
+              "estimate": 2.980515357907068,
+              "conditional_person_bootstrap_97.5_interval": [
+                2.2493366304136715,
+                3.759506878489152
+              ]
+            },
+            "cross_percent": {
+              "estimate": 2.360132562434477,
+              "conditional_person_bootstrap_97.5_interval": [
+                1.5765004724538592,
+                3.2070057857664156
+              ]
+            },
+            "gap_pp": {
+              "estimate": 0.6203827954725913,
+              "conditional_person_bootstrap_97.5_interval": [
+                0.4058526162415871,
+                0.8804419520203515
+              ]
+            },
+            "precision_195_people": {
+              "development_people": 208,
+              "future_people": 195,
+              "two_sided_interval_level": 0.975,
+              "power": 0.8,
+              "practical_threshold_pp": 1.0,
+              "paired_linearized_influence_sd_pp": 1.5342014144323937,
+              "future_standard_error_pp": 0.10986644526473734,
+              "mde_above_threshold_pp": 0.3387208832806211,
+              "minimum_true_gap_for_planned_power_pp": 1.338720883280621,
+              "approximate_power_at_development_estimate": 6.108740846499927e-09,
+              "scope": "Normal approximation conditional on fitted scorer and frozen ideal-or-ought comparator. The delta-method influence for 100*mean(change)/mean(reference) is 100*(change - fitted_ratio*reference)/mean(reference)."
+            }
+          },
+          "identical_evidence": {
+            "same_percent": {
+              "estimate": 2.590818741492336,
+              "conditional_person_bootstrap_97.5_interval": [
+                2.113913776797606,
+                3.0962271802635004
+              ]
+            },
+            "cross_percent": {
+              "estimate": 2.170473460976347,
+              "conditional_person_bootstrap_97.5_interval": [
+                1.6692381921275552,
+                2.6948106496278337
+              ]
+            },
+            "gap_pp": {
+              "estimate": 0.42034528051598896,
+              "conditional_person_bootstrap_97.5_interval": [
+                0.2883955941201221,
+                0.5726961410959535
+              ]
+            }
+          }
+        },
+        "shared": {
+          "training_fixed_action_index": 0,
+          "real": {
+            "same_percent": {
+              "estimate": 1.9770655045439303,
+              "conditional_person_bootstrap_97.5_interval": [
+                1.4689488243157094,
+                2.556615207835144
+              ]
+            },
+            "cross_percent": {
+              "estimate": 1.5107327989099588,
+              "conditional_person_bootstrap_97.5_interval": [
+                0.971784192112361,
+                2.132299466781219
+              ]
+            },
+            "gap_pp": {
+              "estimate": 0.4663327056339713,
+              "conditional_person_bootstrap_97.5_interval": [
+                0.29638004061385986,
+                0.6593367820501018
+              ]
+            },
+            "precision_195_people": {
+              "development_people": 208,
+              "future_people": 195,
+              "two_sided_interval_level": 0.975,
+              "power": 0.8,
+              "practical_threshold_pp": 1.0,
+              "paired_linearized_influence_sd_pp": 1.1794252679157557,
+              "future_standard_error_pp": 0.08446039771724158,
+              "mde_above_threshold_pp": 0.2603934299328677,
+              "minimum_true_gap_for_planned_power_pp": 1.2603934299328676,
+              "approximate_power_at_development_estimate": 0.0,
+              "scope": "Normal approximation conditional on fitted scorer and frozen ideal-or-ought comparator. The delta-method influence for 100*mean(change)/mean(reference) is 100*(change - fitted_ratio*reference)/mean(reference)."
+            }
+          },
+          "identical_evidence": {
+            "same_percent": {
+              "estimate": 0.0,
+              "conditional_person_bootstrap_97.5_interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "cross_percent": {
+              "estimate": 0.0,
+              "conditional_person_bootstrap_97.5_interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "gap_pp": {
+              "estimate": 0.0,
+              "conditional_person_bootstrap_97.5_interval": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "text_only_direct_vs_fixed_percent": {
+            "estimate": -0.6482866814036521,
+            "conditional_person_bootstrap_97.5_interval": [
+              -1.2637861313077159,
+              -0.029465657331870263
+            ]
+          }
+        },
+        "development_form_correlations": {
+          "assertiveness": 0.6789461512179602,
+          "activity": 0.6487524544835404,
+          "altruism": 0.5461060986294757,
+          "compliance": 0.4553975710772994,
+          "order": 0.5869384757370794,
+          "self_discipline": 0.6383247077173254,
+          "anxiety": 0.7953217642402165,
+          "depression": 0.5453933917624421,
+          "aesthetics": 0.6032801514460604,
+          "ideas": 0.673374139039452
+        }
+      }
+    }
+  },
+  "brockbank": {
+    "train_people": 96,
+    "dev_people": 35,
+    "confidence": 0.95,
+    "bfi_anchor_inputs": true,
+    "partitions": {
+      "published_order": {
+        "genre_specific": {
+          "training_fixed_action_index": 0,
+          "real": {
+            "same_percent": {
+              "estimate": 0.8670640613413452,
+              "conditional_person_bootstrap_95_interval": [
+                0.5401114048647514,
+                1.282647393065504
+              ]
+            },
+            "cross_percent": {
+              "estimate": 0.09574175902841656,
+              "conditional_person_bootstrap_95_interval": [
+                -0.27805352440741804,
+                0.49455593830212147
+              ]
+            },
+            "gap_pp": {
+              "estimate": 0.7713223023129288,
+              "conditional_person_bootstrap_95_interval": [
+                0.3721139646204378,
+                1.269823886919156
+              ]
+            }
+          },
+          "identical_evidence": {
+            "same_percent": {
+              "estimate": 0.7692492098065089,
+              "conditional_person_bootstrap_95_interval": [
+                0.49927874629607194,
+                1.0965623014885875
+              ]
+            },
+            "cross_percent": {
+              "estimate": 0.24853321089328106,
+              "conditional_person_bootstrap_95_interval": [
+                -0.0342218843767527,
+                0.5412961350650622
+              ]
+            },
+            "gap_pp": {
+              "estimate": 0.5207159989132277,
+              "conditional_person_bootstrap_95_interval": [
+                0.2833910995516173,
+                0.8336877943981488
+              ]
+            }
+          }
+        },
+        "shared": {
+          "training_fixed_action_index": 0,
+          "real": {
+            "same_percent": {
+              "estimate": 0.5561163579767736,
+              "conditional_person_bootstrap_95_interval": [
+                0.3195737324598257,
+                0.8487741590967985
+              ]
+            },
+            "cross_percent": {
+              "estimate": 0.08246485248644693,
+              "conditional_person_bootstrap_95_interval": [
+                -0.15785517618829023,
+                0.37321832271212446
+              ]
+            },
+            "gap_pp": {
+              "estimate": 0.4736515054903267,
+              "conditional_person_bootstrap_95_interval": [
+                0.24305106013807606,
+                0.7471792546590604
+              ]
+            }
+          },
+          "identical_evidence": {
+            "same_percent": {
+              "estimate": 0.0,
+              "conditional_person_bootstrap_95_interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "cross_percent": {
+              "estimate": 0.0,
+              "conditional_person_bootstrap_95_interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "gap_pp": {
+              "estimate": 0.0,
+              "conditional_person_bootstrap_95_interval": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "development_form_correlations": {
+          "assertiveness": 0.7789450902344396,
+          "activity": 0.7681463719787605,
+          "altruism": 0.6648177695544608,
+          "compliance": 0.6087638152843048,
+          "order": 0.27474616251845047,
+          "self_discipline": 0.61164805138068,
+          "anxiety": 0.7743414973759339,
+          "depression": 0.5479717734563038,
+          "aesthetics": 0.6045302870771714,
+          "ideas": 0.2981350298880207
+        }
+      },
+      "hashed_item_order": {
+        "genre_specific": {
+          "training_fixed_action_index": 0,
+          "real": {
+            "same_percent": {
+              "estimate": 0.8758562659480883,
+              "conditional_person_bootstrap_95_interval": [
+                0.5900661226973657,
+                1.2444294915426641
+              ]
+            },
+            "cross_percent": {
+              "estimate": -0.020112281042795714,
+              "conditional_person_bootstrap_95_interval": [
+                -0.4323115826732404,
+                0.38203298580856626
+              ]
+            },
+            "gap_pp": {
+              "estimate": 0.895968546990884,
+              "conditional_person_bootstrap_95_interval": [
+                0.5012077408784037,
+                1.4007985087654051
+              ]
+            }
+          },
+          "identical_evidence": {
+            "same_percent": {
+              "estimate": 0.7720712534116523,
+              "conditional_person_bootstrap_95_interval": [
+                0.5121961549479968,
+                1.0787313102694038
+              ]
+            },
+            "cross_percent": {
+              "estimate": 0.27435194960298226,
+              "conditional_person_bootstrap_95_interval": [
+                -0.06373879888253606,
+                0.5998770146029048
+              ]
+            },
+            "gap_pp": {
+              "estimate": 0.49771930380867013,
+              "conditional_person_bootstrap_95_interval": [
+                0.29155126084580385,
+                0.7686650557202149
+              ]
+            }
+          }
+        },
+        "shared": {
+          "training_fixed_action_index": 0,
+          "real": {
+            "same_percent": {
+              "estimate": 0.5677363303476026,
+              "conditional_person_bootstrap_95_interval": [
+                0.3452490885469541,
+                0.8604389703682161
+              ]
+            },
+            "cross_percent": {
+              "estimate": 0.07050891646289263,
+              "conditional_person_bootstrap_95_interval": [
+                -0.18684812286817343,
+                0.392891529724022
+              ]
+            },
+            "gap_pp": {
+              "estimate": 0.4972274138847099,
+              "conditional_person_bootstrap_95_interval": [
+                0.29308228220872445,
+                0.744613684329241
+              ]
+            }
+          },
+          "identical_evidence": {
+            "same_percent": {
+              "estimate": 0.0,
+              "conditional_person_bootstrap_95_interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "cross_percent": {
+              "estimate": 0.0,
+              "conditional_person_bootstrap_95_interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "gap_pp": {
+              "estimate": 0.0,
+              "conditional_person_bootstrap_95_interval": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "development_form_correlations": {
+          "assertiveness": 0.7250595317939968,
+          "activity": 0.7681463719787605,
+          "altruism": 0.6648177695544608,
+          "compliance": 0.6141369856350924,
+          "order": 0.27474616251845047,
+          "self_discipline": 0.731188138172796,
+          "anxiety": 0.7271528500714476,
+          "depression": 0.5479717734563038,
+          "aesthetics": 0.7111961150427556,
+          "ideas": 0.5492305671174332
+        }
+      }
+    }
+  },
+  "brockbank_text_only": {
+    "train_people": 96,
+    "dev_people": 35,
+    "confidence": 0.95,
+    "bfi_anchor_inputs": false,
+    "partitions": {
+      "published_order": {
+        "genre_specific": {
+          "training_fixed_action_index": 0,
+          "real": {
+            "same_percent": {
+              "estimate": 1.2702980482272628,
+              "conditional_person_bootstrap_95_interval": [
+                0.6295692559725916,
+                2.1595427261113183
+              ]
+            },
+            "cross_percent": {
+              "estimate": 1.0152298504449326,
+              "conditional_person_bootstrap_95_interval": [
+                0.3383719307886784,
+                1.927608394440813
+              ]
+            },
+            "gap_pp": {
+              "estimate": 0.2550681977823299,
+              "conditional_person_bootstrap_95_interval": [
+                0.06464495196853166,
+                0.5171971149637706
+              ]
+            }
+          },
+          "identical_evidence": {
+            "same_percent": {
+              "estimate": 1.426595429437216,
+              "conditional_person_bootstrap_95_interval": [
+                0.8880681760723178,
+                2.071445377446177
+              ]
+            },
+            "cross_percent": {
+              "estimate": 1.1414415263781663,
+              "conditional_person_bootstrap_95_interval": [
+                0.5811384523399389,
+                1.8019392563990535
+              ]
+            },
+            "gap_pp": {
+              "estimate": 0.2851539030590501,
+              "conditional_person_bootstrap_95_interval": [
+                0.13885218461449048,
+                0.4606335978053033
+              ]
+            }
+          }
+        },
+        "shared": {
+          "training_fixed_action_index": 0,
+          "real": {
+            "same_percent": {
+              "estimate": 0.6624463004706558,
+              "conditional_person_bootstrap_95_interval": [
+                0.28357827116053874,
+                1.1300502075860572
+              ]
+            },
+            "cross_percent": {
+              "estimate": 0.5142878454439045,
+              "conditional_person_bootstrap_95_interval": [
+                0.12206205591950005,
+                0.9929823579913089
+              ]
+            },
+            "gap_pp": {
+              "estimate": 0.14815845502675126,
+              "conditional_person_bootstrap_95_interval": [
+                0.045369559856362894,
+                0.28350985482778474
+              ]
+            }
+          },
+          "identical_evidence": {
+            "same_percent": {
+              "estimate": 0.0,
+              "conditional_person_bootstrap_95_interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "cross_percent": {
+              "estimate": 0.0,
+              "conditional_person_bootstrap_95_interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "gap_pp": {
+              "estimate": 0.0,
+              "conditional_person_bootstrap_95_interval": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "development_form_correlations": {
+          "assertiveness": 0.7789450902344396,
+          "activity": 0.7681463719787605,
+          "altruism": 0.6648177695544608,
+          "compliance": 0.6087638152843048,
+          "order": 0.27474616251845047,
+          "self_discipline": 0.61164805138068,
+          "anxiety": 0.7743414973759339,
+          "depression": 0.5479717734563038,
+          "aesthetics": 0.6045302870771714,
+          "ideas": 0.2981350298880207
+        }
+      },
+      "hashed_item_order": {
+        "genre_specific": {
+          "training_fixed_action_index": 0,
+          "real": {
+            "same_percent": {
+              "estimate": 1.2028689249844415,
+              "conditional_person_bootstrap_95_interval": [
+                0.5931759138545851,
+                2.0588116844785613
+              ]
+            },
+            "cross_percent": {
+              "estimate": 0.9295356409213908,
+              "conditional_person_bootstrap_95_interval": [
+                0.29635033447228365,
+                1.7976657645834304
+              ]
+            },
+            "gap_pp": {
+              "estimate": 0.2733332840630508,
+              "conditional_person_bootstrap_95_interval": [
+                0.10518547750291782,
+                0.48943751499034194
+              ]
+            }
+          },
+          "identical_evidence": {
+            "same_percent": {
+              "estimate": 1.4191648207103822,
+              "conditional_person_bootstrap_95_interval": [
+                0.8982142852297212,
+                2.0588707137476487
+              ]
+            },
+            "cross_percent": {
+              "estimate": 1.196732327929691,
+              "conditional_person_bootstrap_95_interval": [
+                0.6322672770158638,
+                1.869765680978975
+              ]
+            },
+            "gap_pp": {
+              "estimate": 0.22243249278069105,
+              "conditional_person_bootstrap_95_interval": [
+                0.11994168705298004,
+                0.34126241789971345
+              ]
+            }
+          }
+        },
+        "shared": {
+          "training_fixed_action_index": 0,
+          "real": {
+            "same_percent": {
+              "estimate": 0.637954493912333,
+              "conditional_person_bootstrap_95_interval": [
+                0.27610426606364846,
+                1.1036336955084685
+              ]
+            },
+            "cross_percent": {
+              "estimate": 0.4402577162651339,
+              "conditional_person_bootstrap_95_interval": [
+                0.05577804420711223,
+                0.9269026147539792
+              ]
+            },
+            "gap_pp": {
+              "estimate": 0.19769677764719923,
+              "conditional_person_bootstrap_95_interval": [
+                0.08030643056848757,
+                0.3445620317637604
+              ]
+            }
+          },
+          "identical_evidence": {
+            "same_percent": {
+              "estimate": 0.0,
+              "conditional_person_bootstrap_95_interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "cross_percent": {
+              "estimate": 0.0,
+              "conditional_person_bootstrap_95_interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "gap_pp": {
+              "estimate": 0.0,
+              "conditional_person_bootstrap_95_interval": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "development_form_correlations": {
+          "assertiveness": 0.7250595317939968,
+          "activity": 0.7681463719787605,
+          "altruism": 0.6648177695544608,
+          "compliance": 0.6141369856350924,
+          "order": 0.27474616251845047,
+          "self_discipline": 0.731188138172796,
+          "anxiety": 0.7271528500714476,
+          "depression": 0.5479717734563038,
+          "aesthetics": 0.7111961150427556,
+          "ideas": 0.5492305671174332
+        }
+      }
+    }
+  }
+}

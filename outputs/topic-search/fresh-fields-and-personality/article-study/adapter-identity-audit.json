@@ -1,0 +1,512 @@
+{
+  "scope": "Development pilot using numerical BFI responses only. Models are ridge, no LoRA.",
+  "twin": {
+    "fit_people": 1655,
+    "dev_people": 208,
+    "pairs": 104,
+    "locked_outcomes_evaluated": false,
+    "view_A": "Extraversion and Agreeableness, 17 items",
+    "view_B": "Neuroticism and Openness, 18 items",
+    "target": "Conscientiousness, 9 items with the published scoring direction",
+    "matching": "Hungarian assignment between two fixed halves by average histogram total-variation over both observed views; no target data.",
+    "median_matching_distance": 0.1707516339869281,
+    "estimand": "Mean over target items of (forecast_u - forecast_v)*(score_u - score_v), then over matched pairs and views.",
+    "scramble": "Within each respondent/domain/key stratum, shuffle responses over question IDs, preserving the exact histogram of each stratum. Refit and average predictions across 32 independent train/dev perturbations.",
+    "raw_item_response_ridge": {
+      "view_A": 0.4415871857373841,
+      "view_B": 0.449337831542696,
+      "mean": 0.44546250864004006,
+      "conditional_pair_bootstrap_95_ci": [
+        0.29609950459592016,
+        0.6126106686273513
+      ],
+      "pairs_positive_in_both_views": 59
+    },
+    "histogram_only_ridge": {
+      "view_A": 0.01803632576682123,
+      "view_B": 0.05427311364569441,
+      "mean": 0.036154719706257825,
+      "conditional_pair_bootstrap_95_ci": [
+        0.006334429108539644,
+        0.06743275308193217
+      ],
+      "pairs_positive_in_both_views": 29
+    },
+    "domain_key_means_ridge": {
+      "view_A": 0.24917179346803764,
+      "view_B": 0.3840983305483426,
+      "mean": 0.3166350620081901,
+      "conditional_pair_bootstrap_95_ci": [
+        0.17707969354523725,
+        0.47945240900256253
+      ],
+      "pairs_positive_in_both_views": 49
+    },
+    "domain_key_histograms_ridge": {
+      "view_A": 0.21979144944054527,
+      "view_B": 0.37188476144425253,
+      "mean": 0.2958381054423989,
+      "conditional_pair_bootstrap_95_ci": [
+        0.16810085034201222,
+        0.44234024730762694
+      ],
+      "pairs_positive_in_both_views": 43
+    },
+    "domain_key_histogram_preserved_shuffle": {
+      "view_A": 0.25010822614517286,
+      "view_B": 0.38936244590060526,
+      "mean": 0.31973533602288906,
+      "conditional_pair_bootstrap_95_ci": [
+        0.17918111596096398,
+        0.48465898995498435
+      ],
+      "pairs_positive_in_both_views": 49
+    },
+    "raw_minus_shuffle": {
+      "view_A": 0.19147895959221126,
+      "view_B": 0.05997538564209085,
+      "mean": 0.12572717261715105,
+      "conditional_pair_bootstrap_95_ci": [
+        0.07298039665955125,
+        0.17684072414112834
+      ],
+      "pairs_positive_in_both_views": 40
+    },
+    "raw_minus_domain_key_means": {
+      "view_A": 0.19241539226934648,
+      "view_B": 0.06523950099435352,
+      "mean": 0.12882744663184997,
+      "conditional_pair_bootstrap_95_ci": [
+        0.07696549519163212,
+        0.17981356221128544
+      ],
+      "pairs_positive_in_both_views": 41
+    },
+    "raw_minus_domain_key_histograms": {
+      "view_A": 0.22179573629683882,
+      "view_B": 0.07745307009844349,
+      "mean": 0.14962440319764114,
+      "conditional_pair_bootstrap_95_ci": [
+        0.09100665882407219,
+        0.21235909827856855
+      ],
+      "pairs_positive_in_both_views": 48
+    },
+    "raw_minus_histogram": {
+      "view_A": 0.4235508599705629,
+      "view_B": 0.39506471789700165,
+      "mean": 0.40930778893378217,
+      "conditional_pair_bootstrap_95_ci": [
+        0.26419622374213186,
+        0.5760909749212769
+      ],
+      "pairs_positive_in_both_views": 54
+    },
+    "target_person_location_removed_for_scoring": {
+      "field": "Within each person, subtract their mean across target items from both forecasts and outcomes for scoring only.",
+      "raw": {
+        "view_A": 0.05598838372714882,
+        "view_B": 0.05532595715908085,
+        "mean": 0.055657170443114835,
+        "conditional_pair_bootstrap_95_ci": [
+          0.03155754643177226,
+          0.08215276648141175
+        ],
+        "pairs_positive_in_both_views": 47
+      },
+      "raw_minus_domain_key_histograms": {
+        "view_A": 0.04552360710725144,
+        "view_B": 0.012700558742326533,
+        "mean": 0.029112082924788986,
+        "conditional_pair_bootstrap_95_ci": [
+          0.014499533768493413,
+          0.04429628498191576
+        ],
+        "pairs_positive_in_both_views": 40
+      },
+      "raw_minus_shuffle": {
+        "view_A": 0.04151211537126819,
+        "view_B": 0.01415863261187013,
+        "mean": 0.02783537399156916,
+        "conditional_pair_bootstrap_95_ci": [
+          0.01507888603676591,
+          0.041270687706349014
+        ],
+        "pairs_positive_in_both_views": 36
+      }
+    },
+    "residual_calibration_ridge_analogue": {
+      "weights_fit_by_5fold_training_mse": [
+        1.0,
+        1.0
+      ],
+      "assignment_margin": {
+        "view_A": 0.4112704090327565,
+        "view_B": 0.43186014708634346,
+        "mean": 0.4215652780595499,
+        "conditional_pair_bootstrap_95_ci": [
+          0.2862594994546896,
+          0.5722601551304115
+        ],
+        "pairs_positive_in_both_views": 53
+      },
+      "assignment_margin_delta_vs_raw": {
+        "view_A": -0.030316776704627582,
+        "view_B": -0.01747768445635265,
+        "mean": -0.023897230580490113,
+        "conditional_pair_bootstrap_95_ci": [
+          -0.05616630260447471,
+          0.005638894035753208
+        ],
+        "pairs_positive_in_both_views": 23
+      },
+      "mse_raw": 0.9606451895738661,
+      "mse_calibrated": 0.9688180074885729,
+      "mse_gain_vs_raw_conditional_pair_bootstrap_95_ci": [
+        -0.0307328806793554,
+        0.01423627782958004
+      ]
+    },
+    "foundations": "Interventions preserve observed response counts and key polarity. They do not identify latent personality or eliminate every response style."
+  },
+  "brockbank": {
+    "fit_people": 112,
+    "dev_people": 38,
+    "pairs": 19,
+    "locked_outcomes_evaluated": false,
+    "view_A": "Extraversion and Agreeableness, 17 items",
+    "view_B": "Neuroticism and Openness, 18 items",
+    "target": "Conscientiousness, 9 items with the published scoring direction",
+    "matching": "Hungarian assignment between two fixed halves by average histogram total-variation over both observed views; no target data.",
+    "median_matching_distance": 0.22549019607843138,
+    "estimand": "Mean over target items of (forecast_u - forecast_v)*(score_u - score_v), then over matched pairs and views.",
+    "scramble": "Within each respondent/domain/key stratum, shuffle responses over question IDs, preserving the exact histogram of each stratum. Refit and average predictions across 32 independent train/dev perturbations.",
+    "raw_item_response_ridge": {
+      "view_A": 0.5725196925221628,
+      "view_B": 0.4065671979872714,
+      "mean": 0.48954344525471716,
+      "conditional_pair_bootstrap_95_ci": [
+        0.19362862356047045,
+        0.840602256737356
+      ],
+      "pairs_positive_in_both_views": 15
+    },
+    "histogram_only_ridge": {
+      "view_A": 0.08667036033370258,
+      "view_B": 0.057360944029509774,
+      "mean": 0.07201565218160617,
+      "conditional_pair_bootstrap_95_ci": [
+        0.015323547006205042,
+        0.1351172854632193
+      ],
+      "pairs_positive_in_both_views": 7
+    },
+    "domain_key_means_ridge": {
+      "view_A": 0.3162648330127934,
+      "view_B": 0.3564637583763793,
+      "mean": 0.33636429569458637,
+      "conditional_pair_bootstrap_95_ci": [
+        0.09713384933609365,
+        0.6079870252855489
+      ],
+      "pairs_positive_in_both_views": 13
+    },
+    "domain_key_histograms_ridge": {
+      "view_A": 0.2979179333752906,
+      "view_B": 0.45830579739227145,
+      "mean": 0.37811186538378105,
+      "conditional_pair_bootstrap_95_ci": [
+        0.08225554503852489,
+        0.7150851662024271
+      ],
+      "pairs_positive_in_both_views": 12
+    },
+    "domain_key_histogram_preserved_shuffle": {
+      "view_A": 0.34181506668267625,
+      "view_B": 0.4034434517586885,
+      "mean": 0.37262925922068246,
+      "conditional_pair_bootstrap_95_ci": [
+        0.11205659753646703,
+        0.6688016993846833
+      ],
+      "pairs_positive_in_both_views": 13
+    },
+    "raw_minus_shuffle": {
+      "view_A": 0.23070462583948653,
+      "view_B": 0.0031237462285828885,
+      "mean": 0.11691418603403471,
+      "conditional_pair_bootstrap_95_ci": [
+        0.03604933158407699,
+        0.21368801575780177
+      ],
+      "pairs_positive_in_both_views": 5
+    },
+    "raw_minus_domain_key_means": {
+      "view_A": 0.2562548595093695,
+      "view_B": 0.050103439610892135,
+      "mean": 0.15317914956013082,
+      "conditional_pair_bootstrap_95_ci": [
+        0.05766446199068138,
+        0.26820542441422235
+      ],
+      "pairs_positive_in_both_views": 8
+    },
+    "raw_minus_domain_key_histograms": {
+      "view_A": 0.2746017591468723,
+      "view_B": -0.051738599405000085,
+      "mean": 0.1114315798709361,
+      "conditional_pair_bootstrap_95_ci": [
+        -0.004608135748921771,
+        0.22958308314620313
+      ],
+      "pairs_positive_in_both_views": 7
+    },
+    "raw_minus_histogram": {
+      "view_A": 0.4858493321884602,
+      "view_B": 0.3492062539577617,
+      "mean": 0.41752779307311094,
+      "conditional_pair_bootstrap_95_ci": [
+        0.13898490243554432,
+        0.7350218361481231
+      ],
+      "pairs_positive_in_both_views": 14
+    },
+    "target_person_location_removed_for_scoring": {
+      "field": "Within each person, subtract their mean across target items from both forecasts and outcomes for scoring only.",
+      "raw": {
+        "view_A": 0.10942205266793294,
+        "view_B": 0.061310341156831476,
+        "mean": 0.08536619691238219,
+        "conditional_pair_bootstrap_95_ci": [
+          0.0001024954580053425,
+          0.17985494358266327
+        ],
+        "pairs_positive_in_both_views": 8
+      },
+      "raw_minus_domain_key_histograms": {
+        "view_A": 0.03816430438763644,
+        "view_B": -0.017520562988391025,
+        "mean": 0.010321870699622707,
+        "conditional_pair_bootstrap_95_ci": [
+          -0.042870254323281946,
+          0.06233155943224024
+        ],
+        "pairs_positive_in_both_views": 6
+      },
+      "raw_minus_shuffle": {
+        "view_A": 0.05147461448319253,
+        "view_B": 0.005554173499715019,
+        "mean": 0.02851439399145377,
+        "conditional_pair_bootstrap_95_ci": [
+          -0.0015411105389310437,
+          0.0656639672756305
+        ],
+        "pairs_positive_in_both_views": 6
+      }
+    },
+    "residual_calibration_ridge_analogue": {
+      "weights_fit_by_5fold_training_mse": [
+        0.5,
+        0.0
+      ],
+      "assignment_margin": {
+        "view_A": 0.4132702462950338,
+        "view_B": 0.45830579739227145,
+        "mean": 0.43578802184365273,
+        "conditional_pair_bootstrap_95_ci": [
+          0.12328530545790609,
+          0.7992726015530631
+        ],
+        "pairs_positive_in_both_views": 12
+      },
+      "assignment_margin_delta_vs_raw": {
+        "view_A": -0.15924944622712905,
+        "view_B": 0.051738599405000085,
+        "mean": -0.05375542341106448,
+        "conditional_pair_bootstrap_95_ci": [
+          -0.1452514308424359,
+          0.041829901561478235
+        ],
+        "pairs_positive_in_both_views": 4
+      },
+      "mse_raw": 0.7912172472968704,
+      "mse_calibrated": 0.80842306243522,
+      "mse_gain_vs_raw_conditional_pair_bootstrap_95_ci": [
+        -0.06703656875722454,
+        0.03623913857663768
+      ]
+    },
+    "foundations": "Interventions preserve observed response counts and key polarity. They do not identify latent personality or eliminate every response style."
+  },
+  "brockbank_scale": "Scores mapped linearly from 0\u2013100 to 1\u20135. Histograms use cutpoints 12.5, 37.5, 62.5 and 87.5 on the original scale. No text eligibility filter.",
+  "twin_wave4_pricing": {
+    "fit_people": 1655,
+    "dev_people": 208,
+    "pairs": 104,
+    "locked_outcomes_evaluated": false,
+    "view_A": "Extraversion and Agreeableness, 17 items",
+    "view_B": "Neuroticism and Openness, 18 items",
+    "target": "Wave 4 pricing, 40 binary answers. Neither Wave 3 nor Wave 4 enters person histories.",
+    "matching": "Hungarian assignment between two fixed halves by average histogram total-variation over both observed views; no target data.",
+    "median_matching_distance": 0.1707516339869281,
+    "estimand": "Mean over target items of (forecast_u - forecast_v)*(score_u - score_v), then over matched pairs and views.",
+    "scramble": "Within each respondent/domain/key stratum, shuffle responses over question IDs, preserving the exact histogram of each stratum. Refit and average predictions across 32 independent train/dev perturbations.",
+    "raw_item_response_ridge": {
+      "view_A": 0.0015127647692825636,
+      "view_B": 0.0073985827517725564,
+      "mean": 0.0044556737605275605,
+      "conditional_pair_bootstrap_95_ci": [
+        0.0013995380670977112,
+        0.00806643695115458
+      ],
+      "pairs_positive_in_both_views": 35
+    },
+    "histogram_only_ridge": {
+      "view_A": 0.0011249856146042223,
+      "view_B": -0.000279506830805485,
+      "mean": 0.0004227393918993686,
+      "conditional_pair_bootstrap_95_ci": [
+        -0.0006552920400239843,
+        0.0016664819094887669
+      ],
+      "pairs_positive_in_both_views": 23
+    },
+    "domain_key_means_ridge": {
+      "view_A": 0.00043603303640798075,
+      "view_B": 0.002432269122831783,
+      "mean": 0.001434151079619882,
+      "conditional_pair_bootstrap_95_ci": [
+        -0.00030422397872941127,
+        0.0034390627731388838
+      ],
+      "pairs_positive_in_both_views": 30
+    },
+    "domain_key_histograms_ridge": {
+      "view_A": 0.00046264535386049703,
+      "view_B": 0.0022568555547412697,
+      "mean": 0.001359750454300884,
+      "conditional_pair_bootstrap_95_ci": [
+        -0.0007151311820731715,
+        0.003612236583859437
+      ],
+      "pairs_positive_in_both_views": 26
+    },
+    "domain_key_histogram_preserved_shuffle": {
+      "view_A": 0.000446552574295446,
+      "view_B": 0.0023142176078434513,
+      "mean": 0.0013803850910694487,
+      "conditional_pair_bootstrap_95_ci": [
+        -0.0003563779727902489,
+        0.00341083387227195
+      ],
+      "pairs_positive_in_both_views": 29
+    },
+    "raw_minus_shuffle": {
+      "view_A": 0.0010662121949871176,
+      "view_B": 0.005084365143929104,
+      "mean": 0.003075288669458112,
+      "conditional_pair_bootstrap_95_ci": [
+        0.0012245583616190883,
+        0.005197084116915717
+      ],
+      "pairs_positive_in_both_views": 27
+    },
+    "raw_minus_domain_key_means": {
+      "view_A": 0.0010767317328745825,
+      "view_B": 0.004966313628940774,
+      "mean": 0.0030215226809076783,
+      "conditional_pair_bootstrap_95_ci": [
+        0.0011803576290039606,
+        0.0051779722508516245
+      ],
+      "pairs_positive_in_both_views": 29
+    },
+    "raw_minus_domain_key_histograms": {
+      "view_A": 0.0010501194154220667,
+      "view_B": 0.005141727197031287,
+      "mean": 0.003095923306226677,
+      "conditional_pair_bootstrap_95_ci": [
+        0.0010054406574847568,
+        0.0053935647257214265
+      ],
+      "pairs_positive_in_both_views": 30
+    },
+    "raw_minus_histogram": {
+      "view_A": 0.0003877791546783415,
+      "view_B": 0.007678089582578042,
+      "mean": 0.0040329343686281915,
+      "conditional_pair_bootstrap_95_ci": [
+        0.0014060277959651957,
+        0.006931005483869848
+      ],
+      "pairs_positive_in_both_views": 30
+    },
+    "target_person_location_removed_for_scoring": {
+      "field": "Within each person, subtract their mean across target items from both forecasts and outcomes for scoring only.",
+      "raw": {
+        "view_A": -0.00015702627327531665,
+        "view_B": 0.0006206199569590582,
+        "mean": 0.00023179684184187064,
+        "conditional_pair_bootstrap_95_ci": [
+          -0.0006717201990963653,
+          0.0011582194178498884
+        ],
+        "pairs_positive_in_both_views": 27
+      },
+      "raw_minus_domain_key_histograms": {
+        "view_A": 0.00013881163903431315,
+        "view_B": 0.0011434893849574053,
+        "mean": 0.0006411505119958592,
+        "conditional_pair_bootstrap_95_ci": [
+          -0.0004419715290137971,
+          0.001700951719215062
+        ],
+        "pairs_positive_in_both_views": 21
+      },
+      "raw_minus_shuffle": {
+        "view_A": 1.2120938256070406e-05,
+        "view_B": 0.0006736798554433123,
+        "mean": 0.0003429003968496914,
+        "conditional_pair_bootstrap_95_ci": [
+          -0.00046975711646575355,
+          0.001165067904554314
+        ],
+        "pairs_positive_in_both_views": 21
+      }
+    },
+    "residual_calibration_ridge_analogue": {
+      "weights_fit_by_5fold_training_mse": [
+        0.0,
+        0.0
+      ],
+      "assignment_margin": {
+        "view_A": 0.00046264535386049703,
+        "view_B": 0.0022568555547412697,
+        "mean": 0.001359750454300884,
+        "conditional_pair_bootstrap_95_ci": [
+          -0.0007151311820731715,
+          0.003612236583859437
+        ],
+        "pairs_positive_in_both_views": 26
+      },
+      "assignment_margin_delta_vs_raw": {
+        "view_A": -0.0010501194154220667,
+        "view_B": -0.005141727197031287,
+        "mean": -0.003095923306226677,
+        "conditional_pair_bootstrap_95_ci": [
+          -0.005393564725721427,
+          -0.0010054406574847572
+        ],
+        "pairs_positive_in_both_views": 13
+      },
+      "mse_raw": 0.24444266349635338,
+      "mse_calibrated": 0.24616983100810985,
+      "mse_gain_vs_raw_conditional_pair_bootstrap_95_ci": [
+        -0.0034264171438938137,
+        -0.0001793249167580097
+      ]
+    },
+    "foundations": "Interventions preserve observed response counts and key polarity. They do not identify latent personality or eliminate every response style."
+  },
+  "wave4_limit": "Exploratory cross-format analysis, pools assigned prices. Assignment scores compare choice codes, not a person's demand conditional on price."
+}

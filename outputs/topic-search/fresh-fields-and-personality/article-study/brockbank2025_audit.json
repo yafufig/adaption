@@ -1,0 +1,61 @@
+{
+  "source": {
+    "repository_commit_url": "https://github.com/erik-brockbank/deep_conversations_cogsci2025/tree/83436710c509e9d226cbafc9b9a7a50461b18e6c",
+    "archive_url": "https://codeload.github.com/erik-brockbank/deep_conversations_cogsci2025/zip/83436710c509e9d226cbafc9b9a7a50461b18e6c",
+    "archive_sha256": "4a1eb7f8a08c76ed00d3c70d0dc7286cffb7ba426f6ef4144afe7581c28ec700",
+    "commit": "83436710c509e9d226cbafc9b9a7a50461b18e6c",
+    "file_sha256": {
+      "data/experiment_2/text_data_processed.csv": "5a3da03ad220a445334d0b4ee9569afe318bdb4ba13cb9ff1264daf042ed674c",
+      "data/experiment_2/scale_data_processed.csv": "b24b0acae65d91375c54589104bd9b0c6e6dbb97a6816847c411dfddf8ade167",
+      "stimuli/introspection_scales/introspection_scales.csv": "c1b03142ac6f48ab475f341c93437f90b674c6059caf025ff9a92f4b5bdc12c2",
+      "experiments/experiment_2/js/question_bank.js": "a43e7dcf6f44e2e030a97aa1b39992e3d5b15af2d2977d16cae5e3acfb218b5d",
+      "LICENSE": "5822aacc825c49a97ba9d7f8086042a69aad306a669d62fe2b50181d59d3e4ba"
+    },
+    "repository_license": "MIT; this does not establish participant consent for cloud transfer"
+  },
+  "self_report": {
+    "joined_people": 188,
+    "all_text_and_questionnaire_participants_match": true,
+    "nonblank_personality_trials": 8272,
+    "unique_bfi_items_per_person": 44,
+    "item_order": "canonical BFI item 1–44 corresponds to release scaleID 20–63; lookup uses ID and wording, not trial order",
+    "item_wording_and_numbering_sha256": "bcf02c1576eae5003faa25ca7206dd39e62ddae1d8cb61dcf2a7476e93eb24ad",
+    "item_source": "John & Srivastava, 1999, as tagged in the experiment scale bank",
+    "canonical_bfi_appendix": "https://jenni.uchicago.edu/econ-psych-traits/John_Srivastava_1995_big5.pdf#page=32",
+    "response_format": "0–100 slider in steps of one from Strongly disagree to Strongly agree, distinct from Twin 1–5 Likert"
+  },
+  "text": {
+    "nonblank_responses": 1128,
+    "question_pool_by_type": {
+      "personal": 6,
+      "small talk": 6
+    },
+    "unique_questions_per_person_by_type": {
+      "personal": 3,
+      "small talk": 3
+    },
+    "trial_questions_match_deployed_question_bank_by_id_type_and_wording": true
+  },
+  "view_design": {
+    "assignment": "Hash participant and question key within prompt type. Seed uses the first personal and first small-talk answers; each action reveals the other two answers of one prompt type.",
+    "budget": "First 30 regex words per view; eligibility requires sufficient length in all three views. Exact model token counts require a model-specific check.",
+    "partition_coverage": {
+      "development_fit": {
+        "people": 112,
+        "eligible_at_30_words_per_view": 96,
+        "eligible_at_30_words_with_15_from_each_seed_genre": 92
+      },
+      "development_validate": {
+        "people": 38,
+        "eligible_at_30_words_per_view": 35,
+        "eligible_at_30_words_with_15_from_each_seed_genre": 32
+      },
+      "blind": {
+        "people": 38,
+        "eligible_at_30_words_per_view": 33,
+        "eligible_at_30_words_with_15_from_each_seed_genre": 29
+      }
+    }
+  },
+  "attestation": "Counts and provenance only. No person identifiers, responses, questionnaire values or predictive test results are included."
+}

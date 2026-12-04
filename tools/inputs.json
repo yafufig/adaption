@@ -1,0 +1,141 @@
+{
+  "twin": {
+    "path": "work/twin-bfi-wave1_3.csv",
+    "sha256": "fc227b1682e2654fd4b2a8152294b68118c0e3be4d83f4a9af5f3e96df56d3f0",
+    "group": "data",
+    "url": "https://huggingface.co/datasets/LLM-Digital-Twin/Twin-2K-500/resolve/a2b5e4e/question_catalog_and_human_response_csv/wave1_3_response.csv",
+    "source": "Twin-2K-500, CC BY 4.0, use dataset citation"
+  },
+  "bfi_items": {
+    "path": "work/adapter-evidence/brockbank-pinned.zip",
+    "sha256": "4a1eb7f8a08c76ed00d3c70d0dc7286cffb7ba426f6ef4144afe7581c28ec700",
+    "group": "data",
+    "url": "https://codeload.github.com/erik-brockbank/deep_conversations_cogsci2025/zip/83436710c509e9d226cbafc9b9a7a50461b18e6c",
+    "source": "Brockbank et al., CogSci 2025 companion archive. Consult the repository terms before redistribution."
+  },
+  "hexaco": {
+    "path": "work/adapter-evidence/hexaco100-retest.xlsx",
+    "sha256": "8ecf2fffcb92e9a6e61263ce7694557cc9036590af416e37fcd814184712e204",
+    "group": "data",
+    "url": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0262465.s002&type=supplementary",
+    "source": "Henry et al., PLOS ONE appendix, CC BY 4.0"
+  },
+  "hexaco_items": {
+    "path": "work/adapter-evidence/hexaco100-properties.csv",
+    "sha256": "e27f49155d8cedc35b7038d7b07a3e2eb3c59b43b75b4106c184fe85a6c2d695",
+    "group": "data",
+    "url": "https://osf.io/download/m4afj/",
+    "source": "Henry et al., OSF item-property table",
+    "mirrors": [
+      "https://files.de-1.osf.io/v1/resources/wz3du/providers/osfstorage/65afe546ebe5e6052df5e976?direct"
+    ]
+  },
+  "ipip": {
+    "path": "work/adapter-evidence/ipip50.zip",
+    "sha256": "d19ca933d974c371a48896c7dce61c005780953c21fe88bb9a95382d8ef22904",
+    "group": "data",
+    "url": "https://openpsychometrics.org/_rawdata/IPIP-FFM-data-8Nov2018.zip",
+    "source": "Open-Source Psychometrics Project. Conditions in the codebook."
+  },
+  "100np": {
+    "path": "work/adapter-evidence/100np.RData",
+    "sha256": "c52a8b3e8c190dd1aafb79b32e919e348315f60aeba790d16e0d1b42da22786e",
+    "group": "data",
+    "url": "https://osf.io/download/5jt3n/",
+    "source": "Henry and Mõttus, 100NP. Cite the OSF release and respect the original data terms.",
+    "mirrors": [
+      "https://files.de-1.osf.io/v1/resources/tcfgz/providers/osfstorage/646dfca3eade81088b662925?direct"
+    ]
+  },
+  "qwen3_weights": {
+    "path": "work/adapter-evidence/qwen3-0.6b/model.safetensors",
+    "sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+    "group": "models",
+    "url": "https://huggingface.co/Qwen/Qwen3-0.6B/resolve/c1899de289a04d12100db370d81485cdf75e47ca/model.safetensors",
+    "source": "Qwen/Qwen3-0.6B"
+  },
+  "qwen3_model_config": {
+    "path": "work/adapter-evidence/qwen3-0.6b/config.json",
+    "sha256": "660db3b73d788119c04535e48cf9be5f55bc3100841a718637ae695b442f27dd",
+    "group": "models",
+    "url": "https://huggingface.co/Qwen/Qwen3-0.6B/resolve/c1899de289a04d12100db370d81485cdf75e47ca/config.json",
+    "source": "Qwen/Qwen3-0.6B"
+  },
+  "qwen3_tokenizer": {
+    "path": "work/adapter-evidence/qwen3-0.6b/tokenizer.json",
+    "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "group": "models",
+    "url": "https://huggingface.co/Qwen/Qwen3-0.6B/resolve/c1899de289a04d12100db370d81485cdf75e47ca/tokenizer.json",
+    "source": "Qwen/Qwen3-0.6B"
+  },
+  "qwen3_tokenizer_config": {
+    "path": "work/adapter-evidence/qwen3-0.6b/tokenizer_config.json",
+    "sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+    "group": "models",
+    "url": "https://huggingface.co/Qwen/Qwen3-0.6B/resolve/c1899de289a04d12100db370d81485cdf75e47ca/tokenizer_config.json",
+    "source": "Qwen/Qwen3-0.6B"
+  },
+  "smollm2_weights": {
+    "path": "work/adapter-evidence/smollm2-135m/model.safetensors",
+    "sha256": "5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c",
+    "group": "models",
+    "url": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/resolve/12fd25f77366fa6b3b4b768ec3050bf629380bac/model.safetensors",
+    "source": "HuggingFaceTB/SmolLM2-135M-Instruct"
+  },
+  "smollm2_model_config": {
+    "path": "work/adapter-evidence/smollm2-135m/config.json",
+    "sha256": "8eb740e8bbe4cff95ea7b4588d17a2432deb16e8075bc5828ff7ba9be94d982a",
+    "group": "models",
+    "url": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/resolve/12fd25f77366fa6b3b4b768ec3050bf629380bac/config.json",
+    "source": "HuggingFaceTB/SmolLM2-135M-Instruct"
+  },
+  "smollm2_tokenizer": {
+    "path": "work/adapter-evidence/smollm2-135m/tokenizer.json",
+    "sha256": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+    "group": "models",
+    "url": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/resolve/12fd25f77366fa6b3b4b768ec3050bf629380bac/tokenizer.json",
+    "source": "HuggingFaceTB/SmolLM2-135M-Instruct"
+  },
+  "smollm2_tokenizer_config": {
+    "path": "work/adapter-evidence/smollm2-135m/tokenizer_config.json",
+    "sha256": "4ec77d44f62efeb38d7e044a1db318f6a939438425312dfa333b8382dbad98df",
+    "group": "models",
+    "url": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/resolve/12fd25f77366fa6b3b4b768ec3050bf629380bac/tokenizer_config.json",
+    "source": "HuggingFaceTB/SmolLM2-135M-Instruct"
+  },
+  "smollm2_special_tokens": {
+    "path": "work/adapter-evidence/smollm2-135m/special_tokens_map.json",
+    "sha256": "2b7379f3ae813529281a5c602bc5a11c1d4e0a99107aaa597fe936c1e813ca52",
+    "group": "models",
+    "url": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/resolve/12fd25f77366fa6b3b4b768ec3050bf629380bac/special_tokens_map.json",
+    "source": "HuggingFaceTB/SmolLM2-135M-Instruct"
+  },
+  "qwen25_config": {
+    "path": "work/adapter-evidence/qwen2.5-1.5b/config.json",
+    "sha256": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+    "group": "models",
+    "url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/config.json",
+    "source": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "qwen25_model": {
+    "path": "work/adapter-evidence/qwen2.5-1.5b/model.safetensors",
+    "sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+    "group": "models",
+    "url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/model.safetensors",
+    "source": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "qwen25_tokenizer": {
+    "path": "work/adapter-evidence/qwen2.5-1.5b/tokenizer.json",
+    "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "group": "models",
+    "url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/tokenizer.json",
+    "source": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "qwen25_tokenizer_config": {
+    "path": "work/adapter-evidence/qwen2.5-1.5b/tokenizer_config.json",
+    "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+    "group": "models",
+    "url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/tokenizer_config.json",
+    "source": "Qwen/Qwen2.5-1.5B-Instruct"
+  }
+}

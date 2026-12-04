@@ -1,0 +1,61 @@
+{
+  "archive_commit": "83436710c509e9d226cbafc9b9a7a50461b18e6c",
+  "training_people": 96,
+  "validation_people": 35,
+  "locked_test_evaluated": false,
+  "word_budget_per_view": 30,
+  "matched_donors_per_validation_person": 3,
+  "donor_pool": "96 eligible training authors; nearest neighbors using disjoint domain anchors and training-only normalization.",
+  "predictor": "One pooled TF-IDF ridge across seed and both own continuations; fit the midpoint of the two centered item forms with pooled training variances, then score the same prediction against both forms.",
+  "scope": "Developmental contrasts; fixed fitted predictor, fixed policy and donor assignments in bootstrap. No adapted policy or unseen test was evaluated.",
+  "same_vs_cross_author": {
+    "development_mean_scaled_mse": {
+      "seed_only": 0.7022427428416171,
+      "own_personal": 0.6990048177828472,
+      "own_small_talk": 0.7045209389162161,
+      "matched_donor_personal": 0.7058698303426679,
+      "matched_donor_small_talk": 0.704153378262481,
+      "own_post_hoc_oracle": 0.6965288033271901
+    },
+    "contrast_sign": "MSE(small talk) minus MSE(personal); positive favors personal",
+    "same_author_contrast_mean": 0.005516121133368916,
+    "cross_author_contrast_mean": -0.001716452080186946,
+    "same_minus_cross_contrast_mean": 0.007232573213555863,
+    "same_minus_cross_conditional_recipient_bootstrap_95_percent": [
+      0.0027813045407467413,
+      0.01193104422165935
+    ],
+    "same_author_winners": {
+      "personal": 23,
+      "small_talk": 12,
+      "tie": 0
+    }
+  },
+  "same_vs_cross_item_form": {
+    "form_key": "Alternating positions of published signed items in each facet, as in sibling_pilot.py.",
+    "fixed_action_selected_by_training_oof": "personal",
+    "fixed_mean_scaled_mse": 0.6990048177828472,
+    "relative_mse_gain_percent_same_form": {
+      "estimate": 0.535811440502417,
+      "conditional_person_bootstrap_95_interval": [
+        0.2632039508211135,
+        0.8972068475254407
+      ]
+    },
+    "relative_mse_gain_percent_cross_form": {
+      "estimate": -0.10445601037141272,
+      "conditional_person_bootstrap_95_interval": [
+        -0.42485343271875453,
+        0.27043465685740603
+      ]
+    },
+    "same_minus_cross_percentage_points": {
+      "estimate": 0.6402674508738297,
+      "conditional_person_bootstrap_95_interval": [
+        0.32470339937348214,
+        1.040920243091471
+      ]
+    },
+    "people_whose_best_action_differs_between_forms": 14
+  }
+}

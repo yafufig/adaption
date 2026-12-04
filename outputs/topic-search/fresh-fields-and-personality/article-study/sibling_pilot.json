@@ -1,0 +1,1197 @@
+{
+  "scope": "Exploratory development pilot. No locked test outcomes or predictions used.",
+  "source_sha256": "fc227b1682e2654fd4b2a8152294b68118c0e3be4d83f4a9af5f3e96df56d3f0",
+  "training_people": 1655,
+  "development_people": 208,
+  "test_evaluated": false,
+  "candidate_word_cap": 40,
+  "development_median_extra_words": 34.0,
+  "scoring_key": {
+    "bfi44_extraversion_items_signed": [
+      1,
+      -6,
+      11,
+      16,
+      -21,
+      26,
+      -31,
+      36
+    ],
+    "bfi44_assertiveness_items_signed": [
+      1,
+      -6,
+      -21,
+      26,
+      -31
+    ]
+  },
+  "primary_experiment": "common_anchors_predictor",
+  "common_anchor_items_signed": [
+    [
+      36
+    ],
+    [
+      -37,
+      42
+    ],
+    [
+      3,
+      33
+    ],
+    [
+      14,
+      -24
+    ],
+    [
+      5,
+      20
+    ]
+  ],
+  "synthetic_flip_example": {
+    "scope": "Constructed single-facet example. Contains no participant responses or predictions.",
+    "shared_forecasts_ideal_then_ought": [
+      0.4,
+      -0.2
+    ],
+    "standardized_form_outcomes_A_then_B": [
+      0.6,
+      -0.4
+    ],
+    "squared_errors_ideal_then_ought_by_form": [
+      [
+        0.04,
+        0.64
+      ],
+      [
+        0.64,
+        0.04
+      ]
+    ],
+    "chosen_view_by_form": [
+      "ideal",
+      "ought"
+    ],
+    "same_form_mean_squared_error": 0.04,
+    "cross_form_mean_squared_error": 0.64,
+    "cross_minus_same": 0.6
+  },
+  "form_items_signed": {
+    "assertiveness": {
+      "A": [
+        1,
+        -21,
+        -31
+      ],
+      "B": [
+        -6,
+        26
+      ]
+    },
+    "activity": {
+      "A": [
+        11
+      ],
+      "B": [
+        16
+      ]
+    },
+    "altruism": {
+      "A": [
+        7,
+        -27
+      ],
+      "B": [
+        22,
+        32
+      ]
+    },
+    "compliance": {
+      "A": [
+        -2,
+        17
+      ],
+      "B": [
+        -12
+      ]
+    },
+    "order": {
+      "A": [
+        -8
+      ],
+      "B": [
+        -18
+      ]
+    },
+    "self_discipline": {
+      "A": [
+        13,
+        28,
+        -43
+      ],
+      "B": [
+        -23,
+        38
+      ]
+    },
+    "anxiety": {
+      "A": [
+        -9,
+        -34
+      ],
+      "B": [
+        19,
+        39
+      ]
+    },
+    "depression": {
+      "A": [
+        4
+      ],
+      "B": [
+        29
+      ]
+    },
+    "aesthetics": {
+      "A": [
+        30,
+        44
+      ],
+      "B": [
+        -41
+      ]
+    },
+    "ideas": {
+      "A": [
+        10,
+        25,
+        40
+      ],
+      "B": [
+        15,
+        -35
+      ]
+    }
+  },
+  "scoring": {
+    "raw_form": "Y_r = mean_j(sign_j * (item_j - 3)), using only the signed items of form r.",
+    "standardization": "Z_r = (Y_r - train_mean(Y_r)) / sqrt((train_var(Y_A) + train_var(Y_B)) / 2), per facet. Variances use ddof=1. Each fitting fold uses its own training rows.",
+    "common_predictor": "One prediction per person, view and facet from an equal-weight (Z_A+Z_B)/2 training target, evaluated against both forms.",
+    "common_anchors_predictor": "The main common predictor and exploratory selector receive only the text available at that stage, the nine signed BFI items outside all ten scored facets averaged into five predictors, the actual words shown, and the shared capped extra word cost. Separate untruncated candidate lengths are excluded.",
+    "separate_predictors_sensitivity": "Same training-only scaling and feature pipeline, with one predictor per form.",
+    "broad_controls": "Both sensitivity modes exclude all items in the corresponding facet from both forms' broad domain controls. All outcomes omit participant acquiescence adjustment.",
+    "signed_gap": "L(ought) - L(ideal); L is mean squared error over the ten standardized facets.",
+    "ties": "Treat exact zero as a distinct sign in association and choose ideal for decision ties.",
+    "bootstrap": "Percentile bootstrap over paired participants conditional on fitted scorers and policies. OOF intervals are descriptive and omit dependence from training across folds.",
+    "bootstrap_replicates": 10000,
+    "bootstrap_seed": 42,
+    "fold_seed": 1221
+  },
+  "experiments": {
+    "common_anchors_predictor": {
+      "training_oof": {
+        "people": 1655,
+        "pearson_r_signed_loss_gaps": {
+          "estimate": 0.3819913631921319,
+          "conditional_person_bootstrap_95_interval": [
+            0.3287507527885542,
+            0.4326725807408185
+          ]
+        },
+        "fraction_same_sign_including_ties": {
+          "estimate": 0.6247734138972809,
+          "conditional_person_bootstrap_95_interval": [
+            0.6012084592145015,
+            0.6477341389728096
+          ]
+        },
+        "zero_gaps": {
+          "A": 0,
+          "B": 0
+        },
+        "mean_losses_by_form_and_view": {
+          "A": {
+            "actual": 0.5677507266991004,
+            "ideal": 0.5663872957509667,
+            "ought": 0.566771863587237
+          },
+          "B": {
+            "actual": 0.7016960296655572,
+            "ideal": 0.7002105460374132,
+            "ought": 0.7003414016750275
+          }
+        }
+      },
+      "development": {
+        "people": 208,
+        "pearson_r_signed_loss_gaps": {
+          "estimate": 0.4011213756951694,
+          "conditional_person_bootstrap_95_interval": [
+            0.2543020350637627,
+            0.533479425726495
+          ]
+        },
+        "fraction_same_sign_including_ties": {
+          "estimate": 0.6153846153846154,
+          "conditional_person_bootstrap_95_interval": [
+            0.5480769230769231,
+            0.6826923076923077
+          ]
+        },
+        "zero_gaps": {
+          "A": 0,
+          "B": 0
+        },
+        "mean_losses_by_form_and_view": {
+          "A": {
+            "actual": 0.5992732024181303,
+            "ideal": 0.5984004767456885,
+            "ought": 0.5988668690592844
+          },
+          "B": {
+            "actual": 0.7182486142793034,
+            "ideal": 0.7172723035118077,
+            "ought": 0.7191919507041274
+          }
+        }
+      },
+      "development_transfers": {
+        "A_to_A": {
+          "source_training_fixed_action": "ideal",
+          "scoring_training_fixed_action": "ideal",
+          "learned_ideal_choices": 116,
+          "retrospective_source_ideal_choices": 110,
+          "relative_mse_gain_percent_vs_source_fixed": {
+            "learned_selector": {
+              "estimate": -0.14721521524519995,
+              "conditional_person_bootstrap_95_interval": [
+                -0.5032066835998841,
+                0.2213104279391138
+              ]
+            },
+            "retrospective_selector_on_source_outcome": {
+              "estimate": 1.73950457984213,
+              "conditional_person_bootstrap_95_interval": [
+                1.357011422932551,
+                2.146395392779698
+              ]
+            },
+            "retrospective_selector_on_scoring_outcome": {
+              "estimate": 1.73950457984213,
+              "conditional_person_bootstrap_95_interval": [
+                1.357011422932551,
+                2.146395392779698
+              ]
+            }
+          },
+          "relative_mse_gain_percent_vs_scoring_fixed": {
+            "learned_selector": {
+              "estimate": -0.14721521524519995,
+              "conditional_person_bootstrap_95_interval": [
+                -0.5032066835998841,
+                0.2213104279391138
+              ]
+            },
+            "retrospective_selector_on_source_outcome": {
+              "estimate": 1.73950457984213,
+              "conditional_person_bootstrap_95_interval": [
+                1.357011422932551,
+                2.146395392779698
+              ]
+            },
+            "retrospective_selector_on_scoring_outcome": {
+              "estimate": 1.73950457984213,
+              "conditional_person_bootstrap_95_interval": [
+                1.357011422932551,
+                2.146395392779698
+              ]
+            }
+          },
+          "retrospective_transfer_regret_percentage_points_of_scoring_fixed_mse": {
+            "estimate": 0.0,
+            "conditional_person_bootstrap_95_interval": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "A_to_B": {
+          "source_training_fixed_action": "ideal",
+          "scoring_training_fixed_action": "ideal",
+          "learned_ideal_choices": 116,
+          "retrospective_source_ideal_choices": 110,
+          "relative_mse_gain_percent_vs_source_fixed": {
+            "learned_selector": {
+              "estimate": -0.19688470398320668,
+              "conditional_person_bootstrap_95_interval": [
+                -0.5598219373955113,
+                0.17975275434197413
+              ]
+            },
+            "retrospective_selector_on_source_outcome": {
+              "estimate": 0.5798495385518145,
+              "conditional_person_bootstrap_95_interval": [
+                0.19276136535236743,
+                0.9810308750885481
+              ]
+            },
+            "retrospective_selector_on_scoring_outcome": {
+              "estimate": 1.5818852433266426,
+              "conditional_person_bootstrap_95_interval": [
+                1.2510907987953264,
+                1.9503412789816381
+              ]
+            }
+          },
+          "relative_mse_gain_percent_vs_scoring_fixed": {
+            "learned_selector": {
+              "estimate": -0.19688470398320668,
+              "conditional_person_bootstrap_95_interval": [
+                -0.5598219373955113,
+                0.17975275434197413
+              ]
+            },
+            "retrospective_selector_on_source_outcome": {
+              "estimate": 0.5798495385518145,
+              "conditional_person_bootstrap_95_interval": [
+                0.19276136535236743,
+                0.9810308750885481
+              ]
+            },
+            "retrospective_selector_on_scoring_outcome": {
+              "estimate": 1.5818852433266426,
+              "conditional_person_bootstrap_95_interval": [
+                1.2510907987953264,
+                1.9503412789816381
+              ]
+            }
+          },
+          "retrospective_transfer_regret_percentage_points_of_scoring_fixed_mse": {
+            "estimate": 1.0020357047748278,
+            "conditional_person_bootstrap_95_interval": [
+              0.753876061732738,
+              1.2810826927739514
+            ]
+          }
+        },
+        "B_to_A": {
+          "source_training_fixed_action": "ideal",
+          "scoring_training_fixed_action": "ideal",
+          "learned_ideal_choices": 109,
+          "retrospective_source_ideal_choices": 110,
+          "relative_mse_gain_percent_vs_source_fixed": {
+            "learned_selector": {
+              "estimate": 0.15039637041112025,
+              "conditional_person_bootstrap_95_interval": [
+                -0.2891572057756005,
+                0.598768644282928
+              ]
+            },
+            "retrospective_selector_on_source_outcome": {
+              "estimate": 0.5397740198652373,
+              "conditional_person_bootstrap_95_interval": [
+                0.09611110025090769,
+                0.9884958268165155
+              ]
+            },
+            "retrospective_selector_on_scoring_outcome": {
+              "estimate": 1.73950457984213,
+              "conditional_person_bootstrap_95_interval": [
+                1.357011422932551,
+                2.146395392779698
+              ]
+            }
+          },
+          "relative_mse_gain_percent_vs_scoring_fixed": {
+            "learned_selector": {
+              "estimate": 0.15039637041112025,
+              "conditional_person_bootstrap_95_interval": [
+                -0.2891572057756005,
+                0.598768644282928
+              ]
+            },
+            "retrospective_selector_on_source_outcome": {
+              "estimate": 0.5397740198652373,
+              "conditional_person_bootstrap_95_interval": [
+                0.09611110025090769,
+                0.9884958268165155
+              ]
+            },
+            "retrospective_selector_on_scoring_outcome": {
+              "estimate": 1.73950457984213,
+              "conditional_person_bootstrap_95_interval": [
+                1.357011422932551,
+                2.146395392779698
+              ]
+            }
+          },
+          "retrospective_transfer_regret_percentage_points_of_scoring_fixed_mse": {
+            "estimate": 1.1997305599768928,
+            "conditional_person_bootstrap_95_interval": [
+              0.8926647080068324,
+              1.5387488469372241
+            ]
+          }
+        },
+        "B_to_B": {
+          "source_training_fixed_action": "ideal",
+          "scoring_training_fixed_action": "ideal",
+          "learned_ideal_choices": 109,
+          "retrospective_source_ideal_choices": 110,
+          "relative_mse_gain_percent_vs_source_fixed": {
+            "learned_selector": {
+              "estimate": 0.029376253365209742,
+              "conditional_person_bootstrap_95_interval": [
+                -0.3751043995312984,
+                0.4398421900493008
+              ]
+            },
+            "retrospective_selector_on_source_outcome": {
+              "estimate": 1.5818852433266426,
+              "conditional_person_bootstrap_95_interval": [
+                1.2510907987953264,
+                1.9503412789816381
+              ]
+            },
+            "retrospective_selector_on_scoring_outcome": {
+              "estimate": 1.5818852433266426,
+              "conditional_person_bootstrap_95_interval": [
+                1.2510907987953264,
+                1.9503412789816381
+              ]
+            }
+          },
+          "relative_mse_gain_percent_vs_scoring_fixed": {
+            "learned_selector": {
+              "estimate": 0.029376253365209742,
+              "conditional_person_bootstrap_95_interval": [
+                -0.3751043995312984,
+                0.4398421900493008
+              ]
+            },
+            "retrospective_selector_on_source_outcome": {
+              "estimate": 1.5818852433266426,
+              "conditional_person_bootstrap_95_interval": [
+                1.2510907987953264,
+                1.9503412789816381
+              ]
+            },
+            "retrospective_selector_on_scoring_outcome": {
+              "estimate": 1.5818852433266426,
+              "conditional_person_bootstrap_95_interval": [
+                1.2510907987953264,
+                1.9503412789816381
+              ]
+            }
+          },
+          "retrospective_transfer_regret_percentage_points_of_scoring_fixed_mse": {
+            "estimate": 0.0,
+            "conditional_person_bootstrap_95_interval": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "development_symmetric_retrospective": {
+        "pooled_training_fixed_action": "ideal",
+        "relative_mse_gain_percent_same_form": {
+          "estimate": 1.6535744106716928,
+          "conditional_person_bootstrap_97.5_interval": [
+            1.3228073645053704,
+            2.011008996992637
+          ]
+        },
+        "relative_mse_gain_percent_cross_form": {
+          "estimate": 0.5616222028132237,
+          "conditional_person_bootstrap_97.5_interval": [
+            0.15569562647012591,
+            0.9832161440783215
+          ]
+        },
+        "same_minus_cross_percentage_points": {
+          "estimate": 1.091952207858469,
+          "conditional_person_bootstrap_97.5_interval": [
+            0.8141768487184089,
+            1.3909826358982351
+          ]
+        },
+        "people_with_different_actions": 80,
+        "mean_pooled_fixed_mse": 0.6578363901287481,
+        "mean_paired_cross_minus_same_mse": 0.007183258986107315,
+        "precision_from_development_pairs": {
+          "development_people": 208,
+          "future_people": 195,
+          "two_sided_interval_level": 0.975,
+          "power": 0.8,
+          "practical_threshold_pp": 1.0,
+          "paired_linearized_influence_sd_pp": 1.8779056915825296,
+          "future_standard_error_pp": 0.13447961977855574,
+          "mde_above_threshold_pp": 0.4146038900673755,
+          "minimum_true_gap_for_planned_power_pp": 1.4146038900673754,
+          "approximate_power_at_development_estimate": 0.05965935507988873,
+          "scope": "Normal approximation conditional on fitted scorer and frozen ideal-or-ought comparator. The delta-method influence for 100*mean(change)/mean(reference) is 100*(change - fitted_ratio*reference)/mean(reference)."
+        }
+      }
+    },
+    "common_predictor": {
+      "training_oof": {
+        "people": 1655,
+        "pearson_r_signed_loss_gaps": {
+          "estimate": 0.3587597714892347,
+          "conditional_person_bootstrap_95_interval": [
+            0.30643988943007894,
+            0.4085778646127127
+          ]
+        },
+        "fraction_same_sign_including_ties": {
+          "estimate": 0.6199395770392749,
+          "conditional_person_bootstrap_95_interval": [
+            0.5957703927492447,
+            0.6429003021148036
+          ]
+        },
+        "zero_gaps": {
+          "A": 0,
+          "B": 0
+        },
+        "mean_losses_by_form_and_view": {
+          "A": {
+            "actual": 0.5353380543194612,
+            "ideal": 0.5345514168842359,
+            "ought": 0.5343450510699521
+          },
+          "B": {
+            "actual": 0.6436451366212569,
+            "ideal": 0.6428660919196806,
+            "ought": 0.6428373124916075
+          }
+        }
+      },
+      "development": {
+        "people": 208,
+        "pearson_r_signed_loss_gaps": {
+          "estimate": 0.36862740931284976,
+          "conditional_person_bootstrap_95_interval": [
+            0.2160127986993307,
+            0.5027769099735692
+          ]
+        },
+        "fraction_same_sign_including_ties": {
+          "estimate": 0.5865384615384616,
+          "conditional_person_bootstrap_95_interval": [
+            0.5192307692307693,
+            0.6538461538461539
+          ]
+        },
+        "zero_gaps": {
+          "A": 0,
+          "B": 0
+        },
+        "mean_losses_by_form_and_view": {
+          "A": {
+            "actual": 0.5663229434811616,
+            "ideal": 0.5638627144456632,
+            "ought": 0.5654330749963383
+          },
+          "B": {
+            "actual": 0.6462121436687072,
+            "ideal": 0.6457640367190778,
+            "ought": 0.64741176781774
+          }
+        }
+      },
+      "development_transfers": {
+        "A_to_A": {
+          "source_training_fixed_action": "ought",
+          "scoring_training_fixed_action": "ought",
+          "learned_ideal_choices": 95,
+          "retrospective_source_ideal_choices": 109,
+          "relative_mse_gain_percent_vs_source_fixed": {
+            "learned_selector": {
+              "estimate": 0.16934701674564556,
+              "conditional_person_bootstrap_95_interval": [
+                -0.2693338995269308,
+                0.6182547431813956
+              ]
+            },
+            "retrospective_selector_on_source_outcome": {
+              "estimate": 1.9093023163568763,
+              "conditional_person_bootstrap_95_interval": [
+                1.567821192790797,
+                2.2814583176685486
+              ]
+            },
+            "retrospective_selector_on_scoring_outcome": {
+              "estimate": 1.9093023163568763,
+              "conditional_person_bootstrap_95_interval": [
+                1.567821192790797,
+                2.2814583176685486
+              ]
+            }
+          },
+          "relative_mse_gain_percent_vs_scoring_fixed": {
+            "learned_selector": {
+              "estimate": 0.16934701674564556,
+              "conditional_person_bootstrap_95_interval": [
+                -0.2693338995269308,
+                0.6182547431813956
+              ]
+            },
+            "retrospective_selector_on_source_outcome": {
+              "estimate": 1.9093023163568763,
+              "conditional_person_bootstrap_95_interval": [
+                1.567821192790797,
+                2.2814583176685486
+              ]
+            },
+            "retrospective_selector_on_scoring_outcome": {
+              "estimate": 1.9093023163568763,
+              "conditional_person_bootstrap_95_interval": [
+                1.567821192790797,
+                2.2814583176685486
+              ]
+            }
+          },
+          "retrospective_transfer_regret_percentage_points_of_scoring_fixed_mse": {
+            "estimate": 0.0,
+            "conditional_person_bootstrap_95_interval": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "A_to_B": {
+          "source_training_fixed_action": "ought",
+          "scoring_training_fixed_action": "ought",
+          "learned_ideal_choices": 95,
+          "retrospective_source_ideal_choices": 109,
+          "relative_mse_gain_percent_vs_source_fixed": {
+            "learned_selector": {
+              "estimate": 0.3365977078610252,
+              "conditional_person_bootstrap_95_interval": [
+                -0.07656054056462337,
+                0.758417772497395
+              ]
+            },
+            "retrospective_selector_on_source_outcome": {
+              "estimate": 0.7116211627368231,
+              "conditional_person_bootstrap_95_interval": [
+                0.2732319800144269,
+                1.1357127642373315
+              ]
+            },
+            "retrospective_selector_on_scoring_outcome": {
+              "estimate": 1.7816335894684916,
+              "conditional_person_bootstrap_95_interval": [
+                1.4554862889740259,
+                2.1383019063735
+              ]
+            }
+          },
+          "relative_mse_gain_percent_vs_scoring_fixed": {
+            "learned_selector": {
+              "estimate": 0.3365977078610252,
+              "conditional_person_bootstrap_95_interval": [
+                -0.07656054056462337,
+                0.758417772497395
+              ]
+            },
+            "retrospective_selector_on_source_outcome": {
+              "estimate": 0.7116211627368231,
+              "conditional_person_bootstrap_95_interval": [
+                0.2732319800144269,
+                1.1357127642373315
+              ]
+            },
+            "retrospective_selector_on_scoring_outcome": {
+              "estimate": 1.7816335894684916,
+              "conditional_person_bootstrap_95_interval": [
+                1.4554862889740259,
+                2.1383019063735
+              ]
+            }
+          },
+          "retrospective_transfer_regret_percentage_points_of_scoring_fixed_mse": {
+            "estimate": 1.0700124267316686,
+            "conditional_person_bootstrap_95_interval": [
+              0.8112695495030591,
+              1.3667413033311246
+            ]
+          }
+        },
+        "B_to_A": {
+          "source_training_fixed_action": "ought",
+          "scoring_training_fixed_action": "ought",
+          "learned_ideal_choices": 98,
+          "retrospective_source_ideal_choices": 115,
+          "relative_mse_gain_percent_vs_source_fixed": {
+            "learned_selector": {
+              "estimate": 0.06027162238097376,
+              "conditional_person_bootstrap_95_interval": [
+                -0.3899208376868897,
+                0.5086823580838195
+              ]
+            },
+            "retrospective_selector_on_source_outcome": {
+              "estimate": 0.6292535978425642,
+              "conditional_person_bootstrap_95_interval": [
+                0.18033641566760306,
+                1.0703478806721993
+              ]
+            },
+            "retrospective_selector_on_scoring_outcome": {
+              "estimate": 1.9093023163568763,
+              "conditional_person_bootstrap_95_interval": [
+                1.567821192790797,
+                2.2814583176685486
+              ]
+            }
+          },
+          "relative_mse_gain_percent_vs_scoring_fixed": {
+            "learned_selector": {
+              "estimate": 0.06027162238097376,
+              "conditional_person_bootstrap_95_interval": [
+                -0.3899208376868897,
+                0.5086823580838195
+              ]
+            },
+            "retrospective_selector_on_source_outcome": {
+              "estimate": 0.6292535978425642,
+              "conditional_person_bootstrap_95_interval": [
+                0.18033641566760306,
+                1.0703478806721993
+              ]
+            },
+            "retrospective_selector_on_scoring_outcome": {
+              "estimate": 1.9093023163568763,
+              "conditional_person_bootstrap_95_interval": [
+                1.567821192790797,
+                2.2814583176685486
+              ]
+            }
+          },
+          "retrospective_transfer_regret_percentage_points_of_scoring_fixed_mse": {
+            "estimate": 1.2800487185143121,
+            "conditional_person_bootstrap_95_interval": [
+              0.9636474207222679,
+              1.6439089228093529
+            ]
+          }
+        },
+        "B_to_B": {
+          "source_training_fixed_action": "ought",
+          "scoring_training_fixed_action": "ought",
+          "learned_ideal_choices": 98,
+          "retrospective_source_ideal_choices": 115,
+          "relative_mse_gain_percent_vs_source_fixed": {
+            "learned_selector": {
+              "estimate": 0.029806679280117144,
+              "conditional_person_bootstrap_95_interval": [
+                -0.37213650860685626,
+                0.42621407416019996
+              ]
+            },
+            "retrospective_selector_on_source_outcome": {
+              "estimate": 1.7816335894684916,
+              "conditional_person_bootstrap_95_interval": [
+                1.4554862889740259,
+                2.1383019063735
+              ]
+            },
+            "retrospective_selector_on_scoring_outcome": {
+              "estimate": 1.7816335894684916,
+              "conditional_person_bootstrap_95_interval": [
+                1.4554862889740259,
+                2.1383019063735
+              ]
+            }
+          },
+          "relative_mse_gain_percent_vs_scoring_fixed": {
+            "learned_selector": {
+              "estimate": 0.029806679280117144,
+              "conditional_person_bootstrap_95_interval": [
+                -0.37213650860685626,
+                0.42621407416019996
+              ]
+            },
+            "retrospective_selector_on_source_outcome": {
+              "estimate": 1.7816335894684916,
+              "conditional_person_bootstrap_95_interval": [
+                1.4554862889740259,
+                2.1383019063735
+              ]
+            },
+            "retrospective_selector_on_scoring_outcome": {
+              "estimate": 1.7816335894684916,
+              "conditional_person_bootstrap_95_interval": [
+                1.4554862889740259,
+                2.1383019063735
+              ]
+            }
+          },
+          "retrospective_transfer_regret_percentage_points_of_scoring_fixed_mse": {
+            "estimate": 0.0,
+            "conditional_person_bootstrap_95_interval": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "development_symmetric_retrospective": {
+        "pooled_training_fixed_action": "ought",
+        "relative_mse_gain_percent_same_form": {
+          "estimate": 1.8411532561868447,
+          "conditional_person_bootstrap_95_interval": [
+            1.5661096224811795,
+            2.143320729915738
+          ]
+        },
+        "relative_mse_gain_percent_cross_form": {
+          "estimate": 0.6732210773721851,
+          "conditional_person_bootstrap_95_interval": [
+            0.29830376266104636,
+            1.0540857528356133
+          ]
+        },
+        "same_minus_cross_percentage_points": {
+          "estimate": 1.1679321788146593,
+          "conditional_person_bootstrap_95_interval": [
+            0.917666570279167,
+            1.446495408702115
+          ]
+        }
+      }
+    },
+    "separate_predictors_sensitivity": {
+      "training_oof": {
+        "people": 1655,
+        "pearson_r_signed_loss_gaps": {
+          "estimate": 0.1857474212063011,
+          "conditional_person_bootstrap_95_interval": [
+            0.1300397632423304,
+            0.23873128629896628
+          ]
+        },
+        "fraction_same_sign_including_ties": {
+          "estimate": 0.5794561933534743,
+          "conditional_person_bootstrap_95_interval": [
+            0.5558912386706949,
+            0.6036253776435045
+          ]
+        },
+        "zero_gaps": {
+          "A": 0,
+          "B": 0
+        },
+        "mean_losses_by_form_and_view": {
+          "A": {
+            "actual": 0.525941543127844,
+            "ideal": 0.5241235893732166,
+            "ought": 0.5240860447323104
+          },
+          "B": {
+            "actual": 0.634481766772286,
+            "ideal": 0.6331596550863475,
+            "ought": 0.6328984348414366
+          }
+        }
+      },
+      "development": {
+        "people": 208,
+        "pearson_r_signed_loss_gaps": {
+          "estimate": 0.1345870482349637,
+          "conditional_person_bootstrap_95_interval": [
+            -0.02037662445185389,
+            0.28720379810371854
+          ]
+        },
+        "fraction_same_sign_including_ties": {
+          "estimate": 0.5288461538461539,
+          "conditional_person_bootstrap_95_interval": [
+            0.46153846153846156,
+            0.5961538461538461
+          ]
+        },
+        "zero_gaps": {
+          "A": 0,
+          "B": 0
+        },
+        "mean_losses_by_form_and_view": {
+          "A": {
+            "actual": 0.561295116374896,
+            "ideal": 0.5558085215511759,
+            "ought": 0.5585828725782643
+          },
+          "B": {
+            "actual": 0.6284591556415356,
+            "ideal": 0.6277102888721253,
+            "ought": 0.6293466883174749
+          }
+        }
+      },
+      "development_transfers": {
+        "A_to_A": {
+          "source_training_fixed_action": "ought",
+          "scoring_training_fixed_action": "ought",
+          "learned_ideal_choices": 107,
+          "retrospective_source_ideal_choices": 106,
+          "relative_mse_gain_percent_vs_source_fixed": {
+            "learned_selector": {
+              "estimate": 0.002418773366646035,
+              "conditional_person_bootstrap_95_interval": [
+                -0.5608178786748801,
+                0.5525924117524346
+              ]
+            },
+            "retrospective_selector_on_source_outcome": {
+              "estimate": 2.4373009989066943,
+              "conditional_person_bootstrap_95_interval": [
+                1.9924607780081711,
+                2.911721931391382
+              ]
+            },
+            "retrospective_selector_on_scoring_outcome": {
+              "estimate": 2.4373009989066943,
+              "conditional_person_bootstrap_95_interval": [
+                1.9924607780081711,
+                2.911721931391382
+              ]
+            }
+          },
+          "relative_mse_gain_percent_vs_scoring_fixed": {
+            "learned_selector": {
+              "estimate": 0.002418773366646035,
+              "conditional_person_bootstrap_95_interval": [
+                -0.5608178786748801,
+                0.5525924117524346
+              ]
+            },
+            "retrospective_selector_on_source_outcome": {
+              "estimate": 2.4373009989066943,
+              "conditional_person_bootstrap_95_interval": [
+                1.9924607780081711,
+                2.911721931391382
+              ]
+            },
+            "retrospective_selector_on_scoring_outcome": {
+              "estimate": 2.4373009989066943,
+              "conditional_person_bootstrap_95_interval": [
+                1.9924607780081711,
+                2.911721931391382
+              ]
+            }
+          },
+          "retrospective_transfer_regret_percentage_points_of_scoring_fixed_mse": {
+            "estimate": 0.0,
+            "conditional_person_bootstrap_95_interval": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "A_to_B": {
+          "source_training_fixed_action": "ought",
+          "scoring_training_fixed_action": "ought",
+          "learned_ideal_choices": 107,
+          "retrospective_source_ideal_choices": 106,
+          "relative_mse_gain_percent_vs_source_fixed": {
+            "learned_selector": {
+              "estimate": 0.37538473984550236,
+              "conditional_person_bootstrap_95_interval": [
+                -0.23038566881541725,
+                0.975390554935764
+              ]
+            },
+            "retrospective_selector_on_source_outcome": {
+              "estimate": 0.4716647406704163,
+              "conditional_person_bootstrap_95_interval": [
+                -0.10070136072879587,
+                1.0606719366384847
+              ]
+            },
+            "retrospective_selector_on_scoring_outcome": {
+              "estimate": 2.4437089768475455,
+              "conditional_person_bootstrap_95_interval": [
+                1.9773501901769825,
+                2.940539599257145
+              ]
+            }
+          },
+          "relative_mse_gain_percent_vs_scoring_fixed": {
+            "learned_selector": {
+              "estimate": 0.37538473984550236,
+              "conditional_person_bootstrap_95_interval": [
+                -0.23038566881541725,
+                0.975390554935764
+              ]
+            },
+            "retrospective_selector_on_source_outcome": {
+              "estimate": 0.4716647406704163,
+              "conditional_person_bootstrap_95_interval": [
+                -0.10070136072879587,
+                1.0606719366384847
+              ]
+            },
+            "retrospective_selector_on_scoring_outcome": {
+              "estimate": 2.4437089768475455,
+              "conditional_person_bootstrap_95_interval": [
+                1.9773501901769825,
+                2.940539599257145
+              ]
+            }
+          },
+          "retrospective_transfer_regret_percentage_points_of_scoring_fixed_mse": {
+            "estimate": 1.9720442361771289,
+            "conditional_person_bootstrap_95_interval": [
+              1.5472261546413777,
+              2.4417253885569385
+            ]
+          }
+        },
+        "B_to_A": {
+          "source_training_fixed_action": "ought",
+          "scoring_training_fixed_action": "ought",
+          "learned_ideal_choices": 101,
+          "retrospective_source_ideal_choices": 108,
+          "relative_mse_gain_percent_vs_source_fixed": {
+            "learned_selector": {
+              "estimate": 0.4336353554819963,
+              "conditional_person_bootstrap_95_interval": [
+                -0.11463902982972692,
+                0.9714938475312948
+              ]
+            },
+            "retrospective_selector_on_source_outcome": {
+              "estimate": 0.34529009198943605,
+              "conditional_person_bootstrap_95_interval": [
+                -0.19932988608615002,
+                0.8914938799975818
+              ]
+            },
+            "retrospective_selector_on_scoring_outcome": {
+              "estimate": 2.4373009989066943,
+              "conditional_person_bootstrap_95_interval": [
+                1.9924607780081711,
+                2.911721931391382
+              ]
+            }
+          },
+          "relative_mse_gain_percent_vs_scoring_fixed": {
+            "learned_selector": {
+              "estimate": 0.4336353554819963,
+              "conditional_person_bootstrap_95_interval": [
+                -0.11463902982972692,
+                0.9714938475312948
+              ]
+            },
+            "retrospective_selector_on_source_outcome": {
+              "estimate": 0.34529009198943605,
+              "conditional_person_bootstrap_95_interval": [
+                -0.19932988608615002,
+                0.8914938799975818
+              ]
+            },
+            "retrospective_selector_on_scoring_outcome": {
+              "estimate": 2.4373009989066943,
+              "conditional_person_bootstrap_95_interval": [
+                1.9924607780081711,
+                2.911721931391382
+              ]
+            }
+          },
+          "retrospective_transfer_regret_percentage_points_of_scoring_fixed_mse": {
+            "estimate": 2.0920109069172583,
+            "conditional_person_bootstrap_95_interval": [
+              1.6585190796396432,
+              2.5670698531677836
+            ]
+          }
+        },
+        "B_to_B": {
+          "source_training_fixed_action": "ought",
+          "scoring_training_fixed_action": "ought",
+          "learned_ideal_choices": 101,
+          "retrospective_source_ideal_choices": 108,
+          "relative_mse_gain_percent_vs_source_fixed": {
+            "learned_selector": {
+              "estimate": 0.42711349872534693,
+              "conditional_person_bootstrap_95_interval": [
+                -0.07771888891483099,
+                0.9280261576949144
+              ]
+            },
+            "retrospective_selector_on_source_outcome": {
+              "estimate": 2.4437089768475455,
+              "conditional_person_bootstrap_95_interval": [
+                1.9773501901769825,
+                2.940539599257145
+              ]
+            },
+            "retrospective_selector_on_scoring_outcome": {
+              "estimate": 2.4437089768475455,
+              "conditional_person_bootstrap_95_interval": [
+                1.9773501901769825,
+                2.940539599257145
+              ]
+            }
+          },
+          "relative_mse_gain_percent_vs_scoring_fixed": {
+            "learned_selector": {
+              "estimate": 0.42711349872534693,
+              "conditional_person_bootstrap_95_interval": [
+                -0.07771888891483099,
+                0.9280261576949144
+              ]
+            },
+            "retrospective_selector_on_source_outcome": {
+              "estimate": 2.4437089768475455,
+              "conditional_person_bootstrap_95_interval": [
+                1.9773501901769825,
+                2.940539599257145
+              ]
+            },
+            "retrospective_selector_on_scoring_outcome": {
+              "estimate": 2.4437089768475455,
+              "conditional_person_bootstrap_95_interval": [
+                1.9773501901769825,
+                2.940539599257145
+              ]
+            }
+          },
+          "retrospective_transfer_regret_percentage_points_of_scoring_fixed_mse": {
+            "estimate": 0.0,
+            "conditional_person_bootstrap_95_interval": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "development_symmetric_retrospective": {
+        "pooled_training_fixed_action": "ought",
+        "relative_mse_gain_percent_same_form": {
+          "estimate": 2.4406958464032447,
+          "conditional_person_bootstrap_95_interval": [
+            2.0972801995222112,
+            2.809145799191131
+          ]
+        },
+        "relative_mse_gain_percent_cross_form": {
+          "estimate": 0.4122414241666476,
+          "conditional_person_bootstrap_95_interval": [
+            -0.06588850314093414,
+            0.8884290623145538
+          ]
+        },
+        "same_minus_cross_percentage_points": {
+          "estimate": 2.028454422236597,
+          "conditional_person_bootstrap_95_interval": [
+            1.657871122081236,
+            2.423391913344432
+          ]
+        }
+      }
+    }
+  }
+}

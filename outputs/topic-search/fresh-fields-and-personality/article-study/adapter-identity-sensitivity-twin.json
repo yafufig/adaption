@@ -1,0 +1,58 @@
+{
+  "twin": {
+    "qwen_personal_minus_control_mse": {
+      "pooled": {
+        "view_A": 0.34486202657416404,
+        "view_B": 0.1338956857011,
+        "mean": 0.23937885613763202,
+        "conditional_pair_bootstrap_95_ci": [
+          0.09259820951261694,
+          0.386536886668634
+        ],
+        "pairs_positive_in_both_views": 80
+      },
+      "ridge": {
+        "view_A": 0.6670564842525765,
+        "view_B": 0.4512304705490856,
+        "mean": 0.559143477400831,
+        "conditional_pair_bootstrap_95_ci": [
+          0.4555953432305553,
+          0.6670406949772353
+        ],
+        "pairs_positive_in_both_views": 115
+      },
+      "histogram_ridge": {
+        "view_A": 0.5801475839281572,
+        "view_B": 0.4433150200817573,
+        "mean": 0.5117313020049572,
+        "conditional_pair_bootstrap_95_ci": [
+          0.40513414580822005,
+          0.6214694293093173
+        ],
+        "pairs_positive_in_both_views": 124
+      }
+    },
+    "increment_on_unit_profile": {
+      "view_A": 0.04532417273541225,
+      "view_B": -0.024615847535896903,
+      "mean": 0.010354162599757664,
+      "conditional_pair_bootstrap_95_ci": [
+        -0.06389896910295585,
+        0.08621322629084899
+      ],
+      "pairs_positive_in_both_views": 17
+    },
+    "increment_on_rank_profile": {
+      "view_A": 0.02641620962494446,
+      "view_B": -0.030857933629061682,
+      "mean": -0.002220862002058621,
+      "conditional_pair_bootstrap_95_ci": [
+        -0.07263184285568375,
+        0.06976887770891058
+      ],
+      "pairs_positive_in_both_views": 16
+    },
+    "people": 195,
+    "pairs": 97
+  }
+}

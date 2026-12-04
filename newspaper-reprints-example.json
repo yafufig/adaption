@@ -1,0 +1,40 @@
+{
+  "work": "The Soft Answer (T. S. Arthur)",
+  "split": "development_example",
+  "reference_type": "single visual inspection of archival PDF",
+  "retrieved": "2026-12-04",
+  "observations": [
+    {
+      "paper": "Sunbury American and Shamokin Journal",
+      "lccn": "sn85054702",
+      "date": "1841-04-17",
+      "page": 1,
+      "scan_url": "https://panewsarchive.psu.edu/lccn/sn85054702/1841-04-17/ed-1/seq-1.pdf",
+      "scan_sha256": "e6a20c99631c00097fc6739de77d9f28d45a25f232024e7cbba871379b992088",
+      "ocr_url": "https://panewsarchive.psu.edu/lccn/sn85054702/1841-04-17/ed-1/seq-1/ocr.txt",
+      "ocr_sha256": "9b33f6b4e0eca12e1765a1d9fa1c29841725f57da284a44aeecac2632e9b3593",
+      "ocr_excerpt": "ent.fhe scoundrel.!' said Mr. Single\non, .walking backwards and forwards,",
+      "verified_spans": {
+        "direction_phrase": "backwards and forwards",
+        "honorific_before_first_occurrence_of_Singleton": "Mr.",
+        "insult_word_without_punctuation": "scoundrel"
+      }
+    },
+    {
+      "paper": "Somerset Herald",
+      "lccn": "sn83025917",
+      "date": "1847-05-04",
+      "page": 1,
+      "scan_url": "https://panewsarchive.psu.edu/lccn/sn83025917/1847-05-04/ed-1/seq-1.pdf",
+      "scan_sha256": "2b45a731e815dba5e5cb59c2966e1bace3555a88e4a537ff19c79e85fec9883b",
+      "ocr_url": "https://panewsarchive.psu.edu/lccn/sn83025917/1847-05-04/ed-1/seq-1/ocr.txt",
+      "ocr_sha256": "0cba846d1a4c6b02f2b616c064d3958a1517f4c825a2c43eaa935e1c1240599b",
+      "ocr_excerpt": "tent, the scoundreP.\" said Singleton, walk\ning backward and forward, ia an angry",
+      "verified_spans": {
+        "direction_phrase": "backward and forward",
+        "honorific_before_first_occurrence_of_Singleton": "",
+        "insult_word_without_punctuation": "scoundrel"
+      }
+    }
+  ]
+}

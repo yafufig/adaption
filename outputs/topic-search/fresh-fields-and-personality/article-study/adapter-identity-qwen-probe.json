@@ -1,0 +1,89 @@
+{
+  "scope": "Development only. Frozen Qwen3.5 4B Q4 last-token activations of the 44 public BFI items, with no person responses in the LLM prompt. A separate ridge response head per person is fitted analytically; no Transformer weights change.",
+  "locked_outcomes_evaluated": false,
+  "features_sha256": "8dc97728d82b63acce35820d1547f06bfc0fed190a97ac71260e9b82992ab7a2",
+  "model_sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+  "reader_sha256": "c11728a9d2408496de30cce737b997e0c83bb2d7c76f9bfc2253244f9f4de286",
+  "twin": {
+    "pairs": 104,
+    "fitted_lambda": [
+      0.03,
+      0.3
+    ],
+    "pair_mse_raw": [
+      1.1268421565469693,
+      1.1295776103044775
+    ],
+    "original": {
+      "view_A": 0.20127447939467993,
+      "view_B": 0.13290573198194247,
+      "mean": 0.1670901056883112,
+      "conditional_pair_bootstrap_95_ci": [
+        0.08763263336915365,
+        0.2554351868153247
+      ],
+      "pairs_positive_in_both_views": 42
+    },
+    "history_shuffled": {
+      "view_A": 0.13282362111457743,
+      "view_B": 0.1335381666012538,
+      "mean": 0.1331808938579156,
+      "conditional_pair_bootstrap_95_ci": [
+        0.05971990930373056,
+        0.22078721019548517
+      ],
+      "pairs_positive_in_both_views": 41
+    },
+    "increment_over_shuffle": {
+      "view_A": 0.06845085828010247,
+      "view_B": -0.0006324346193113342,
+      "mean": 0.03390921183039557,
+      "conditional_pair_bootstrap_95_ci": [
+        0.0004429751204731488,
+        0.06573286642837767
+      ],
+      "pairs_positive_in_both_views": 28
+    }
+  },
+  "brockbank": {
+    "pairs": 19,
+    "fitted_lambda": [
+      0.03,
+      0.3
+    ],
+    "pair_mse_raw": [
+      0.7947924373512462,
+      0.7995496364285766
+    ],
+    "original": {
+      "view_A": 0.2860195401230774,
+      "view_B": 0.12181891234882815,
+      "mean": 0.20391922623595277,
+      "conditional_pair_bootstrap_95_ci": [
+        0.08491990914093565,
+        0.3409925674975979
+      ],
+      "pairs_positive_in_both_views": 13
+    },
+    "history_shuffled": {
+      "view_A": 0.2342862092943284,
+      "view_B": 0.11493069987805982,
+      "mean": 0.17460845458619412,
+      "conditional_pair_bootstrap_95_ci": [
+        0.07727090213236305,
+        0.27866602648071076
+      ],
+      "pairs_positive_in_both_views": 11
+    },
+    "increment_over_shuffle": {
+      "view_A": 0.05173333082874899,
+      "view_B": 0.0068882124707683205,
+      "mean": 0.02931077164975864,
+      "conditional_pair_bootstrap_95_ci": [
+        -0.060835144605840955,
+        0.11400254710279241
+      ],
+      "pairs_positive_in_both_views": 8
+    }
+  }
+}

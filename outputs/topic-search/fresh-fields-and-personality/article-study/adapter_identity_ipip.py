@@ -1,0 +1,75 @@
+"""Independent evaluation on a fixed random sample from the public IPIP-50 archive."""
+
+import argparse
+import csv
+import io
+import json
+import random
+from pathlib import Path
+from zipfile import ZipFile
+
+import numpy as np
+import torch
+
+from adapter_identity_lora import evaluate, frozen_projection, response_prompts
+from adapter_identity_qwen_probe import feature_digest
+
+
+POSITIVE = {"EXT": (1, 3, 5, 7, 9), "AGR": (2, 4, 6, 8, 9, 10), "CSN": (1, 3, 5, 7, 9, 10),
+            "EST": (2, 4), "OPN": (1, 3, 5, 7, 8, 9, 10)}
+PREFIX = "IPIP-FFM-data-8Nov2018/"
+
+
+def load_ipip(path, offset=0):
+    columns = [f"{name}{i}" for name in POSITIVE for i in range(1, 11)]
+    source_rows = []
+    lottery = random.Random(28477)
+    attempted = 0
+    with ZipFile(path) as archive:
+        code = dict(line.split("\t", 1) for line in archive.read(PREFIX + "codebook.txt").decode().splitlines() if "\t" in line)
+        prompts = [code[item] for item in columns]
+        with archive.open(PREFIX + "data-final.csv") as zipped:
+            reader = csv.reader(io.TextIOWrapper(zipped, encoding="utf-8-sig", newline=""), delimiter="\t")
+            header = next(reader)
+            pos = [header.index(name) for name in columns]
+            ipc = header.index("IPC")
+            for row in reader:
+                if lottery.random() >= 0.025:
+                    continue
+                attempted += 1
+                if len(row) <= ipc or row[ipc] != "1":
+                    continue
+                answers = [row[i] for i in pos]
+                if all(value in ("1", "2", "3", "4", "5") for value in answers):
+                    source_rows.append([int(value) for value in answers])
+    order = np.random.default_rng(99860).permutation(len(source_rows))
+    data = np.asarray(source_rows, dtype=np.int64)[order[offset:offset + 3600]]
+    if data.shape != (3600, 50):
+        raise ValueError(f"Insufficient complete response rows: {len(source_rows)}")
+    directions = {name: np.isin(np.arange(1, 11), keys) for name, keys in POSITIVE.items()}
+    histories = []
+    for blocks, start in ((["EXT", "AGR"], 0), (["EST", "OPN"], 30)):
+        groups = [10 * i + np.flatnonzero(directions[name] == direction)
+                  for i, name in enumerate(blocks) for direction in (False, True)]
+        histories.append((np.arange(start, start + 20), groups))
+    return data[:2000], data[2000:], prompts, histories, attempted, len(source_rows)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("archive", type=Path)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("model", nargs="+", type=Path)
+    parser.add_argument("--offset", type=int, choices=(0, 3600), default=0)
+    args = parser.parse_args()
+    torch.set_num_threads(4)
+    train, test, statements, sources, attempted, eligible = load_ipip(args.archive, offset=args.offset)
+    result = {"attempted_rows": attempted, "eligible_rows": eligible, "train": len(train), "test": len(test),
+              "archive_sha256": feature_digest(args.archive), "offset": args.offset, "models": {}}
+    for model in args.model:
+        run = evaluate(train, test, *frozen_projection(model, response_prompts(statements)),
+                       sources=sources, target=np.arange(20, 30))
+        run["weights_sha256"] = feature_digest(model / "model.safetensors")
+        result["models"][model.name] = run
+    with args.output.open("x") as output:
+        output.write(json.dumps(result, indent=2, allow_nan=False) + "\n")

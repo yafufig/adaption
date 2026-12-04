@@ -1,0 +1,50 @@
+{
+  "cohort": {
+    "excluded_hexaco": 416,
+    "linked_ratings": [
+      2496,
+      2496
+    ],
+    "complete_train": 188,
+    "complete_test": 245,
+    "source_items": [
+      25,
+      15
+    ],
+    "target_items": 10,
+    "items_by_domain": {
+      "E": 12,
+      "A": 13,
+      "N": 12,
+      "O": 3,
+      "C": 10
+    }
+  },
+  "pairs": 122,
+  "model_weights_sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+  "archive_sha256": "c52a8b3e8c190dd1aafb79b32e919e348315f60aeba790d16e0d1b42da22786e",
+  "mse_by_history": [
+    1.3530372189701094,
+    1.313341389574897
+  ],
+  "centered_pairing": {
+    "view_A": 0.00967826807303507,
+    "view_B": 0.02823121480472752,
+    "mean": 0.018954741438881293,
+    "conditional_pair_bootstrap_95_ci": [
+      0.0004720377972868605,
+      0.03822682956554849
+    ],
+    "pairs_positive_in_both_views": 36
+  },
+  "error_minus_ridge": {
+    "view_A": 0.44583632466429834,
+    "view_B": 0.3699881939797254,
+    "mean": 0.4079122593220118,
+    "conditional_pair_bootstrap_95_ci": [
+      0.3493275016799475,
+      0.46663846440440065
+    ],
+    "pairs_positive_in_both_views": 173
+  }
+}
