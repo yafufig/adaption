@@ -23,6 +23,8 @@ VARIANTS = {
     "t5-hp-9b": ("Qwen/Qwen3.5-9B", HP, 1),
     "t5-g4b": ("google/gemma-3-4b-pt", R3, 1),
     "t5-oss20b": ("openai/gpt-oss-20b", R3, 1),
+    "t5-bs-9b": ("Qwen/Qwen3.5-9B", dict(R3, batch_size=8), 1),   # v3.5.1
+    "t5-bs-4b": ("Qwen/Qwen3.5-4B", dict(R3, batch_size=8), 1),   # v3.5.1
 }
 
 
@@ -44,7 +46,7 @@ def main():
     for name in names:
         model, hyper, iters = VARIANTS[name]
         kwargs = dict(dataset_id=dataset_id, model=model, training_method="instruction",
-                      max_iterations=iters, idempotency_key=f"{name}-v3.5")
+                      max_iterations=iters, idempotency_key=f"{name}-v3.5" if not name.startswith("t5-bs") else f"{name}-v3.5.1")
         if hyper:
             kwargs["hyperparams"] = hyper
         if records.get(name, {}).get("run_id"):

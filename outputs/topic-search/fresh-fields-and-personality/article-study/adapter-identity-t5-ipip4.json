@@ -1,0 +1,1089 @@
+{
+ "status": "EXPLORATORY on the opened IPIP-4 test (records 12800-14399); H11 verdicts on IPIP-5 only. IPIP-5 targets not loaded; ipip5 forecast arrays only hashed.",
+ "protocol": [
+  "adapter-identity-t5-protocol.md v1.0",
+  "text-vs-cohort-plan-v3.md par. 3, H2b, H3, H11",
+  "v3.2 (size ladder)",
+  "v3.4 DRAFT (S1p, S1c, C-bar, P4-CV)",
+  "v3.5 (recipe/family)"
+ ],
+ "generated": "2026-12-04 22:51:27",
+ "script_sha256": "af47dff6f56f4925a00262925f84fc0f5a55199c4ff3b4a15a1b5f7138596715",
+ "imported_code_sha256": {
+  "adapter_identity_r7.py": "c1b50e7032e356f594552c05cb3da2bae3c55698437c59cdcb3453a0c3a2dd6b",
+  "calibration_v34.py": "011f46c0c681fb71950b871e5212d1d84146a7c658faca46e916d6393593dded",
+  "adapter_identity_ipip.py": "2afe40ab8a95d78560c07f53117e06b8d06ac9d8df4baca42d1d0728ca6d96bd",
+  "adapter_identity_audit.py": "5b0954ef7842cf6b2b53af31cf1409bf3160d31fe5e1f1e824c330234fdd62d1"
+ },
+ "seeds": {
+  "history_shuffles": 1974,
+  "bootstrap": 42,
+  "pairings": [
+   8149,
+   8198
+  ],
+  "training_bootstrap": 4343,
+  "loo_calibration": 7341,
+  "kfold": 0
+ },
+ "b_train": 1000,
+ "inputs_sha256": "a08df33a46ee42a19001550a70e8b1365be7503150efb12449eece3720eb039e",
+ "p4cv": {
+  "alphas": [
+   300.0,
+   300.0
+  ],
+  "cv_curves": [
+   {
+    "1": 1.3672216597271243,
+    "3": 1.3671357704393727,
+    "10": 1.3668442288391542,
+    "30": 1.3660845682813163,
+    "100": 1.364136317081092,
+    "300": 1.3623183910744954,
+    "1000": 1.3687434427332916,
+    "3000": 1.3893225914374574
+   },
+   {
+    "1": 1.3183436573926155,
+    "3": 1.3182515192253321,
+    "10": 1.3179395217247665,
+    "30": 1.317132051149504,
+    "100": 1.3150988698368473,
+    "300": 1.3132822724949547,
+    "1000": 1.319957044548092,
+    "3000": 1.3429627393905477
+   }
+  ]
+ },
+ "checks": {
+  "table": [
+   {
+    "check": "history_cols_match_load_ipip",
+    "expected": "true",
+    "got": "True",
+    "ok": true
+   },
+   {
+    "check": "statements_match",
+    "expected": "true",
+    "got": "True",
+    "ok": true
+   },
+   {
+    "check": "test4_real_equals_test_all50",
+    "expected": "true",
+    "got": "True",
+    "ok": true
+   },
+   {
+    "check": "train_real_equals_train0_399_all50",
+    "expected": "true",
+    "got": "True",
+    "ok": true
+   },
+   {
+    "check": "test4_perms_equal_r7_rng1974",
+    "expected": "true",
+    "got": "True",
+    "ok": true
+   },
+   {
+    "check": "test4_perms_nonhistory_cols_untouched",
+    "expected": "true",
+    "got": "True",
+    "ok": true
+   },
+   {
+    "check": "P4 = audit.predict (max |Δ|)",
+    "expected": "0",
+    "got": "0.00e+00",
+    "ok": true
+   },
+   {
+    "check": "α P4‑CV по CV на обучающих",
+    "expected": "300 / 300",
+    "got": "300 / 300",
+    "ok": true
+   },
+   {
+    "check": "MSE(P4), 1 600 людей",
+    "expected": "1,3155 (R6/R7)",
+    "got": "1.315537",
+    "ok": true
+   },
+   {
+    "check": "C(P4), разбиение 8149",
+    "expected": "0,0902 (R6/R7)",
+    "got": "0.090238",
+    "ok": true
+   },
+   {
+    "check": "C̄(P4), 50 разбиений",
+    "expected": "0,0936 (v3.4)",
+    "got": "0.093621",
+    "ok": true
+   },
+   {
+    "check": "MSE(P4‑CV)",
+    "expected": "1,3116 (v3.4/R7)",
+    "got": "1.311583",
+    "ok": true
+   },
+   {
+    "check": "S1(P4), зарегистрированная",
+    "expected": "−0,0372 (v3.4)",
+    "got": "-0.037233",
+    "ok": true
+   },
+   {
+    "check": "S1c_LOO(P4), калибровка",
+    "expected": "−0,0002 (v3.4)",
+    "got": "-0.000156",
+    "ok": true
+   },
+   {
+    "check": "L/D(P4) как в R7",
+    "expected": "-1.16e-05 / -0.08607",
+    "got": "-1.16e-05 / -0.08607",
+    "ok": true
+   },
+   {
+    "check": "r профиля (P4) как в R7",
+    "expected": "0.32949",
+    "got": "0.32949",
+    "ok": true
+   },
+   {
+    "check": "Δ(P4‑CV − P4)",
+    "expected": "−0,0040 [−0,0061; −0,0018]",
+    "got": "-0.0040 [-0.0061, -0.0018]",
+    "ok": true
+   },
+   {
+    "check": "t5-2b-real: sha256 probs = запись скорера",
+    "expected": "true",
+    "got": "True",
+    "ok": true
+   },
+   {
+    "check": "t5-2b-real: inputs sha256 = запись скорера",
+    "expected": "true",
+    "got": "True",
+    "ok": true
+   },
+   {
+    "check": "t5-2b-real: вероятности нормированы (max |Σp − 1|)",
+    "expected": "< 1e‑4",
+    "got": "5.2e-08",
+    "ok": true
+   },
+   {
+    "check": "t5-2b-real: неконечные ожидания (тест/обуч.)",
+    "expected": "0 / 0",
+    "got": "0 / 0",
+    "ok": true
+   },
+   {
+    "check": "t5-2b-real: C̃ напрямую − k·C (A3)",
+    "expected": "≈ 0",
+    "got": "8.7e-19",
+    "ok": true
+   },
+   {
+    "check": "t5-2b-real: L + D − (MSE − MSE(P1))",
+    "expected": "≈ 0",
+    "got": "1.1e-16",
+    "ok": true
+   },
+   {
+    "check": "t5-2b-real: C(8149) = первое из 50 разбиений",
+    "expected": "равны",
+    "got": "0.0e+00",
+    "ok": true
+   }
+  ],
+  "all_ok": true
+ },
+ "references": {
+  "n1600": {
+   "P4_item_ridge": {
+    "n_people": 1600,
+    "mse": 1.3155365471854659,
+    "mse_ci95": [
+     1.2799964781846402,
+     1.3525137728346142
+    ],
+    "delta_P4": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "delta_P4CV": {
+     "mean": 0.003953240298735123,
+     "ci95": [
+      0.0017863822171870077,
+      0.00611951412830916
+     ]
+    },
+    "delta_P1": {
+     "mean": -0.08608056531453404,
+     "ci95": [
+      -0.10472501411896633,
+      -0.06733493666188597
+     ]
+    },
+    "L_D": {
+     "r7_crossfit_2000": {
+      "L_level": {
+       "mean": -1.1616769475579995e-05,
+       "ci95": [
+        -3.368432943996477e-05,
+        1.0332997605929865e-05
+       ]
+      },
+      "D_deviations": {
+       "mean": -0.08606894854505846,
+       "ci95": [
+        -0.10469073667784838,
+        -0.0673321562556569
+       ]
+      },
+      "mse_mc": 1.3155481639549418,
+      "check_L_plus_D_minus_(mse-P1)": 1.1102230246251565e-16
+     },
+     "same_people_0_399": {
+      "L_level": {
+       "mean": 0.00017102723276991006,
+       "ci95": [
+        -0.0010256735718790684,
+        0.0013526547437617503
+       ]
+      },
+      "D_deviations": {
+       "mean": -0.08625159254730395,
+       "ci95": [
+        -0.10497078154079016,
+        -0.06762816423832586
+       ]
+      },
+      "mse_mc": 1.3153655199526957,
+      "check_L_plus_D_minus_(mse-P1)": 0.0
+     }
+    },
+    "k_scale": 1.0,
+    "k_sensitivity": {},
+    "train_between_person_sd_400": 0.3690697552562967,
+    "C": {
+     "mean": 0.09023834224760026,
+     "ci95": [
+      0.07038015718930718,
+      0.11099708289053063
+     ],
+     "ci90": [
+      0.07368065406955891,
+      0.10751029622107988
+     ],
+     "boot_sd": 0.010251246635622335
+    },
+    "C_tilde": {
+     "mean": 0.09023834224760026,
+     "ci95": [
+      0.07038015718930718,
+      0.11099708289053063
+     ],
+     "ci90": [
+      0.07368065406955891,
+      0.10751029622107988
+     ],
+     "boot_sd": 0.010251246635622335
+    },
+    "C_bar": {
+     "C_bar_50": 0.09362063338740503,
+     "sd_over_50_pairings": 0.008348548391039863,
+     "C_single_8149_from_multipair": 0.09023834224760026,
+     "C_bar_se_decomposition": 0.006064095459820549,
+     "radicand_positive": true,
+     "C_bar_ci95_person_influence": [
+      0.0756260633139351,
+      0.11178676086404986
+     ],
+     "C_bar_ci90_person_influence": [
+      0.07858820175700311,
+      0.10886328801183608
+     ]
+    },
+    "C_tilde_bar": {
+     "mean": 0.09362063338740503,
+     "ci95": [
+      0.08173500628615676,
+      0.1055062604886533
+     ],
+     "ci90": [
+      0.08364519635600023,
+      0.10359607041880983
+     ],
+     "ci_source": "decomposition",
+     "ci95_influence": [
+      0.0756260633139351,
+      0.11178676086404986
+     ]
+    },
+    "S_centered_real": 0.11841149902877394,
+    "check_C_tilde_direct_minus_kC": 0.0,
+    "S1_family": {
+     "S1": {
+      "mean": -0.03723284857417569,
+      "ci95": [
+       -0.056958982185700516,
+       -0.01732039288910172
+      ],
+      "verdict": "subset within precision: no own pairing signal beyond ridge detected",
+      "se_person": 0.010197807217716388
+     },
+     "S1c_LOO": {
+      "mean": -0.0001562784811521327,
+      "ci95": [
+       -0.019950364979488443,
+       0.019913205024877003
+      ],
+      "verdict": "subset within precision: no own pairing signal beyond ridge detected",
+      "se_person": 0.0102290707208603
+     },
+     "S1p": null,
+     "S1_tb": {
+      "mean": -0.03723284857417569,
+      "ci95": [
+       -0.062194582164558074,
+       -0.012271114983793314
+      ],
+      "verdict": "subset within precision: no own pairing signal beyond ridge detected",
+      "se_total": 0.012735578362439989,
+      "se_person": 0.010197807217716388,
+      "sd_training": 0.007628871749881576,
+      "p_one_sided_gt0": 0.9982695670126075
+     },
+     "S1c_LOO_tb": {
+      "mean": -0.0001562784811521327,
+      "ci95": [
+       -0.027326853338758433,
+       0.02701429637645417
+      ],
+      "verdict": "insufficient precision: write 'largely overlaps' with estimate",
+      "se_total": 0.013862538192656277,
+      "se_person": 0.0102290707208603,
+      "sd_training": 0.009356071682629013,
+      "p_one_sided_gt0": 0.5044973562711665
+     },
+     "S1p_tb": null,
+     "S1a_LOO": {
+      "mean": -0.014063774594945589,
+      "ci95": [
+       -0.0338152121690941,
+       0.005870386284567658
+      ],
+      "verdict": "subset within precision: no own pairing signal beyond ridge detected",
+      "se_person": 0.01021541914397765
+     },
+     "S1c_K5": {
+      "mean": -0.0071243940448640075,
+      "ci95": [
+       -0.026942530423133826,
+       0.012774562190430754
+      ],
+      "verdict": "subset within precision: no own pairing signal beyond ridge detected",
+      "se_person": 0.010209369309384207
+     }
+    },
+    "variant_accuracy": 0.30371875000000004,
+    "r2_decentered": 0.05937637298044729,
+    "profile_r": {
+     "mean": 0.32949480642512585,
+     "ci95": [
+      0.29245475472936816,
+      0.36565944670311107
+     ]
+    },
+    "within_person_r": {
+     "mean": 0.44245120179222397,
+     "undefined_people_per_history": [
+      2,
+      2
+     ]
+    },
+    "forecast_sd_test_between_person": 0.35096386883398584
+   },
+   "P4CV_ridge": {
+    "n_people": 1600,
+    "mse": 1.3115833068867309,
+    "mse_ci95": [
+     1.276022659872211,
+     1.3482951112079349
+    ],
+    "delta_P4": {
+     "mean": -0.003953240298735123,
+     "ci95": [
+      -0.00611951412830916,
+      -0.001786382217187008
+     ]
+    },
+    "delta_P4CV": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "delta_P1": {
+     "mean": -0.09003380561326918,
+     "ci95": [
+      -0.10702077642093684,
+      -0.07311587478861924
+     ]
+    },
+    "L_D": {
+     "r7_crossfit_2000": {
+      "L_level": {
+       "mean": -1.4250402332304305e-06,
+       "ci95": [
+        -1.5938243409386226e-05,
+        1.307072692244681e-05
+       ]
+      },
+      "D_deviations": {
+       "mean": -0.09003238057303595,
+       "ci95": [
+        -0.10700990272535078,
+        -0.07311801814797884
+       ]
+      },
+      "mse_mc": 1.3115847319269642,
+      "check_L_plus_D_minus_(mse-P1)": 1.1102230246251565e-16
+     },
+     "same_people_0_399": {
+      "L_level": {
+       "mean": 0.00023180286433311889,
+       "ci95": [
+        -0.0010388122584967466,
+        0.0014770116108243942
+       ]
+      },
+      "D_deviations": {
+       "mean": -0.09026560847760229,
+       "ci95": [
+        -0.10718591617175695,
+        -0.07334710359277426
+       ]
+      },
+      "mse_mc": 1.311351504022398,
+      "check_L_plus_D_minus_(mse-P1)": 1.1102230246251565e-16
+     }
+    },
+    "k_scale": 1.1540304742409326,
+    "k_sensitivity": {},
+    "train_between_person_sd_400": 0.319809366818544,
+    "C": {
+     "mean": 0.0773920528510362,
+     "ci95": [
+      0.06059580716163416,
+      0.09492414422039276
+     ],
+     "ci90": [
+      0.06338215748772211,
+      0.0920491632397404
+     ],
+     "boot_sd": 0.008720788442271617
+    },
+    "C_tilde": {
+     "mean": 0.08931278745416066,
+     "ci95": [
+      0.06992940807575276,
+      0.10954535517157456
+     ],
+     "ci90": [
+      0.07314494126396942,
+      0.10622753950703862
+     ],
+     "boot_sd": 0.01006405562178956
+    },
+    "C_bar": {
+     "C_bar_50": 0.08000712681504857,
+     "sd_over_50_pairings": 0.007162122810632717,
+     "C_single_8149_from_multipair": 0.0773920528510362,
+     "C_bar_se_decomposition": 0.005076855596553732,
+     "radicand_positive": true,
+     "C_bar_ci95_person_influence": [
+      0.06473881520216644,
+      0.0956986763137839
+     ],
+     "C_bar_ci90_person_influence": [
+      0.06714749757137961,
+      0.09310950038708281
+     ]
+    },
+    "C_tilde_bar": {
+     "mean": 0.09233066250102494,
+     "ci95": [
+      0.08084732420040742,
+      0.10381400080164245
+     ],
+     "ci90": [
+      0.08269286071300666,
+      0.10196846428904321
+     ],
+     "ci_source": "decomposition",
+     "ci95_influence": [
+      0.07471056560955223,
+      0.11043918881062553
+     ]
+    },
+    "S_centered_real": 0.10510614933440858,
+    "check_C_tilde_direct_minus_kC": 2.7755575615628914e-17,
+    "S1_family": {
+     "S1": {
+      "mean": -0.03548034574443871,
+      "ci95": [
+       -0.05533165482865715,
+       -0.01520647442635879
+      ],
+      "verdict": "subset within precision: no own pairing signal beyond ridge detected",
+      "se_person": 0.010312841086353532
+     },
+     "S1c_LOO": {
+      "mean": 0.0015701653731086608,
+      "ci95": [
+       -0.01841773011970648,
+       0.02187594005181642
+      ],
+      "verdict": "insufficient precision: write 'largely overlaps' with estimate",
+      "se_person": 0.010342980940786294
+     },
+     "S1p": {
+      "mean": 0.028871990746560307,
+      "ci95": [
+       0.011917407801280774,
+       0.04652903969821106
+      ],
+      "verdict": "own pairing signal of non-negligible size: 'subset' withdrawn",
+      "se_person": 0.008795629075800653
+     },
+     "S1_tb": {
+      "mean": -0.03548034574443871,
+      "ci95": [
+       -0.060916177475998284,
+       -0.010044514012879136
+      ],
+      "verdict": "subset within precision: no own pairing signal beyond ridge detected",
+      "se_total": 0.012977465169163047,
+      "se_person": 0.010312841086353532,
+      "sd_training": 0.00787781130419221,
+      "p_one_sided_gt0": 0.9968714655439247
+     },
+     "S1c_LOO_tb": {
+      "mean": 0.0015701653731086608,
+      "ci95": [
+       -0.025768279543468817,
+       0.028908610289686137
+      ],
+      "verdict": "insufficient precision: write 'largely overlaps' with estimate",
+      "se_total": 0.013948186181927285,
+      "se_person": 0.010342980940786294,
+      "sd_training": 0.009358132453873408,
+      "p_one_sided_gt0": 0.4551852220508694
+     },
+     "S1p_tb": {
+      "mean": 0.028871990746560307,
+      "ci95": [
+       0.003508801440597474,
+       0.05423518005252314
+      ],
+      "verdict": "own pairing signal of non-negligible size: 'subset' withdrawn",
+      "se_total": 0.012940402707123894,
+      "se_person": 0.008795629075800653,
+      "sd_training": 0.00949162427530028,
+      "p_one_sided_gt0": 0.012835568568747124
+     },
+     "S1a_LOO": {
+      "mean": -0.01224480211764325,
+      "ci95": [
+       -0.032177037999106546,
+       0.008025542068107778
+      ],
+      "verdict": "subset within precision: no own pairing signal beyond ridge detected",
+      "se_person": 0.010329474063322668
+     },
+     "S1c_K5": {
+      "mean": -0.00529033641596895,
+      "ci95": [
+       -0.025252766563475363,
+       0.015000456567889503
+      ],
+      "verdict": "subset within precision: no own pairing signal beyond ridge detected",
+      "se_person": 0.01032351862928887
+     }
+    },
+    "variant_accuracy": 0.3005,
+    "r2_decentered": 0.06220298485697151,
+    "profile_r": {
+     "mean": 0.3279637977002437,
+     "ci95": [
+      0.29073904891095503,
+      0.36432117078801624
+     ]
+    },
+    "within_person_r": {
+     "mean": 0.4450715460635824,
+     "undefined_people_per_history": [
+      2,
+      2
+     ]
+    },
+    "forecast_sd_test_between_person": 0.3125766255463125
+   },
+   "P1_item_mean": {
+    "n_people": 1600,
+    "mse": 1.4016171124999999,
+    "delta_P4": {
+     "mean": 0.08608056531453404,
+     "ci95": [
+      0.06733493666188596,
+      0.10472501411896631
+     ]
+    },
+    "variant_accuracy": 0.27675,
+    "r2_decentered": -0.002172212450554989,
+    "C": 0.0,
+    "note": "constant forecast; C = C~ = 0 by definition"
+   }
+  }
+ },
+ "models": {
+  "t5-2b-real": {
+   "info": {
+    "name": "t5-2b-real",
+    "file": "work/t5/probs/probs-t5-2b-real.npz",
+    "probs_sha256": "de80dba7158b114fdcdb868fb56dcce1598416eda866ca9ebcc5874e4982514d",
+    "record_probs_sha256_match": true,
+    "record_inputs_sha256_match": true,
+    "format": "raw_space",
+    "base": "models/Qwen3.5-2B",
+    "series": "T5 ladder",
+    "size": "2b",
+    "variant": "real",
+    "ipip5_forecasts": {
+     "sha256_array_probs": "94c6f3203ff24601c44ec587dda59ea263edbc3c0c4810b1cee2838ccbf6eb9c",
+     "shape": [
+      1600,
+      2,
+      5,
+      10,
+      5
+     ],
+     "sha256_array_mass": "b3a045d3d40d7c6669a792c70c200300af8f277ae6a51f35f614f75ac297a1d6"
+    },
+    "n_nonfinite_test4": 0,
+    "n_nonfinite_train": 0,
+    "gate": {
+     "train_mean_digit_mass_record": 0.9209889807895376,
+     "format_digit_mass_record": 0.9217139632346637,
+     "train_mean_digit_mass": 0.9209889769554138,
+     "test4_mean_digit_mass": 0.9213060736656189,
+     "train_valid_share": 1.0,
+     "test4_valid_share": 1.0,
+     "train_valid_share_record": 1.0,
+     "test4_valid_share_record": 1.0,
+     "probs_rows_sum_max_abs_dev_from_1": 5.21540641784668e-08,
+     "passed": true
+    },
+    "format_nll_record": 1.6354630778282881
+   },
+   "metrics": {
+    "n_people": 1600,
+    "mse": 1.5985731505803338,
+    "mse_ci95": [
+     1.5592594137961873,
+     1.638667502055368
+    ],
+    "delta_P4": {
+     "mean": 0.28303660339486764,
+     "ci95": [
+      0.2606057978332952,
+      0.3055067349225739
+     ]
+    },
+    "delta_P4CV": {
+     "mean": 0.28698984369360275,
+     "ci95": [
+      0.2657354540236363,
+      0.30823654507291115
+     ]
+    },
+    "delta_P1": {
+     "mean": 0.1969560380803336,
+     "ci95": [
+      0.1794604880288472,
+      0.2139524610779251
+     ]
+    },
+    "L_D": {
+     "same_people_0_399": {
+      "L_level": {
+       "mean": 0.20413809921342613,
+       "ci95": [
+        0.1868894249445313,
+        0.2209963356709072
+       ]
+      },
+      "D_deviations": {
+       "mean": -0.007182061133092523,
+       "ci95": [
+        -0.013464277562336384,
+        -0.0011546853610077264
+       ]
+      },
+      "mse_mc": 1.3944350513669077,
+      "check_L_plus_D_minus_(mse-P1)": 1.1102230246251565e-16
+     },
+     "r7_literal_P1_2000": {
+      "L_level": {
+       "mean": 0.2034420493756045,
+       "ci95": [
+        0.1872379779660727,
+        0.21930872715763503
+       ]
+      },
+      "D_deviations": {
+       "mean": -0.00648601129527091,
+       "ci95": [
+        -0.01245604857318462,
+        -0.0008575001274848457
+       ]
+      },
+      "mse_mc": 1.395131101204729,
+      "check_L_plus_D_minus_(mse-P1)": 5.551115123125783e-17
+     }
+    },
+    "k_scale": 2.2123428297541636,
+    "k_sensitivity": {
+     "k_P4_insample_0_399": 2.173553332315691,
+     "k_test_forecasts": 2.098485119671885
+    },
+    "train_between_person_sd_400": 0.16682303949126542,
+    "C": {
+     "mean": 0.0023279094058758346,
+     "ci95": [
+      0.0004924963599381586,
+      0.0040936073948380355
+     ],
+     "ci90": [
+      0.000832145266174921,
+      0.0038090979817741026
+     ],
+     "boot_sd": 0.000912761264638716
+    },
+    "C_tilde": {
+     "mean": 0.005150133682406677,
+     "ci95": [
+      0.0010895707905892115,
+      0.009056462967798549
+     ],
+     "ci90": [
+      0.0018409906129359561,
+      0.008427030607808991
+     ],
+     "boot_sd": 0.002019340839100806
+    },
+    "C_bar": {
+     "C_bar_50": 0.00265295274590468,
+     "sd_over_50_pairings": 0.0006710172446318465,
+     "C_single_8149_from_multipair": 0.0023279094058758346,
+     "C_bar_se_decomposition": 0.0006259320675367229,
+     "radicand_positive": true,
+     "C_bar_ci95_person_influence": [
+      0.0008799399210154438,
+      0.004401226586257797
+     ],
+     "C_bar_ci90_person_influence": [
+      0.0011869989626133557,
+      0.004128981663789988
+     ]
+    },
+    "C_tilde_bar": {
+     "mean": 0.005869240985078838,
+     "ci95": [
+      0.0031550793948838256,
+      0.008583402575273852
+     ],
+     "ci90": [
+      0.0035912839361651673,
+      0.00814719803399251
+     ],
+     "ci_source": "decomposition",
+     "ci95_influence": [
+      0.001946728774872962,
+      0.009737022080230832
+     ]
+    },
+    "S_centered_real": 0.007514233403780963,
+    "check_C_tilde_direct_minus_kC": 8.673617379884035e-19,
+    "S1_family": {
+     "S1": {
+      "mean": 0.003525183926944645,
+      "ci95": [
+       -0.008162869951980144,
+       0.015068443449061634
+      ],
+      "verdict": "subset within precision: no own pairing signal beyond ridge detected",
+      "se_person": 0.005873501023686934
+     },
+     "S1c_LOO": {
+      "mean": 0.006814710797729805,
+      "ci95": [
+       -0.0048061568718181374,
+       0.01831208376876533
+      ],
+      "verdict": "subset within precision: no own pairing signal beyond ridge detected",
+      "se_person": 0.0058728210846820976
+     },
+     "S1p": {
+      "mean": 0.005145613846154239,
+      "ci95": [
+       -0.00643247000696923,
+       0.01648761296214337
+      ],
+      "verdict": "subset within precision: no own pairing signal beyond ridge detected",
+      "se_person": 0.005799406986866268
+     },
+     "S1_tb": {
+      "mean": 0.003525183926944645,
+      "ci95": [
+       -0.010028789851122408,
+       0.0170791577050117
+      ],
+      "verdict": "subset within precision: no own pairing signal beyond ridge detected",
+      "se_total": 0.006915292743911762,
+      "se_person": 0.005873501023686934,
+      "sd_training": 0.0036501040339622115,
+      "p_one_sided_gt0": 0.3051075619310323
+     },
+     "S1c_LOO_tb": {
+      "mean": 0.006814710797729805,
+      "ci95": [
+       -0.0063931104872595726,
+       0.02002253208271918
+      ],
+      "verdict": "insufficient precision: write 'largely overlaps' with estimate",
+      "se_total": 0.006738684329076213,
+      "se_person": 0.0058728210846820976,
+      "sd_training": 0.0033045179670037695,
+      "p_one_sided_gt0": 0.15594071689521893
+     },
+     "S1p_tb": {
+      "mean": 0.005145613846154239,
+      "ci95": [
+       -0.007281599579573439,
+       0.01757282727188192
+      ],
+      "verdict": "subset within precision: no own pairing signal beyond ridge detected",
+      "se_total": 0.006340415013126367,
+      "se_person": 0.005799406986866268,
+      "sd_training": 0.0025627604529813016,
+      "p_one_sided_gt0": 0.2085226805289
+     },
+     "S1a_LOO": {
+      "mean": 0.005585785967324874,
+      "ci95": [
+       -0.006067154832013377,
+       0.017044660319769023
+      ],
+      "verdict": "subset within precision: no own pairing signal beyond ridge detected",
+      "se_person": 0.005871193481835917
+     },
+     "S1c_K5": {
+      "mean": 0.006293235657665734,
+      "ci95": [
+       -0.005309070873435698,
+       0.01774951860434334
+      ],
+      "verdict": "subset within precision: no own pairing signal beyond ridge detected",
+      "se_person": 0.005862877452659907
+     }
+    },
+    "variant_accuracy": 0.23921874999999998,
+    "r2_decentered": -0.14299802477700352,
+    "profile_r": {
+     "mean": 0.14227146642105343,
+     "ci95": [
+      0.10354439827239245,
+      0.18195850911987607
+     ]
+    },
+    "within_person_r": {
+     "mean": 0.2641080492538312,
+     "undefined_people_per_history": [
+      2,
+      2
+     ]
+    },
+    "forecast_sd_test_between_person": 0.16724629855314954,
+    "forecast_range_test": [
+     2.040085732936859,
+     3.8716642931103706
+    ],
+    "train_mse_0_399_insample": 1.6534843536170276,
+    "P4_crossfit_train_mse_0_399": 1.3540470607381456,
+    "level_diagnostics": {
+     "item_mean_forecast_test": [
+      3.173117688427446,
+      2.782665432036156,
+      2.9775066231167875,
+      2.773036889795913,
+      3.0209982215682976,
+      2.8280279541324127,
+      3.153968092642026,
+      2.737026124363765,
+      2.9962538184877485,
+      3.15238422407303
+     ],
+     "item_mean_truth_test": [
+      3.328125,
+      2.989375,
+      4.000625,
+      2.64,
+      2.688125,
+      2.79,
+      3.743125,
+      2.464375,
+      3.2225,
+      3.681875
+     ],
+     "item_mean_train_P1": [
+      3.329,
+      3.021,
+      4.019,
+      2.647,
+      2.5795,
+      2.852,
+      3.7075,
+      2.5105,
+      3.1655,
+      3.6
+     ],
+     "item_mean_forecast_train_0_399": [
+      3.1796169288735836,
+      2.7831825449969623,
+      2.9826218274701386,
+      2.7723683013394473,
+      3.02583977969829,
+      2.8303944527218117,
+      3.15959322378505,
+      2.739151527287904,
+      3.0022526742517948,
+      3.159478908702731
+     ],
+     "corr_items_forecast_mean_vs_P1": 0.6512282646854791,
+     "sd_items_forecast_mean": 0.16091310472537473,
+     "sd_items_P1": 0.48919902902601936,
+     "nll_true_digit_test_real": 1.5465509671641244,
+     "nll_P1_marginal_test": 1.4854544611124938,
+     "nll_P1_marginal_format_people": 1.474524577467078,
+     "argmax_digit_share_test_real": [
+      0.17409375,
+      0.0230625,
+      0.59509375,
+      0.17434375,
+      0.03340625
+     ],
+     "format_nll_record": 1.6354630778282881
+    }
+   }
+  }
+ },
+ "pairs": {
+  "H11c_real_minus_perm": {},
+  "recipe_noise_real_minus_rep": {}
+ },
+ "ladder": [
+  {
+   "size": "2b",
+   "variant": "real",
+   "name": "t5-2b-real",
+   "n_people": 1600,
+   "mse": 1.5985731505803338,
+   "mse_ci95": [
+    1.5592594137961873,
+    1.638667502055368
+   ],
+   "delta_P4": {
+    "mean": 0.28303660339486764,
+    "ci95": [
+     0.2606057978332952,
+     0.3055067349225739
+    ]
+   },
+   "delta_P4CV": {
+    "mean": 0.28698984369360275,
+    "ci95": [
+     0.2657354540236363,
+     0.30823654507291115
+    ]
+   },
+   "C_tilde": {
+    "mean": 0.005150133682406677,
+    "ci95": [
+     0.0010895707905892115,
+     0.009056462967798549
+    ],
+    "ci90": [
+     0.0018409906129359561,
+     0.008427030607808991
+    ],
+    "boot_sd": 0.002019340839100806
+   },
+   "C_tilde_bar": {
+    "mean": 0.005869240985078838,
+    "ci95": [
+     0.0031550793948838256,
+     0.008583402575273852
+    ],
+    "ci90": [
+     0.0035912839361651673,
+     0.00814719803399251
+    ],
+    "ci_source": "decomposition",
+    "ci95_influence": [
+     0.001946728774872962,
+     0.009737022080230832
+    ]
+   },
+   "S1p": {
+    "mean": 0.005145613846154239,
+    "ci95": [
+     -0.007281599579573439,
+     0.01757282727188192
+    ],
+    "verdict": "subset within precision: no own pairing signal beyond ridge detected",
+    "se_total": 0.006340415013126367,
+    "se_person": 0.005799406986866268,
+    "sd_training": 0.0025627604529813016,
+    "p_one_sided_gt0": 0.2085226805289
+   },
+   "gate_passed": true
+  }
+ ],
+ "pre_registered_readout": [
+  "t5-2b-real: Δ к P4 = 0,2830 [0,2606; 0,3055] — читалось бы как «подтверждение» H11a (нижняя граница > −0,02); прогноз v3.5 «верхняя граница Δ не ниже −0,02»: выполнен; C̃̄ 0,0059 [0,0032; 0,0086] — нижняя граница > 0."
+ ],
+ "not_done": [
+  "Разведка на открытом тесте IPIP‑4: те же тестовые люди использовались в R2–R7 и при выборе инструментов v3.4. Подтверждающая сила — нулевая; вердикты H11a/b/c выносятся только на IPIP‑5.",
+  "T5‑stack (H11b) здесь не считается: требует кросс‑фита β_j на обучающих 0–399 и не входил в поручение; отрицательная контрольная цель (R7/v3.4) для T5 тоже не считалась.",
+  "k для C̃ взят по обучающим 0–399, на которых адаптер обучался (прогнозы в выборке). Запоминание обучающих завысило бы SD(X) и занизило k (C̃ консервативна). Для сравнения в JSON даны k по прогнозам P4 в выборке и по тестовым прогнозам.",
+  "L/D: R7 считает средние X и P1 по одним и тем же 2 000 обучающим; у T5 есть только 0–399, поэтому основной вариант — смещение уровня по тем же 400 людям; буквальный вариант R7 (m_j по 400 против P1 по 2 000) — в JSON.",
+  "S1p/S1c, C̄ и P4‑CV — инструменты ПРОЕКТА v3.4 (не зарегистрирован); рядом сообщаются зарегистрированные S1 и C/C̃ (8149).",
+  "ИИ S1/S1c/S1p полной дисперсии держат прогнозы T5 фиксированными: изменчивость обучения самого адаптера (зерно, рецепт) не входит; её частично показывает пара real/rep.",
+  "Модели, оценённые на первых 800 тестовых людях (27B), сравниваются с эталонами, пересчитанными на тех же людях (пары заново, те же зёрна)."
+ ],
+ "seconds": 177.5
+}
