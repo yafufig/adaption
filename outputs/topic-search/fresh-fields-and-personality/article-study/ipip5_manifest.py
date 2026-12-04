@@ -69,7 +69,7 @@ def git(*args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--archive", type=Path, default=Path("/home/user/adaption/work/adapter-evidence/ipip50.zip"))
+    parser.add_argument("--archive", type=Path, default=(Path(__file__).resolve().parents[4] / "work" / "adapter-evidence/ipip50.zip"))
     parser.add_argument("--output", type=Path, default=HERE / "ipip5-manifest.json")
     args = parser.parse_args()
 

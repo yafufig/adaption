@@ -25,7 +25,7 @@ TARGET = np.arange(20, 30)
 KEYS = np.concatenate([np.where(np.isin(np.arange(1, 11), POSITIVE[d]), 1.0, -1.0) for d in POSITIVE])
 DOMAIN = np.repeat(np.arange(5), 10)
 GRID = (10, 20, 50, 100, 200, 500, 1000, 2000)
-WORK = Path("/home/user/adaption/work")
+WORK = Path(__file__).resolve().parents[4] / "work"
 
 
 def boot_ci(x, n_boot=10000, seed=42, size=None):

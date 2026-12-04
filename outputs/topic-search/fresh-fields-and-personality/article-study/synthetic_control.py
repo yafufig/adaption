@@ -69,7 +69,7 @@ from adapter_identity_ipip import load_ipip  # noqa: E402
 from adapter_identity_r4 import correlations, verdict  # noqa: E402
 from adapter_identity_r6 import DOMAIN, KEYS, TARGET, domain_scores  # noqa: E402
 
-ARCHIVE = Path("/home/user/adaption/work/adapter-evidence/ipip50.zip")
+ARCHIVE = (Path(__file__).resolve().parents[4] / "work" / "adapter-evidence/ipip50.zip")
 IPIP4_OFFSET = 10800
 TRAIN, TEST = 2000, 1600
 PERMUTATIONS = 4
@@ -292,7 +292,7 @@ def main():
     parser.add_argument("--sets", type=int, default=200)
     parser.add_argument("--processes", type=int, default=3)
     parser.add_argument("--output", type=Path, default=HERE / "synthetic-control.json")
-    parser.add_argument("--local", type=Path, default=Path("/home/user/adaption/work/synthetic-control"))
+    parser.add_argument("--local", type=Path, default=(Path(__file__).resolve().parents[4] / "work" / "synthetic-control"))
     args = parser.parse_args()
     started = time.time()
     train, test, _, histories, *_ = load_ipip(ARCHIVE, offset=IPIP4_OFFSET)
