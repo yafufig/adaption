@@ -13,8 +13,8 @@
 ## Порядок работы
 
 1. Выполни `python3 tools/verify_handoff.py`, затем сверь аннотацию с отчётом и первичными агрегатами. Для продолжения под arXiv подготовь текст статьи и независимую рецензию на её текущую версию. Предыдущий пересмотр протокола не является отзывом на готовую рукопись. Для новой модели или более широкого охвата слоёв выдели собственную проверку и заново зафиксируй решение до просмотра результатов.
-2. Контекст прежней статьи про выбор текстового свидетельства хранится в [плане v0.6](outputs/topic-search/fresh-fields-and-personality/article-study/plan.md), [журнале замечаний](outputs/topic-search/fresh-fields-and-personality/article-study/review-ledger.md) и [аудите литературы](outputs/topic-search/fresh-fields-and-personality/article-study/prior-art-audit.md). Разведочные пилоты оставлены вместе с кодом и версиями протокола. Результаты из этой линии проверяют другой вопрос.
-3. Для работы на платформе открой [аудит возможностей Adaption](outputs/topic-search/fresh-fields-and-personality/article-study/adaption-docs-check.md). Эксперименты LoRA из актуального отчёта выполнены локально. Снимки API исторические. Перед использованием Adaption проверь текущие ограничения, доступную модель, смету и условия обработки исходных ответов.
+2. Карта статьи и экспериментов — [README каталога](outputs/topic-search/fresh-fields-and-personality/article-study/README.md); итоговая архитектура — `manuscript/outline/manuscript.md`; предрегистрированный план — `input/ideas/text-vs-cohort-plan.md`. Материалы прежней статьи о выборе текстового свидетельства удалены (есть в истории git до `4f436ef`).
+3. Для работы на платформе открой [сверку Adaption для LoRA](outputs/topic-search/fresh-fields-and-personality/article-study/adaption-lora-fit.md). Перед использованием Adaption проверь текущие ограничения, доступную модель, смету и условия обработки исходных ответов.
 
 ## Ключи Adaption на машине агента
 
