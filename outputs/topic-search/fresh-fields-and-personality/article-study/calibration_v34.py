@@ -34,6 +34,19 @@ C-bar = C averaged over 50 pairings (split seeds 8149..8198) with a person-influ
 SE, coverage on null target permutations; coverage criterion for the negative control; training-target
 permutation control for P3, P4, P5 (C~ and MSE vs P1). Subcommands p4cv, pairs, coverage, trainperm2.
 
+Revision after the adversarial review of draft v3.4 (2026-12-04, items 1-10):
+  - S1pp (primary for H3): partial corr(d_X, y | P4_real(a), P4_perm(a), a in PATH_ALPHAS = 3, 30, 300, 3000), i.e.
+    the ridge regularisation path on the same training people is controlled. The two-control S1p of the first
+    draft flagged ridge with another alpha on the same cohort as "own signal" (IPIP-4: alpha 1-10 -0.029,
+    alpha 100-1000 +0.029). Null X "ridge alpha 100 / 1000 on the same training people" added to the synthetic
+    sets and to IPIP-4; boot_partial orthonormalises the controls per column (numerical stability).
+  - three outcomes for H3 (subset / own signal with Holm over X on p = 1 - Phi(S1pp / SE_total) / insufficient);
+    partial r^2 bound on the MSE gain reported per X.
+  - C-bar: primary CI = person influence (psi); secondary = variance decomposition with SE^2_pairs averaged
+    over all 50 pairings (pairs2).
+  - negative control: bound 0.25 x C-bar(P4) (50 pairings); extra X with call noise (P4 + N(0, 0.3^2)) and an
+    R5-like no-cohort text forecast + N(0, 0.5^2) (nc_rivals).
+
 ASSUMPTIONS (stated before running)
 B1. Synthetic generator = E1 (synthetic_control.fit_generator / equalise on IPIP-4 training people; nuance
     scale s_emp read from synthetic-control.json). Seeds SeedSequence([20261204, 34, condition, set, stream]).
@@ -108,7 +121,9 @@ CONDITIONS = {          # name: (loadings, nuance lambda, nonlinear kappa)
     "NL_kappa0.18": ("empirical", 0.0, 0.18),
     "NL_kappa0.25": ("empirical", 0.0, 0.25),
 }
-VARIANTS = ("S1", "S1a_K5", "S1a_LOO", "S1c_K5", "S1c_K20", "S1c_LOO", "S1p", "S1_tb", "S1c_LOO_tb", "S1p_tb")
+VARIANTS = ("S1", "S1a_K5", "S1a_LOO", "S1c_K5", "S1c_K20", "S1c_LOO", "S1p", "S1pp", "S1_tb", "S1c_LOO_tb", "S1p_tb",
+            "S1pp_tb")
+PATH_ALPHAS = (3.0, 30.0, 300.0, 3000.0)       # review v3.4: S1p controls the ridge regularisation path (S1pp)
 M_BLOCK, BLOCKS = 100, 10
 EPS_GRID = (0.0, 0.0025, 0.005, 0.0075, 0.01, 0.0125, 0.015, 0.02, 0.03, 0.05)
 MARGINS = {"v3_single_0.25": 0.25, "ii_single_0.40": 0.40, "single_0.50": 0.50}
@@ -126,6 +141,55 @@ class RidgeFit:
 
 
 # ---- bootstrap machinery (counts matrices make the person bootstrap a matrix product) ------------------
+
+class RidgePath:
+    """Ridge (StandardScaler + sklearn Ridge, intercept) for several alphas from one SVD; equals RidgeFit per alpha."""
+
+    def __init__(self, x, y, alphas):
+        self.scale = StandardScaler().fit(x)
+        xs = self.scale.transform(x)
+        self.mu = y.mean(0)
+        u, sv, vt = np.linalg.svd(xs, full_matrices=False)
+        uy = u.T @ (y - self.mu)
+        self.beta = {a: vt.T @ ((sv / (sv ** 2 + a))[:, None] * uy) for a in alphas}
+
+    def __call__(self, x, alpha):
+        return self.scale.transform(x) @ self.beta[alpha] + self.mu
+
+
+def path_controls(fit_x_list, fit_y, test_list, perms_list, alphas=PATH_ALPHAS):
+    """Concatenated over histories: [real_a1, perm_a1, real_a2, perm_a2, ...] for the alphas of the path."""
+    out = {a: ([], []) for a in alphas}
+    for fx, tx, perms in zip(fit_x_list, test_list, perms_list):
+        m = RidgePath(fx, fit_y, alphas)
+        for a in alphas:
+            out[a][0].append(m(tx, a))
+            out[a][1].append(np.mean([m(q, a) for q in perms], axis=0))
+    ctrl = []
+    for a in alphas:
+        ctrl += [np.hstack(out[a][0]), np.hstack(out[a][1])]
+    return ctrl
+
+
+def partial_points(y, controls, dmap):
+    """Point partial corr(y, d | controls), mean over columns, for several d at once (one QR per column).
+    y, controls[i], d: (n, k). Returns {name: value or None (d in span of controls)}; also per-column details."""
+    n, k = y.shape
+    Q = [np.linalg.qr(np.column_stack([np.ones(n)] + [c[:, j] for c in controls]))[0] for j in range(k)]
+    ry = np.column_stack([y[:, j] - Q[j] @ (Q[j].T @ y[:, j]) for j in range(k)])
+    out, detail = {}, {}
+    for name, d in dmap.items():
+        rd = np.column_stack([d[:, j] - Q[j] @ (Q[j].T @ d[:, j]) for j in range(k)])
+        if np.mean(rd.std(0)) < 1e-8 * max(float(np.mean(d.std(0))), 1e-12):
+            out[name] = None
+            continue
+        r = (ry * rd).sum(0) / np.sqrt((ry * ry).sum(0) * (rd * rd).sum(0))
+        out[name] = float(r.mean())
+        resid_var = (ry * ry).sum(0) / (n - Q[0].shape[1])
+        detail[name] = {"mean_r2": float(np.mean(r ** 2)), "mean_var_y_given_controls": float(resid_var.mean()),
+                        "mse_gain_bound_mean_r2_var": float(np.mean(r ** 2 * resid_var))}
+    return out, detail
+
 
 def counts(draws, n):
     w = np.zeros((len(draws), n))
@@ -155,7 +219,17 @@ def boot_corr(a, b, w):
 def boot_partial(y, dx, controls, w):
     """Mean over columns of partial corr(y, dx | controls); None if dx is (numerically) in span(controls)."""
     n = len(y)
-    vars_ = [y] + list(controls) + [dx]
+    # numerically stable: replace the controls of each column by an orthonormal basis of their centred span
+    # (partial correlation depends only on the span; nearly collinear controls, e.g. ridge path alpha 3 vs 30,
+    # otherwise give an ill-conditioned covariance and negative precision diagonals in bootstrap draws)
+    k_ = y.shape[1]
+    cen = [c - c.mean(0) for c in controls]
+    ortho = [np.zeros_like(y) for _ in controls]
+    for j in range(k_):
+        qj = np.linalg.qr(np.column_stack([c[:, j] for c in cen]))[0] * np.sqrt(n)
+        for i in range(len(controls)):
+            ortho[i][:, j] = qj[:, i]
+    vars_ = [y] + ortho + [dx]
     p = len(vars_)
     vars_ = [v - v.mean(0) for v in vars_]
     # dx collinear with controls -> undefined
@@ -191,14 +265,16 @@ def summarize(point, boot):
     return {"mean": point, "ci95": [lo, hi], "verdict": verdict([lo, hi]), "se_person": float(np.std(boot, ddof=1))}
 
 
-def point_stats(y, p4r, p4p, d, cal, is_p4):
-    """Point S1, S1c (with calibration `cal`) and S1p; d, p4r, p4p: lists over histories."""
-    dd = np.hstack(d)
+def point_stats_many(y, p4r, p4p, dmap, cal, path_ctrl):
+    """Point S1, S1c (calibration `cal`), S1p (controls P4 real/perm) and S1pp (path controls) for several X."""
     e, _, ec = residuals(y, p4r, p4p, cal)
-    out = {"S1": float(corr_cols(dd, e).mean()), "S1c_LOO": float(corr_cols(dd, ec).mean())}
-    if not is_p4:
-        yy = np.hstack([y for _ in p4r])
-        out["S1p"] = boot_partial(yy, dd, [np.hstack(p4r), np.hstack(p4p)], np.ones((1, len(y))))[0]
+    yy = np.hstack([y for _ in p4r])
+    out = {x: {"S1": float(corr_cols(d, e).mean()), "S1c_LOO": float(corr_cols(d, ec).mean())} for x, d in dmap.items()}
+    sp, _ = partial_points(yy, [np.hstack(p4r), np.hstack(p4p)], dmap)
+    spp, _ = partial_points(yy, path_ctrl, dmap)
+    for x in dmap:
+        out[x]["S1p"] = sp[x]
+        out[x]["S1pp"] = spp[x]
     return out
 
 
@@ -213,17 +289,24 @@ def training_bootstrap(train, test, histories, test_perms, d_fixed, B, seed=TB_S
     for _ in range(B):
         tb = train[rng.integers(len(train), size=len(train))]
         ytb = tb[:, TARGET].astype(float)
-        p4r, p4p = [], []
-        for (cols, _), perms in zip(histories, test_perms):
-            m = RidgeFit(tb[:, cols], ytb)
-            p4r.append(m(test[:, cols]))
-            p4p.append(np.mean([m(q) for q in perms], axis=0))
+        ctrl = path_controls([tb[:, c] for c, _ in histories], ytb, [test[:, c] for c, _ in histories], test_perms)
+        i30 = 2 * PATH_ALPHAS.index(30.0)
+        p4r_h, p4p_h = ctrl[i30], ctrl[i30 + 1]
+        k = y.shape[1]
+        p4r = [p4r_h[:, s * k:(s + 1) * k] for s in range(len(histories))]
+        p4p = [p4p_h[:, s * k:(s + 1) * k] for s in range(len(histories))]
         cal = calibration_loo(tb, histories, TARGET)
-        for x, d in d_fixed.items():
-            is_p4 = d is None
-            dd = [r - q for r, q in zip(p4r, p4p)] if is_p4 else d
-            vals[x].append(point_stats(y, p4r, p4p, dd, cal, is_p4))
-    return {x: {k: float(np.std([v[k] for v in vs], ddof=1)) for k in vs[0]} for x, vs in vals.items()}
+        dmap = {x: (p4r_h - p4p_h if d is None else np.hstack(d)) for x, d in d_fixed.items()}
+        pts = point_stats_many(y, p4r, p4p, dmap, cal, ctrl)
+        for x in d_fixed:
+            vals[x].append(pts[x])
+    out = {}
+    for x, vs in vals.items():
+        out[x] = {}
+        for key in vs[0]:
+            arr = [v[key] for v in vs if v[key] is not None]
+            out[x][key] = float(np.std(arr, ddof=1)) if len(arr) > 2 else None
+    return out
 
 
 def combine(fam_entry, sd_train):
@@ -233,7 +316,29 @@ def combine(fam_entry, sd_train):
     se = float(np.sqrt(fam_entry["se_person"] ** 2 + sd_train ** 2))
     lo, hi = fam_entry["mean"] - 1.96 * se, fam_entry["mean"] + 1.96 * se
     return {"mean": fam_entry["mean"], "ci95": [lo, hi], "verdict": verdict([lo, hi]), "se_total": se,
-            "se_person": fam_entry["se_person"], "sd_training": sd_train}
+            "se_person": fam_entry["se_person"], "sd_training": sd_train,
+            "p_one_sided_gt0": float(1 - norm.cdf(fam_entry["mean"] / se))}
+
+
+def holm(pvals):
+    """Holm step-down adjusted p-values for a dict {name: p}."""
+    names = sorted(pvals, key=pvals.get)
+    m, run, out = len(names), 0.0, {}
+    for i, nm in enumerate(names):
+        run = max(run, min(1.0, (m - i) * pvals[nm]))
+        out[nm] = run
+    return out
+
+
+def three_outcomes(entry, p_holm):
+    """v3.4 H3 rule on S1pp (full CI): confirmed = R4 'subset within precision'; refuted = Holm p < 0.05;
+    otherwise insufficient precision."""
+    lo, hi = entry["ci95"]
+    if p_holm < 0.05:
+        return "refuted (own pairing signal beyond the ridge path)"
+    if hi < THRESHOLD and lo <= 0:
+        return "confirmed (subset within precision)"
+    return "insufficient precision"
 
 
 # ---- calibration of the ridge residual on training people (cross-fit) ---------------------------------
@@ -301,7 +406,7 @@ def residuals(y, p4_real, p4_perm, cal):
     return np.hstack(e), np.hstack(ea), np.hstack(ec)
 
 
-def s1_family(y, p4_real, p4_perm, d_x, cals, w, is_p4=False):
+def s1_family(y, p4_real, p4_perm, d_x, cals, w, is_p4=False, path_ctrl=None):
     """All S1 variants for one X. d_x: list over histories of (n, items); cals: {"K5", "K20", "LOO"}."""
     d = np.hstack(d_x)
     e, ea5, ec5 = residuals(y, p4_real, p4_perm, cals["K5"])
@@ -318,6 +423,11 @@ def s1_family(y, p4_real, p4_perm, d_x, cals, w, is_p4=False):
     else:
         yy = np.hstack([y for _ in p4_real])
         out["S1p"] = summarize(*boot_partial(yy, d, [np.hstack(p4_real), np.hstack(p4_perm)], w))
+    if path_ctrl is not None:
+        yy = np.hstack([y for _ in p4_real])
+        out["S1pp"] = summarize(*boot_partial(yy, d, list(path_ctrl), w))
+        if out["S1pp"] is not None:
+            out["S1pp"]["bound"] = partial_points(yy, list(path_ctrl), {"x": d})[1].get("x")
     return out
 
 
@@ -372,7 +482,8 @@ def evaluate_synthetic(job):
         big = simulate(gen, ORACLE_N, seq(4), B, hist, nl)
     noise = seq(2)
     rng = np.random.default_rng(1974)
-    p4r, p4p, fx = [], [], {"P4": [], "P4_plus_noise0.3": [], "P4_half_cohort": [], "P3_FA5": []}
+    p4r, p4p, fx = [], [], {"P4": [], "P4_plus_noise0.3": [], "P4_half_cohort": [], "ridge_alpha100": [],
+                            "ridge_alpha1000": [], "P3_FA5": []}
     if big is not None:
         fx["ORACLE_linear"] = []
     if nl is not None:
@@ -393,6 +504,9 @@ def evaluate_synthetic(job):
         fx["P4_plus_noise0.3"].append((r + eta[0]) - np.mean([q + eta[k + 1] for k, q in enumerate(ps)], 0))
         mh = RidgeFit(train[:TRAIN // 2][:, cols], y_tr[:TRAIN // 2])
         fx["P4_half_cohort"].append(mh(known) - np.mean([mh(q) for q in perms], 0))
+        ma = RidgePath(train[:, cols], y_tr, (100.0, 1000.0))
+        for a in (100.0, 1000.0):
+            fx[f"ridge_alpha{a:g}"].append(ma(known, a) - np.mean([ma(q, a) for q in perms], 0))
         fa = fa_rival(train, cols, TARGET)
         fx["P3_FA5"].append(fa(known) - np.mean([fa(q) for q in perms], 0))
         if big is not None:
@@ -415,13 +529,16 @@ def evaluate_synthetic(job):
     cal5 = cals["K5"]
     w = counts(np.random.default_rng(42).integers(TEST, size=(S1_DRAWS_SYNTH, TEST)), TEST)
     out = {"condition": name, "set": index}
+    ctrl = path_controls([train[:, c] for c, _ in histories], y_tr, [test[:, c] for c, _ in histories], test_perms)
     sd_tb = training_bootstrap(train, test, histories, test_perms,
                                {x: (None if x == "P4" else d) for x, d in fx.items()}, n_tb) if n_tb else None
     for xname, d in fx.items():
-        fam = s1_family(y, p4r, p4p, d, cals, w, is_p4=(xname == "P4"))
+        fam = s1_family(y, p4r, p4p, d, cals, w, is_p4=(xname == "P4"), path_ctrl=ctrl)
+        if fam.get("S1pp") is not None:
+            fam["S1pp"].pop("bound", None)
         if sd_tb is not None:
-            for v in ("S1", "S1c_LOO", "S1p"):
-                fam[v + "_tb"] = combine(fam[v], sd_tb[xname].get(v))
+            for v in ("S1", "S1c_LOO", "S1p", "S1pp"):
+                fam[v + "_tb"] = combine(fam.get(v), sd_tb[xname].get(v))
         out[xname] = {k: (None if v is None else {"mean": v["mean"], "lo": v["ci95"][0], "hi": v["ci95"][1]})
                       for k, v in fam.items()}
     out["calibration_mean_coef_K5"] = {"slope_b": float(np.mean([c["slope"][:, 1] for c in cal5])),
@@ -540,20 +657,38 @@ def cmd_ipip4_s1(args):
     checks["S1_ci_vs_r4_correlations_maxabs"] = float(np.max(np.abs(np.array(ref["ci95"]) - np.quantile(mine[1], [.025, .975]))))
     xs = {"P4_item_ridge": r7b, "P3_factor_model": r7b, "P5_knn": r7b, "P6_softimpute": r7b, "P7_hgb": r7b,
           "H9b_abdurahman": r7b, "VM1": vm1, "PS_plus_P4": vm1, "E1_mfa": vm1}
+    ctrl = path_controls([train[:, c] for c, _ in histories], y_tr, [test[:, c] for c, _ in histories], test_perms)
+    # extra null X (review v3.4): ridge with other shrinkage on the SAME training people; P4-CV (alpha 300, on the path)
+    extra = {}
+    for a in (1.0, 10.0, 100.0, 300.0, 1000.0):
+        dd = []
+        for (cols, _), perms in zip(histories, test_perms):
+            m = RidgePath(train[:, cols], y_tr, (a,))
+            dd.append(m(test[:, cols], a) - np.mean([m(q, a) for q in perms], 0))
+        extra[f"ridge_alpha{a:g}" + ("_P4CV" if a == 300.0 else "")] = dd
     out, dfix = {}, {}
     for name, b in xs.items():
         d = [b["real"][s][name] - b["perm_mean"][s][name] for s in range(len(histories))]
-        out[name] = s1_family(y, p4r, p4p, d, cals, w, is_p4=(name == "P4_item_ridge"))
+        out[name] = s1_family(y, p4r, p4p, d, cals, w, is_p4=(name == "P4_item_ridge"), path_ctrl=ctrl)
         dfix[name] = None if name == "P4_item_ridge" else d
+    for name, d in extra.items():
+        out[name] = s1_family(y, p4r, p4p, d, cals, w, path_ctrl=ctrl)
+        dfix[name] = d
     sd_tb = training_bootstrap(train, test, histories, test_perms, dfix, TB_IPIP4)
-    for name in xs:
-        for v in ("S1", "S1c_LOO", "S1p"):
-            out[name][v + "_tb"] = combine(out[name][v], sd_tb[name].get(v))
+    for name in out:
+        for v in ("S1", "S1c_LOO", "S1p", "S1pp"):
+            out[name][v + "_tb"] = combine(out[name].get(v), sd_tb[name].get(v))
+    real_x = [nm for nm in xs if nm not in ("P4_item_ridge", "PS_plus_P4") and out[nm]["S1pp_tb"] is not None]
+    ph = holm({nm: out[nm]["S1pp_tb"]["p_one_sided_gt0"] for nm in real_x})
+    for nm in real_x:
+        out[nm]["S1pp_tb"]["p_holm"] = ph[nm]
+        out[nm]["S1pp_tb"]["three_outcome_v34"] = three_outcomes(out[nm]["S1pp_tb"], ph[nm])
     coef = {f"{kind}_h{s}": {"slope_b_mean": float(c["slope"][:, 1].mean()),
                              "full_b_mean": float(c["full"][:, 1].mean()), "full_c_mean": float(c["full"][:, 2].mean())}
             for kind in ("K5", "LOO") for s, c in enumerate(cals[kind])}
     WORK.mkdir(parents=True, exist_ok=True)
     res = {"status": "exploratory, opened IPIP-4 test (records 12800-14399); target C; 10 000 person draws, seed 42",
+           "path_alphas": list(PATH_ALPHAS), "holm_family": "X with defined S1pp, excluding P4 and PS_plus_P4",
            "checks": checks, "calibration_coefficients": coef, "rivals": out,
            "not_available": "T1 (personal LoRA) IPIP-4 forecasts r2-ipip4-qwen3-0.6b.npy are not on this disk "
                             "(lost with the cloud container); S1c(T1) is not computed"}
@@ -579,6 +714,35 @@ def nc_components(real, perm_mean, truth, u, v, ytrue):
     return np.mean(base, 0), np.mean(gated, 0), np.mean(mem, 0)
 
 
+def nc_rivals(r7b, vm1):
+    """Forecast sets for the negative-control checks: R7 v1.1 rivals, V-M1, and two X with call noise
+    (review v3.4, item 9): P4 + N(0, 0.3^2) per call, and an R5-like no-cohort text forecast
+    (H9a substitute on roberta embeddings, C~ ~ 0) + N(0, 0.5^2) per call. Noise is fixed (seed 7777 / 7778)
+    across target permutations, as an LLM's forecasts are fixed while the target is permuted. k for the noisy
+    X uses training forecasts with the same noise level."""
+    cf = r7b["train_crossfit"]
+    names = ["P3_factor_model", "P4_item_ridge", "P5_knn", "P6_softimpute", "P7_hgb", "H9b_abdurahman", "H9b_abdurahman_K5"]
+    xs = {nm: ([r[nm] for r in r7b["real"]], [p[nm] for p in r7b["perm_mean"]], r7.rival_k(nm, cf)) for nm in names}
+    xs["VM1"] = ([r["VM1"] for r in vm1["real"]], [p["VM1"] for p in vm1["perm_mean"]],
+                 r7.scale_factor([c["P4_item_ridge"] for c in vm1["train_crossfit"]], [c["VM1"] for c in vm1["train_crossfit"]]))
+    for label, base, sd, seed in (("P4_plus_call_noise0.3", "P4_item_ridge", 0.3, 7777),
+                                  ("R5_like_text_noise0.5", "H9a_sub_roberta", 0.5, 7778)):
+        rng = np.random.default_rng(seed)
+        real, perm, trn = [], [], []
+        for r, pm, c in zip(r7b["real"], r7b["perm_mean"], cf):
+            real.append(r[base] + rng.standard_normal(r[base].shape) * sd)
+            perm.append(pm[base] + rng.standard_normal((SHUFFLES,) + pm[base].shape).mean(0) * sd)
+            trn.append(c[base] + rng.standard_normal(c[base].shape) * sd)
+        xs[label] = (real, perm, r7.scale_factor([c["P4_item_ridge"] for c in cf], trn))
+    return xs
+
+
+def cbar_p4(test, histories, r7b):
+    mp = MultiPair(test, histories, PAIR_SEEDS)
+    return mp.values([r["P4_item_ridge"] for r in r7b["real"]], [p["P4_item_ridge"] for p in r7b["perm_mean"]],
+                     test[:, TARGET].astype(float))[2]
+
+
 def cmd_negctl(args):
     train, test, _, histories, *_ = load_ipip(sc.ARCHIVE, offset=sc.IPIP4_OFFSET)
     r7b, vm1 = load_bundles()
@@ -587,15 +751,11 @@ def cmd_negctl(args):
     assert np.array_equal(u, r7b["u"]) and np.array_equal(v, r7b["v"])
     assert np.array_equal(u, vm1["u"]) and np.array_equal(v, vm1["v"])
     w = counts(draws, len(u))
-    cf = r7b["train_crossfit"]
-    names = ["P3_factor_model", "P4_item_ridge", "P5_knn", "P6_softimpute", "P7_hgb", "H9b_abdurahman", "H9b_abdurahman_K5"]
-    xs = {nm: ([r[nm] for r in r7b["real"]], [p[nm] for p in r7b["perm_mean"]], r7.rival_k(nm, cf)) for nm in names}
-    xs["VM1"] = ([r["VM1"] for r in vm1["real"]], [p["VM1"] for p in vm1["perm_mean"]],
-                 r7.scale_factor([c["P4_item_ridge"] for c in vm1["train_crossfit"]], [c["VM1"] for c in vm1["train_crossfit"]]))
-    # C(P4) on the real target (R7: 0.0902) and the gated-leak size on the real target
+    xs = nc_rivals(r7b, vm1)
+    # v3.4 (review item 6): one bound everywhere, +-0.25 C-bar(P4) (50 pairings); C(P4, 8149) kept as a check
     b0, g0, _ = nc_components(xs["P4_item_ridge"][0], xs["P4_item_ridge"][1], truth, u, v, truth)
-    c_p4 = float(b0.mean())
-    checks = {"C_P4_real_target": c_p4, "C_P4_R7": 0.09023834224760026}
+    c_p4 = cbar_p4(test, histories, r7b)
+    checks = {"C_P4_8149_real_target": float(b0.mean()), "C_P4_R7": 0.09023834224760026, "C_bar_P4_50_pairings": c_p4}
     seeds = [4040] + [4041 + j for j in range(M_BLOCK * BLOCKS)]
     est = {nm: {"base": [], "gated": [], "mem": []} for nm in xs}
     single = {nm: {crit: np.zeros((len(seeds), len(EPS_GRID)), bool) for crit in MARGINS} for nm in xs}
@@ -622,7 +782,8 @@ def cmd_negctl(args):
         if si % 100 == 0:
             print(si, f"{time.time() - t0:.0f}s", flush=True)
     bound = 0.25 * c_p4
-    res = {"C_P4": c_p4, "bound_0.25": bound, "eps_grid": list(EPS_GRID), "checks": checks,
+    res = {"C_P4": c_p4, "bound_definition": "0.25 x C-bar(P4), 50 pairings 8149..8198", "bound_0.25": bound,
+           "eps_grid": list(EPS_GRID), "checks": checks,
            "seeds": {"v3_single": 4040, "blocks": [[4041 + M_BLOCK * r, 4040 + M_BLOCK * (r + 1)] for r in range(BLOCKS)]},
            "rivals": {}}
     allpass_single = {crit: np.ones((len(seeds) - 1, len(EPS_GRID)), bool) for crit in MARGINS}
@@ -1026,11 +1187,7 @@ def cmd_coverage(args):
     truth = test[:, TARGET].astype(float)
     u, v, draws = pairs_and_draws(test, histories)
     w = counts(draws, len(u))
-    cf = r7b["train_crossfit"]
-    names = ["P3_factor_model", "P4_item_ridge", "P5_knn", "P6_softimpute", "P7_hgb", "H9b_abdurahman", "H9b_abdurahman_K5"]
-    xs = {nm: ([r[nm] for r in r7b["real"]], [p[nm] for p in r7b["perm_mean"]], r7.rival_k(nm, cf)) for nm in names}
-    xs["VM1"] = ([r["VM1"] for r in vm1["real"]], [p["VM1"] for p in vm1["perm_mean"]],
-                 r7.scale_factor([c["P4_item_ridge"] for c in vm1["train_crossfit"]], [c["VM1"] for c in vm1["train_crossfit"]]))
+    xs = nc_rivals(r7b, vm1)
     shrink = (1.0, 0.9, 0.8, 0.7, 0.5)
     cover = {nm: np.zeros((M_BLOCK * BLOCKS, len(shrink)), bool) for nm in xs}
     for j in range(M_BLOCK * BLOCKS):
@@ -1057,10 +1214,94 @@ def cmd_coverage(args):
     print(json.dumps(res["all_rivals_pass_rate"]), json.dumps({nm: r["coverage"] for nm, r in res["rivals"].items()}))
 
 
+def cmd_pairs2(args):
+    """Review v3.4 item 2: C-bar SE by variance decomposition with SE^2_pairs averaged over ALL 50 pairings
+    (secondary) vs the person-influence SE (primary); real target and 100 null permutations (4041..4140)."""
+    train, test, _, histories, *_ = load_ipip(sc.ARCHIVE, offset=sc.IPIP4_OFFSET)
+    r7b, vm1 = load_bundles()
+    truth = test[:, TARGET].astype(float)
+    mp = MultiPair(test, histories, PAIR_SEEDS)
+    draws = np.random.default_rng(42).integers(len(mp.pairs[0][0]), size=(10000, len(mp.pairs[0][0])))
+    wpair = counts(draws, len(mp.pairs[0][0])).astype(np.float32)
+    wpers = counts(np.random.default_rng(42).integers(TEST, size=(10000, TEST)), TEST).astype(np.float32)
+    xs = nc_rivals(r7b, vm1)
+
+    def stats(rl, pm, k, yt):
+        vals, phi = [], np.zeros(TEST)
+        for u, v in mp.pairs:
+            val = np.mean([experiment.scores(r, yt, u, v)[1] - experiment.scores(q, yt, u, v)[1] for r, q in zip(rl, pm)], axis=0)
+            vals.append(val)
+            phi[u] += val
+            phi[v] += val
+        phi /= len(mp.pairs)
+        cs = np.array([v_.mean() for v_ in vals])
+        cbar = float(cs.mean())
+        psi = 2 * phi - cbar
+        se_pairs = (wpair @ np.column_stack(vals).astype(np.float32) / len(vals[0])).std(axis=0)   # per pairing
+        se_dec = float(np.sqrt(max(np.mean(se_pairs ** 2) - (1 - 1 / len(cs)) * cs.var(ddof=1), 0.0)))
+        se_inf = float((wpers @ psi.astype(np.float32) / TEST).std())
+        return k * cbar, k * se_dec, k * se_inf, k * float(cs.std(ddof=1)), k * float(np.sqrt(np.mean(se_pairs ** 2)))
+
+    real = {}
+    for nm, (rl, pm, k) in xs.items():
+        cb, sd_, si, ssplit, sp = stats(rl, pm, k, truth)
+        real[nm] = {"C_tilde_bar": cb, "se_influence_primary": si, "se_decomposition_avg50": sd_,
+                    "sd_over_pairings": ssplit, "rms_pair_bootstrap_se_over_50": sp,
+                    "ci95_influence": [cb - 1.96 * si, cb + 1.96 * si]}
+    null = {nm: {"cbar": [], "inf": [], "dec": []} for nm in xs}
+    t0 = time.time()
+    for j in range(M_BLOCK):
+        yt = truth[np.random.default_rng(4041 + j).permutation(TEST)]
+        for nm, (rl, pm, k) in xs.items():
+            cb, sd_, si, _, _ = stats(rl, pm, k, yt)
+            null[nm]["cbar"].append(cb)
+            null[nm]["inf"].append(si)
+            null[nm]["dec"].append(sd_)
+        if j % 20 == 0:
+            print("pairs2", j, f"{time.time() - t0:.0f}s", flush=True)
+    nres = {}
+    for nm, a in null.items():
+        cb, si, sd_ = (np.array(a[x]) for x in ("cbar", "inf", "dec"))
+        nres[nm] = {"sd_cbar_over_perms": float(cb.std(ddof=1)), "mean_cbar": float(cb.mean()),
+                    "mean_se_influence": float(si.mean()), "mean_se_decomposition_avg50": float(sd_.mean()),
+                    "cover90_influence": float(np.mean(np.abs(cb) < 1.645 * si)),
+                    "cover90_decomposition_avg50": float(np.mean(np.abs(cb) < 1.645 * sd_))}
+    res = {"pair_seeds": [PAIR_SEEDS[0], PAIR_SEEDS[-1]], "null_perms": [4041, 4040 + M_BLOCK],
+           "primary_ci": "person influence psi_i = 2 phi_i - C-bar, bootstrap over people (10 000, seed 42)",
+           "secondary_ci": "variance decomposition, SE^2_pairs averaged over all 50 pairings",
+           "real_target": real, "null": nres, "seconds": time.time() - t0}
+    (WORK / "part-pairs2.json").write_text(json.dumps(res, indent=1) + "\n")
+    print(json.dumps({nm: {k: round(v, 4) for k, v in r.items() if isinstance(v, float)} for nm, r in real.items()}, indent=0))
+    print(json.dumps(nres, indent=0))
+
+
+def three_outcome_shares(per_set_path):
+    """Shares behind plan v3.4 r2 section 2.4: per condition, X and variant (full-CI variants), the share with
+    one-sided p = 1 - Phi(mean / SE_total) < 0.05 ('refuted' for one X), R4 'subset', lower > 0, CI excluding 0."""
+    rows = json.loads(Path(per_set_path).read_text())
+    out = {}
+    for cond in sorted({r["condition"] for r in rows}):
+        rs = [r for r in rows if r["condition"] == cond]
+        out[cond] = {}
+        for x in [k for k in rs[0] if isinstance(rs[0][k], dict) and "S1" in rs[0][k]]:
+            out[cond][x] = {}
+            for v in ("S1_tb", "S1c_LOO_tb", "S1p_tb", "S1pp_tb"):
+                q = [r[x].get(v) for r in rs if r[x].get(v)]
+                if not q:
+                    out[cond][x][v] = None
+                    continue
+                m = np.array([e["mean"] for e in q]); lo = np.array([e["lo"] for e in q]); hi = np.array([e["hi"] for e in q])
+                pv = 1 - norm.cdf(m / ((hi - lo) / 3.92))
+                out[cond][x][v] = {"n": len(q), "mean": float(m.mean()), "share_p_lt_0.05": float((pv < 0.05).mean()),
+                                   "share_subset": float(((hi < THRESHOLD) & (lo <= 0)).mean()),
+                                   "share_lower_gt0": float((lo > 0).mean()), "share_ci_excludes_0": float(((lo > 0) | (hi < 0)).mean())}
+    return out
+
+
 def cmd_assemble(args):
     parts = {p: json.loads((WORK / f"part-{p}.json").read_text())
              for p in ("synthetic", f"synthetic-tb{TB_SYNTH}", "ipip4-s1", "negctl", "coverage", "trainperm", "trainperm2",
-                       "p4cv", "pairs")}
+                       "p4cv", "pairs", "pairs2")}
     result = {
         "task": "plan amendment v3.4 draft: calibrated S1 (H3) and negative-control criterion (R7), operating characteristics",
         "status": "synthetic (E1 generator) + exploratory on opened IPIP-4 (records 10800-14399); IPIP-5 not read",
@@ -1072,6 +1313,7 @@ def cmd_assemble(args):
                           "note": "R7 v1.1 bundle (moved to work/r7/superseded-v1.1/ by the R7 v1.2 session after these runs)"},
         "defect1_S1_synthetic": parts["synthetic"],
         "defect1_S1_synthetic_with_training_bootstrap": parts[f"synthetic-tb{TB_SYNTH}"],
+        "defect1_S1_synthetic_three_outcome_shares": three_outcome_shares(WORK / f"synthetic-per-set-200-tb{TB_SYNTH}.json"),
         "defect1_S1_ipip4_exploratory": parts["ipip4-s1"],
         "defect2_negative_control_ipip4": parts["negctl"],
         "defect2_negative_control_coverage_criterion_ipip4": parts["coverage"],
@@ -1079,6 +1321,7 @@ def cmd_assemble(args):
         "addendum_training_target_permutation_P3_P4_P5": parts["trainperm2"],
         "addendum_P4CV_alpha_by_cv_ipip4": parts["p4cv"],
         "addendum_C_bar_50_pairings_ipip4": parts["pairs"],
+        "review_C_bar_primary_influence_vs_decomposition_avg50": parts["pairs2"],
     }
     (HERE / "calibration-v34.json").write_text(json.dumps(result, indent=1, allow_nan=False) + "\n")
     print("written", HERE / "calibration-v34.json")
@@ -1096,9 +1339,10 @@ if __name__ == "__main__":
     sub.add_parser("p4cv")
     sub.add_parser("pairs")
     sub.add_parser("coverage")
+    sub.add_parser("pairs2")
     t2 = sub.add_parser("trainperm2"); t2.add_argument("--M", type=int, default=100)
     sub.add_parser("assemble")
     a = parser.parse_args()
     {"synthetic": cmd_synthetic, "ipip4-s1": cmd_ipip4_s1, "negctl": cmd_negctl, "trainperm": cmd_trainperm,
-     "p4cv": cmd_p4cv, "pairs": cmd_pairs, "coverage": cmd_coverage, "trainperm2": cmd_trainperm2,
+     "p4cv": cmd_p4cv, "pairs": cmd_pairs, "coverage": cmd_coverage, "pairs2": cmd_pairs2, "trainperm2": cmd_trainperm2,
      "assemble": cmd_assemble}[a.command](a)
