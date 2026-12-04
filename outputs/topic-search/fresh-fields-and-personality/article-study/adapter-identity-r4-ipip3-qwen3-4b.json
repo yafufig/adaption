@@ -1,0 +1,23 @@
+{
+ "protocol": "adapter-identity-r4-protocol.md v1.0",
+ "status": "secondary confirmatory (R4 v1.0): Qwen3-4B forecasts on IPIP-3, unseen when R4 was frozen",
+ "corpus": "ipip3",
+ "forecasts": "r2-ipip3-qwen3-4b.npy",
+ "people": 1600,
+ "S1_corr_d_with_ridge_residual": {
+  "mean": -0.0075381010899060975,
+  "ci95": [
+   -0.020583953121789594,
+   0.0052579753938778295
+  ]
+ },
+ "S0_corr_d_with_outcome": {
+  "mean": 0.015502030294784438,
+  "ci95": [
+   0.0020611950065185496,
+   0.028496333030961746
+  ]
+ },
+ "S1_over_S0": -0.48626540824412173,
+ "verdict": "subset within precision: no own pairing signal beyond ridge detected"
+}
