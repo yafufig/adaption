@@ -1,6 +1,6 @@
 ---
 title: "What Does a Personal LoRA Keep from a Questionnaire? Item–Response Pairing, Prediction Error, and Retest Transfer"
-version: "v0.1 (draft, not externally reviewed)"
+version: "v0.2 (draft, not externally reviewed)"
 date: "2026-12-04"
 ---
 
@@ -8,9 +8,9 @@ date: "2026-12-04"
 
 Personalized language models can learn how a respondent uses a rating scale and which answer the respondent gave to which question. A gain in telling respondents apart can come from either source. We isolate the second by training each respondent's low-rank adapter on their true item–response history and, as a control, on eight histories in which the responses are permuted among items of the same domain and keying direction. The permutation leaves the respondent's response frequencies in every domain-by-key group unchanged. We evaluate on held-out respondents and on target items absent from the personal history, including a second measurement occasion. The primary outcome is the reduction in squared error obtained by assigning two matched respondents' predictions to their correct owners rather than swapping them, after removing each respondent's mean level.
 
-Across 3,744 evaluated respondents from four public instruments, a rank-4 adapter on the last MLP projection of Qwen3-0.6B gained from the true pairing in two disjoint IPIP-50 samples (0.041 MSE units, 95% CI 0.021–0.060, and 0.047, 0.029–0.064; 800 pairs each) and on the retest occasion of the 100 Nuances of Personality panel (0.055, 0.012–0.101; 122 pairs). The pre-specified joint criterion on Twin-2K-500 BFI-44 and the HEXACO-100 retest was not met. Rank-based versions of the effect were not distinguishable from zero in any corpus. Qwen2.5-1.5B showed the effect in the second IPIP sample but not on the 100NP retest; SmolLM2-135M showed it nowhere. [R1 sentence]. In ordinary prediction error, ridge regression on the same history beat every personal adapter (Qwen3-0.6B exceeded ridge MSE by 0.33–0.62), and giving Qwen3-0.6B the same history in its prompt was also worse than ridge. A conditional pairwise training objective that cancels group-level response offsets increased validation MSE and was not carried forward.
+Across 3,744 evaluated respondents from four public instruments, a rank-4 adapter on the last MLP projection of Qwen3-0.6B gained from the true pairing in two disjoint IPIP-50 samples (0.041 MSE units, 95% CI 0.021–0.060, and 0.047, 0.029–0.064; 800 pairs each) and on the retest occasion of the 100 Nuances of Personality panel (0.055, 0.012–0.101; 122 pairs). The pre-specified joint criterion on Twin-2K-500 BFI-44 and the HEXACO-100 retest was not met. Rank-based versions of the effect were not distinguishable from zero in any corpus. Qwen2.5-1.5B showed the effect in the second IPIP sample but not on the 100NP retest; SmolLM2-135M showed it nowhere. Ridge regression applied to the same true and permuted histories showed a pairing contrast about twice as large as the adapter's on both IPIP samples (paired difference +0.052, 0.030–0.073, and +0.050, 0.031–0.070). In a fresh IPIP-50 sample analysed under a protocol frozen before the data were opened (1,600 respondents), the adapter's pairing effect replicated a third time (+0.046, 0.026–0.066), but stacking the adapter onto ridge did not reduce error (ΔMSE −0.0008, −0.0034 to 0.0017, inside the pre-declared equivalence margin of ±0.005). In ordinary prediction error, ridge regression on the same history beat every personal adapter (Qwen3-0.6B exceeded ridge MSE by 0.33–0.62), and giving Qwen3-0.6B the same history in its prompt was also worse than ridge. A conditional pairwise training objective that cancels group-level response offsets increased validation MSE and was not carried forward.
 
-The adapter therefore keeps some information about which answer belongs to which question, and part of it transfers to a later session, but in this regime it is an inferior predictor of the answers themselves. Evaluations of personalized survey prediction need both a pairing control and an absolute-error baseline that sees the same input.
+The adapter therefore keeps some information about which answer belongs to which question, and part of it transfers to a later session, but that information is a subset of what a linear model on the same items already extracts, and the adapter is an inferior predictor of the answers themselves. Evaluations of personalized survey prediction need both a pairing control and an absolute-error baseline that sees the same input.
 
 # 1 Introduction
 
@@ -26,7 +26,7 @@ We ask three questions:
 2. **Transfer.** Does that dependence survive when the targets come from a different measurement occasion?
 3. **Accuracy.** Is the adapter a good predictor of the answers, relative to simple baselines that receive the same history?
 
-Contributions. (i) A within-person, within-key permutation control for personal adapters that holds response frequencies fixed, paired with a matched-respondent assignment metric. (ii) Frozen-protocol tests across four public instruments, two of them with a retest, three model families and two disjoint samples, with negative results reported alongside positive ones. (iii) Evidence that the pairing effect and absolute accuracy diverge: the effect exists for one model in three tests, while ridge regression is more accurate everywhere. (iv) A reference showing how much pairing information a linear model trained on other respondents extracts from the same histories [R1].
+Contributions. (i) A within-person, within-key permutation control for personal adapters that holds response frequencies fixed, paired with a matched-respondent assignment metric. (ii) Frozen-protocol tests across four public instruments, two of them with a retest, three model families and two disjoint samples, with negative results reported alongside positive ones. (iii) Evidence that the pairing effect and absolute accuracy diverge: the effect exists for one model in three tests, while ridge regression is more accurate everywhere. (iv) A reference showing that a linear model trained on other respondents extracts about twice as much pairing information from the same histories, and a frozen test on a fresh sample showing that the adapter adds nothing practically relevant to that model.
 
 # 2 Related work
 
@@ -48,11 +48,14 @@ Contributions. (i) A within-person, within-key permutation control for personal 
 | HEXACO-100 retest | 208 / 104 | E+A (32), X+O (32) | C+H (32) | T2, median 13 days later |
 | IPIP-50, sample 1 | 2,000 / 1,600 | E+A (20), ES+O (20) | C (10) | same session |
 | IPIP-50, sample 2 (disjoint) | 2,000 / 1,600 | E+A (20), ES+O (20) | C (10) | same session |
+| IPIP-50, sample 3 (R2, disjoint) | 2,000 / 1,600 | E+A (20), ES+O (20) | C (10) | same session |
 | 100 Nuances of Personality | 188 / 245 | E+A (25), N+O (15) | C (10) | T2 |
 
 *Respondent counts are after exclusions. HEXACO histories and targets exclude four interstitial altruism items. The 100NP split excludes all 416 respondents who also appear in the HEXACO panel, before splitting.*
 
-[Corpus paragraphs: provenance, licences, exclusion funnels (IPIP 25,218 sampled rows, 14,893 eligible with IPC=1 and complete answers; 100NP linkage check over 2,496 ratings of six shared items), keying (official for BFI/IPIP/HEXACO; empirical sign from three anchors for 100NP), scale handling (100NP six categories: middle merged in inputs, outcomes rescaled to 1–5).]
+Twin-2K-500 is a public Hugging Face dataset of an online panel; we use its BFI-44 block. HEXACO-100 retest data come from the public supplement of a PLOS ONE article (CC BY 4.0); wave linkage follows the authors' export order and was checked by reproducing the published facet scores on training respondents. IPIP-50 comes from the Open Psychometrics raw-data archive. We drew 2.5% of rows by a fixed lottery (seed 28477), kept rows with `IPC=1` and all 50 answers in 1–5 (14,893 of 25,218 sampled rows), and fixed one random order (seed 99860); samples 1, 2 and 3 are consecutive disjoint blocks of 3,600 rows in that order (records 0–3,599, 3,600–7,199, 7,200–10,799), and records 10,800–14,399 are reserved for Section 4.6. 100 Nuances of Personality (100NP) comes from its OSF repository; we excluded the 416 respondents who also appear in the HEXACO panel, checked the identifier linkage against all 2,496 available ratings of six shared items, and kept 433 of the remaining 455 respondents with complete answers on the selected items.
+
+Keying is official for BFI, IPIP and HEXACO. For 100NP it is the empirical sign of each item against three anchor items per domain on training respondents; only three openness items passed this filter. The 100NP T1 scale has six categories; in inputs the two middle categories are merged, and T2 outcomes are rescaled linearly to 1–5.
 
 ## 3.2 Models and adaptation
 
@@ -89,7 +92,7 @@ Ridge uses the target items of other respondents. The adapters see the target it
 
 ## 3.6 Pre-specified decisions
 
-The Twin/HEXACO confirmation was frozen after development runs and before any held-out evaluation. A replication required, in each corpus, a positive point estimate in both histories and a 95% lower bound above zero. An interval inside [−0.02, 0.02] was pre-declared as a small effect. IPIP sample 1 was frozen from the codebook before parsing the response file; the 100NP analysis and IPIP sample 2 were frozen before their models were run. The ridge reference (R1) was frozen as a re-analysis of already-opened data. Sensitivity analyses on unit/rank profiles and the T2-calibrated pooled adapter were added after the first results and are reported as such.
+The Twin/HEXACO confirmation was frozen after development runs and before any held-out evaluation. A replication required, in each corpus, a positive point estimate in both histories and a 95% lower bound above zero. An interval inside [−0.02, 0.02] was pre-declared as a small effect. IPIP sample 1 was frozen from the codebook before parsing the response file; the 100NP analysis and IPIP sample 2 were frozen before their models were run. The ridge reference (R1) was frozen as a re-analysis of already-opened data. The stacking test (R2) was frozen before IPIP sample 3 was opened, with a primary statistic, an equivalence margin and four decision outcomes (Section 4.5); its exploratory counterpart on 100NP uses opened data. The history-conditioned fine-tuning test (R3, Section 4.6) was frozen before the training dataset was built. Sensitivity analyses on unit/rank profiles and the T2-calibrated pooled adapter were added after the first results and are reported as such.
 
 # 4 Results
 
@@ -157,13 +160,44 @@ The adapter's positive contrast says that it uses the pairing; it does not say h
 
 The frozen decision rule (lower bound above zero in at least two of the three corpora, all point estimates positive) was met: in this regime the adapter extracts less pairing information than a ridge model that reads the same items and has seen other respondents, roughly half on IPIP. Two further readings follow. First, the HEXACO null is not specific to the adapter: ridge shows no pairing contrast on that retest either, so the HEXACO test had little pairing signal to detect. Second, on the 100NP retest the adapter's contrast is closer to ridge's, and the paired difference is not resolved.
 
-## 4.5 A conditional training objective (validation only)
+## 4.5 Does the adapter add anything to ridge? (R2, frozen, fresh sample)
+
+R1 leaves two readings. Either the adapter extracts a smaller part of the same information ridge uses (A), or it holds item-text information ridge lacks and loses on calibration (B). Under B, a combination of ridge and the adapter should be more accurate than ridge, and the gain should require the true pairing. We froze this test before opening IPIP sample 3 (records 7,200–10,799; 2,000 training and 1,600 held-out respondents). For each history and target item, a linear regression `y ~ ridge + adapter` is fitted on training respondents, using 5-fold cross-fitted ridge predictions and personal adapters trained on their own histories, and applied unchanged to held-out respondents. A second stack uses the adapter trained on permuted histories. The primary statistic P1 is MSE(stack) − MSE(ridge), with a practical margin of ±0.005 (about 0.4% of ridge's error). P2 is MSE(stack) − MSE(stack with permuted adapter). P3 repeats the primary pairing contrast of Section 4.1 under the same criterion.
+
+| Statistic (IPIP-50 sample 3, Qwen3-0.6B, 1,600 respondents / 800 pairs) | Estimate [95% CI] |
+|---|---:|
+| P1: MSE(stack) − MSE(ridge) | −0.0008 [−0.0034, +0.0017] |
+| P2: MSE(stack) − MSE(stack, permuted adapter) | −0.0000 [−0.0008, +0.0008] |
+| P3: centered pairing contrast of the adapter | **+0.046 [+0.026, +0.066]** (histories: +0.034, +0.058) |
+| MSE: ridge / pooled adapter / personal adapter / stack | 1.353 / 1.540 / 1.937 / 1.353 |
+
+The P1 interval lies inside the equivalence margin, which the frozen rule reads as A: in this regime the personal adapter adds no practically relevant information to ridge. The stack put weights of 0.5–1.0 on ridge and −0.05 to +0.15 on the adapter across the 20 history-by-item regressions. P3 met the replication criterion, so the adapter's pairing effect was observed for the third time on new respondents. The two results are compatible: the adapter uses the pairing, and ridge already captures what it uses.
+
+The exploratory run on the opened 100NP retest gave P1 −0.009 [−0.028, +0.011] and P2 +0.004 [−0.004, +0.013], which the same rule classes as insufficient precision. A second-scale branch with Qwen3-4B on sample 3 is reported in Section 4.5.1.
+
+### 4.5.1 Qwen3-4B (secondary)
+
+[R2 4B results.]
+
+## 4.6 A pooled model fine-tuned to read the history (R3)
+
+[R3 results.]
+
+## 4.7 A conditional training objective (validation only)
 
 To remove group-level offsets from training, we trained adapters with a pairwise conditional likelihood: for two items of the same domain and key with different observed answers, the loss compares the summed log-probabilities of the observed assignment with the swapped one. Any per-group shift of the answer logits cancels, which we verified programmatically. On validation data the conditional adapter's pairing contrast was +0.081 [−0.065, +0.229] (Twin) and +0.074 [+0.002, +0.144] (HEXACO), but MSE rose from 1.482 to 3.139 and from 1.744 to 2.546. The objective is uncalibrated by construction, and we did not carry it into the confirmation. We report it as a negative result.
 
 # 5 Discussion
 
-[Interpretation: what is kept; transfer; accuracy; R1; scope; what would change the conclusions.]
+**What the adapter keeps.** Against a permutation that holds every within-group response frequency fixed, the personal adapter on Qwen3-0.6B separates matched respondents better with the true history in three independent IPIP-50 samples and on a retest occasion of a different instrument. The pairing signal is therefore not only a by-product of response style. It is small: about 0.04–0.05 MSE units of centered assignment gain, against absolute centered assignment gains for ridge of 0.11 (IPIP sample 3) and 0.145 (100NP), and it is not detectable when profiles are rescaled to unit variance or ranks, except in one sample.
+
+**What it does not add.** Two measurements locate this signal relative to a linear model. Ridge, applied to the same true and permuted histories, shows twice the pairing contrast (R1). A frozen stacking test on a fresh sample shows that the adapter's predictions do not reduce ridge's error (R2). The simplest account is that the adapter recovers part of the inter-item covariance that ridge estimates directly from the training cohort, through the pooled step and the item representations of the frozen model. We did not find evidence that reading item text gives the adapter information that ridge lacks.
+
+**Transfer.** The retest result on 100NP shows that the pairing signal carries to answers given on another day. The HEXACO retest gave no signal, but ridge showed none there either, so that null says little about the adapter. Transfer for Qwen2.5-1.5B was not established.
+
+**Accuracy and metrics.** Personalization lowered accuracy relative to the pooled adapter in every corpus, while still separating respondents. An evaluation that reports only discrimination, or only a pairing contrast, would have called this adapter a success. We recommend that evaluations of personalized survey prediction report (a) a pairing control that preserves response frequencies, (b) absolute error against a regression baseline that sees the same input and the same training cohort, and (c) whether the personalized predictions add to that baseline.
+
+**What would change these conclusions.** A personal adapter that beats ridge in MSE and whose advantage disappears under the permutation; a pooled model conditioned on the history (Section 4.6) that does so; or a regime without a training cohort for the target items, where ridge is not available.
 
 ## Limitations
 
@@ -174,10 +208,13 @@ To remove group-level offsets from training, we trained adapters with a pairwise
 - The 100NP keying is estimated empirically, only three openness items passed, and its scale was transformed.
 - Outcomes are questionnaire answers. Nothing here concerns personality beyond the questionnaire.
 - Qwen2.5-1.5B was added after the first results; its 100NP run uses already-opened respondents.
+- R1 is a frozen re-analysis of opened data, not an independent test. R2 on IPIP sample 3 is the only frozen test of the stacking question; its intervals are conditional on the fitted models and the stack weights.
+- The Qwen3-4B branch caches hidden states in bfloat16 because the float32 model does not fit in memory; the head and adapters run in float32. The change of the cache check is recorded as protocol amendment v1.1 before 4B results were seen.
+- Section 4.6 rests on one training run on a commercial platform without a settable seed.
 
 # 6 Conclusion
 
-[To write after R1.]
+A rank-4 personal adapter on a frozen language model keeps some information about which answer a respondent gave to which questionnaire item. The signal replicates on new respondents and carries to a retest. It is roughly half of what ridge regression on the same items extracts, it adds nothing to ridge in a fresh frozen test, and the adapter's predictions are less accurate than ridge's in every corpus. Claims that personal adapters capture an individual should be checked against both a frequency-preserving permutation and a regression baseline on the same input.
 
 # Data and code availability
 
