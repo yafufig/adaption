@@ -1,0 +1,16 @@
+{
+ "plan": "input/ideas/text-vs-cohort-plan-v3.9.md (E11e) + v3.13 (H18, I-JEPA)",
+ "created": "2026-12-05 02:10",
+ "status": "pending (no e11e-*.npz yet)",
+ "metrics": "mutual-kNN k=10 (chance = 10/399 = 0.025), RSA (Spearman, 79 800 pairs), linear CKA",
+ "null": "people relabelling, 1000 draws, seed 1111",
+ "bootstrap": "people, 1000 draws, seed 4343",
+ "models": {},
+ "H18": {},
+ "constant_answer_people": {
+  "h0_hist": 1,
+  "h1_hist": 1,
+  "C": 2
+ },
+ "H18_reading": "v3.13: (3) >= (2) > (1) -> the picture carries what text loses (LeCun); (1) ~ (2) ~ (3) with high mutual similarity -> convergence (PRH); all low -> no people structure. Author forecast: (1) ~ (2) > (3) for similarity to C answers."
+}

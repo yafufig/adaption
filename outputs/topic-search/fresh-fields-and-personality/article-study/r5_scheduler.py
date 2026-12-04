@@ -4,9 +4,11 @@ Measured 2026-12-04: about 25 requests/min per organisation, all models together
 (`--shard k --shards n`) takes the jobs whose key hash falls in its shard and paces itself with a token bucket.
 Blocks run in the priority order of the queue file. Caches are append-only JSONL in work/ (never in git).
 
-Queue lines (JSON): {"model":..., "variant": "base|icl|point|t1", "split": "train|test|ipip5",
+Queue lines (JSON): {"model":..., "variant": "base|icl|point|t1|img", "split": "train|test|ipip5",
                      "start": int, "end": int, "repeat": int (base only)}
 IPIP-5 histories come only from ipip5_access.load_ipip5_inputs (targets are never loaded here).
+Variant "img" (plan v3.9, V-M2-lite): the history is a pre-rendered L1a picture (v39_images.scheduler_jobs, IPIP-4
+train/test only); the job's prompt is a callable that builds the multimodal message content when the call is made.
 """
 
 import argparse
@@ -61,7 +63,8 @@ class PacedCaller(VariantCaller):
             for retry in range(30):
                 self.bucket.wait()
                 try:
-                    kwargs = dict(model=self.model, messages=[{"role": "user", "content": prompt}],
+                    content = prompt() if callable(prompt) else prompt    # img: lazily built image content
+                    kwargs = dict(model=self.model, messages=[{"role": "user", "content": content}],
                                   temperature=self.temperature, seed=attempt_seed, max_tokens=self.max_tokens,
                                   response_format={"type": "json_object"}, store=False)
                     if self.reasoning:
@@ -119,6 +122,9 @@ def block_jobs(block, data):
         people, offset_id = test[a:b], a
     else:
         people, offset_id = ipip5[a:b], 500000 + a
+    if v == "img":
+        from v39_images import scheduler_jobs
+        return scheduler_jobs(block, data)
     if v == "base":
         jobs = [(k, p, 0) for k, p in jobs_for(people, statements, histories, ("real", "perm", "none"), offset_id)]
         if block.get("repeat"):
@@ -148,7 +154,7 @@ def main():
     data = (train, test, statements, histories, ipip5)
     bucket = Bucket(args.rpm)
     for block in queue:
-        caller = PacedCaller(bucket, (0, 1, 2) if block["variant"] == "base" else (0, 1000, 2000),
+        caller = PacedCaller(bucket, (0, 1, 2) if block["variant"] in ("base", "img") else (0, 1000, 2000),
                              model=block["model"], cache=cache_path(block), reasoning=block.get("reasoning", "none"),
                              max_tokens=block.get("max_tokens", 1500),
                              temperature=1.0 if block["variant"] == "t1" else 0.0,
