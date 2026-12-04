@@ -1,6 +1,6 @@
 """R7: ladder of rivals, MSE decomposition, normalized pairing contrast and a negative control target.
 
-Protocol: adapter-identity-r7-protocol.md v1.0 (task 2' of text-vs-cohort-plan-v3.md; E2 of the experiments spec).
+Protocol: adapter-identity-r7-protocol.md v1.1 (task 2' of text-vs-cohort-plan-v3.md; E2 of the experiments spec).
 
 Assumptions (stated; checked in code where possible):
   A1. People are independent units; MSE/L/D bootstrap resamples people (10 000 draws, seed 42).
@@ -56,6 +56,8 @@ KEYS = np.concatenate([np.where(DIRECTIONS[d], 1.0, -1.0) for d in LOADER])
 SHUFFLES = 4
 KNN_GRID = (10, 20, 50, 100, 200)
 RANK_GRID = (1, 2, 3, 4, 5, 6, 8, 10, 15, 20)
+SHRINK_GRID = (0.02, 0.05, 0.1, 0.2, 0.3)          # lambda / sigma_max; 0.02 = fancyimpute default (v1.1)
+CONSTANT = ("P0_midpoint", "P1_item_mean")
 ABD_KNN = (1, 5, 10, 15)                                 # Table A1; K = 50 > 20 history items is impossible
 ABD_RIDGE = (1.0, 10.0, 100.0, 1000.0, 10000.0)
 NO_COHORT = ("P0_midpoint", "H9b_abdurahman", "H9b_abdurahman_K5", "H9a_sub_roberta")
@@ -192,10 +194,14 @@ def knn_pred(a_tr, y_tr, a_te, k):
     return y_tr[idx].mean(1)
 
 
-def soft_impute(z, observed, rank, iters=200, tol=1e-5):
-    """Soft-impute with fancyimpute defaults: shrinkage = sigma_max(zero-filled)/50, max_rank = rank."""
+def soft_impute(z, observed, rank, frac=0.02, iters=200, tol=1e-5):
+    """Soft-impute (Mazumder et al. 2010): shrinkage lambda = frac * sigma_max(zero-filled), max_rank = rank.
+
+    v1.0 fixed frac = 0.02 (fancyimpute default); on the IPIP-1 code check this diverged for rank >= 2
+    (target components unidentified from the history), so v1.1 selects (rank, frac) jointly by CV.
+    """
     x = np.where(observed, z, 0.0)
-    shrink = np.linalg.norm(x, 2) / 50
+    shrink = frac * np.linalg.norm(x, 2)
     for _ in range(iters):
         u, s, vt = np.linalg.svd(x, full_matrices=False)
         s = np.maximum(s[:rank] - shrink, 0)
@@ -209,7 +215,7 @@ def soft_impute(z, observed, rank, iters=200, tol=1e-5):
     return x
 
 
-def mf_predict(fit_hist, fit_y, x_hist, rank):
+def mf_predict(fit_hist, fit_y, x_hist, rank, frac):
     full = np.hstack([fit_hist, fit_y]).astype(float)
     mu, sd = full.mean(0), full.std(0) + 1e-8
     n_t = len(x_hist)
@@ -217,7 +223,7 @@ def mf_predict(fit_hist, fit_y, x_hist, rank):
                                                   np.zeros((n_t, fit_y.shape[1]))])])
     observed = np.ones_like(z, bool)
     observed[len(full):, fit_hist.shape[1]:] = False
-    out = soft_impute(z, observed, rank)
+    out = soft_impute(z, observed, rank, frac)
     h = fit_hist.shape[1]
     return out[len(full):, h:] * sd[h:] + mu[h:]
 
@@ -299,7 +305,7 @@ class Ladder:
             "P3_factor_model": self.fa_mu[self.target] + (x - self.fa_mu[self.cols]) @ self.fa_b.T,
             "P4_item_ridge": predict(self.fit_hist, x, self.y),
             "P5_knn": knn_pred(self.scaler.transform(self.fit_hist), self.y, self.scaler.transform(x), self.knn_k),
-            "P6_softimpute": mf_predict(self.fit_hist, self.y, x, self.rank),
+            "P6_softimpute": mf_predict(self.fit_hist, self.y, x, *self.rank),
             "P7_hgb": np.column_stack([m.predict(x) for m in self.hgb]),
             "T0_sub_roberta": self.mean + self.c * self._t0_raw(x),
             "H9a_sub_roberta": text_rule(self.emb_n, self.cols, self.target, x),
@@ -313,17 +319,25 @@ def select_hyper(train, cols, target, emb):
     """Hyperparameters on training people only: kNN k (P5), soft-impute rank (P6), Abdurahman variant (H9-b)."""
     hist, y = train[:, cols], train[:, target].astype(float)
     knn_err = {k: 0.0 for k in KNN_GRID}
-    mf_err = {r: 0.0 for r in RANK_GRID}
+    mf_err = {(r, f): 0.0 for r in RANK_GRID for f in SHRINK_GRID}
     for tr, va in folds(len(train)):
         sc = StandardScaler().fit(hist[tr])
         a_tr, a_va = sc.transform(hist[tr]), sc.transform(hist[va])
         for k in KNN_GRID:
             knn_err[k] += np.square(knn_pred(a_tr, y[tr], a_va, k) - y[va]).mean()
-        for r in RANK_GRID:
-            mf_err[r] += np.square(mf_predict(hist[tr], y[tr], hist[va], r) - y[va]).mean()
+        for r, f in mf_err:
+            mf_err[(r, f)] += np.square(mf_predict(hist[tr], y[tr], hist[va], r, f) - y[va]).mean()
     abd = {name: float(np.square(apply_smoother(kind, s, hist) - y).mean())
            for name, (kind, s) in abdurahman_smoothers(emb, cols, target).items()}
     return knn_err, mf_err, abd
+
+
+def k_for(name, cf):
+    if name == "P4_item_ridge":
+        return 1.0
+    if name in CONSTANT:
+        return None
+    return scale_factor([c["P4_item_ridge"] for c in cf], [c[name] for c in cf])
 
 
 # ---- main run -----------------------------------------------------------------------------------
@@ -344,7 +358,7 @@ def run_target(train, test, target_name, emb, local):
         r = min(mf_err, key=mf_err.get)
         abd_v = min(abd_err, key=abd_err.get)
         sel.append({"history": label, "P5_k": k, "P5_cv_mse": {str(a): b / 5 for a, b in knn_err.items()},
-                    "P6_rank": r, "P6_cv_mse": {str(a): b / 5 for a, b in mf_err.items()},
+                    "P6_rank_shrink": list(r), "P6_cv_mse": {f"r{a[0]}_l{a[1]}": b / 5 for a, b in mf_err.items()},
                     "H9b_variant": abd_v, "H9b_train_mse": abd_err})
         lad = Ladder(train, cols, groups, target, emb, k, r, abd_v)
         real.append(lad.forecasts(known))
@@ -372,7 +386,7 @@ def run_target(train, test, target_name, emb, local):
         trp = [c[name] for c in cf]
         dec = mse_decomposition(tp, trp, cohort_mean, truth)
         vals, s_vals = pairing_values(tp, pp, truth, u, v)
-        kk = 1.0 if name == "P4_item_ridge" else scale_factor([c["P4_item_ridge"] for c in cf], trp)
+        kk = k_for(name, cf)
         c_sum = contrast_summary(vals, draws)
         s_mean = float(s_vals.mean())
         out[name] = {
@@ -414,13 +428,42 @@ def negative_control(test, bundle, c_p4):
         tp = [r[name] for r in real]
         pp = [[p[name] for p in ps] for ps in perm]
         vals, _ = pairing_values(tp, pp, shuffled, u, v)
-        kk = 1.0 if name == "P4_item_ridge" else scale_factor([c["P4_item_ridge"] for c in cf], [c[name] for c in cf])
+        kk = k_for(name, cf)
         ct = normalized_contrast(vals, draws, kk)
         res[name] = {"C": contrast_summary(vals, draws), "C_tilde": ct,
                      "mse": float(person_mse(tp, shuffled).mean()),
                      "equivalence": equivalence_check(ct["ci90"], c_p4)}
     res["all_equivalent_to_zero"] = bool(all(r["equivalence"]["equivalent_to_zero"] for r in res.values()))
     return res
+
+
+def negative_control_diagnostic(bundle, c_p4, seeds=range(4041, 4141)):
+    """Post hoc diagnostic (not a criterion): repeat the negative control over other permutation seeds.
+
+    Under a correct pipeline E[C~] = 0 for every seed; the pass rate shows how often the frozen
+    equivalence rule (90 % CI inside +-0.25 C(P4)) can pass at this sample size.
+    """
+    real, perm, truth, u, v, draws, cf = bundle
+    out = {}
+    for name in real[0]:
+        kk = k_for(name, cf)
+        if kk is None:
+            continue
+        tp = [r[name] for r in real]
+        pm = [np.mean([p[name] for p in ps], axis=0) for ps in perm]
+        means, passes, half = [], [], []
+        for seed in seeds:
+            sh = truth[np.random.default_rng(seed).permutation(len(truth))]
+            vals = np.column_stack([experiment.scores(a, sh, u, v)[1] - experiment.scores(b, sh, u, v)[1] for a, b in zip(tp, pm)])
+            ct = contrast_summary(vals, draws, scale=kk)
+            means.append(ct["mean"]); half.append((ct["ci90"][1] - ct["ci90"][0]) / 2)
+            passes.append(equivalence_check(ct["ci90"], c_p4)["equivalent_to_zero"])
+        means = np.array(means)
+        out[name] = {"seeds": len(means), "mean_of_C_tilde": float(means.mean()), "sd_of_C_tilde": float(means.std(ddof=1)),
+                     "se_of_mean": float(means.std(ddof=1) / np.sqrt(len(means))),
+                     "median_ci90_half_width": float(np.median(half)), "margin": 0.25 * c_p4,
+                     "pass_rate": float(np.mean(passes))}
+    return out
 
 
 def run(args):
@@ -437,7 +480,7 @@ def run(args):
     y0 = test[0, cols].astype(float)
     sk = Ridge(alpha=10.0).fit(emb[cols], y0).predict(emb[COLS["CSN"]])
     ridge_check = float(np.max(np.abs(apply_smoother(kind, w, test[:1, cols])[0] - sk)))
-    result = {"protocol": "adapter-identity-r7-protocol.md v1.0", "corpus": args.corpus, "offset": OFFSETS[args.corpus],
+    result = {"protocol": "adapter-identity-r7-protocol.md v1.1", "corpus": args.corpus, "offset": OFFSETS[args.corpus],
               "status": "code check on opened sample" if args.corpus == "ipip1" else "exploratory (opened IPIP-4)",
               "people": {"train": int(len(train)), "test": int(len(test))},
               "embeddings_H9b": {"model": "sentence-transformers/nli-roberta-large",
@@ -457,7 +500,8 @@ def run(args):
         if target_name == "CSN":
             c_p4 = res["rivals"]["P4_item_ridge"]["C"]["mean"]
             result["negative_control_CSN"] = {"seed": 4040, "C_P4_real": c_p4, "margin": 0.25,
-                                              "rivals": negative_control(test, bundle, c_p4)}
+                                              "rivals": negative_control(test, bundle, c_p4),
+                                              "post_hoc_seed_diagnostic_4041_4140": negative_control_diagnostic(bundle, c_p4)}
             print("negative control all equivalent:", result["negative_control_CSN"]["rivals"]["all_equivalent_to_zero"], flush=True)
     with args.output.open("x") as stream:
         stream.write(json.dumps(result, indent=1) + "\n")
