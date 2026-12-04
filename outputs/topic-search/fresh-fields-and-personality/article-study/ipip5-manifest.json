@@ -1,0 +1,29 @@
+{
+  "block": "IPIP-5",
+  "plan": "input/ideas/text-vs-cohort-plan-v3.md#6",
+  "answers_seen": false,
+  "date": "2026-12-04",
+  "git_head": "019a8c3f93503df4e39d13a5f6dd0308f53c96f1",
+  "git_worktree_dirty": true,
+  "loader_sha256": "e487762445f25816a8ee2837e62d8b042727e8693cfd71990ec6768db14d37ae",
+  "manifest_script_sha256": "a9a3018c799d734c80b3e0fe8da1e13a305af1f43518e549280b1c6e4c69c753",
+  "archive_sha256": "d19ca933d974c371a48896c7dce61c005780953c21fe88bb9a95382d8ef22904",
+  "rows_passed_second_lottery": 9920,
+  "eligible_rows": 5917,
+  "test_rows": 1600,
+  "index_list_sha256_test1600": "82b51206e5a474900505f0601b27959272d18aa0eaf0d3815ea65e9d1d44acb5",
+  "index_list_sha256_all": "b6964b35d19b534ad84db38d73becbbde5756cc1687ddea86d35d2f3efcbc4fd",
+  "hash_convention": {
+    "index_list": "sha256(','.join(str(i))) over 0-based data-row indices, permutation order",
+    "vector": "sha256(np.uint8 50-vector bytes), load_ipip item order"
+  },
+  "vector_sha256_matches_test1600": {
+    "ipip1": 1,
+    "ipip2": 3,
+    "ipip3": 2,
+    "ipip4": 1,
+    "any_block_unique_people": 3
+  },
+  "first_lottery_pool_size": 25218,
+  "index_overlap_with_first_lottery_pool": 0
+}
