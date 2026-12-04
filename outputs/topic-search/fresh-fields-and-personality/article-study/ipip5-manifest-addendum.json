@@ -1,0 +1,117 @@
+{
+  "addendum_to": "ipip5-manifest.json",
+  "frozen_manifest_sha256": "6051c67fbc61e390b77c696de75498ed8ca8531e00a923cde1952b682ec570cf",
+  "plan": "input/ideas/text-vs-cohort-plan-v3.md#6",
+  "answers_seen": false,
+  "date": "2026-12-04",
+  "git_head": "19e3a99279dd210c48d9f2f723debf765d41b606",
+  "git_status_porcelain_article_study": [
+    " M outputs/topic-search/fresh-fields-and-personality/article-study/adapter_identity_ipip.py",
+    "?? outputs/topic-search/fresh-fields-and-personality/article-study/ipip5_access.py",
+    "?? outputs/topic-search/fresh-fields-and-personality/article-study/ipip5_manifest_addendum.py"
+  ],
+  "addendum_script_sha256": "790f380e05dc36dcfae83f97be1905656ba3de4e26b6499589e781c28fc023bb",
+  "access_module_sha256": "3ad28f6f281425baa2e5ea28a31800f04d0624bcef5bd5095185b972ddf7708a",
+  "software": {
+    "python": "3.13.18",
+    "python_full": "3.13.18 (main, Oct 26 2026, 14:08:19) [Clang 23.1.3 ]",
+    "numpy": "2.5.1"
+  },
+  "source": {
+    "archive_sha256": "d19ca933d974c371a48896c7dce61c005780953c21fe88bb9a95382d8ef22904",
+    "url": "https://openpsychometrics.org/_rawdata/IPIP-FFM-data-8Nov2018.zip",
+    "inputs_json_key": "ipip",
+    "inputs_json_path": "tools/inputs.json",
+    "terms": "Open-Source Psychometrics Project. Conditions in the codebook."
+  },
+  "data_file": {
+    "member": "IPIP-FFM-data-8Nov2018/data-final.csv",
+    "member_sha256": "dfbd5253f3f21f0569b34f2d1f47fbb71f5324ed26c3debbe29e84d42ce6d563",
+    "member_bytes": 416273844,
+    "member_bytes_zipinfo": 416273844,
+    "member_crc32": "a980893e",
+    "physical_lf_count": 1015342,
+    "header_fields": 110,
+    "data_records": 1015341,
+    "csv_dialect": {
+      "call": "csv.reader(io.TextIOWrapper(member, encoding='utf-8-sig', newline=''), delimiter='\\t')",
+      "base_dialect": "excel",
+      "delimiter": "\t",
+      "quotechar": "\"",
+      "doublequote": true,
+      "escapechar": null,
+      "skipinitialspace": false,
+      "quoting": "QUOTE_MINIMAL",
+      "strict": false,
+      "encoding": "utf-8-sig",
+      "newline": ""
+    }
+  },
+  "git_worktree_dirty_explanation": "At manifest time (HEAD 019a8c3) the article-study folder held files not yet committed, at least ipip5_manifest.py (committed in b634c4b) and synthetic_control.py (committed in 286db59); the exact set was not recorded. The loader was clean: adapter_identity_ipip.py had SHA-256 e487762445f2... = the blob at 019a8c3, and the manifest script's recorded SHA-256 a9a3018c799d... = the blob committed in b634c4b.",
+  "hash_convention": {
+    "digest": "SHA-256, lowercase hexadecimal",
+    "row_index": "0-based position of the data record in data-final.csv as read by the csv dialect below; the header record is not counted",
+    "index_list": "SHA-256 of the ASCII bytes of ','.join(str(i) for i in indices): decimal integers without sign, leading zeros or spaces, separated by a single comma (0x2C), no brackets, no trailing comma, no trailing newline",
+    "index_list_order_permutation": "indices in np.random.default_rng(50506).permutation order (as in the frozen manifest)",
+    "index_list_order_sorted": "the same indices sorted ascending",
+    "vector_50": "SHA-256 of 50 bytes: answers as np.uint8 in load_ipip column order EXT1..10, AGR1..10, CSN1..10, EST1..10, OPN1..10",
+    "vector_30": "exact equality of 30 np.uint8 bytes, columns 0..29 (EXT, AGR, CSN) or 20..49 (CSN, EST, OPN) in load_ipip order",
+    "target_commitment": "SHA-256 of np.ascontiguousarray(T, dtype=np.uint8).tobytes(), T = (1600, 10) CSN1..CSN10 answers, rows in test (permutation) order, C order, 16000 bytes, no salt, no header"
+  },
+  "selection_check_against_frozen_manifest": {
+    "archive_sha256": true,
+    "rows_passed_second_lottery": true,
+    "eligible_rows": true,
+    "index_list_sha256_test1600": true,
+    "index_list_sha256_all": true
+  },
+  "index_list_sha256": {
+    "test1600_permutation_order": "82b51206e5a474900505f0601b27959272d18aa0eaf0d3815ea65e9d1d44acb5",
+    "all_permutation_order": "b6964b35d19b534ad84db38d73becbbde5756cc1687ddea86d35d2f3efcbc4fd",
+    "test1600_sorted": "1641e7a0dc04da18e738663a0f13e68d61a50b41e0c3f5d62d5e431c00dc0f3e",
+    "all_sorted": "cde6313dda4b3bd187bd24f71e1b685d90a9b235fa6ce2f974aca4a9bfbae4f9",
+    "eligible_rows": 5917
+  },
+  "access_layer_equivalence": {
+    "indices_equal_frozen_load_ipip5": true,
+    "counts_equal_frozen_load_ipip5": true,
+    "answers_equal_frozen_load_ipip5": true,
+    "inputs_history_columns_equal_frozen": true,
+    "inputs_target_columns_all_nan": true,
+    "prompts_equal_frozen": true,
+    "histories_equal_frozen": true,
+    "targets_guard_raises_without_committed_predictions_manifest": true
+  },
+  "loader_file": {
+    "frozen_loader_sha256": "e487762445f25816a8ee2837e62d8b042727e8693cfd71990ec6768db14d37ae",
+    "current_loader_sha256": "2afe40ab8a95d78560c07f53117e06b8d06ac9d8df4baca42d1d0728ca6d96bd",
+    "change": "docstring of load_ipip5 only (warning: do not use for predictions; see ipip5_access)",
+    "ast_without_docstrings_sha256_frozen": "18fbba2f4e37e49e526178fd0463abb714a4b36dc94e607cade7b2ef242793b7",
+    "ast_without_docstrings_sha256_current": "18fbba2f4e37e49e526178fd0463abb714a4b36dc94e607cade7b2ef242793b7"
+  },
+  "blind_duplicate_counters": {
+    "reference_sets": {
+      "ipip4_train": "load_ipip(offset=10800)[0], 2000 people",
+      "ipip1_4_all": "load_ipip offsets 0/3600/7200/10800, train+test, 4 x 3600 = 14400 people"
+    },
+    "test_people": 1600,
+    "exact_50_match_ipip4_train_people": 1,
+    "exact_30_match_EXT_AGR_CSN_ipip4_train_people": 1,
+    "exact_30_match_EST_OPN_CSN_ipip4_train_people": 1,
+    "hamming_le2_50items_ipip4_train_people": 1,
+    "hamming_le2_50items_ipip1_4_all_people": 3,
+    "exact_50_match_ipip1_4_all_people": 3,
+    "note": "people counts (test persons with at least one partner); Hamming distance <= 2 includes exact matches"
+  },
+  "sensitivity_rules_excluded_counts": {
+    "S_dup_a": {
+      "rule": "exclude if the 50-vector or either 30-vector (EXT+AGR+CSN, EST+OPN+CSN) equals that of any IPIP-4 training person",
+      "excluded_people": 1
+    },
+    "S_dup_b": {
+      "rule": "exclude if the 50-vector equals that of any IPIP-1..4 person (train+test)",
+      "excluded_people": 3
+    }
+  },
+  "target_commitment_sha256_1600x10_uint8": "c2b5db57b2fdb30c976e8e64e489f589d9b4232c680350b05ea5fe02eae6b58c"
+}

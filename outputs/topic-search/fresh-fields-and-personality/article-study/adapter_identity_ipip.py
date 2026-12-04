@@ -58,6 +58,11 @@ def load_ipip(path, offset=0):
 def load_ipip5(path):
     """Confirmatory IPIP-5 block, exactly as in plan v3 section 6 (task 0').
 
+    WARNING: do not use for predictions; see ipip5_access. This function returns the CSN target
+    columns together with the history columns. Forecasting code must use
+    ipip5_access.load_ipip5_inputs (histories only) and ipip5_access.load_ipip5_targets (CSN,
+    available only after ipip5-predictions-manifest.json is committed). The code below is frozen.
+
     Row index = 0-based position of the data row in data-final.csv after the header.
     1. random.Random(28477) is drawn once for every row, in archive order (as in load_ipip).
     2. random.Random(50505) is drawn exactly once for every row whose first draw is >= 0.025,
