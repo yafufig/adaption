@@ -1,0 +1,2584 @@
+{
+ "note": "synthetic profiles (4 illustrative types, n=160), pixel features only; see Appendix V",
+ "reference_profile_space": {
+  "K_ari": 0.8890542521064909
+ },
+ "methods": {
+  "L1a_bars": {
+   "C1_determinism_bit_identical": 1.0,
+   "C2_feature_collisions": 0,
+   "C3_rerender_top1": 1.0,
+   "C3_median_sigma_over_delta": 7342088464.617185,
+   "C4_r2_per_dim": {
+    "E": 1.0,
+    "A": 1.0,
+    "ES": 1.0,
+    "O": 1.0,
+    "extremity": 0.999,
+    "acquiescence": 0.999
+   },
+   "C4_bits_lower_bound_total": 29.897352853986256,
+   "C5_kappa_q95_over_q05": 2.2766882808323015,
+   "C5_rsa_spearman": 0.7712233428719725,
+   "C6_trustworthiness": 0.9811159169550173,
+   "C6_continuity": 0.9607179930795847,
+   "C7_icc_median": 1.0,
+   "C8_dci": {
+    "disentanglement": 0.981178818673809,
+    "completeness": 0.5546370642304573,
+    "informativeness_r2": 0.9924186196104522
+   },
+   "K_ari": 0.8560448897838095,
+   "K_nmi": 0.8639489919672622,
+   "K_perm_p": 0.001,
+   "K_null_ari_q95": 0.01592033733617363,
+   "K_bootstrap_jaccard": 0.8714448500113512,
+   "K_significant_differences_fdr05": [
+    {
+     "kind": "profile",
+     "cluster": 0,
+     "variable": "E",
+     "effect": -1.01,
+     "q": 1.089710872339742e-37
+    },
+    {
+     "kind": "profile",
+     "cluster": 0,
+     "variable": "ES",
+     "effect": 0.38,
+     "q": 1.1780849134148612e-09
+    },
+    {
+     "kind": "profile",
+     "cluster": 0,
+     "variable": "O",
+     "effect": -0.59,
+     "q": 1.7121956655574107e-14
+    },
+    {
+     "kind": "profile",
+     "cluster": 0,
+     "variable": "extremity",
+     "effect": -0.49,
+     "q": 1.6513441768809605e-12
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "fg_share",
+     "effect": -1.23,
+     "q": 1.4030994352982057e-22
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "edge_mean",
+     "effect": -1.24,
+     "q": 1.3475530131158516e-22
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "edge_share",
+     "effect": -1.24,
+     "q": 5.602638498357079e-23
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "val_mean",
+     "effect": -1.39,
+     "q": 8.548876557431471e-16
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "val_sd",
+     "effect": 1.31,
+     "q": 6.67088768895693e-15
+    },
+    {
+     "kind": "profile",
+     "cluster": 1,
+     "variable": "E",
+     "effect": 0.64,
+     "q": 2.6163575463900138e-17
+    },
+    {
+     "kind": "profile",
+     "cluster": 1,
+     "variable": "A",
+     "effect": 0.8,
+     "q": 1.1981086993741077e-30
+    },
+    {
+     "kind": "profile",
+     "cluster": 1,
+     "variable": "ES",
+     "effect": 0.49,
+     "q": 5.87065739370355e-14
+    },
+    {
+     "kind": "profile",
+     "cluster": 1,
+     "variable": "O",
+     "effect": 0.77,
+     "q": 2.4660630103477437e-25
+    },
+    {
+     "kind": "image",
+     "cluster": 1,
+     "variable": "fg_share",
+     "effect": 2.03,
+     "q": 2.6145525358736547e-43
+    },
+    {
+     "kind": "image",
+     "cluster": 1,
+     "variable": "edge_mean",
+     "effect": 2.03,
+     "q": 1.1257016704708804e-43
+    },
+    {
+     "kind": "image",
+     "cluster": 1,
+     "variable": "edge_share",
+     "effect": 2.03,
+     "q": 9.670077515155755e-44
+    },
+    {
+     "kind": "image",
+     "cluster": 1,
+     "variable": "val_mean",
+     "effect": 1.86,
+     "q": 2.629788227091943e-57
+    },
+    {
+     "kind": "image",
+     "cluster": 1,
+     "variable": "val_sd",
+     "effect": -1.9,
+     "q": 6.839262945643519e-57
+    },
+    {
+     "kind": "profile",
+     "cluster": 2,
+     "variable": "E",
+     "effect": -0.31,
+     "q": 8.587119771310035e-05
+    },
+    {
+     "kind": "profile",
+     "cluster": 2,
+     "variable": "ES",
+     "effect": -0.23,
+     "q": 0.0002699866983854866
+    },
+    {
+     "kind": "profile",
+     "cluster": 2,
+     "variable": "acquiescence",
+     "effect": -0.16,
+     "q": 0.0003498686251264769
+    },
+    {
+     "kind": "image",
+     "cluster": 2,
+     "variable": "fg_share",
+     "effect": -0.44,
+     "q": 0.0009062495953154118
+    },
+    {
+     "kind": "image",
+     "cluster": 2,
+     "variable": "edge_mean",
+     "effect": -0.44,
+     "q": 0.0009062495953154118
+    },
+    {
+     "kind": "image",
+     "cluster": 2,
+     "variable": "edge_share",
+     "effect": -0.43,
+     "q": 0.0011794081924936175
+    },
+    {
+     "kind": "image",
+     "cluster": 2,
+     "variable": "val_mean",
+     "effect": -0.31,
+     "q": 0.025103440626154737
+    },
+    {
+     "kind": "image",
+     "cluster": 2,
+     "variable": "val_sd",
+     "effect": 0.37,
+     "q": 0.007154406217006463
+    },
+    {
+     "kind": "profile",
+     "cluster": 3,
+     "variable": "E",
+     "effect": 0.57,
+     "q": 5.5727194476748124e-15
+    },
+    {
+     "kind": "profile",
+     "cluster": 3,
+     "variable": "A",
+     "effect": -0.94,
+     "q": 1.0108732080569844e-37
+    },
+    {
+     "kind": "profile",
+     "cluster": 3,
+     "variable": "ES",
+     "effect": -0.56,
+     "q": 8.416577832270761e-20
+    },
+    {
+     "kind": "profile",
+     "cluster": 3,
+     "variable": "O",
+     "effect": -0.36,
+     "q": 4.290430890512593e-08
+    },
+    {
+     "kind": "profile",
+     "cluster": 3,
+     "variable": "extremity",
+     "effect": 0.51,
+     "q": 1.4112453074160204e-21
+    },
+    {
+     "kind": "profile",
+     "cluster": 3,
+     "variable": "acquiescence",
+     "effect": 0.12,
+     "q": 0.01615270460942921
+    },
+    {
+     "kind": "image",
+     "cluster": 3,
+     "variable": "fg_share",
+     "effect": -0.48,
+     "q": 0.00015192579517311108
+    },
+    {
+     "kind": "image",
+     "cluster": 3,
+     "variable": "edge_mean",
+     "effect": -0.48,
+     "q": 0.00014753905825031258
+    },
+    {
+     "kind": "image",
+     "cluster": 3,
+     "variable": "edge_share",
+     "effect": -0.49,
+     "q": 0.00011846301062909464
+    },
+    {
+     "kind": "image",
+     "cluster": 3,
+     "variable": "val_mean",
+     "effect": -0.32,
+     "q": 0.01615270460942921
+    },
+    {
+     "kind": "image",
+     "cluster": 3,
+     "variable": "val_sd",
+     "effect": 0.36,
+     "q": 0.007154406217006463
+    }
+   ],
+   "K_n_significant": 37,
+   "K_tree_fidelity_cv": 0.65,
+   "K_tree_rules": "|--- val_mean <= 0.34\n|   |--- fg_share <= 0.33\n|   |   |--- class: 0\n|   |--- fg_share >  0.33\n|   |   |--- class: 2\n|--- val_mean >  0.34\n|   |--- class: 1\n"
+  },
+  "L1b_radar": {
+   "C1_determinism_bit_identical": 1.0,
+   "C2_feature_collisions": 0,
+   "C3_rerender_top1": 1.0,
+   "C3_median_sigma_over_delta": 4179829616.2898126,
+   "C4_r2_per_dim": {
+    "E": 0.971,
+    "A": 0.987,
+    "ES": 0.985,
+    "O": 0.981,
+    "extremity": 0.98,
+    "acquiescence": 0.954
+   },
+   "C4_bits_lower_bound_total": 16.671411438074408,
+   "C5_kappa_q95_over_q05": 2.5545981730460294,
+   "C5_rsa_spearman": 0.7336146233238837,
+   "C6_trustworthiness": 0.977742214532872,
+   "C6_continuity": 0.9637759515570934,
+   "C7_icc_median": 1.0,
+   "C8_dci": {
+    "disentanglement": 0.9338099583932057,
+    "completeness": 0.6508424434027639,
+    "informativeness_r2": 0.9610642491552222
+   },
+   "K_ari": 0.6194129485509962,
+   "K_nmi": 0.7282151744558274,
+   "K_perm_p": 0.001,
+   "K_null_ari_q95": 0.01668889832278555,
+   "K_bootstrap_jaccard": 0.688509578341732,
+   "K_significant_differences_fdr05": [
+    {
+     "kind": "profile",
+     "cluster": 0,
+     "variable": "E",
+     "effect": 0.45,
+     "q": 9.407633882450799e-09
+    },
+    {
+     "kind": "profile",
+     "cluster": 0,
+     "variable": "A",
+     "effect": -0.64,
+     "q": 5.47067087497402e-14
+    },
+    {
+     "kind": "profile",
+     "cluster": 0,
+     "variable": "ES",
+     "effect": -0.56,
+     "q": 8.88035715856164e-23
+    },
+    {
+     "kind": "profile",
+     "cluster": 0,
+     "variable": "O",
+     "effect": -0.23,
+     "q": 0.0008049678119408475
+    },
+    {
+     "kind": "profile",
+     "cluster": 0,
+     "variable": "extremity",
+     "effect": 0.44,
+     "q": 1.826427641653958e-18
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "fg_share",
+     "effect": -0.45,
+     "q": 0.0008563599370653004
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "hue_mean",
+     "effect": -0.31,
+     "q": 0.027108936137544674
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "hue_sd",
+     "effect": 0.67,
+     "q": 1.3852188533198578e-07
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "sat_mean",
+     "effect": -0.28,
+     "q": 0.047012896421110256
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "sat_sd",
+     "effect": 0.66,
+     "q": 4.085324317551046e-06
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "val_sd",
+     "effect": 0.43,
+     "q": 0.003001789402159044
+    },
+    {
+     "kind": "profile",
+     "cluster": 1,
+     "variable": "A",
+     "effect": -0.93,
+     "q": 3.185374434432074e-05
+    },
+    {
+     "kind": "profile",
+     "cluster": 1,
+     "variable": "ES",
+     "effect": -0.48,
+     "q": 0.010388913025588888
+    },
+    {
+     "kind": "profile",
+     "cluster": 1,
+     "variable": "O",
+     "effect": -0.31,
+     "q": 0.017764421050317575
+    },
+    {
+     "kind": "profile",
+     "cluster": 1,
+     "variable": "extremity",
+     "effect": 0.7,
+     "q": 0.0005256804540979113
+    },
+    {
+     "kind": "profile",
+     "cluster": 1,
+     "variable": "acquiescence",
+     "effect": 0.44,
+     "q": 0.03685493735241194
+    },
+    {
+     "kind": "image",
+     "cluster": 1,
+     "variable": "hue_sd",
+     "effect": 0.34,
+     "q": 0.001089511018602634
+    },
+    {
+     "kind": "image",
+     "cluster": 1,
+     "variable": "val_mean",
+     "effect": -1.73,
+     "q": 0.017772501379457788
+    },
+    {
+     "kind": "profile",
+     "cluster": 2,
+     "variable": "E",
+     "effect": -0.94,
+     "q": 1.6815115747304783e-36
+    },
+    {
+     "kind": "profile",
+     "cluster": 2,
+     "variable": "ES",
+     "effect": 0.16,
+     "q": 0.013779911372932444
+    },
+    {
+     "kind": "profile",
+     "cluster": 2,
+     "variable": "O",
+     "effect": -0.38,
+     "q": 7.812504095693566e-08
+    },
+    {
+     "kind": "profile",
+     "cluster": 2,
+     "variable": "extremity",
+     "effect": -0.47,
+     "q": 4.55771802373614e-19
+    },
+    {
+     "kind": "profile",
+     "cluster": 2,
+     "variable": "acquiescence",
+     "effect": -0.15,
+     "q": 0.000707250825719713
+    },
+    {
+     "kind": "image",
+     "cluster": 2,
+     "variable": "fg_share",
+     "effect": -1.22,
+     "q": 1.0765611232704386e-19
+    },
+    {
+     "kind": "image",
+     "cluster": 2,
+     "variable": "edge_mean",
+     "effect": -1.24,
+     "q": 6.696549783397627e-18
+    },
+    {
+     "kind": "image",
+     "cluster": 2,
+     "variable": "edge_share",
+     "effect": -1.33,
+     "q": 2.187774699432416e-23
+    },
+    {
+     "kind": "image",
+     "cluster": 2,
+     "variable": "hue_mean",
+     "effect": -1.3,
+     "q": 4.907434536561403e-22
+    },
+    {
+     "kind": "image",
+     "cluster": 2,
+     "variable": "hue_sd",
+     "effect": 1.06,
+     "q": 5.2970941260325285e-15
+    },
+    {
+     "kind": "image",
+     "cluster": 2,
+     "variable": "sat_mean",
+     "effect": -1.33,
+     "q": 2.187774699432416e-23
+    },
+    {
+     "kind": "image",
+     "cluster": 2,
+     "variable": "sat_sd",
+     "effect": 0.88,
+     "q": 7.527787912419175e-10
+    },
+    {
+     "kind": "image",
+     "cluster": 2,
+     "variable": "val_mean",
+     "effect": 0.81,
+     "q": 1.8599521756227865e-06
+    },
+    {
+     "kind": "image",
+     "cluster": 2,
+     "variable": "val_sd",
+     "effect": 1.1,
+     "q": 4.105734349841245e-15
+    },
+    {
+     "kind": "profile",
+     "cluster": 3,
+     "variable": "E",
+     "effect": 0.61,
+     "q": 4.563401333791529e-15
+    },
+    {
+     "kind": "profile",
+     "cluster": 3,
+     "variable": "A",
+     "effect": 0.8,
+     "q": 9.17767178081563e-31
+    },
+    {
+     "kind": "profile",
+     "cluster": 3,
+     "variable": "ES",
+     "effect": 0.51,
+     "q": 1.0798183920639958e-14
+    },
+    {
+     "kind": "profile",
+     "cluster": 3,
+     "variable": "O",
+     "effect": 0.78,
+     "q": 3.5897728190265006e-26
+    },
+    {
+     "kind": "image",
+     "cluster": 3,
+     "variable": "fg_share",
+     "effect": 2.06,
+     "q": 2.6337280854292086e-33
+    },
+    {
+     "kind": "image",
+     "cluster": 3,
+     "variable": "edge_mean",
+     "effect": 1.57,
+     "q": 4.1066832259206096e-20
+    },
+    {
+     "kind": "image",
+     "cluster": 3,
+     "variable": "edge_share",
+     "effect": 1.88,
+     "q": 5.384457533139529e-31
+    },
+    {
+     "kind": "image",
+     "cluster": 3,
+     "variable": "hue_mean",
+     "effect": 1.96,
+     "q": 8.263974471867904e-60
+    }
+   ],
+   "K_n_significant": 45,
+   "K_tree_fidelity_cv": 0.8375,
+   "K_tree_rules": "|--- val_sd <= 0.10\n|   |--- class: 3\n|--- val_sd >  0.10\n|   |--- edge_share <= 0.05\n|   |   |--- class: 2\n|   |--- edge_share >  0.05\n|   |   |--- class: 0\n"
+  },
+  "L2a_face": {
+   "C1_determinism_bit_identical": 1.0,
+   "C2_feature_collisions": 0,
+   "C3_rerender_top1": 1.0,
+   "C3_median_sigma_over_delta": 2923048752.854255,
+   "C4_r2_per_dim": {
+    "E": 1.0,
+    "A": 0.905,
+    "ES": 0.719,
+    "O": 0.984,
+    "extremity": 0.374,
+    "acquiescence": -0.182
+   },
+   "C4_bits_lower_bound_total": 10.909118981511686,
+   "C5_kappa_q95_over_q05": 2.949268930300741,
+   "C5_rsa_spearman": 0.7301414628931072,
+   "C6_trustworthiness": 0.9199437716262976,
+   "C6_continuity": 0.9262326989619377,
+   "C7_icc_median": 1.0,
+   "C8_dci": {
+    "disentanglement": 0.5869804655676424,
+    "completeness": 0.4003120370951028,
+    "informativeness_r2": 0.6496513362458215
+   },
+   "K_ari": 0.6357219964544744,
+   "K_nmi": 0.6708507309606947,
+   "K_perm_p": 0.001,
+   "K_null_ari_q95": 0.015504577161400648,
+   "K_bootstrap_jaccard": 0.780972435033653,
+   "K_significant_differences_fdr05": [
+    {
+     "kind": "profile",
+     "cluster": 0,
+     "variable": "E",
+     "effect": 0.8,
+     "q": 1.0323527365584359e-30
+    },
+    {
+     "kind": "profile",
+     "cluster": 0,
+     "variable": "A",
+     "effect": 0.58,
+     "q": 1.8774516336783357e-09
+    },
+    {
+     "kind": "profile",
+     "cluster": 0,
+     "variable": "ES",
+     "effect": 0.33,
+     "q": 6.168300583796656e-05
+    },
+    {
+     "kind": "profile",
+     "cluster": 0,
+     "variable": "O",
+     "effect": 0.65,
+     "q": 1.626864818316633e-11
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "fg_share",
+     "effect": 1.58,
+     "q": 1.7601616476363461e-37
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "edge_mean",
+     "effect": 1.59,
+     "q": 2.1422241397731543e-24
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "edge_share",
+     "effect": 1.55,
+     "q": 1.0959447615976874e-21
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "hue_mean",
+     "effect": -0.53,
+     "q": 0.004129098188664642
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "hue_sd",
+     "effect": 0.45,
+     "q": 0.015843083971885944
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "sat_mean",
+     "effect": -0.66,
+     "q": 0.0001448099305397476
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "sat_sd",
+     "effect": -0.45,
+     "q": 0.01609517792328178
+    },
+    {
+     "kind": "profile",
+     "cluster": 1,
+     "variable": "E",
+     "effect": -1.01,
+     "q": 6.385711744817738e-43
+    },
+    {
+     "kind": "profile",
+     "cluster": 1,
+     "variable": "ES",
+     "effect": 0.33,
+     "q": 2.1147722550360797e-07
+    },
+    {
+     "kind": "profile",
+     "cluster": 1,
+     "variable": "O",
+     "effect": -0.55,
+     "q": 2.0533507728021395e-14
+    },
+    {
+     "kind": "profile",
+     "cluster": 1,
+     "variable": "extremity",
+     "effect": -0.44,
+     "q": 1.3614681028370267e-11
+    },
+    {
+     "kind": "image",
+     "cluster": 1,
+     "variable": "fg_share",
+     "effect": -1.85,
+     "q": 1.4855188352217645e-47
+    },
+    {
+     "kind": "image",
+     "cluster": 1,
+     "variable": "edge_mean",
+     "effect": -1.68,
+     "q": 3.9403273608293283e-25
+    },
+    {
+     "kind": "image",
+     "cluster": 1,
+     "variable": "edge_share",
+     "effect": -1.65,
+     "q": 7.422895635623884e-23
+    },
+    {
+     "kind": "image",
+     "cluster": 1,
+     "variable": "hue_mean",
+     "effect": 0.43,
+     "q": 0.012192792082357885
+    },
+    {
+     "kind": "image",
+     "cluster": 1,
+     "variable": "sat_mean",
+     "effect": 0.49,
+     "q": 0.0032762478408688797
+    },
+    {
+     "kind": "image",
+     "cluster": 1,
+     "variable": "sat_sd",
+     "effect": 0.75,
+     "q": 7.499168379830109e-06
+    },
+    {
+     "kind": "image",
+     "cluster": 1,
+     "variable": "val_mean",
+     "effect": -0.57,
+     "q": 0.00012555718395024522
+    },
+    {
+     "kind": "image",
+     "cluster": 1,
+     "variable": "val_sd",
+     "effect": 0.39,
+     "q": 0.005269873978733465
+    },
+    {
+     "kind": "profile",
+     "cluster": 2,
+     "variable": "E",
+     "effect": 0.53,
+     "q": 6.87965579018845e-15
+    },
+    {
+     "kind": "profile",
+     "cluster": 2,
+     "variable": "A",
+     "effect": -0.92,
+     "q": 1.6885141249573383e-32
+    },
+    {
+     "kind": "profile",
+     "cluster": 2,
+     "variable": "ES",
+     "effect": -0.55,
+     "q": 1.56723701588714e-18
+    },
+    {
+     "kind": "profile",
+     "cluster": 2,
+     "variable": "O",
+     "effect": -0.37,
+     "q": 6.728961197087805e-08
+    },
+    {
+     "kind": "profile",
+     "cluster": 2,
+     "variable": "extremity",
+     "effect": 0.5,
+     "q": 2.7026246378220857e-18
+    },
+    {
+     "kind": "profile",
+     "cluster": 2,
+     "variable": "acquiescence",
+     "effect": 0.12,
+     "q": 0.026008884000503222
+    },
+    {
+     "kind": "image",
+     "cluster": 2,
+     "variable": "fg_share",
+     "effect": 0.71,
+     "q": 3.312182353701229e-09
+    },
+    {
+     "kind": "image",
+     "cluster": 2,
+     "variable": "hue_mean",
+     "effect": 1.27,
+     "q": 2.3209893880335653e-13
+    },
+    {
+     "kind": "image",
+     "cluster": 2,
+     "variable": "hue_sd",
+     "effect": -1.39,
+     "q": 6.426047538690736e-14
+    },
+    {
+     "kind": "image",
+     "cluster": 2,
+     "variable": "sat_mean",
+     "effect": 1.4,
+     "q": 3.4111463182535725e-15
+    },
+    {
+     "kind": "image",
+     "cluster": 2,
+     "variable": "sat_sd",
+     "effect": -1.32,
+     "q": 3.1202643932053006e-13
+    },
+    {
+     "kind": "image",
+     "cluster": 2,
+     "variable": "val_mean",
+     "effect": 1.61,
+     "q": 1.735550206694798e-21
+    },
+    {
+     "kind": "image",
+     "cluster": 2,
+     "variable": "val_sd",
+     "effect": -1.67,
+     "q": 3.1285620734977594e-23
+    },
+    {
+     "kind": "profile",
+     "cluster": 3,
+     "variable": "E",
+     "effect": -0.19,
+     "q": 0.010807208265574379
+    },
+    {
+     "kind": "profile",
+     "cluster": 3,
+     "variable": "A",
+     "effect": 0.26,
+     "q": 0.0005477058164355047
+    },
+    {
+     "kind": "profile",
+     "cluster": 3,
+     "variable": "O",
+     "effect": 0.25,
+     "q": 0.00011847458907152884
+    },
+    {
+     "kind": "image",
+     "cluster": 3,
+     "variable": "edge_mean",
+     "effect": 0.32,
+     "q": 0.023458084607057086
+    }
+   ],
+   "K_n_significant": 47,
+   "K_tree_fidelity_cv": 0.7,
+   "K_tree_rules": "|--- fg_share <= 0.34\n|   |--- class: 1\n|--- fg_share >  0.34\n|   |--- fg_share <= 0.45\n|   |   |--- class: 3\n|   |--- fg_share >  0.45\n|   |   |--- class: 0\n"
+  },
+  "L2b_andrews": {
+   "C1_determinism_bit_identical": 1.0,
+   "C2_feature_collisions": 0,
+   "C3_rerender_top1": 1.0,
+   "C3_median_sigma_over_delta": 5784587006.090269,
+   "C4_r2_per_dim": {
+    "E": 0.978,
+    "A": 0.971,
+    "ES": 0.957,
+    "O": 0.96,
+    "extremity": 0.924,
+    "acquiescence": 0.854
+   },
+   "C4_bits_lower_bound_total": 13.144976225388266,
+   "C5_kappa_q95_over_q05": 2.6595672928312717,
+   "C5_rsa_spearman": 0.674343612003931,
+   "C6_trustworthiness": 0.9720717993079585,
+   "C6_continuity": 0.9512846020761245,
+   "C7_icc_median": 1.0,
+   "C8_dci": {
+    "disentanglement": 0.3795636921948031,
+    "completeness": 0.31405027526891954,
+    "informativeness_r2": 0.7363272239540826
+   },
+   "K_ari": 0.8758372207494322,
+   "K_nmi": 0.8700391084039009,
+   "K_perm_p": 0.001,
+   "K_null_ari_q95": 0.016020568533042828,
+   "K_bootstrap_jaccard": 0.754263668402707,
+   "K_significant_differences_fdr05": [
+    {
+     "kind": "profile",
+     "cluster": 0,
+     "variable": "E",
+     "effect": 0.58,
+     "q": 2.04328263957445e-15
+    },
+    {
+     "kind": "profile",
+     "cluster": 0,
+     "variable": "A",
+     "effect": -0.92,
+     "q": 2.8239673556335342e-33
+    },
+    {
+     "kind": "profile",
+     "cluster": 0,
+     "variable": "ES",
+     "effect": -0.57,
+     "q": 2.1719151214181577e-21
+    },
+    {
+     "kind": "profile",
+     "cluster": 0,
+     "variable": "O",
+     "effect": -0.35,
+     "q": 6.717997975965308e-08
+    },
+    {
+     "kind": "profile",
+     "cluster": 0,
+     "variable": "extremity",
+     "effect": 0.5,
+     "q": 6.294248849266721e-20
+    },
+    {
+     "kind": "profile",
+     "cluster": 0,
+     "variable": "acquiescence",
+     "effect": 0.11,
+     "q": 0.03426459543031365
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "fg_share",
+     "effect": 0.49,
+     "q": 0.004464439416915162
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "edge_mean",
+     "effect": 0.48,
+     "q": 0.004943222790486163
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "sat_mean",
+     "effect": 0.37,
+     "q": 0.031322274821150124
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "sat_sd",
+     "effect": 0.65,
+     "q": 2.1421753772972466e-05
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "val_mean",
+     "effect": 0.77,
+     "q": 1.2707030618168768e-07
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "val_sd",
+     "effect": 0.53,
+     "q": 0.004545950380670215
+    },
+    {
+     "kind": "profile",
+     "cluster": 1,
+     "variable": "E",
+     "effect": -0.31,
+     "q": 5.966088076958394e-05
+    },
+    {
+     "kind": "profile",
+     "cluster": 1,
+     "variable": "A",
+     "effect": 0.13,
+     "q": 0.04687984895591269
+    },
+    {
+     "kind": "profile",
+     "cluster": 1,
+     "variable": "ES",
+     "effect": -0.24,
+     "q": 0.000142977153904128
+    },
+    {
+     "kind": "profile",
+     "cluster": 1,
+     "variable": "acquiescence",
+     "effect": -0.11,
+     "q": 0.008695360766325879
+    },
+    {
+     "kind": "image",
+     "cluster": 1,
+     "variable": "fg_share",
+     "effect": -1.49,
+     "q": 3.301508563772193e-22
+    },
+    {
+     "kind": "image",
+     "cluster": 1,
+     "variable": "edge_mean",
+     "effect": -1.53,
+     "q": 8.565496524573918e-24
+    },
+    {
+     "kind": "image",
+     "cluster": 1,
+     "variable": "edge_share",
+     "effect": -1.38,
+     "q": 4.961676201962222e-26
+    },
+    {
+     "kind": "image",
+     "cluster": 1,
+     "variable": "hue_mean",
+     "effect": -1.38,
+     "q": 4.393353325642898e-18
+    },
+    {
+     "kind": "image",
+     "cluster": 1,
+     "variable": "hue_sd",
+     "effect": 1.09,
+     "q": 7.87063905911446e-19
+    },
+    {
+     "kind": "image",
+     "cluster": 1,
+     "variable": "sat_mean",
+     "effect": -1.5,
+     "q": 1.190698629449389e-23
+    },
+    {
+     "kind": "image",
+     "cluster": 1,
+     "variable": "sat_sd",
+     "effect": -1.52,
+     "q": 2.038659026549594e-14
+    },
+    {
+     "kind": "image",
+     "cluster": 1,
+     "variable": "val_mean",
+     "effect": -1.51,
+     "q": 3.4723828321978226e-12
+    },
+    {
+     "kind": "profile",
+     "cluster": 2,
+     "variable": "E",
+     "effect": -0.97,
+     "q": 2.8239673556335342e-33
+    },
+    {
+     "kind": "profile",
+     "cluster": 2,
+     "variable": "ES",
+     "effect": 0.38,
+     "q": 1.4056776383401416e-09
+    },
+    {
+     "kind": "profile",
+     "cluster": 2,
+     "variable": "O",
+     "effect": -0.55,
+     "q": 2.382121204163243e-13
+    },
+    {
+     "kind": "profile",
+     "cluster": 2,
+     "variable": "extremity",
+     "effect": -0.46,
+     "q": 5.97839936099453e-10
+    },
+    {
+     "kind": "image",
+     "cluster": 2,
+     "variable": "fg_share",
+     "effect": 0.68,
+     "q": 0.0001235141225524738
+    },
+    {
+     "kind": "image",
+     "cluster": 2,
+     "variable": "edge_mean",
+     "effect": 0.7,
+     "q": 6.797297753703594e-05
+    },
+    {
+     "kind": "image",
+     "cluster": 2,
+     "variable": "edge_share",
+     "effect": 0.7,
+     "q": 0.00013582976705754055
+    },
+    {
+     "kind": "image",
+     "cluster": 2,
+     "variable": "hue_mean",
+     "effect": 0.79,
+     "q": 9.35500549527113e-06
+    },
+    {
+     "kind": "image",
+     "cluster": 2,
+     "variable": "hue_sd",
+     "effect": -0.7,
+     "q": 0.00035540033391013865
+    },
+    {
+     "kind": "image",
+     "cluster": 2,
+     "variable": "sat_mean",
+     "effect": 0.71,
+     "q": 6.732904095727347e-05
+    },
+    {
+     "kind": "image",
+     "cluster": 2,
+     "variable": "sat_sd",
+     "effect": 0.58,
+     "q": 0.00019250513674496457
+    },
+    {
+     "kind": "image",
+     "cluster": 2,
+     "variable": "val_mean",
+     "effect": 0.57,
+     "q": 0.0001457685690675209
+    },
+    {
+     "kind": "profile",
+     "cluster": 3,
+     "variable": "E",
+     "effect": 0.64,
+     "q": 3.2499317447461424e-17
+    },
+    {
+     "kind": "profile",
+     "cluster": 3,
+     "variable": "A",
+     "effect": 0.79,
+     "q": 9.156904792387626e-29
+    },
+    {
+     "kind": "profile",
+     "cluster": 3,
+     "variable": "ES",
+     "effect": 0.5,
+     "q": 6.611636908856234e-14
+    },
+    {
+     "kind": "profile",
+     "cluster": 3,
+     "variable": "O",
+     "effect": 0.78,
+     "q": 2.21543736821129e-24
+    }
+   ],
+   "K_n_significant": 48,
+   "K_tree_fidelity_cv": 0.45,
+   "K_tree_rules": "|--- edge_mean <= 0.04\n|   |--- val_mean <= 0.55\n|   |   |--- class: 1\n|   |--- val_mean >  0.55\n|   |   |--- class: 0\n|--- edge_mean >  0.04\n|   |--- val_sd <= 0.26\n|   |   |--- class: 3\n|   |--- val_sd >  0.26\n|   |   |--- class: 0\n"
+  },
+  "L3_colour": {
+   "C1_determinism_bit_identical": 1.0,
+   "C2_feature_collisions": 0,
+   "C3_rerender_top1": 1.0,
+   "C3_median_sigma_over_delta": 2366576136.985166,
+   "C4_r2_per_dim": {
+    "E": 0.958,
+    "A": 0.785,
+    "ES": 0.825,
+    "O": 0.574,
+    "extremity": 1.0,
+    "acquiescence": -0.125
+   },
+   "C4_bits_lower_bound_total": 10.247161708091927,
+   "C5_kappa_q95_over_q05": 3.8205380625061465,
+   "C5_rsa_spearman": 0.7062085442502514,
+   "C6_trustworthiness": 0.9296626297577855,
+   "C6_continuity": 0.8918468858131487,
+   "C7_icc_median": 1.0,
+   "C8_dci": {
+    "disentanglement": 0.5459998509316243,
+    "completeness": 0.45461065331556666,
+    "informativeness_r2": 0.6925166424453185
+   },
+   "K_ari": 0.5854264024276581,
+   "K_nmi": 0.6189942570845282,
+   "K_perm_p": 0.001,
+   "K_null_ari_q95": 0.01602225719054352,
+   "K_bootstrap_jaccard": 0.9437136294517467,
+   "K_significant_differences_fdr05": [
+    {
+     "kind": "profile",
+     "cluster": 0,
+     "variable": "E",
+     "effect": 0.57,
+     "q": 2.5201929645026464e-15
+    },
+    {
+     "kind": "profile",
+     "cluster": 0,
+     "variable": "A",
+     "effect": -0.84,
+     "q": 1.664857102828098e-26
+    },
+    {
+     "kind": "profile",
+     "cluster": 0,
+     "variable": "ES",
+     "effect": -0.53,
+     "q": 1.5748176716762952e-20
+    },
+    {
+     "kind": "profile",
+     "cluster": 0,
+     "variable": "O",
+     "effect": -0.33,
+     "q": 6.67654098893256e-07
+    },
+    {
+     "kind": "profile",
+     "cluster": 0,
+     "variable": "extremity",
+     "effect": 0.44,
+     "q": 3.0974279022798294e-13
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "fg_share",
+     "effect": 0.7,
+     "q": 6.460831129820528e-07
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "edge_mean",
+     "effect": -0.4,
+     "q": 0.00593094167309201
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "bg_level",
+     "effect": -0.33,
+     "q": 0.03078741134707762
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "hue_mean",
+     "effect": 1.57,
+     "q": 2.3629910465756226e-37
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "sat_mean",
+     "effect": 1.26,
+     "q": 1.7128427110193477e-24
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "sat_sd",
+     "effect": 1.38,
+     "q": 2.5969325142972757e-10
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "val_mean",
+     "effect": 0.89,
+     "q": 3.0131784547235724e-13
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "val_sd",
+     "effect": -0.38,
+     "q": 0.005319872505540993
+    },
+    {
+     "kind": "profile",
+     "cluster": 1,
+     "variable": "E",
+     "effect": 0.67,
+     "q": 4.74677974643326e-20
+    },
+    {
+     "kind": "profile",
+     "cluster": 1,
+     "variable": "A",
+     "effect": 0.77,
+     "q": 6.124159288947327e-27
+    },
+    {
+     "kind": "profile",
+     "cluster": 1,
+     "variable": "ES",
+     "effect": 0.48,
+     "q": 1.2906377354027192e-11
+    },
+    {
+     "kind": "profile",
+     "cluster": 1,
+     "variable": "O",
+     "effect": 0.75,
+     "q": 5.088063932727018e-23
+    },
+    {
+     "kind": "image",
+     "cluster": 1,
+     "variable": "edge_mean",
+     "effect": -0.98,
+     "q": 4.5972886986837694e-17
+    },
+    {
+     "kind": "image",
+     "cluster": 1,
+     "variable": "bg_level",
+     "effect": 1.81,
+     "q": 1.3833949019177603e-25
+    },
+    {
+     "kind": "image",
+     "cluster": 1,
+     "variable": "hue_mean",
+     "effect": -1.12,
+     "q": 1.0747159831650268e-21
+    },
+    {
+     "kind": "image",
+     "cluster": 1,
+     "variable": "hue_sd",
+     "effect": 0.52,
+     "q": 0.010110692187282472
+    },
+    {
+     "kind": "image",
+     "cluster": 1,
+     "variable": "val_mean",
+     "effect": 1.09,
+     "q": 1.7032182220751712e-20
+    },
+    {
+     "kind": "image",
+     "cluster": 1,
+     "variable": "val_sd",
+     "effect": -0.85,
+     "q": 1.902764867704724e-13
+    },
+    {
+     "kind": "profile",
+     "cluster": 2,
+     "variable": "E",
+     "effect": -0.88,
+     "q": 6.159229179477411e-23
+    },
+    {
+     "kind": "profile",
+     "cluster": 2,
+     "variable": "A",
+     "effect": -0.15,
+     "q": 0.04192781542926314
+    },
+    {
+     "kind": "profile",
+     "cluster": 2,
+     "variable": "O",
+     "effect": -0.32,
+     "q": 5.981064827276828e-05
+    },
+    {
+     "kind": "profile",
+     "cluster": 2,
+     "variable": "extremity",
+     "effect": -0.3,
+     "q": 1.4537308604244137e-05
+    },
+    {
+     "kind": "image",
+     "cluster": 2,
+     "variable": "fg_share",
+     "effect": -0.45,
+     "q": 0.04881471587726238
+    },
+    {
+     "kind": "image",
+     "cluster": 2,
+     "variable": "edge_mean",
+     "effect": 0.97,
+     "q": 4.561992183069038e-05
+    },
+    {
+     "kind": "image",
+     "cluster": 2,
+     "variable": "bg_level",
+     "effect": -1.14,
+     "q": 2.3324494056849057e-14
+    },
+    {
+     "kind": "image",
+     "cluster": 2,
+     "variable": "hue_mean",
+     "effect": 0.65,
+     "q": 0.0017740522676599146
+    },
+    {
+     "kind": "image",
+     "cluster": 2,
+     "variable": "sat_mean",
+     "effect": -1.21,
+     "q": 1.8276351247626604e-07
+    },
+    {
+     "kind": "image",
+     "cluster": 2,
+     "variable": "sat_sd",
+     "effect": -0.94,
+     "q": 4.586654691595454e-16
+    },
+    {
+     "kind": "image",
+     "cluster": 2,
+     "variable": "val_mean",
+     "effect": -1.33,
+     "q": 1.337201393583573e-12
+    },
+    {
+     "kind": "image",
+     "cluster": 2,
+     "variable": "val_sd",
+     "effect": 0.86,
+     "q": 0.0009086808293185378
+    },
+    {
+     "kind": "profile",
+     "cluster": 3,
+     "variable": "E",
+     "effect": -0.49,
+     "q": 2.398879024083583e-10
+    },
+    {
+     "kind": "profile",
+     "cluster": 3,
+     "variable": "A",
+     "effect": 0.29,
+     "q": 3.8561610700958994e-06
+    },
+    {
+     "kind": "profile",
+     "cluster": 3,
+     "variable": "extremity",
+     "effect": -0.21,
+     "q": 0.0018324800792402923
+    },
+    {
+     "kind": "image",
+     "cluster": 3,
+     "variable": "edge_mean",
+     "effect": 0.52,
+     "q": 0.01607261937517773
+    },
+    {
+     "kind": "image",
+     "cluster": 3,
+     "variable": "bg_level",
+     "effect": -0.38,
+     "q": 0.008846233019537422
+    }
+   ],
+   "K_n_significant": 44,
+   "K_tree_fidelity_cv": 0.8875,
+   "K_tree_rules": "|--- val_mean <= 0.78\n|   |--- hue_mean <= 0.34\n|   |   |--- class: 3\n|   |--- hue_mean >  0.34\n|   |   |--- class: 2\n|--- val_mean >  0.78\n|   |--- hue_mean <= 0.34\n|   |   |--- class: 1\n|   |--- hue_mean >  0.34\n|   |   |--- class: 0\n"
+  },
+  "L4_shape": {
+   "C1_determinism_bit_identical": 1.0,
+   "C2_feature_collisions": 0,
+   "C3_rerender_top1": 1.0,
+   "C3_median_sigma_over_delta": 465404800.9819263,
+   "C4_r2_per_dim": {
+    "E": 0.489,
+    "A": 1.0,
+    "ES": 0.994,
+    "O": 0.423,
+    "extremity": 0.235,
+    "acquiescence": -0.032
+   },
+   "C4_bits_lower_bound_total": 9.735871612685964,
+   "C5_kappa_q95_over_q05": 10.295017641614077,
+   "C5_rsa_spearman": 0.5820645637666383,
+   "C6_trustworthiness": 0.8327162629757785,
+   "C6_continuity": 0.8467690311418685,
+   "C7_icc_median": 1.0,
+   "C8_dci": {
+    "disentanglement": 0.23058465515783008,
+    "completeness": 0.36186799174159195,
+    "informativeness_r2": 0.4837063491870273
+   },
+   "K_ari": 0.4047318020823395,
+   "K_nmi": 0.517899155910642,
+   "K_perm_p": 0.001,
+   "K_null_ari_q95": 0.016316471925540137,
+   "K_bootstrap_jaccard": 0.8099250225863805,
+   "K_significant_differences_fdr05": [
+    {
+     "kind": "profile",
+     "cluster": 0,
+     "variable": "E",
+     "effect": 0.33,
+     "q": 0.0003351689131723703
+    },
+    {
+     "kind": "profile",
+     "cluster": 0,
+     "variable": "A",
+     "effect": 0.82,
+     "q": 2.5552508817060257e-38
+    },
+    {
+     "kind": "profile",
+     "cluster": 0,
+     "variable": "ES",
+     "effect": 0.4,
+     "q": 1.6805484952221608e-09
+    },
+    {
+     "kind": "profile",
+     "cluster": 0,
+     "variable": "O",
+     "effect": 0.61,
+     "q": 8.46421855102249e-14
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "fg_share",
+     "effect": -1.35,
+     "q": 5.9639480071689626e-28
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "edge_mean",
+     "effect": -1.49,
+     "q": 1.3305328008907445e-34
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "edge_share",
+     "effect": -1.5,
+     "q": 9.533257992913444e-35
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "val_mean",
+     "effect": -1.47,
+     "q": 9.878091970067358e-32
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "val_sd",
+     "effect": -1.48,
+     "q": 8.782634252207312e-29
+    },
+    {
+     "kind": "profile",
+     "cluster": 1,
+     "variable": "E",
+     "effect": 0.49,
+     "q": 5.269407237156644e-09
+    },
+    {
+     "kind": "profile",
+     "cluster": 1,
+     "variable": "A",
+     "effect": -0.79,
+     "q": 1.0175461418980081e-36
+    },
+    {
+     "kind": "profile",
+     "cluster": 1,
+     "variable": "ES",
+     "effect": -0.53,
+     "q": 3.802638607039867e-12
+    },
+    {
+     "kind": "profile",
+     "cluster": 1,
+     "variable": "O",
+     "effect": -0.28,
+     "q": 0.00017905092863004446
+    },
+    {
+     "kind": "profile",
+     "cluster": 1,
+     "variable": "extremity",
+     "effect": 0.42,
+     "q": 1.2434267753541573e-11
+    },
+    {
+     "kind": "image",
+     "cluster": 1,
+     "variable": "fg_share",
+     "effect": 1.63,
+     "q": 3.644525606662016e-29
+    },
+    {
+     "kind": "image",
+     "cluster": 1,
+     "variable": "edge_mean",
+     "effect": 1.65,
+     "q": 3.166757729573738e-34
+    },
+    {
+     "kind": "image",
+     "cluster": 1,
+     "variable": "edge_share",
+     "effect": 1.65,
+     "q": 3.5662672343422245e-33
+    },
+    {
+     "kind": "image",
+     "cluster": 1,
+     "variable": "val_mean",
+     "effect": 1.59,
+     "q": 1.878806356932381e-34
+    },
+    {
+     "kind": "image",
+     "cluster": 1,
+     "variable": "val_sd",
+     "effect": 1.54,
+     "q": 2.2909562058207032e-35
+    },
+    {
+     "kind": "profile",
+     "cluster": 2,
+     "variable": "E",
+     "effect": -0.67,
+     "q": 3.641798717559402e-16
+    },
+    {
+     "kind": "profile",
+     "cluster": 2,
+     "variable": "O",
+     "effect": -0.28,
+     "q": 0.00011879464849933904
+    },
+    {
+     "kind": "profile",
+     "cluster": 2,
+     "variable": "extremity",
+     "effect": -0.29,
+     "q": 2.678479045957971e-07
+    },
+    {
+     "kind": "profile",
+     "cluster": 2,
+     "variable": "acquiescence",
+     "effect": -0.11,
+     "q": 0.010739667961368807
+    },
+    {
+     "kind": "profile",
+     "cluster": 3,
+     "variable": "E",
+     "effect": 0.47,
+     "q": 5.30505610949745e-06
+    },
+    {
+     "kind": "profile",
+     "cluster": 3,
+     "variable": "A",
+     "effect": -1.03,
+     "q": 1.2130076484608554e-59
+    },
+    {
+     "kind": "profile",
+     "cluster": 3,
+     "variable": "ES",
+     "effect": -0.33,
+     "q": 0.0003574226909047864
+    },
+    {
+     "kind": "profile",
+     "cluster": 3,
+     "variable": "O",
+     "effect": -0.41,
+     "q": 0.00017905092863004446
+    },
+    {
+     "kind": "profile",
+     "cluster": 3,
+     "variable": "extremity",
+     "effect": 0.45,
+     "q": 5.451093351534005e-05
+    },
+    {
+     "kind": "profile",
+     "cluster": 3,
+     "variable": "acquiescence",
+     "effect": 0.21,
+     "q": 0.047883402003563
+    },
+    {
+     "kind": "image",
+     "cluster": 3,
+     "variable": "fg_share",
+     "effect": 2.48,
+     "q": 1.519973870265346e-58
+    },
+    {
+     "kind": "image",
+     "cluster": 3,
+     "variable": "edge_mean",
+     "effect": 2.2,
+     "q": 7.266620330836626e-64
+    },
+    {
+     "kind": "image",
+     "cluster": 3,
+     "variable": "edge_share",
+     "effect": 2.15,
+     "q": 1.004780614686849e-63
+    },
+    {
+     "kind": "image",
+     "cluster": 3,
+     "variable": "val_mean",
+     "effect": 2.2,
+     "q": 3.367796751683198e-51
+    },
+    {
+     "kind": "image",
+     "cluster": 3,
+     "variable": "val_sd",
+     "effect": 2.11,
+     "q": 1.3823782050574395e-44
+    }
+   ],
+   "K_n_significant": 34,
+   "K_tree_fidelity_cv": 0.89375,
+   "K_tree_rules": "|--- edge_mean <= 0.02\n|   |--- class: 0\n|--- edge_mean >  0.02\n|   |--- fg_share <= 0.26\n|   |   |--- class: 2\n|   |--- fg_share >  0.26\n|   |   |--- class: 1\n"
+  },
+  "L5_composition": {
+   "C1_determinism_bit_identical": 1.0,
+   "C2_feature_collisions": 0,
+   "C3_rerender_top1": 0.03125,
+   "C3_median_sigma_over_delta": 0.7075636069051034,
+   "C4_r2_per_dim": {
+    "E": 0.788,
+    "A": 0.303,
+    "ES": 0.63,
+    "O": 0.454,
+    "extremity": 0.13,
+    "acquiescence": -0.122
+   },
+   "C4_bits_lower_bound_total": 2.633752719631894,
+   "C5_kappa_q95_over_q05": 4.43812740200879,
+   "C5_rsa_spearman": 0.2467234902078404,
+   "C6_trustworthiness": 0.7089749134948097,
+   "C6_continuity": 0.6458520761245674,
+   "C7_icc_median": 0.1179932709838877,
+   "C8_dci": {
+    "disentanglement": 0.25554536005166206,
+    "completeness": 0.30875322671146505,
+    "informativeness_r2": 0.38069770324176916
+   },
+   "K_ari": 0.3938681347975803,
+   "K_nmi": 0.4257633375893006,
+   "K_perm_p": 0.001,
+   "K_null_ari_q95": 0.01626613491939488,
+   "K_bootstrap_jaccard": 0.6423990618877724,
+   "K_significant_differences_fdr05": [
+    {
+     "kind": "profile",
+     "cluster": 0,
+     "variable": "E",
+     "effect": 0.4,
+     "q": 1.8252660619141992e-06
+    },
+    {
+     "kind": "profile",
+     "cluster": 0,
+     "variable": "A",
+     "effect": -0.49,
+     "q": 3.4755536373156307e-09
+    },
+    {
+     "kind": "profile",
+     "cluster": 0,
+     "variable": "ES",
+     "effect": -0.6,
+     "q": 1.5616366262941496e-25
+    },
+    {
+     "kind": "profile",
+     "cluster": 0,
+     "variable": "extremity",
+     "effect": 0.33,
+     "q": 2.6285386111544285e-09
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "fg_share",
+     "effect": 0.39,
+     "q": 0.00902311214641529
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "edge_mean",
+     "effect": 0.49,
+     "q": 0.0016464772153254625
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "edge_share",
+     "effect": 0.55,
+     "q": 0.00040307442153358355
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "val_mean",
+     "effect": -0.4,
+     "q": 0.00902311214641529
+    },
+    {
+     "kind": "profile",
+     "cluster": 1,
+     "variable": "E",
+     "effect": -0.89,
+     "q": 7.697398732053078e-27
+    },
+    {
+     "kind": "profile",
+     "cluster": 1,
+     "variable": "ES",
+     "effect": 0.27,
+     "q": 1.5038885037912061e-05
+    },
+    {
+     "kind": "profile",
+     "cluster": 1,
+     "variable": "O",
+     "effect": -0.45,
+     "q": 3.652460353574092e-10
+    },
+    {
+     "kind": "profile",
+     "cluster": 1,
+     "variable": "extremity",
+     "effect": -0.37,
+     "q": 1.8201530508224284e-09
+    },
+    {
+     "kind": "image",
+     "cluster": 1,
+     "variable": "fg_share",
+     "effect": -1.54,
+     "q": 1.943667225113398e-28
+    },
+    {
+     "kind": "image",
+     "cluster": 1,
+     "variable": "edge_mean",
+     "effect": -1.35,
+     "q": 2.2052016943464124e-16
+    },
+    {
+     "kind": "image",
+     "cluster": 1,
+     "variable": "edge_share",
+     "effect": -1.33,
+     "q": 1.232800761103796e-15
+    },
+    {
+     "kind": "image",
+     "cluster": 1,
+     "variable": "val_mean",
+     "effect": 1.43,
+     "q": 2.2022968492118755e-20
+    },
+    {
+     "kind": "image",
+     "cluster": 1,
+     "variable": "val_sd",
+     "effect": 0.76,
+     "q": 2.6143782960274167e-05
+    },
+    {
+     "kind": "profile",
+     "cluster": 3,
+     "variable": "E",
+     "effect": 0.56,
+     "q": 8.417892323280483e-12
+    },
+    {
+     "kind": "profile",
+     "cluster": 3,
+     "variable": "A",
+     "effect": 0.6,
+     "q": 2.209222626354035e-09
+    },
+    {
+     "kind": "profile",
+     "cluster": 3,
+     "variable": "ES",
+     "effect": 0.47,
+     "q": 7.702340947650932e-12
+    },
+    {
+     "kind": "profile",
+     "cluster": 3,
+     "variable": "O",
+     "effect": 0.63,
+     "q": 7.152047267955403e-14
+    },
+    {
+     "kind": "image",
+     "cluster": 3,
+     "variable": "fg_share",
+     "effect": 1.35,
+     "q": 4.11194489222688e-15
+    },
+    {
+     "kind": "image",
+     "cluster": 3,
+     "variable": "edge_mean",
+     "effect": 0.99,
+     "q": 4.0712839355228945e-11
+    },
+    {
+     "kind": "image",
+     "cluster": 3,
+     "variable": "edge_share",
+     "effect": 0.89,
+     "q": 5.5997912660666774e-09
+    },
+    {
+     "kind": "image",
+     "cluster": 3,
+     "variable": "val_mean",
+     "effect": -1.23,
+     "q": 2.6267722420737753e-14
+    },
+    {
+     "kind": "image",
+     "cluster": 3,
+     "variable": "val_sd",
+     "effect": -0.92,
+     "q": 7.974760903631518e-08
+    }
+   ],
+   "K_n_significant": 26,
+   "K_tree_fidelity_cv": 0.65,
+   "K_tree_rules": "|--- fg_share <= 0.16\n|   |--- fg_share <= 0.14\n|   |   |--- class: 1\n|   |--- fg_share >  0.14\n|   |   |--- class: 1\n|--- fg_share >  0.16\n|   |--- fg_share <= 0.24\n|   |   |--- class: 0\n|   |--- fg_share >  0.24\n|   |   |--- class: 3\n"
+  },
+  "L6_rich_2.5d": {
+   "C1_determinism_bit_identical": 1.0,
+   "C2_feature_collisions": 0,
+   "C3_rerender_top1": 0.08125,
+   "C3_median_sigma_over_delta": 0.8337495567973343,
+   "C4_r2_per_dim": {
+    "E": 0.628,
+    "A": 0.677,
+    "ES": 0.955,
+    "O": 0.782,
+    "extremity": 0.382,
+    "acquiescence": -0.221
+   },
+   "C4_bits_lower_bound_total": 5.2089516403061245,
+   "C5_kappa_q95_over_q05": 3.0645756240681914,
+   "C5_rsa_spearman": 0.5786940508461759,
+   "C6_trustworthiness": 0.8143468858131487,
+   "C6_continuity": 0.8349134948096886,
+   "C7_icc_median": 0.4553554341511675,
+   "C8_dci": {
+    "disentanglement": 0.5285123580072606,
+    "completeness": 0.4253715916465466,
+    "informativeness_r2": 0.5554832890964788
+   },
+   "K_ari": 0.3426284191872112,
+   "K_nmi": 0.4269155667716267,
+   "K_perm_p": 0.001,
+   "K_null_ari_q95": 0.016033505310119562,
+   "K_bootstrap_jaccard": 0.6650349123570131,
+   "K_significant_differences_fdr05": [
+    {
+     "kind": "profile",
+     "cluster": 0,
+     "variable": "E",
+     "effect": 0.31,
+     "q": 0.0002751117272195626
+    },
+    {
+     "kind": "profile",
+     "cluster": 0,
+     "variable": "A",
+     "effect": -0.76,
+     "q": 3.776142418795409e-19
+    },
+    {
+     "kind": "profile",
+     "cluster": 0,
+     "variable": "ES",
+     "effect": -0.65,
+     "q": 2.1915957158711916e-28
+    },
+    {
+     "kind": "profile",
+     "cluster": 0,
+     "variable": "O",
+     "effect": -0.29,
+     "q": 2.6823626815267687e-05
+    },
+    {
+     "kind": "profile",
+     "cluster": 0,
+     "variable": "extremity",
+     "effect": 0.39,
+     "q": 4.42625128561199e-09
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "edge_mean",
+     "effect": 0.56,
+     "q": 0.004020099636982109
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "edge_share",
+     "effect": 0.85,
+     "q": 2.7915899113892947e-06
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "bg_level",
+     "effect": -1.6,
+     "q": 2.0576062092144416e-29
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "hue_mean",
+     "effect": 0.61,
+     "q": 0.0006732248448915103
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "hue_sd",
+     "effect": 0.93,
+     "q": 1.0374068848902463e-07
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "sat_mean",
+     "effect": 1.15,
+     "q": 3.936490696993548e-15
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "sat_sd",
+     "effect": 0.55,
+     "q": 0.00023863965577864944
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "val_mean",
+     "effect": -1.49,
+     "q": 1.7073204253196361e-31
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "val_sd",
+     "effect": 0.47,
+     "q": 0.004180411419064248
+    },
+    {
+     "kind": "profile",
+     "cluster": 1,
+     "variable": "E",
+     "effect": -0.21,
+     "q": 0.03614665899695906
+    },
+    {
+     "kind": "profile",
+     "cluster": 1,
+     "variable": "ES",
+     "effect": -0.15,
+     "q": 0.01135191790671236
+    },
+    {
+     "kind": "image",
+     "cluster": 1,
+     "variable": "edge_share",
+     "effect": 0.39,
+     "q": 0.031092377415307175
+    },
+    {
+     "kind": "image",
+     "cluster": 1,
+     "variable": "bg_level",
+     "effect": -0.33,
+     "q": 0.022264150812763846
+    },
+    {
+     "kind": "image",
+     "cluster": 1,
+     "variable": "val_mean",
+     "effect": -0.46,
+     "q": 0.0006732248448915103
+    },
+    {
+     "kind": "profile",
+     "cluster": 2,
+     "variable": "A",
+     "effect": 0.59,
+     "q": 2.0054676592159785e-11
+    },
+    {
+     "kind": "profile",
+     "cluster": 2,
+     "variable": "ES",
+     "effect": 0.64,
+     "q": 3.542060870971968e-27
+    },
+    {
+     "kind": "profile",
+     "cluster": 2,
+     "variable": "O",
+     "effect": 0.4,
+     "q": 0.0007555185335470063
+    },
+    {
+     "kind": "image",
+     "cluster": 2,
+     "variable": "edge_mean",
+     "effect": -0.58,
+     "q": 0.003150068965864132
+    },
+    {
+     "kind": "image",
+     "cluster": 2,
+     "variable": "edge_share",
+     "effect": -0.85,
+     "q": 9.668359092140877e-07
+    },
+    {
+     "kind": "image",
+     "cluster": 2,
+     "variable": "bg_level",
+     "effect": 1.52,
+     "q": 3.983316990151301e-26
+    },
+    {
+     "kind": "image",
+     "cluster": 2,
+     "variable": "val_mean",
+     "effect": 1.69,
+     "q": 6.058425613995965e-18
+    },
+    {
+     "kind": "image",
+     "cluster": 2,
+     "variable": "val_sd",
+     "effect": -0.62,
+     "q": 0.012213375215442066
+    },
+    {
+     "kind": "profile",
+     "cluster": 3,
+     "variable": "A",
+     "effect": 0.41,
+     "q": 9.668359092140877e-07
+    },
+    {
+     "kind": "profile",
+     "cluster": 3,
+     "variable": "ES",
+     "effect": 0.37,
+     "q": 3.1183054430978105e-10
+    },
+    {
+     "kind": "profile",
+     "cluster": 3,
+     "variable": "extremity",
+     "effect": -0.26,
+     "q": 5.04729980432891e-05
+    },
+    {
+     "kind": "image",
+     "cluster": 3,
+     "variable": "edge_mean",
+     "effect": -0.57,
+     "q": 0.010429209964086814
+    },
+    {
+     "kind": "image",
+     "cluster": 3,
+     "variable": "edge_share",
+     "effect": -0.72,
+     "q": 0.00024775768216727675
+    },
+    {
+     "kind": "image",
+     "cluster": 3,
+     "variable": "bg_level",
+     "effect": 0.91,
+     "q": 7.309566030369488e-11
+    },
+    {
+     "kind": "image",
+     "cluster": 3,
+     "variable": "hue_sd",
+     "effect": -0.88,
+     "q": 9.668359092140877e-07
+    },
+    {
+     "kind": "image",
+     "cluster": 3,
+     "variable": "sat_mean",
+     "effect": -0.88,
+     "q": 0.0003448250923900177
+    },
+    {
+     "kind": "image",
+     "cluster": 3,
+     "variable": "sat_sd",
+     "effect": -0.78,
+     "q": 0.003048314460418078
+    },
+    {
+     "kind": "image",
+     "cluster": 3,
+     "variable": "val_mean",
+     "effect": 0.79,
+     "q": 7.251714397026113e-07
+    }
+   ],
+   "K_n_significant": 37,
+   "K_tree_fidelity_cv": 0.6875,
+   "K_tree_rules": "|--- val_mean <= 0.51\n|   |--- sat_mean <= 0.40\n|   |   |--- class: 1\n|   |--- sat_mean >  0.40\n|   |   |--- class: 0\n|--- val_mean >  0.51\n|   |--- bg_level <= 0.61\n|   |   |--- class: 1\n|   |--- bg_level >  0.61\n|   |   |--- class: 3\n"
+  },
+  "L6_rich_3d": {
+   "C1_determinism_bit_identical": 1.0,
+   "C2_feature_collisions": 0,
+   "C3_rerender_top1": 0.31875,
+   "C3_median_sigma_over_delta": 0.8940871674265213,
+   "C4_r2_per_dim": {
+    "E": 0.828,
+    "A": 0.7,
+    "ES": 0.997,
+    "O": 0.837,
+    "extremity": 0.407,
+    "acquiescence": -0.013
+   },
+   "C4_bits_lower_bound_total": 8.004926657632161,
+   "C5_kappa_q95_over_q05": 3.6056325193203826,
+   "C5_rsa_spearman": 0.5448086561208687,
+   "C6_trustworthiness": 0.8238754325259515,
+   "C6_continuity": 0.8742430795847751,
+   "C7_icc_median": 0.9611701989939465,
+   "C8_dci": {
+    "disentanglement": 0.5333446929808388,
+    "completeness": 0.4336718129076759,
+    "informativeness_r2": 0.5963832361085869
+   },
+   "K_ari": 0.3205249231633923,
+   "K_nmi": 0.40202843755180445,
+   "K_perm_p": 0.001,
+   "K_null_ari_q95": 0.015925413571927574,
+   "K_bootstrap_jaccard": 0.8035619659885336,
+   "K_significant_differences_fdr05": [
+    {
+     "kind": "profile",
+     "cluster": 0,
+     "variable": "E",
+     "effect": 0.35,
+     "q": 3.9579682622446634e-05
+    },
+    {
+     "kind": "profile",
+     "cluster": 0,
+     "variable": "A",
+     "effect": -0.63,
+     "q": 5.914981129758657e-13
+    },
+    {
+     "kind": "profile",
+     "cluster": 0,
+     "variable": "ES",
+     "effect": -0.71,
+     "q": 8.023104924250527e-45
+    },
+    {
+     "kind": "profile",
+     "cluster": 0,
+     "variable": "O",
+     "effect": -0.24,
+     "q": 0.0007546878951428098
+    },
+    {
+     "kind": "profile",
+     "cluster": 0,
+     "variable": "extremity",
+     "effect": 0.38,
+     "q": 1.559093753182209e-10
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "fg_share",
+     "effect": 0.44,
+     "q": 0.001147663029121398
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "edge_share",
+     "effect": 0.53,
+     "q": 0.003641316284335237
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "bg_level",
+     "effect": -1.72,
+     "q": 8.023104924250527e-45
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "hue_mean",
+     "effect": 0.56,
+     "q": 0.003641316284335237
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "hue_sd",
+     "effect": 1.0,
+     "q": 6.562146105415171e-07
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "sat_mean",
+     "effect": 1.11,
+     "q": 5.914981129758657e-13
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "val_mean",
+     "effect": -1.73,
+     "q": 8.023104924250527e-45
+    },
+    {
+     "kind": "image",
+     "cluster": 0,
+     "variable": "val_sd",
+     "effect": -0.97,
+     "q": 2.6384475802376446e-13
+    },
+    {
+     "kind": "profile",
+     "cluster": 1,
+     "variable": "A",
+     "effect": 0.43,
+     "q": 1.6360901607372613e-06
+    },
+    {
+     "kind": "profile",
+     "cluster": 1,
+     "variable": "ES",
+     "effect": 0.32,
+     "q": 8.80777984338445e-11
+    },
+    {
+     "kind": "profile",
+     "cluster": 1,
+     "variable": "extremity",
+     "effect": -0.26,
+     "q": 0.0001139701945453443
+    },
+    {
+     "kind": "image",
+     "cluster": 1,
+     "variable": "bg_level",
+     "effect": 0.74,
+     "q": 2.413856281043381e-10
+    },
+    {
+     "kind": "image",
+     "cluster": 1,
+     "variable": "hue_mean",
+     "effect": -0.64,
+     "q": 0.00036104062508414116
+    },
+    {
+     "kind": "image",
+     "cluster": 1,
+     "variable": "hue_sd",
+     "effect": -0.59,
+     "q": 1.0213550060965793e-05
+    },
+    {
+     "kind": "image",
+     "cluster": 1,
+     "variable": "val_mean",
+     "effect": 0.87,
+     "q": 2.5196593705179762e-12
+    },
+    {
+     "kind": "image",
+     "cluster": 2,
+     "variable": "edge_mean",
+     "effect": -0.41,
+     "q": 0.04611809974330415
+    },
+    {
+     "kind": "profile",
+     "cluster": 3,
+     "variable": "A",
+     "effect": 0.4,
+     "q": 2.072352207677582e-06
+    },
+    {
+     "kind": "profile",
+     "cluster": 3,
+     "variable": "ES",
+     "effect": 0.72,
+     "q": 3.854291158860637e-44
+    },
+    {
+     "kind": "profile",
+     "cluster": 3,
+     "variable": "extremity",
+     "effect": -0.19,
+     "q": 0.00924247489338487
+    },
+    {
+     "kind": "image",
+     "cluster": 3,
+     "variable": "bg_level",
+     "effect": 1.74,
+     "q": 5.753577919339587e-42
+    },
+    {
+     "kind": "image",
+     "cluster": 3,
+     "variable": "hue_sd",
+     "effect": -0.48,
+     "q": 0.00924247489338487
+    },
+    {
+     "kind": "image",
+     "cluster": 3,
+     "variable": "sat_mean",
+     "effect": -0.79,
+     "q": 0.0005303115662723475
+    },
+    {
+     "kind": "image",
+     "cluster": 3,
+     "variable": "val_mean",
+     "effect": 1.62,
+     "q": 1.3732517565650466e-34
+    },
+    {
+     "kind": "image",
+     "cluster": 3,
+     "variable": "val_sd",
+     "effect": 1.35,
+     "q": 7.88438016184945e-09
+    }
+   ],
+   "K_n_significant": 29,
+   "K_tree_fidelity_cv": 0.7125,
+   "K_tree_rules": "|--- val_mean <= 0.53\n|   |--- bg_level <= 0.47\n|   |   |--- class: 0\n|   |--- bg_level >  0.47\n|   |   |--- class: 2\n|--- val_mean >  0.53\n|   |--- bg_level <= 0.74\n|   |   |--- class: 1\n|   |--- bg_level >  0.74\n|   |   |--- class: 3\n"
+  }
+ }
+}

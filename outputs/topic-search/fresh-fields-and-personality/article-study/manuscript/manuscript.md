@@ -315,7 +315,44 @@ Against its own null, the observed largest crosstalk exceeds chance in 54% of ch
 
 ### 4.8.2 Stage 2: formal audit of generation methods (synthetic profiles)
 
-[Filled from `prototypes/mapping-audit.json` when the audit finishes.]
+This audit uses synthetic profiles only. There are 160 profiles drawn around four illustrative types, with SD 0.25 per dimension. Each profile is rendered with two nuisance seeds at $\nu=0.5$. $F$ is the vector of cheap pixel features (no VLM). On the profiles themselves, $k$-means recovers the types with ARI 0.89, which is the ceiling for K1. Results are in `prototypes/mapping-audit.json`.
+
+| Method | Encodes | C1 | C2 | C3 top-1 | C4 min $R^2$ (encoded) | C5 $\rho_S$ | C6 $T$ / $C$ | C7 ICC | C8 D / C | K1 ARI | K2 Jaccard | K4 tree |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| L1a bars | all 6 | 1 | 0 | 1.00 | 0.999 | 0.77 | 0.98 / 0.96 | 1.00 | 0.98 / 0.55 | 0.86 | 0.87 | 0.65 |
+| L1b radar | all 6 | 1 | 0 | 1.00 | 0.954 | 0.73 | 0.98 / 0.96 | 1.00 | 0.93 / 0.65 | 0.62 | 0.69 | 0.84 |
+| L2a face | E, A, ES, O | 1 | 0 | 1.00 | 0.719 (ES) | 0.73 | 0.92 / 0.93 | 1.00 | 0.59 / 0.40 | 0.64 | 0.78 | 0.70 |
+| L2b Andrews | all 6 | 1 | 0 | 1.00 | 0.854 | 0.67 | 0.97 / 0.95 | 1.00 | 0.38 / 0.31 | 0.88 | 0.75 | 0.45 |
+| L3 colour | E, A, ES, O, ext. | 1 | 0 | 1.00 | 0.574 (O) | 0.71 | 0.93 / 0.89 | 1.00 | 0.55 / 0.45 | 0.59 | 0.94 | 0.89 |
+| L4 shape | A, ES | 1 | 0 | 1.00 | 0.994 (ES) | 0.58 | 0.83 / 0.85 | 1.00 | 0.23 / 0.36 | 0.41 | 0.81 | 0.89 |
+| L5 composition | E, ES, O | 1 | 0 | **0.03** | **0.454 (O)** | **0.25** | **0.71 / 0.65** | 0.12 | 0.26 / 0.31 | 0.39 | 0.64 | 0.65 |
+| L6 rich, 2.5D | all 6 | 1 | 0 | **0.08** | **−0.221 (acq.)** | 0.58 | 0.81 / 0.83 | 0.46 | 0.53 / 0.43 | 0.34 | 0.67 | 0.69 |
+| L6 rich, 3D | all 6 | 1 | 0 | **0.32** | **−0.013 (acq.)** | 0.54 | 0.82 / 0.87 | 0.96 | 0.53 / 0.43 | 0.32 | 0.80 | 0.71 |
+
+Bold marks a failure of the Appendix V threshold. For every method, the K1 permutation $p$ is 0.001, the smallest value 999 permutations allow, and the 95% null quantile of ARI is 0.016–0.017. C2 counts feature collisions among 12,720 pairs.
+
+**What passes.**
+- *Defects (C1, C2).* No method is defective. All are bit-deterministic and none has collisions.
+- *Methods without nuisance (L1–L4).* These are injective with an exactly recoverable fibre: C3 gives 1.00, and $\sigma/\delta$ is unbounded because $\delta=0$. Each recovers every dimension it encodes with $R^2\ge0.57$. They also preserve neighbourhoods ($T,C\ge0.83$).
+- *Unencoded dimensions.* L2a, L3 and L4 leave some dimensions unencoded, and the decoder correctly finds nothing there: for example, acquiescence $R^2=-0.18$ for the face. This confirms that the decoder does not invent signal.
+
+**What fails.**
+- *L5 composition* fails C3, C4, C5 and C6. With random placement, the nuisance carries most of the image variance (ICC 0.12).
+- *Rich renderer, C4.* Both modes fail C4 for two of the six dimensions. Acquiescence enters only through object size and spread, and extremity enters only through a saturation multiplier; both $R^2$ stay below 0.41.
+- *Rich renderer, C3.* At $\nu=0.5$ both modes also fail C3. Re-render identification is 0.08 in 2.5D and 0.32 in 3D, so the nuisance hides individual identity while keeping the type-level structure (K1 $p=0.001$).
+- *Under the rule fixed in Appendix V,* L5 and both L6 variants do not go to Stage 3 in their present form. The rich renderer is the most VLM-friendly family in Stage 1. A revised version, with acquiescence and extremity moved to channels that Stage 1 found visible (count, background lightness), is a new method. It will be audited and reported as such, not substituted.
+
+**Explicit cluster differences (K3, K4).** Every method gives clusters that differ significantly on profile dimensions and on named image features: 26–48 effects survive FDR 0.05.
+- *L3, L4 and L1b:* the differences are also explicit by the K4 criterion, with depth-2 tree fidelity of at least 0.8.
+- *L3 example:* the tree splits on mean value at 0.78 and then on mean hue at 0.34. Cluster 0 is light and cool-hued, with higher extraversion (+0.57) and extremity (+0.44), and lower agreeableness (−0.84) and emotional stability (−0.53).
+- *Rich 3D:* the clusters are separated mainly by object value and background lightness (both about −1.7 SD for the low-ES cluster). Their tree fidelity is 0.71, so the separation is statistical rather than rule-like.
+- *Bars and Andrews curves:* these cluster best (ARI 0.86–0.88) but are the least explicit (fidelity 0.65 and 0.45). The information is spread across many features, and no two named features summarise it.
+
+**Limitations of this audit.**
+- *Pixel features only.* $F$ is a cheap pixel feature set, so C4 here is a lower bound on what any reader could use. The VLM readout (V2) is a separate test.
+- *One nuisance level.* Only $\nu=0.5$ was run. The C3 and C7 trade-off over $\nu\in\{0.1,0.95\}$ is still to be run.
+- *K5 not yet implemented.* The K5 null controls (nuisance-only images of a fixed profile, and shuffled assignment) are not yet in the audit. K1 currently rests on the label-permutation null alone.
+- *Capped information bound.* The C4 information bound is computed with $R^2$ capped at 0.999, about 5 bits per dimension. Totals of 30 bits for bars therefore mean "at the cap", not 30 bits of usable information.
 
 # 5 Discussion
 
@@ -409,7 +446,7 @@ outside the nuisance scale.
 - *Pass:* $\rho_S\ge0.5$; $\kappa$ is reported without a threshold.
 
 **C6 Neighbourhood preservation.**
-- *Estimate:* trustworthiness $T(k)$ (image-space neighbours that are false) and continuity $C(k)$ (profile-space neighbours that are lost), with $k=10$ (Venna & Kaski 2006).
+- *Estimate:* trustworthiness $T(k)$ (image-space neighbours that are false) and continuity $C(k)$ (profile-space neighbours that are lost), with $k=10$ (Venna & Kaski 2001, 2006).
 - *Pass:* $T(10)\ge0.8$ and $C(10)\ge0.8$.
 
 **C7 Signal share.** For each feature, the share of variance due to the person rather than the nuisance is $\mathrm{ICC}(1)=\frac{\mathrm{MS_B}-\mathrm{MS_W}}{\mathrm{MS_B}+(m-1)\mathrm{MS_W}}$ over $m=2$ renders per person.
@@ -431,26 +468,27 @@ outside the nuisance scale.
 
 # References
 
-- Andrews (1972). Plots of high-dimensional data. Biometrics 28. [To verify.]
-- Arnheim (1954). Art and Visual Perception. University of California Press. [To verify.]
+- Andrews, D. F. (1972). Plots of high-dimensional data. Biometrics 28(1), 125–136. doi:10.2307/2528964.
+- Arnheim, R. (1954). Art and Visual Perception: A Psychology of the Creative Eye. Berkeley: University of California Press (rev. ed. 1974).
 - Bar & Neta (2006). Humans prefer curved visual objects. Psychological Science. doi:10.1111/j.1467-9280.2006.01759.x.
-- Berlyne (1971). Aesthetics and Psychobiology. Appleton-Century-Crofts. [To verify.]
+- Berlyne, D. E. (1971). Aesthetics and Psychobiology. New York: Appleton-Century-Crofts.
 - Chernoff (1973). The use of faces to represent points in k-dimensional space graphically. JASA 68. doi:10.1080/01621459.1973.10482434.
-- Cleveland & McGill (1984). Graphical perception. JASA 79. [To verify.]
+- Cleveland, W. S., & McGill, R. (1984). Graphical perception: Theory, experimentation, and application to the development of graphical methods. JASA 79(387), 531–554. doi:10.1080/01621459.1984.10478080.
 - Ćwiek et al. (2022). The bouba/kiki effect is robust across cultures and writing systems. Phil. Trans. R. Soc. B. doi:10.1098/rstb.2020.0390.
 - Daswani et al. (2024). Plots unlock time-series understanding in multimodal models. arXiv:2410.02637.
-- Eastwood & Williams (2018). A framework for the quantitative evaluation of disentangled representations. ICLR. [To verify.]
-- Gerlach, Farb, Revelle, Amaral (2018). A robust data-driven approach identifies four personality types across four large data sets. Nature Human Behaviour 2. [To verify.]
+- Eastwood, C., & Williams, C. K. I. (2018). A framework for the quantitative evaluation of disentangled representations. ICLR 2018 (OpenReview).
+- Gerlach, M., Farb, B., Revelle, W., & Nunes Amaral, L. A. (2018). A robust data-driven approach identifies four personality types across four large data sets. Nature Human Behaviour 2(10), 735–742. doi:10.1038/s41562-018-0419-z. (Data sets: three IPIP-based and one BFI-44; see also the comment doi:10.1038/s41562-019-0721-4 and reply doi:10.1038/s41562-019-0722-3.)
 - Jonauskaite et al. (2020). Universal patterns in color-emotion associations. Psychological Science. doi:10.1177/0956797620948810.
 - Jonauskaite, Thalmayer, Müller, Mohr (2021). What does your favourite colour say about your personality? Not much. Personality Science 2. doi:10.5964/ps.6297.
 - Larson, Aronoff, Stearns (2007). The shape of threat. Emotion. doi:10.1037/1528-3542.7.3.526.
 - Lilienfeld, Wood, Garb (2000). The scientific status of projective techniques. Psychological Science in the Public Interest 1. doi:10.1111/1529-1006.002.
-- Masry et al. (2022). ChartQA. Findings of ACL. [To verify.]
-- Venna & Kaski (2006). Local multidimensional scaling. Neural Networks 19. [To verify.]
-- Valdez & Mehrabian (1994). Effects of color on emotions. JEP: General 123. doi:10.1037/0096-3445.123.4.394.
+- Masry, A., Long, D. X., Tan, J. Q., Joty, S., & Hoque, E. (2022). ChartQA: A benchmark for question answering about charts with visual and logical reasoning. Findings of ACL 2022, 2263–2279. doi:10.18653/v1/2022.findings-acl.177.
+- Venna, J., & Kaski, S. (2001). Neighborhood preservation in nonlinear projection methods: An experimental study. ICANN 2001, LNCS 2130, 485–491. doi:10.1007/3-540-44668-0_68.
+- Venna, J., & Kaski, S. (2006). Local multidimensional scaling. Neural Networks 19(6–7), 889–899. doi:10.1016/j.neunet.2006.05.014.
+- Valdez, P., & Mehrabian, A. (1994). Effects of color on emotions. JEP: General 123(4), 394–409. doi:10.1037/0096-3445.123.4.394.
 - Ahn, Mao, Lee (2026). Item-mean surrogates for LLM digital twins. arXiv:2608.29455v2.
 - Grimmond, Brown, Hawkins (2025). Response-style model of questionnaire answers. PNAS. doi:10.1073/pnas.2412807122. [Full text not re-checked.]
-- Hennig (2007). Cluster-wise assessment of cluster stability. Computational Statistics & Data Analysis 52. [To verify.]
+- Hennig, C. (2007). Cluster-wise assessment of cluster stability. Computational Statistics & Data Analysis 52(1), 258–271. doi:10.1016/j.csda.2006.11.025.
 - HEXACO-100 retest data: PLOS ONE (2022), doi:10.1371/journal.pone.0262465, supplement S2.
 - Hu et al. (2021). LoRA: Low-rank adaptation of large language models. arXiv:2106.09685.
 - Kuhn (1955). The Hungarian method for the assignment problem. Naval Research Logistics Quarterly 2.
