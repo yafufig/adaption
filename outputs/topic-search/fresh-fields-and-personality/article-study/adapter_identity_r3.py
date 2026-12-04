@@ -46,10 +46,17 @@ def build(args):
     train, _, statements, histories, info = load(args.root)
     target = range(20, 30)
     rows = []
-    for person in train:
+    if args.perm:  # T5-perm (protocol T5 v1.0): histories shuffled within domain and key, seed 7070
+        from adapter_identity_audit import shuffle_within_key
+        rng = np.random.default_rng(7070)
+        shuffled = train.copy()
+        for cols, groups in histories:
+            shuffled[:, cols] = shuffle_within_key(train[:, cols], groups, rng)
+    for p_index, person in enumerate(train):
         for cols, _ in histories:
+            shown = shuffled[p_index] if args.perm else person
             for t in target:
-                rows.append({"prompt": prompt(statements, cols, person, statements[t]), "completion": str(int(person[t]))})
+                rows.append({"prompt": prompt(statements, cols, shown, statements[t]), "completion": str(int(person[t]))})
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with args.out.open("w", newline="", encoding="utf-8") as stream:
         writer = csv.DictWriter(stream, fieldnames=["prompt", "completion"])
@@ -66,10 +73,12 @@ def launch(args):
     dataset = client.datasets.upload_file(str(args.csv), processing_mode="raw",
                                           column_mapping={"prompt": "prompt", "completion": "completion"})
     client.datasets.wait_for_completion(dataset.dataset_id)
-    run = client.autoscientist.create(dataset_id=dataset.dataset_id, model=MODEL, training_method="instruction",
+    model = args.model or MODEL
+    run = client.autoscientist.create(dataset_id=dataset.dataset_id, model=model, training_method="instruction",
                                       hyperparams=HYPERPARAMS, max_iterations=1,
-                                      idempotency_key="adapter-identity-r3-v1.0")
-    record = {"dataset_id": dataset.dataset_id, "run_id": run.id, "status": run.status, "model": MODEL,
+                                      idempotency_key=args.key or "adapter-identity-r3-v1.0")
+    record = {"dataset_id": dataset.dataset_id, "run_id": run.id, "status": run.status, "model": model,
+              "idempotency_key": args.key or "adapter-identity-r3-v1.0",
               "hyperparams_requested": HYPERPARAMS, "csv_sha256": hashlib.sha256(args.csv.read_bytes()).hexdigest(),
               "created_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     args.record.write_text(json.dumps(record, indent=2) + "\n")
@@ -258,7 +267,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     b = sub.add_parser("build"); b.add_argument("root", type=Path); b.add_argument("out", type=Path)
+    b.add_argument("--perm", action="store_true")
     la = sub.add_parser("launch"); la.add_argument("csv", type=Path); la.add_argument("record", type=Path)
+    la.add_argument("--model", default=None); la.add_argument("--key", default=None)
     st = sub.add_parser("status"); st.add_argument("record", type=Path)
     fe = sub.add_parser("fetch"); fe.add_argument("record", type=Path); fe.add_argument("out", type=Path)
     sc = sub.add_parser("score"); sc.add_argument("root", type=Path); sc.add_argument("base", type=Path)
