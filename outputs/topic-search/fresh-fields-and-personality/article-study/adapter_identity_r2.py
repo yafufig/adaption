@@ -179,7 +179,7 @@ def r2(train, test, projection, *, sources, target, train_outcomes=None, test_ou
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
-    parser.add_argument("corpus", choices=("ipip3", "ipip1", "ipip2", "100np"))
+    parser.add_argument("corpus", choices=("ipip3", "ipip1", "ipip2", "ipip4", "100np"))
     parser.add_argument("model", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("local", type=Path)
@@ -191,7 +191,7 @@ if __name__ == "__main__":
     args.local.mkdir(parents=True, exist_ok=True)
     if args.corpus.startswith("ipip"):
         from adapter_identity_ipip import load_ipip
-        offset = {"ipip1": 0, "ipip2": 3600, "ipip3": 7200}[args.corpus]
+        offset = {"ipip1": 0, "ipip2": 3600, "ipip3": 7200, "ipip4": 10800}[args.corpus]
         train, test, items, sources, attempted, eligible = load_ipip(args.root / "ipip50.zip", offset=offset)
         data = dict(sources=sources, target=np.arange(20, 30))
         info = {"offset": offset, "attempted_rows": attempted, "eligible_rows": eligible,
@@ -209,7 +209,8 @@ if __name__ == "__main__":
     weights = sorted(args.model.glob("*.safetensors"))
     result, local = r2(train, test, projection, **data)
     result.update({"protocol": "adapter-identity-r2-protocol.md v1.0",
-                   "status": "confirmatory" if args.corpus == "ipip3" else "exploratory re-analysis of opened data",
+                   "status": {"ipip3": "confirmatory", "ipip4": "confirmatory replication under R4 protocol v1.0"}.get(
+                       args.corpus, "exploratory re-analysis of opened data"),
                    "corpus": args.corpus, "model": args.model.name, "bf16_forward": args.bf16, "cache_check": check,
                    "weights_sha256": {w.name: feature_digest(w) for w in weights}, **info})
     np.save(args.local / f"r2-{args.corpus}-{args.model.name}.npy", np.array(local, dtype=object), allow_pickle=True)
