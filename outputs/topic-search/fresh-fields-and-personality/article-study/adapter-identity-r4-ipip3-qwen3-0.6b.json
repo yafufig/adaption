@@ -1,0 +1,23 @@
+{
+ "protocol": "adapter-identity-r4-protocol.md v1.0",
+ "status": "exploratory: IPIP-3 forecasts opened before R4 was frozen",
+ "corpus": "ipip3",
+ "forecasts": "r2-ipip3-qwen3-0.6b.npy",
+ "people": 1600,
+ "S1_corr_d_with_ridge_residual": {
+  "mean": 0.013371122392063978,
+  "ci95": [
+   7.803586764466314e-05,
+   0.027141118751607598
+  ]
+ },
+ "S0_corr_d_with_outcome": {
+  "mean": 0.05841616650537109,
+  "ci95": [
+   0.0445822972600268,
+   0.072398071531113
+  ]
+ },
+ "S1_over_S0": 0.22889421185887926,
+ "verdict": "own pairing signal of non-negligible size: 'subset' withdrawn"
+}
