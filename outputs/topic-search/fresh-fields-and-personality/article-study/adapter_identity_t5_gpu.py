@@ -52,6 +52,19 @@ def merge(base, adapter, out):
     from transformers import AutoTokenizer, AutoModelForCausalLM, AutoModelForImageTextToText
     keys = _adapter_keys(adapter)
     multimodal = any(".language_model." in k for k in keys)
+    remapped = False
+    if not multimodal and _multimodal(base):
+        # Text-only LoRA keys ('base_model.model.model.layers...') on a multimodal checkpoint (Gemma-3-4b-pt, 2026-12-06):
+        # rename them to the wrapper's language model ('...model.language_model.layers...'); weights are unchanged.
+        from safetensors.torch import load_file, save_file
+        tmp = Path(out + "-adapter"); tmp.mkdir(parents=True, exist_ok=True)
+        sd = load_file(str(Path(adapter) / "adapter_model.safetensors"))
+        save_file({k.replace("base_model.model.model.layers.", "base_model.model.model.language_model.layers."): v
+                   for k, v in sd.items()}, str(tmp / "adapter_model.safetensors"))
+        for f in Path(adapter).iterdir():
+            if f.name != "adapter_model.safetensors" and f.is_file():
+                shutil.copy(f, tmp / f.name)
+        adapter, multimodal, remapped = str(tmp), True, True
     cls = AutoModelForImageTextToText if multimodal else AutoModelForCausalLM
     model = cls.from_pretrained(base, dtype=torch.bfloat16, device_map="cpu")   # merge on CPU: frees GPU for vLLM (27B OOM, 2026-12-05)
     model = PeftModel.from_pretrained(model, adapter)
@@ -70,7 +83,9 @@ def merge(base, adapter, out):
                 shutil.copy(src, Path(out) / extra)
     del model
     gc.collect(); torch.cuda.empty_cache()
-    return {"lora_B_tensors": n_lora, "lora_B_abs_sum": b_abs, "loader": cls.__name__}
+    if remapped:
+        shutil.rmtree(adapter, ignore_errors=True)
+    return {"lora_B_tensors": n_lora, "lora_B_abs_sum": b_abs, "loader": cls.__name__, "adapter_key_remap": remapped}
 
 
 class Reader:
