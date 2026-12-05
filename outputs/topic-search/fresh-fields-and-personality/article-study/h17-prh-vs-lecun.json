@@ -1,0 +1,2108 @@
+{
+ "experiment": "H17 PRH против позиции LeCun: структура или уровень растёт с масштабом",
+ "plan": [
+  "input/ideas/text-vs-cohort-plan-v3.12.md (H17)",
+  "input/ideas/text-vs-cohort-plan-v3.16.md (п. 1, 2)",
+  "input/ideas/text-vs-cohort-plan-v3.8.md (E11)",
+  "input/ideas/text-vs-cohort-plan-v3.10.md (H14, H15)"
+ ],
+ "status": "описательно (v3.12); T5 и E11 — открытый IPIP‑4 / IPIP‑1 (разведка); вердиктов нет",
+ "generated": "2026-12-05 22:29:08",
+ "script_sha256": "cc36c9ce095492497a54e168b809441aa8a2a1e1d8ed50949835e5d4e4c13fcd",
+ "inputs_sha256": {
+  "e11_json": "13550bef5db20e3847ab0c98e48e8122445d7180e371518c5d34f76263d61217",
+  "t5_json": "9919b0d173319f3b1fdf5f56d2cfa1c4a64d37f9d3856ceb3ec5617e33242672",
+  "confirm5_json": null,
+  "confirm5_py": "7834b850e21c9c82229fe39d19aed947f8dd63f84716fd9efe8299ae474be649"
+ },
+ "confirm5_file": null,
+ "seeds": {
+  "K_ref_people_bootstrap": 4242,
+  "T5_people_bootstrap": 42,
+  "S1_item_bootstrap": 5151
+ },
+ "sensitivity_S1": "бутстрэп пунктов для ρ по ядрам (1 000, зерно 5151 как E11c): не часть правила v3.12; добавлен до чисел H17, т. к. бутстрэп людей K_ref держит ядра моделей фиксированными",
+ "reading_rule": {
+  "i": "(i) масштаб улучшает и структуру, и уровень → безусловная сходимость (PRH, Huh et al. 2024)",
+  "ii": "(ii) структура растёт, уровень — нет → форма без калибровки («плохие виды»; Balestriero & LeCun 2026; Dawid & LeCun 2024)",
+  "iii": "(iii) ни структура, ни уровень не отличимы от 0 → потолок знания о людях в этой области",
+  "out": "вне правила v3.12 (комбинация, которой нет среди трёх исходов)"
+ },
+ "operational_choices": {
+  "D1": "значимость: бутстрэп людей (95 % ИИ ρ без 0), если у всех точек есть индивидуальные данные; иначе точная перестановка по точкам, p < 0,05; при n = 4 min p = 0,083",
+  "D2": "основная мера ядра: последний слой, среднее по токенам, знаковое семейство, mutual‑kNN k = 5",
+  "D3": "две меры структуры (ядро, C̃̄) читаются с L по отдельности; при расхождении — «структура расходится»",
+  "D4": "L: T5 — same‑people (T6), R5 — R7‑буквальный (как H15 confirm5); объединённый ряд — R7‑буквальный; ИИ C̃̄ — бутстрэп влияния людей",
+  "D5": "T5: default_rng(42) по n, как в adapter_identity_t5_analyze; ядра: ресэмплы K_ref E11 (4242)"
+ },
+ "sizes": {
+  "t5-2b": 2274069824,
+  "t5-4b": 4659865088,
+  "t5-9b": 9653104368,
+  "t5-27b": 27781427952,
+  "qwen3.5-397b": 403397928944,
+  "deepseek-v4-flash": 290944616402,
+  "glm-5.2": 753329940480,
+  "gemma-4-31b-it": 31273088876
+ },
+ "sizes_source": {
+  "t5-2b": "Qwen/Qwen3.5-2B",
+  "t5-4b": "Qwen/Qwen3.5-4B",
+  "t5-9b": "Qwen/Qwen3.5-9B",
+  "t5-27b": "Qwen/Qwen3.6-27B",
+  "qwen3.5-397b": "Qwen/Qwen3.5-397B-A17B",
+  "deepseek-v4-flash": "deepseek-ai/DeepSeek-V4-Flash",
+  "glm-5.2": "zai-org/GLM-5.2",
+  "gemma-4-31b-it": "google/gemma-4-31B-it",
+  "_how": "huggingface.co/api/models/<repo> safetensors.total, 2026-12-05"
+ },
+ "kernel_ceiling_mknn5_signed": 0.8960000000000001,
+ "status_of_inputs": {
+  "kernels_hidden_states": "ждёт данных: в e11-platonic-kernel.json нет `hidden_states` (нужны work/e11/hs-*.npz и `e11_platonic_kernel.py analyze`)",
+  "kernels_bootstrap": "нет файлов work/e11/hs-*.npz",
+  "kernels_R5": {
+   "gemma-4-31b-it": "нет данных",
+   "deepseek-v4-flash": "нет данных",
+   "qwen3.5-397b": "кэш пар неполный: 170 из 1 225",
+   "glm-5.2": "нет данных"
+  },
+  "T5_behaviour": {
+   "t5-2b-real": "есть, с бутстрэпом людей",
+   "t5-4b-real": "есть, с бутстрэпом людей",
+   "t5-9b-real": "есть, с бутстрэпом людей",
+   "t5-27b-real": "есть, с бутстрэпом людей"
+  },
+  "R5_behaviour": "нет данных (нет adapter-identity-confirm5-*.json с R5)",
+  "confirm5_files_scanned": [
+   {
+    "file": "adapter-identity-confirm5-ipip4-dryrun-v314.json",
+    "corpus": "ipip4",
+    "generated": "2026-12-05 02:32:39 MSK",
+    "R5": []
+   },
+   {
+    "file": "adapter-identity-confirm5-ipip4-dryrun.json",
+    "corpus": "ipip4",
+    "generated": "2026-12-05 02:27:57 MSK",
+    "R5": []
+   }
+  ]
+ },
+ "points": [
+  {
+   "id": "t5-2b",
+   "series": "T5",
+   "family": "Qwen",
+   "size_params": 2274069824,
+   "size_source": "Qwen/Qwen3.5-2B",
+   "kernel": "base-Qwen3.5-2B",
+   "behaviour": "t5-2b-real",
+   "kernel_values": {},
+   "adapter_kernel_values": {},
+   "kernel_source": null,
+   "n_params_loaded": null,
+   "behaviour_values": {
+    "C_tilde_bar": 0.055349856241134476,
+    "C_tilde_single": 0.05499516885150038,
+    "L": 5.292412123732493e-05,
+    "L_literal": -0.0005542168432911333
+   },
+   "ci95_stored": {
+    "C_tilde_bar_decomposition": [
+     0.04792224265093199,
+     0.06277746983133696
+    ],
+    "C_tilde_bar_influence": [
+     0.044133804261098204,
+     0.06711304107491128
+    ],
+    "L": [
+     -0.0008138849735191149,
+     0.0009276834652799197
+    ],
+    "L_literal": [
+     -0.002143199311320707,
+     0.0010927487000579287
+    ]
+   },
+   "n_people": 1600,
+   "gate_passed": true,
+   "P4_C_tilde_bar_same_people": 0.09362063338740503,
+   "C_tilde_bar_ratio_to_P4": 0.5912142893980976,
+   "kernel_mknn5_share_of_ceiling": null
+  },
+  {
+   "id": "t5-4b",
+   "series": "T5",
+   "family": "Qwen",
+   "size_params": 4659865088,
+   "size_source": "Qwen/Qwen3.5-4B",
+   "kernel": "base-Qwen3.5-4B",
+   "behaviour": "t5-4b-real",
+   "kernel_values": {},
+   "adapter_kernel_values": {},
+   "kernel_source": null,
+   "n_params_loaded": null,
+   "behaviour_values": {
+    "C_tilde_bar": 0.04601589488515397,
+    "C_tilde_single": 0.045738047936080425,
+    "L": 0.0004550362357846442,
+    "L_literal": -9.928281024110738e-05
+   },
+   "ci95_stored": {
+    "C_tilde_bar_decomposition": [
+     0.04098677787350933,
+     0.05104501189679862
+    ],
+    "C_tilde_bar_influence": [
+     0.03655345701758109,
+     0.055569558876725066
+    ],
+    "L": [
+     -0.0006893724586485348,
+     0.001592045445870957
+    ],
+    "L_literal": [
+     -0.0023643304819541905,
+     0.0021540919251181057
+    ]
+   },
+   "n_people": 1600,
+   "gate_passed": true,
+   "P4_C_tilde_bar_same_people": 0.09362063338740503,
+   "C_tilde_bar_ratio_to_P4": 0.49151445808680655,
+   "kernel_mknn5_share_of_ceiling": null
+  },
+  {
+   "id": "t5-9b",
+   "series": "T5",
+   "family": "Qwen",
+   "size_params": 9653104368,
+   "size_source": "Qwen/Qwen3.5-9B",
+   "kernel": "base-Qwen3.5-9B",
+   "behaviour": "t5-9b-real",
+   "kernel_values": {},
+   "adapter_kernel_values": {},
+   "kernel_source": null,
+   "n_params_loaded": null,
+   "behaviour_values": {
+    "C_tilde_bar": 0.06375544617986785,
+    "C_tilde_single": 0.05835147174136084,
+    "L": 0.002428348041745672,
+    "L_literal": 0.0018511945976847366
+   },
+   "ci95_stored": {
+    "C_tilde_bar_decomposition": [
+     0.054978866657622666,
+     0.07253202570211302
+    ],
+    "C_tilde_bar_influence": [
+     0.050584136573313405,
+     0.07702250904131394
+    ],
+    "L": [
+     0.0007557623093826409,
+     0.004084965159793985
+    ],
+    "L_literal": [
+     0.0006027398438785582,
+     0.0031531347310097503
+    ]
+   },
+   "n_people": 1600,
+   "gate_passed": true,
+   "P4_C_tilde_bar_same_people": 0.09362063338740503,
+   "C_tilde_bar_ratio_to_P4": 0.6809978086352596,
+   "kernel_mknn5_share_of_ceiling": null
+  },
+  {
+   "id": "t5-27b",
+   "series": "T5",
+   "family": "Qwen",
+   "size_params": 27781427952,
+   "size_source": "Qwen/Qwen3.6-27B",
+   "kernel": "base-Qwen3.6-27B",
+   "behaviour": "t5-27b-real",
+   "kernel_values": {},
+   "adapter_kernel_values": {},
+   "kernel_source": null,
+   "n_params_loaded": null,
+   "behaviour_values": {
+    "C_tilde_bar": 0.08004551477592049,
+    "C_tilde_single": 0.08164679070955656,
+    "L": 0.0006700225810927436,
+    "L_literal": 0.0009748588913474866
+   },
+   "ci95_stored": {
+    "C_tilde_bar_decomposition": [
+     0.06020497171953755,
+     0.09988605783230345
+    ],
+    "C_tilde_bar_influence": [
+     0.05781523128728394,
+     0.10318690470429472
+    ],
+    "L": [
+     -0.0011609087490493612,
+     0.002472495401905581
+    ],
+    "L_literal": [
+     -0.00035753437812288035,
+     0.002313087707196749
+    ]
+   },
+   "n_people": 800,
+   "gate_passed": true,
+   "P4_C_tilde_bar_same_people": 0.09186914468763856,
+   "C_tilde_bar_ratio_to_P4": 0.8712992272659202,
+   "kernel_mknn5_share_of_ceiling": null
+  },
+  {
+   "id": "gemma-4-31b-it",
+   "series": "R5",
+   "family": "Gemma",
+   "size_params": 31273088876,
+   "size_source": "google/gemma-4-31B-it",
+   "kernel": "R5:gemma-4-31b-it",
+   "behaviour": null,
+   "kernel_values": {},
+   "kernel_source": null,
+   "behaviour_values": null,
+   "ci95_stored": null,
+   "n_people": null,
+   "gate_passed": null,
+   "C_tilde_bar_ratio_to_P4": null,
+   "kernel_mknn5_share_of_ceiling": null
+  },
+  {
+   "id": "deepseek-v4-flash",
+   "series": "R5",
+   "family": "DeepSeek",
+   "size_params": 290944616402,
+   "size_source": "deepseek-ai/DeepSeek-V4-Flash",
+   "kernel": "R5:deepseek-v4-flash",
+   "behaviour": null,
+   "kernel_values": {},
+   "kernel_source": null,
+   "behaviour_values": null,
+   "ci95_stored": null,
+   "n_people": null,
+   "gate_passed": null,
+   "C_tilde_bar_ratio_to_P4": null,
+   "kernel_mknn5_share_of_ceiling": null
+  },
+  {
+   "id": "qwen3.5-397b",
+   "series": "R5",
+   "family": "Qwen",
+   "size_params": 403397928944,
+   "size_source": "Qwen/Qwen3.5-397B-A17B",
+   "kernel": "R5:qwen3.5-397b",
+   "behaviour": null,
+   "kernel_values": {},
+   "kernel_source": "кэш пар неполный: 170 из 1 225",
+   "behaviour_values": null,
+   "ci95_stored": null,
+   "n_people": null,
+   "gate_passed": null,
+   "C_tilde_bar_ratio_to_P4": null,
+   "kernel_mknn5_share_of_ceiling": null
+  },
+  {
+   "id": "glm-5.2",
+   "series": "R5",
+   "family": "GLM",
+   "size_params": 753329940480,
+   "size_source": "zai-org/GLM-5.2",
+   "kernel": "R5:glm-5.2",
+   "behaviour": null,
+   "kernel_values": {},
+   "kernel_source": null,
+   "behaviour_values": null,
+   "ci95_stored": null,
+   "n_people": null,
+   "gate_passed": null,
+   "C_tilde_bar_ratio_to_P4": null,
+   "kernel_mknn5_share_of_ceiling": null
+  }
+ ],
+ "series": {
+  "T5": {
+   "tests": {
+    "C_tilde_bar": {
+     "measure": "C_tilde_bar",
+     "members": [
+      "t5-2b",
+      "t5-4b",
+      "t5-9b",
+      "t5-27b"
+     ],
+     "n": 4,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139
+     ],
+     "values": [
+      0.055349856241134476,
+      0.04601589488515397,
+      0.06375544617986785,
+      0.08004551477592049
+     ],
+     "missing": [],
+     "rho": 0.7999999999999999,
+     "perm_p_two_sided": 0.3333333333333333,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      0.0,
+      0.8
+     ],
+     "boot_valid_draws": 10000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.9724,
+     "boot_share_rho_lt0": 0.0035,
+     "significant": false,
+     "direction": "0"
+    },
+    "C_tilde_single": {
+     "measure": "C_tilde_single",
+     "members": [
+      "t5-2b",
+      "t5-4b",
+      "t5-9b",
+      "t5-27b"
+     ],
+     "n": 4,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139
+     ],
+     "values": [
+      0.05499516885150038,
+      0.045738047936080425,
+      0.05835147174136084,
+      0.08164679070955656
+     ],
+     "missing": [],
+     "rho": 0.7999999999999999,
+     "perm_p_two_sided": 0.3333333333333333,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "точная перестановка по точкам (значим при p < 0,05)",
+     "significant": false,
+     "note": "при n = 4 наименьший достижимый p = 0,083 ≥ 0,05: перестановочный тест не может дать значимость",
+     "direction": "0"
+    },
+    "kernel:last|signed|mknn3": {
+     "measure": "kernel:last|signed|mknn3",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "t5-2b",
+      "t5-4b",
+      "t5-9b",
+      "t5-27b"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:last|signed|mknn5": {
+     "measure": "kernel:last|signed|mknn5",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "t5-2b",
+      "t5-4b",
+      "t5-9b",
+      "t5-27b"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:last|signed|mknn10": {
+     "measure": "kernel:last|signed|mknn10",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "t5-2b",
+      "t5-4b",
+      "t5-9b",
+      "t5-27b"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:last|signed|mknn20": {
+     "measure": "kernel:last|signed|mknn20",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "t5-2b",
+      "t5-4b",
+      "t5-9b",
+      "t5-27b"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:last|signed|rsa": {
+     "measure": "kernel:last|signed|rsa",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "t5-2b",
+      "t5-4b",
+      "t5-9b",
+      "t5-27b"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:last|signed|cka": {
+     "measure": "kernel:last|signed|cka",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "t5-2b",
+      "t5-4b",
+      "t5-9b",
+      "t5-27b"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:last|abs|mknn3": {
+     "measure": "kernel:last|abs|mknn3",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "t5-2b",
+      "t5-4b",
+      "t5-9b",
+      "t5-27b"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:last|abs|mknn5": {
+     "measure": "kernel:last|abs|mknn5",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "t5-2b",
+      "t5-4b",
+      "t5-9b",
+      "t5-27b"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:last|abs|mknn10": {
+     "measure": "kernel:last|abs|mknn10",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "t5-2b",
+      "t5-4b",
+      "t5-9b",
+      "t5-27b"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:last|abs|mknn20": {
+     "measure": "kernel:last|abs|mknn20",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "t5-2b",
+      "t5-4b",
+      "t5-9b",
+      "t5-27b"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:last|abs|rsa": {
+     "measure": "kernel:last|abs|rsa",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "t5-2b",
+      "t5-4b",
+      "t5-9b",
+      "t5-27b"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:last|abs|cka": {
+     "measure": "kernel:last|abs|cka",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "t5-2b",
+      "t5-4b",
+      "t5-9b",
+      "t5-27b"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:mid|signed|mknn3": {
+     "measure": "kernel:mid|signed|mknn3",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "t5-2b",
+      "t5-4b",
+      "t5-9b",
+      "t5-27b"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:mid|signed|mknn5": {
+     "measure": "kernel:mid|signed|mknn5",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "t5-2b",
+      "t5-4b",
+      "t5-9b",
+      "t5-27b"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:mid|signed|mknn10": {
+     "measure": "kernel:mid|signed|mknn10",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "t5-2b",
+      "t5-4b",
+      "t5-9b",
+      "t5-27b"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:mid|signed|mknn20": {
+     "measure": "kernel:mid|signed|mknn20",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "t5-2b",
+      "t5-4b",
+      "t5-9b",
+      "t5-27b"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:mid|signed|rsa": {
+     "measure": "kernel:mid|signed|rsa",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "t5-2b",
+      "t5-4b",
+      "t5-9b",
+      "t5-27b"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:mid|signed|cka": {
+     "measure": "kernel:mid|signed|cka",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "t5-2b",
+      "t5-4b",
+      "t5-9b",
+      "t5-27b"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:mid|abs|mknn3": {
+     "measure": "kernel:mid|abs|mknn3",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "t5-2b",
+      "t5-4b",
+      "t5-9b",
+      "t5-27b"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:mid|abs|mknn5": {
+     "measure": "kernel:mid|abs|mknn5",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "t5-2b",
+      "t5-4b",
+      "t5-9b",
+      "t5-27b"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:mid|abs|mknn10": {
+     "measure": "kernel:mid|abs|mknn10",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "t5-2b",
+      "t5-4b",
+      "t5-9b",
+      "t5-27b"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:mid|abs|mknn20": {
+     "measure": "kernel:mid|abs|mknn20",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "t5-2b",
+      "t5-4b",
+      "t5-9b",
+      "t5-27b"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:mid|abs|rsa": {
+     "measure": "kernel:mid|abs|rsa",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "t5-2b",
+      "t5-4b",
+      "t5-9b",
+      "t5-27b"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:mid|abs|cka": {
+     "measure": "kernel:mid|abs|cka",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "t5-2b",
+      "t5-4b",
+      "t5-9b",
+      "t5-27b"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "L": {
+     "measure": "L",
+     "members": [
+      "t5-2b",
+      "t5-4b",
+      "t5-9b",
+      "t5-27b"
+     ],
+     "n": 4,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139
+     ],
+     "values": [
+      5.292412123732493e-05,
+      0.0004550362357846442,
+      0.002428348041745672,
+      0.0006700225810927436
+     ],
+     "missing": [],
+     "rho": 0.7999999999999999,
+     "perm_p_two_sided": 0.3333333333333333,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -0.4,
+      1.0
+     ],
+     "boot_valid_draws": 10000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.7235,
+     "boot_share_rho_lt0": 0.2157,
+     "significant": false,
+     "direction": "0"
+    }
+   },
+   "readings": {
+    "C_tilde_bar × L": {
+     "outcome": "iii",
+     "text": "(iii) ни структура, ни уровень не отличимы от 0 → потолок знания о людях в этой области"
+    },
+    "kernel:last|signed|mknn5 × L": {
+     "outcome": "na",
+     "text": "нет данных"
+    }
+   },
+   "overall": {
+    "outcome": "iii",
+    "text": "(iii) ни структура, ни уровень не отличимы от 0 → потолок знания о людях в этой области",
+    "note": "предварительно: только C_tilde_bar × L; вторая мера структуры ждёт данных"
+   },
+   "level_alt": {
+    "measure": "L_literal",
+    "members": [
+     "t5-2b",
+     "t5-4b",
+     "t5-9b",
+     "t5-27b"
+    ],
+    "n": 4,
+    "log_params": [
+     21.544836937168352,
+     22.262252333591913,
+     22.990545396729992,
+     24.04763357511139
+    ],
+    "values": [
+     -0.0005542168432911333,
+     -9.928281024110738e-05,
+     0.0018511945976847366,
+     0.0009748588913474866
+    ],
+    "missing": [],
+    "rho": 0.7999999999999999,
+    "perm_p_two_sided": 0.3333333333333333,
+    "perm_p_min_attainable": 0.08333333333333333,
+    "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+    "boot_ci95": [
+     -0.2,
+     1.0
+    ],
+    "boot_valid_draws": 10000,
+    "boot_undefined_draws": 0,
+    "boot_share_rho_gt0": 0.9184,
+    "boot_share_rho_lt0": 0.0662,
+    "significant": false,
+    "direction": "0"
+   }
+  },
+  "T5-adapter-kernel": {
+   "tests": {
+    "kernel:last|signed|mknn5": {
+     "measure": "kernel:last|signed|mknn5",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "t5-2b",
+      "t5-4b",
+      "t5-9b",
+      "t5-27b"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:last|signed|mknn3": {
+     "measure": "kernel:last|signed|mknn3",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "t5-2b",
+      "t5-4b",
+      "t5-9b",
+      "t5-27b"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:last|signed|mknn10": {
+     "measure": "kernel:last|signed|mknn10",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "t5-2b",
+      "t5-4b",
+      "t5-9b",
+      "t5-27b"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:last|signed|mknn20": {
+     "measure": "kernel:last|signed|mknn20",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "t5-2b",
+      "t5-4b",
+      "t5-9b",
+      "t5-27b"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:last|signed|rsa": {
+     "measure": "kernel:last|signed|rsa",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "t5-2b",
+      "t5-4b",
+      "t5-9b",
+      "t5-27b"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:last|signed|cka": {
+     "measure": "kernel:last|signed|cka",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "t5-2b",
+      "t5-4b",
+      "t5-9b",
+      "t5-27b"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:last|abs|mknn3": {
+     "measure": "kernel:last|abs|mknn3",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "t5-2b",
+      "t5-4b",
+      "t5-9b",
+      "t5-27b"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:last|abs|mknn5": {
+     "measure": "kernel:last|abs|mknn5",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "t5-2b",
+      "t5-4b",
+      "t5-9b",
+      "t5-27b"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:last|abs|mknn10": {
+     "measure": "kernel:last|abs|mknn10",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "t5-2b",
+      "t5-4b",
+      "t5-9b",
+      "t5-27b"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:last|abs|mknn20": {
+     "measure": "kernel:last|abs|mknn20",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "t5-2b",
+      "t5-4b",
+      "t5-9b",
+      "t5-27b"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:last|abs|rsa": {
+     "measure": "kernel:last|abs|rsa",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "t5-2b",
+      "t5-4b",
+      "t5-9b",
+      "t5-27b"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:last|abs|cka": {
+     "measure": "kernel:last|abs|cka",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "t5-2b",
+      "t5-4b",
+      "t5-9b",
+      "t5-27b"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:mid|signed|mknn3": {
+     "measure": "kernel:mid|signed|mknn3",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "t5-2b",
+      "t5-4b",
+      "t5-9b",
+      "t5-27b"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:mid|signed|mknn5": {
+     "measure": "kernel:mid|signed|mknn5",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "t5-2b",
+      "t5-4b",
+      "t5-9b",
+      "t5-27b"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:mid|signed|mknn10": {
+     "measure": "kernel:mid|signed|mknn10",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "t5-2b",
+      "t5-4b",
+      "t5-9b",
+      "t5-27b"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:mid|signed|mknn20": {
+     "measure": "kernel:mid|signed|mknn20",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "t5-2b",
+      "t5-4b",
+      "t5-9b",
+      "t5-27b"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:mid|signed|rsa": {
+     "measure": "kernel:mid|signed|rsa",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "t5-2b",
+      "t5-4b",
+      "t5-9b",
+      "t5-27b"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:mid|signed|cka": {
+     "measure": "kernel:mid|signed|cka",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "t5-2b",
+      "t5-4b",
+      "t5-9b",
+      "t5-27b"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:mid|abs|mknn3": {
+     "measure": "kernel:mid|abs|mknn3",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "t5-2b",
+      "t5-4b",
+      "t5-9b",
+      "t5-27b"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:mid|abs|mknn5": {
+     "measure": "kernel:mid|abs|mknn5",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "t5-2b",
+      "t5-4b",
+      "t5-9b",
+      "t5-27b"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:mid|abs|mknn10": {
+     "measure": "kernel:mid|abs|mknn10",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "t5-2b",
+      "t5-4b",
+      "t5-9b",
+      "t5-27b"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:mid|abs|mknn20": {
+     "measure": "kernel:mid|abs|mknn20",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "t5-2b",
+      "t5-4b",
+      "t5-9b",
+      "t5-27b"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:mid|abs|rsa": {
+     "measure": "kernel:mid|abs|rsa",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "t5-2b",
+      "t5-4b",
+      "t5-9b",
+      "t5-27b"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:mid|abs|cka": {
+     "measure": "kernel:mid|abs|cka",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "t5-2b",
+      "t5-4b",
+      "t5-9b",
+      "t5-27b"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "L": {
+     "measure": "L",
+     "members": [
+      "t5-2b",
+      "t5-4b",
+      "t5-9b",
+      "t5-27b"
+     ],
+     "n": 4,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139
+     ],
+     "values": [
+      5.292412123732493e-05,
+      0.0004550362357846442,
+      0.002428348041745672,
+      0.0006700225810927436
+     ],
+     "missing": [],
+     "rho": 0.7999999999999999,
+     "perm_p_two_sided": 0.3333333333333333,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -0.4,
+      1.0
+     ],
+     "boot_valid_draws": 10000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.7235,
+     "boot_share_rho_lt0": 0.2157,
+     "significant": false,
+     "direction": "0"
+    }
+   },
+   "readings": {
+    "kernel:last|signed|mknn5 × L": {
+     "outcome": "na",
+     "text": "нет данных"
+    }
+   },
+   "overall": {
+    "outcome": "na",
+    "text": "нет данных"
+   }
+  },
+  "R5": {
+   "tests": {
+    "C_tilde_bar": {
+     "measure": "C_tilde_bar",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "gemma-4-31b-it",
+      "deepseek-v4-flash",
+      "qwen3.5-397b",
+      "glm-5.2"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "C_tilde_single": {
+     "measure": "C_tilde_single",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "gemma-4-31b-it",
+      "deepseek-v4-flash",
+      "qwen3.5-397b",
+      "glm-5.2"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:last|signed|mknn3": {
+     "measure": "kernel:last|signed|mknn3",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "gemma-4-31b-it",
+      "deepseek-v4-flash",
+      "qwen3.5-397b",
+      "glm-5.2"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:last|signed|mknn5": {
+     "measure": "kernel:last|signed|mknn5",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "gemma-4-31b-it",
+      "deepseek-v4-flash",
+      "qwen3.5-397b",
+      "glm-5.2"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:last|signed|mknn10": {
+     "measure": "kernel:last|signed|mknn10",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "gemma-4-31b-it",
+      "deepseek-v4-flash",
+      "qwen3.5-397b",
+      "glm-5.2"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:last|signed|mknn20": {
+     "measure": "kernel:last|signed|mknn20",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "gemma-4-31b-it",
+      "deepseek-v4-flash",
+      "qwen3.5-397b",
+      "glm-5.2"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:last|signed|rsa": {
+     "measure": "kernel:last|signed|rsa",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "gemma-4-31b-it",
+      "deepseek-v4-flash",
+      "qwen3.5-397b",
+      "glm-5.2"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:last|signed|cka": {
+     "measure": "kernel:last|signed|cka",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "gemma-4-31b-it",
+      "deepseek-v4-flash",
+      "qwen3.5-397b",
+      "glm-5.2"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:last|abs|mknn3": {
+     "measure": "kernel:last|abs|mknn3",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "gemma-4-31b-it",
+      "deepseek-v4-flash",
+      "qwen3.5-397b",
+      "glm-5.2"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:last|abs|mknn5": {
+     "measure": "kernel:last|abs|mknn5",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "gemma-4-31b-it",
+      "deepseek-v4-flash",
+      "qwen3.5-397b",
+      "glm-5.2"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:last|abs|mknn10": {
+     "measure": "kernel:last|abs|mknn10",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "gemma-4-31b-it",
+      "deepseek-v4-flash",
+      "qwen3.5-397b",
+      "glm-5.2"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:last|abs|mknn20": {
+     "measure": "kernel:last|abs|mknn20",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "gemma-4-31b-it",
+      "deepseek-v4-flash",
+      "qwen3.5-397b",
+      "glm-5.2"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:last|abs|rsa": {
+     "measure": "kernel:last|abs|rsa",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "gemma-4-31b-it",
+      "deepseek-v4-flash",
+      "qwen3.5-397b",
+      "glm-5.2"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:last|abs|cka": {
+     "measure": "kernel:last|abs|cka",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "gemma-4-31b-it",
+      "deepseek-v4-flash",
+      "qwen3.5-397b",
+      "glm-5.2"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:mid|signed|mknn3": {
+     "measure": "kernel:mid|signed|mknn3",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "gemma-4-31b-it",
+      "deepseek-v4-flash",
+      "qwen3.5-397b",
+      "glm-5.2"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:mid|signed|mknn5": {
+     "measure": "kernel:mid|signed|mknn5",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "gemma-4-31b-it",
+      "deepseek-v4-flash",
+      "qwen3.5-397b",
+      "glm-5.2"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:mid|signed|mknn10": {
+     "measure": "kernel:mid|signed|mknn10",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "gemma-4-31b-it",
+      "deepseek-v4-flash",
+      "qwen3.5-397b",
+      "glm-5.2"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:mid|signed|mknn20": {
+     "measure": "kernel:mid|signed|mknn20",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "gemma-4-31b-it",
+      "deepseek-v4-flash",
+      "qwen3.5-397b",
+      "glm-5.2"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:mid|signed|rsa": {
+     "measure": "kernel:mid|signed|rsa",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "gemma-4-31b-it",
+      "deepseek-v4-flash",
+      "qwen3.5-397b",
+      "glm-5.2"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:mid|signed|cka": {
+     "measure": "kernel:mid|signed|cka",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "gemma-4-31b-it",
+      "deepseek-v4-flash",
+      "qwen3.5-397b",
+      "glm-5.2"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:mid|abs|mknn3": {
+     "measure": "kernel:mid|abs|mknn3",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "gemma-4-31b-it",
+      "deepseek-v4-flash",
+      "qwen3.5-397b",
+      "glm-5.2"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:mid|abs|mknn5": {
+     "measure": "kernel:mid|abs|mknn5",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "gemma-4-31b-it",
+      "deepseek-v4-flash",
+      "qwen3.5-397b",
+      "glm-5.2"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:mid|abs|mknn10": {
+     "measure": "kernel:mid|abs|mknn10",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "gemma-4-31b-it",
+      "deepseek-v4-flash",
+      "qwen3.5-397b",
+      "glm-5.2"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:mid|abs|mknn20": {
+     "measure": "kernel:mid|abs|mknn20",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "gemma-4-31b-it",
+      "deepseek-v4-flash",
+      "qwen3.5-397b",
+      "glm-5.2"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:mid|abs|rsa": {
+     "measure": "kernel:mid|abs|rsa",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "gemma-4-31b-it",
+      "deepseek-v4-flash",
+      "qwen3.5-397b",
+      "glm-5.2"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "kernel:mid|abs|cka": {
+     "measure": "kernel:mid|abs|cka",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "gemma-4-31b-it",
+      "deepseek-v4-flash",
+      "qwen3.5-397b",
+      "glm-5.2"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "L": {
+     "measure": "L",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "gemma-4-31b-it",
+      "deepseek-v4-flash",
+      "qwen3.5-397b",
+      "glm-5.2"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    }
+   },
+   "readings": {
+    "C_tilde_bar × L": {
+     "outcome": "na",
+     "text": "нет данных"
+    },
+    "kernel:last|signed|mknn5 × L": {
+     "outcome": "na",
+     "text": "нет данных"
+    }
+   },
+   "overall": {
+    "outcome": "na",
+    "text": "нет данных"
+   }
+  },
+  "pooled": {
+   "tests": {
+    "C_tilde_bar": {
+     "measure": "C_tilde_bar",
+     "members": [
+      "t5-2b",
+      "t5-4b",
+      "t5-9b",
+      "t5-27b"
+     ],
+     "n": 4,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139
+     ],
+     "values": [
+      0.055349856241134476,
+      0.04601589488515397,
+      0.06375544617986785,
+      0.08004551477592049
+     ],
+     "missing": [
+      "gemma-4-31b-it",
+      "deepseek-v4-flash",
+      "qwen3.5-397b",
+      "glm-5.2"
+     ],
+     "rho": 0.7999999999999999,
+     "perm_p_two_sided": 0.3333333333333333,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      0.0,
+      0.8
+     ],
+     "boot_valid_draws": 10000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.9724,
+     "boot_share_rho_lt0": 0.0035,
+     "significant": false,
+     "direction": "0"
+    },
+    "kernel:last|signed|mknn5": {
+     "measure": "kernel:last|signed|mknn5",
+     "members": [],
+     "n": 0,
+     "log_params": [],
+     "values": [],
+     "missing": [
+      "t5-2b",
+      "t5-4b",
+      "t5-9b",
+      "t5-27b",
+      "gemma-4-31b-it",
+      "deepseek-v4-flash",
+      "qwen3.5-397b",
+      "glm-5.2"
+     ],
+     "rho": null,
+     "significant": null,
+     "direction": null,
+     "method": null,
+     "note": "меньше 3 точек с данными — ρ не считается"
+    },
+    "L": {
+     "measure": "L",
+     "members": [
+      "t5-2b",
+      "t5-4b",
+      "t5-9b",
+      "t5-27b"
+     ],
+     "n": 4,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139
+     ],
+     "values": [
+      -0.0005542168432911333,
+      -9.928281024110738e-05,
+      0.0018511945976847366,
+      0.0009748588913474866
+     ],
+     "missing": [
+      "gemma-4-31b-it",
+      "deepseek-v4-flash",
+      "qwen3.5-397b",
+      "glm-5.2"
+     ],
+     "rho": 0.7999999999999999,
+     "perm_p_two_sided": 0.3333333333333333,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -0.2,
+      1.0
+     ],
+     "boot_valid_draws": 10000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.9184,
+     "boot_share_rho_lt0": 0.0662,
+     "significant": false,
+     "direction": "0"
+    }
+   },
+   "readings": {
+    "C_tilde_bar × L": {
+     "outcome": "iii",
+     "text": "(iii) ни структура, ни уровень не отличимы от 0 → потолок знания о людях в этой области"
+    },
+    "kernel:last|signed|mknn5 × L": {
+     "outcome": "na",
+     "text": "нет данных"
+    }
+   },
+   "overall": {
+    "outcome": "iii",
+    "text": "(iii) ни структура, ни уровень не отличимы от 0 → потолок знания о людях в этой области",
+    "note": "предварительно: только C_tilde_bar × L; вторая мера структуры ждёт данных"
+   },
+   "note": "описательно: смешаны семейства и режимы (адаптер на людях против промпта); L — R7‑буквальный; R5 нет — ряд совпадает с T5 (кроме L: R7‑буквальный вместо same‑people)"
+  }
+ },
+ "embeddings_without_size_ladder": {
+  "note": "эмбеддинговые модели не входят в ряд LLM‑X и в ρ: размер не из confirm5, цель обучения иная",
+  "models": {
+   "nli-roberta-large": {
+    "kernel:last|signed|mknn3": 0.37999999999999995,
+    "kernel:last|signed|mknn5": 0.46799999999999997,
+    "kernel:last|signed|mknn10": 0.576,
+    "kernel:last|signed|rsa": 0.5199154767943066,
+    "kernel:last|signed|cka": 0.6708414817381048,
+    "kernel:last|abs|mknn3": 0.22666666666666668,
+    "kernel:last|abs|mknn5": 0.304,
+    "kernel:last|abs|mknn10": 0.41,
+    "kernel:last|abs|rsa": 0.15612904215519813,
+    "kernel:last|abs|cka": 0.4844220219821514
+   },
+   "qwen3-embedding-0.6b": {
+    "kernel:last|signed|mknn3": 0.4066666666666667,
+    "kernel:last|signed|mknn5": 0.45599999999999996,
+    "kernel:last|signed|mknn10": 0.47800000000000004,
+    "kernel:last|signed|rsa": 0.22451363579689623,
+    "kernel:last|signed|cka": 0.5934543091937499,
+    "kernel:last|abs|mknn3": 0.41333333333333333,
+    "kernel:last|abs|mknn5": 0.46399999999999997,
+    "kernel:last|abs|mknn10": 0.518,
+    "kernel:last|abs|rsa": 0.34688734221257833,
+    "kernel:last|abs|cka": 0.7713081218534014
+   }
+  }
+ },
+ "other_bases_outside_ladder": {},
+ "checks": {
+  "A1_t5-2b-real_probs_sha256_matches_t5_json": true,
+  "A1_t5-2b-real_analysis_cache_key_matches_probs": true,
+  "A1_t5-4b-real_probs_sha256_matches_t5_json": true,
+  "A1_t5-4b-real_analysis_cache_key_matches_probs": true,
+  "A1_t5-9b-real_probs_sha256_matches_t5_json": true,
+  "A1_t5-9b-real_analysis_cache_key_matches_probs": true,
+  "A1_t5-27b-real_probs_sha256_matches_t5_json": true,
+  "A1_t5-27b-real_analysis_cache_key_matches_probs": true,
+  "A1_t5-2b-real_n_people": true,
+  "A1_t5-2b-real_C_tilde_bar_equals_k_mean_psi": true,
+  "A1_t5-2b-real_L_same_mean": true,
+  "A1_t5-2b-real_L_literal_mean": true,
+  "A1_t5-2b-real_C_tilde_bar_ci_reproduced": true,
+  "A1_t5-2b-real_L_ci_reproduced": true,
+  "A1_t5-2b-real_L_literal_ci_reproduced": true,
+  "A1_t5-4b-real_n_people": true,
+  "A1_t5-4b-real_C_tilde_bar_equals_k_mean_psi": true,
+  "A1_t5-4b-real_L_same_mean": true,
+  "A1_t5-4b-real_L_literal_mean": true,
+  "A1_t5-4b-real_C_tilde_bar_ci_reproduced": true,
+  "A1_t5-4b-real_L_ci_reproduced": true,
+  "A1_t5-4b-real_L_literal_ci_reproduced": true,
+  "A1_t5-9b-real_n_people": true,
+  "A1_t5-9b-real_C_tilde_bar_equals_k_mean_psi": true,
+  "A1_t5-9b-real_L_same_mean": true,
+  "A1_t5-9b-real_L_literal_mean": true,
+  "A1_t5-9b-real_C_tilde_bar_ci_reproduced": true,
+  "A1_t5-9b-real_L_ci_reproduced": true,
+  "A1_t5-9b-real_L_literal_ci_reproduced": true,
+  "A1_t5-27b-real_n_people": true,
+  "A1_t5-27b-real_C_tilde_bar_equals_k_mean_psi": true,
+  "A1_t5-27b-real_L_same_mean": true,
+  "A1_t5-27b-real_L_literal_mean": true,
+  "A1_t5-27b-real_C_tilde_bar_ci_reproduced": true,
+  "A1_t5-27b-real_L_ci_reproduced": true,
+  "A1_t5-27b-real_L_literal_ci_reproduced": true
+ },
+ "checks_all_ok": true,
+ "author_prediction": "(ii): структура растёт, уровень — нет (v3.12)",
+ "caveat_small_n": "4 точки в ряду T5 и 4 в R5: вывод описательный; бутстрэп людей отражает точность точек, а не выборку моделей; перестановочный p при n = 4 не опускается ниже 0,083",
+ "seconds": 0.2
+}
