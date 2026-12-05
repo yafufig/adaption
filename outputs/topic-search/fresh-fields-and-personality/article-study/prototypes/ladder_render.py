@@ -170,6 +170,36 @@ def l4_shape_v2(ax, z):
     ax.set_xlim(-1.3, 1.3); ax.set_ylim(-1.3, 1.3); ax.set_aspect("equal"); ax.axis("off")
 
 
+# ---- L4 v3 (rule pre-registered in knowledge/_meta/log.md before the run): v3 = v2 WITHOUT the constant-area
+# rescaling, the only change. Definition = the diagnosed ablation `_v2_no_area_norm` of l4v2_audit.py (same contour,
+# same constants; with no rescaling the radius is <= 1 + L4V2_RAG_MAX, drawn at axes scale 1.0, as in the ablation).
+# Consequence (accepted by the rule): area again falls with angularity (star area / circle area ~ 0.37), so A also
+# moves size, as in v1. Admission: Stage-2 audit (canonical inputs) passes all Appendix V rules; C6 T >= 0.8 in >= 5
+# of 6 fresh synthetic draws (seeds 9-14); 3-fold harmonic share at A = +1 < 0.05. See l4v3_audit.py.
+# RESULT (mapping-audit-l4v3.json): (a) Stage 2 passes all Appendix V rules (T 0.832), (c) passes (0.003), but
+# (b) FAILS: T >= 0.8 in 4 of 6 fresh draws (seeds 11, 12: 0.769, 0.786) -> NOT ADMITTED; L4 is not used.
+L4V3_SCALE = 1.0
+
+
+def l4v3_contour(z, n=L4V2_N):
+    th = np.linspace(0, 2 * np.pi, n, endpoint=False)
+    s = float(np.clip((1 - z["A"]) / 2, 0, 1))
+    g = float(L4V2_RAG_MAX * np.clip((1 - z["ES"]) / 2, 0, 1))
+    r = (1 - s) + s * _l4v2_star_radius(th)
+    rag = np.sin(np.outer(th, L4V2_FREQS) + L4V2_PHASES).sum(1)
+    rag = rag / np.abs(np.sin(np.outer(np.linspace(0, 2 * np.pi, 20000), L4V2_FREQS) + L4V2_PHASES).sum(1)).max()
+    r = r * (1 + g * rag)
+    return np.column_stack([r * np.cos(th), r * np.sin(th)]), {"s_angular": s, "ragged_amplitude": g}
+
+
+def l4_shape_v3(ax, z):
+    """L4 v3 = l4_shape_v2 without the constant-area rescaling (A -> circle .. straight-edged star, ES -> smooth ..
+    torn; A = +1 is a circle of radius 1)."""
+    xy, _ = l4v3_contour(z)
+    ax.add_patch(Polygon(xy * L4V3_SCALE, fc="0.25", ec="none"))
+    ax.set_xlim(-1.3, 1.3); ax.set_ylim(-1.3, 1.3); ax.set_aspect("equal"); ax.axis("off")
+
+
 def l5_composition(ax, z, seed=0):
     """Balance (ES): centre of mass near centre vs tilted to a corner; density (E); complexity (O)."""
     rng = np.random.default_rng(seed)
