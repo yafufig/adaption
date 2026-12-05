@@ -200,6 +200,61 @@ def l4_shape_v3(ax, z):
     ax.set_xlim(-1.3, 1.3); ax.set_ylim(-1.3, 1.3); ax.set_aspect("equal"); ax.axis("off")
 
 
+# ---- L4 v4: a NEW method, "shape on 6 dimensions" (rule pre-registered in knowledge/_meta/log.md, 2026-12-05).
+# Constants fixed and sha256 of the source written to prototypes/l4v4-constants.json BEFORE the first audit.
+#   A   circle (A = +1) .. straight-edged 7-point star (A = -1), radius mix as v2/v3 (s = (1 - A) / 2);
+#   O   lobes: low-harmonic radius modulation a cos(n (t - pi/2)), amplitude a = 0.25 |O|; O = 0 -> no lobes;
+#       O > 0 -> n = 5 petals (complex contour), O < 0 -> n = 2 (a plain oval, simple contour); the sign is carried
+#       by the lobe number, the size of |O| by the amplitude (injective; reading of "число лепестков от O" with 0
+#       lobes at O = 0);
+#   --  the (A, O) contour is rescaled to constant area pi, so that size belongs to E alone (as v2);
+#   ES  aperiodic multiplicative raggedness, exactly v2 (g = 0.09 (1 - ES) / 2);
+#   E   size: linear scale 0.38 .. 0.58 of the area-pi figure (area ratio ~2.3 between E = -1 and +1); range set so that the extreme figure (+ outline) stays inside the 1.3 canvas;
+#   extremity  outline: width 0.3 .. 3.5 pt and grey 0.50 (= fill, no contrast) .. 0.0 (black), linear in
+#       (x + 1) / 2; round joins;
+#   acquiescence  lean: horizontal shear x' = x + 0.30 acq y (a forward/backward slant, as italics; area-preserving,
+#       visible also on the circle, where a rotation would not be).
+#   Fill grey 0.5 constant; white background; same canvas as v1-v3; deterministic.
+# RESULT (l4v4_audit.py -> mapping-audit-l4v4.json): (a) FAILS - C4 R^2 of ES 0.378 < 0.5 and K2 Jaccard 0.691
+# < 0.75 (all other Stage-2 rules pass; T 0.954); (b) passes (T >= 0.8 in 6/6 fresh draws 15-20), (c) passes
+# (0.002), (d) K5 passes -> NOT ADMITTED; L4 is not used.
+L4V4_LOBE_AMP, L4V4_LOBES_POS, L4V4_LOBES_NEG = 0.25, 5, 2
+L4V4_SIZE = (0.38, 0.58)
+L4V4_LW = (0.3, 3.5)
+L4V4_FILL, L4V4_EDGE = 0.5, (0.5, 0.0)
+L4V4_SHEAR = 0.30
+
+
+def l4v4_contour(z, n=L4V2_N):
+    """Contour of L4 v4 in data units (size, lobes, raggedness and lean applied) and the outline style."""
+    th = np.linspace(0, 2 * np.pi, n, endpoint=False)
+    s = float(np.clip((1 - z["A"]) / 2, 0, 1))
+    o = float(np.clip(z["O"], -1, 1))
+    r = (1 - s) + s * _l4v2_star_radius(th)
+    lobes = L4V4_LOBES_POS if o > 0 else L4V4_LOBES_NEG
+    r = r * (1 + L4V4_LOBE_AMP * abs(o) * np.cos(lobes * (th - np.pi / 2)))
+    r = r * np.sqrt(np.pi / (0.5 * np.mean(r ** 2) * 2 * np.pi))            # constant area pi
+    g = float(L4V2_RAG_MAX * np.clip((1 - z["ES"]) / 2, 0, 1))
+    rag = np.sin(np.outer(th, L4V2_FREQS) + L4V2_PHASES).sum(1)
+    rag = rag / np.abs(np.sin(np.outer(np.linspace(0, 2 * np.pi, 20000), L4V2_FREQS) + L4V2_PHASES).sum(1)).max()
+    r = r * (1 + g * rag)
+    e = float(np.clip((z["E"] + 1) / 2, 0, 1))
+    size = L4V4_SIZE[0] + (L4V4_SIZE[1] - L4V4_SIZE[0]) * e
+    x, y = size * r * np.cos(th), size * r * np.sin(th)
+    x = x + L4V4_SHEAR * float(np.clip(z["acquiescence"], -1, 1)) * y
+    t = float(np.clip((z["extremity"] + 1) / 2, 0, 1))
+    style = {"lw": L4V4_LW[0] + (L4V4_LW[1] - L4V4_LW[0]) * t,
+             "edge_grey": L4V4_EDGE[0] + (L4V4_EDGE[1] - L4V4_EDGE[0]) * t}
+    return np.column_stack([x, y]), style
+
+
+def l4_shape_v4(ax, z):
+    """L4 v4, shape on 6 dimensions (A star, O lobes, ES raggedness, E size, extremity outline, acquiescence lean)."""
+    xy, st = l4v4_contour(z)
+    ax.add_patch(Polygon(xy, fc=str(L4V4_FILL), ec=str(round(st["edge_grey"], 6)), lw=st["lw"], joinstyle="round"))
+    ax.set_xlim(-1.3, 1.3); ax.set_ylim(-1.3, 1.3); ax.set_aspect("equal"); ax.axis("off")
+
+
 def l5_composition(ax, z, seed=0):
     """Balance (ES): centre of mass near centre vs tilted to a corner; density (E); complexity (O)."""
     rng = np.random.default_rng(seed)
