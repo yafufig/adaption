@@ -1,0 +1,8 @@
+{
+ "plan": "input/ideas/text-vs-cohort-plan-v3.15.md (E11f); data as v3.9/v3.13 (E11e)",
+ "status": "exploratory, open IPIP-4 (test 0..399); IPIP-5 not used",
+ "created": "2026-12-05 06:59",
+ "mock": false,
+ "inputs": [],
+ "result": "pending (fewer than 2 spaces: e11e/e11f npz not downloaded yet)"
+}
