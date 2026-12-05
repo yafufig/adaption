@@ -1,6 +1,6 @@
 {
  "plan": "input/ideas/text-vs-cohort-plan-v3.9.md (E11e) + v3.13 (H18, I-JEPA)",
- "created": "2026-12-05 02:10",
+ "created": "2026-12-05 18:53",
  "status": "pending (no e11e-*.npz yet)",
  "metrics": "mutual-kNN k=10 (chance = 10/399 = 0.025), RSA (Spearman, 79 800 pairs), linear CKA",
  "null": "people relabelling, 1000 draws, seed 1111",
@@ -12,5 +12,62 @@
   "h1_hist": 1,
   "C": 2
  },
- "H18_reading": "v3.13: (3) >= (2) > (1) -> the picture carries what text loses (LeCun); (1) ~ (2) ~ (3) with high mutual similarity -> convergence (PRH); all low -> no people structure. Author forecast: (1) ~ (2) > (3) for similarity to C answers."
+ "parts_loaded": {},
+ "H18_reading": "v3.13: (3) >= (2) > (1) -> the picture carries what text loses (LeCun); (1) ~ (2) ~ (3) with high mutual similarity -> convergence (PRH); all low -> no people structure. Author forecast: (1) ~ (2) > (3) for similarity to C answers.",
+ "v318_renders": {
+  "plan": "input/ideas/text-vs-cohort-plan-v3.18.md item 1",
+  "renders": {
+   "l1a": "20 item bars with labels (768 px)",
+   "l1agg": "6 aggregate bars (256 px, audit geometry)",
+   "l2b": "Andrews curve of the 6 aggregates",
+   "l3": "colour field (E, A sign, ES, O, extremity)",
+   "l2a": "Chernoff face (E, A, ES, O)",
+   "l6": "rich 3D of the 6 aggregates (nu = 0, 256 px)"
+  },
+  "metrics": "mutual-kNN k in {3, 5, 10, 20} (chance k/399), RSA (Spearman), linear CKA; cosine kernels",
+  "inference": "null = people relabelling (1000, seed 1111); people bootstrap (1000, seed 4343); MLLM last layer and I-JEPA with inference, MLLM mid layer point only; pairs with agg6 point only",
+  "forecast": "L1a > L1a-agg ~ L2b > L3 ~ L2a (kernel similarity to the answers); face not better than bars",
+  "reading_rule": "'>' if the people-bootstrap CI of the contrast (mean over histories) lies above 0, '<' below, '~' otherwise (rule fixed in code before any v3.18 hidden state existed)",
+  "limitation": "L2a/L2b/L3/L1a-agg/L6 carry the 6 aggregates, L1a all 20 answers: L1a vs the rest mixes encoding with information volume; L1a-agg is the same-information bars control",
+  "agg6_reference": {
+   "h0": {
+    "ans_hist": {
+     "mknn3": 0.06916666666666667,
+     "mknn5": 0.098,
+     "mknn10": 0.14825,
+     "mknn20": 0.22925,
+     "rsa": 0.5449669981544183,
+     "cka": 0.6335137729903367
+    },
+    "ans_C": {
+     "mknn3": 0.006666666666666667,
+     "mknn5": 0.0125,
+     "mknn10": 0.027750000000000004,
+     "mknn20": 0.05387499999999999,
+     "rsa": 0.011642672091425233,
+     "cka": 0.0211930141214015
+    }
+   },
+   "h1": {
+    "ans_hist": {
+     "mknn3": 0.06,
+     "mknn5": 0.08499999999999999,
+     "mknn10": 0.13899999999999998,
+     "mknn20": 0.197,
+     "rsa": 0.3815685903099222,
+     "cka": 0.5131645648946173
+    },
+    "ans_C": {
+     "mknn3": 0.006666666666666667,
+     "mknn5": 0.0115,
+     "mknn10": 0.0235,
+     "mknn20": 0.051125,
+     "rsa": 0.02869809921312871,
+     "cka": 0.03898834168386646
+    }
+   }
+  },
+  "readers": {},
+  "status": "pending (no -v318 npz yet)"
+ }
 }

@@ -20,6 +20,149 @@
    "expected": "3/3",
    "got": "3/3",
    "pass": true
+  },
+  "V318_png_present": {
+   "expected": 4900,
+   "got": 4900,
+   "pass": true
+  },
+  "V318_rerender_bit_identical": {
+   "expected": "4900/4900 pixel-identical",
+   "pixel_identical": 4900,
+   "png_bytes_identical": 4900,
+   "examples": [],
+   "pass": true
+  },
+  "V318_l2a_perm_equals_real": {
+   "note": "within-key permutations keep keyed domain means, extremity and acquiescence -> identical profile",
+   "identical": 1600,
+   "different": 0,
+   "consequence": "C, C~ of the face channel are 0 by construction"
+  },
+  "V318_l1agg_pixel_decode": {
+   "expected": "|error| <= 1 px = 0.0078 on every aggregate",
+   "png": 800,
+   "max_abs_error": 0.0078125,
+   "mean_abs_error": 0.001306315104166654,
+   "within_1px_share": 1.0,
+   "exact_after_snapping_to_0.025_grid": "800/800",
+   "pass": true
+  },
+  "V318_c4_pixel_ridge": {
+   "l1agg": {
+    "r2": {
+     "h0": {
+      "E": 1.0,
+      "A": 1.0,
+      "ES": null,
+      "O": null,
+      "extremity": 0.999,
+      "acquiescence": 0.984
+     },
+     "h1": {
+      "E": null,
+      "A": null,
+      "ES": 1.0,
+      "O": 1.0,
+      "extremity": 0.999,
+      "acquiescence": 0.986
+     }
+    },
+    "encoded_dims": [
+     "E",
+     "A",
+     "ES",
+     "O",
+     "extremity",
+     "acquiescence"
+    ],
+    "min_r2_encoded_nonconstant": 0.984
+   },
+   "l2b": {
+    "r2": {
+     "h0": {
+      "E": 0.961,
+      "A": 0.918,
+      "ES": null,
+      "O": null,
+      "extremity": 0.958,
+      "acquiescence": 0.652
+     },
+     "h1": {
+      "E": null,
+      "A": null,
+      "ES": 0.984,
+      "O": 0.967,
+      "extremity": 0.989,
+      "acquiescence": 0.925
+     }
+    },
+    "encoded_dims": [
+     "E",
+     "A",
+     "ES",
+     "O",
+     "extremity",
+     "acquiescence"
+    ],
+    "min_r2_encoded_nonconstant": 0.652
+   },
+   "l3": {
+    "r2": {
+     "h0": {
+      "E": 1.0,
+      "A": 0.664,
+      "ES": null,
+      "O": null,
+      "extremity": 1.0,
+      "acquiescence": 0.015
+     },
+     "h1": {
+      "E": null,
+      "A": null,
+      "ES": 1.0,
+      "O": 0.996,
+      "extremity": 1.0,
+      "acquiescence": 0.642
+     }
+    },
+    "encoded_dims": [
+     "E",
+     "A",
+     "ES",
+     "O",
+     "extremity"
+    ],
+    "min_r2_encoded_nonconstant": 0.664
+   },
+   "l2a": {
+    "r2": {
+     "h0": {
+      "E": 1.0,
+      "A": 0.935,
+      "ES": null,
+      "O": null,
+      "extremity": 0.509,
+      "acquiescence": 0.068
+     },
+     "h1": {
+      "E": null,
+      "A": null,
+      "ES": 0.865,
+      "O": 0.989,
+      "extremity": 0.577,
+      "acquiescence": 0.568
+     }
+    },
+    "encoded_dims": [
+     "E",
+     "A",
+     "ES",
+     "O"
+    ],
+    "min_r2_encoded_nonconstant": 0.865
+   },
+   "note": "audit C4 (synthetic, nu=0.5): min R^2 encoded L1a 0.999, L2b 0.854, L3 0.574, L2a 0.719; here real IPIP-4 test 0-399, nu=0, 5-fold CV, absent domains constant (None); L3 carries A only as a sign"
   }
  },
  "analysis": {

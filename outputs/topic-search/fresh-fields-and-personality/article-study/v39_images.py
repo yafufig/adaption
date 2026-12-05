@@ -14,6 +14,21 @@ PICTURES (deterministic, no nuisance; PNG in work/v39/img, never in git)
               (0) for every person, so the picture is a function of the profile only.
   Files: l1a-<pid>-h<h>-<cond>.png, l6-<pid>-h<h>.png; pid = test index (test) or 100000 + index (train).
   Scope: test 0-399 L1a real + L6 (E11e); test 0-199 L1a perm0..perm3 (V-M2-lite); train 0-49 L1a real (k, m_j).
+  v3.18 (input/ideas/text-vs-cohort-plan-v3.18.md) classic glyphs of the SAME six-number profile as L6 (six_profile =
+  prototypes/pretest_vlm.profile on the 20 history answers: E, A, ES, O = keyed domain score (mean keyed answer - 3)/2 of
+  the two history domains, the two absent domains = 0 (neutral); extremity = 2 * share of answers in {1, 5} - 1;
+  acquiescence = (mean unkeyed answer - 3)/2; all in [-1, 1]); nu = 0 (these renderers have no nuisance):
+  L2a face  ladder_render.l2_face   (Chernoff 1973)      encodes E, A, ES, O
+  L2b curve ladder_render.l2_andrews (Andrews 1972)    encodes all six
+  L3 colour ladder_render.l3_colour (Valdez & Mehrabian 1994) encodes E, A (sign only: hue), ES, O, extremity
+  L1a-agg   ladder_render.l1_bars   (six bars, same profile)  encodes all six (value -1 = zero-length bar)
+  Geometry = prototypes/mapping_audit.ax_method (square figure 1.5 in, axes = whole figure, Agg canvas, RGB), rendered
+  at dpi 256/1.5 -> 256 x 256 px (the audit used dpi 64 = 96 px; same picture at a resolution matching L6 and the
+  Stage-1 VLM images). Tick labels of L1a-agg fall outside the canvas, exactly as in the audit.
+  Files: l2a-<pid>-h<h>-<cond>.png (perms exist for the face only), l2b-<pid>-h<h>.png, l3-<pid>-h<h>.png,
+  l1agg-<pid>-h<h>.png. Scope: test 0-399 all four (E11e); test 0-199 L2a perm0..3 and train 0-49 L2a real
+  (V-M2-lite face channel). NOTE (checked, `check --set v318`): within-key permutations leave the six aggregates
+  unchanged, so the L2a perm pictures are bit-identical to the real ones (C of the face channel is 0 by construction).
 
 ASSUMPTIONS (stated before any forecast was seen; checked in code where possible -> JSON `checks`)
   V1. The within-key permutations shown in pictures are exactly those of the R5 text prompts for the same people:
@@ -45,19 +60,39 @@ ASSUMPTIONS (stated before any forecast was seen; checked in code where possible
       LLM (image-token mean), R3 picture -> I-JEPA facebook/ijepa_vith14_1k (patch-token mean, last layer, official
       224 px preprocessing); each against the history-answer and C-answer kernels, plus R1~R2, R1~R3, R2~R3;
       contrasts R3-R2, R2-R1, R3-R1 by the same people bootstrap. Inference on the last layer, mid layer point only.
+  E4. (v3.18) Render comparison per reader (Qwen3.5-9B and gemma-3-4b image-token mean, last layer with inference and
+      mid layer point only; I-JEPA patch mean): person kernels of L1a, L1a-agg, L2b, L3, L2a, L6 (cosine) against the
+      history-answer and C-answer kernels; mutual-kNN k in {3, 5, 10, 20}, RSA, CKA; null = people relabelling,
+      bootstrap of people as E2. Descriptive extras: text kernel (MLLMs), the "agg6" kernel (cosine of the
+      z-scored non-constant aggregates of the history profile; what a six-number render can at best carry).
+      Contrasts with people-bootstrap CIs: L1a - L1a-agg, L1a-agg - L2b, L2b - L3, L3 - L2a, L2a - L1a-agg,
+      L6 - L1a-agg. Forecast reading rule (fixed here, before any v3.18 data): ">" if the CI of the contrast lies
+      above 0, "<" below, "~" if it covers 0.
+  V8. (v3.18) Face channel of V-M2-lite: cache work/r5/img-face-{split}-<model>.jsonl, keys pid|h<h>|<cond>|face;
+      prompt = R5 base instruction with the first sentence replaced by FACE_INSTRUCTION (no legend: the mapping is
+      not described, as U1 of the paper). If the perm keys are absent (queue line with "conds": ["real"]), C and
+      C~ of the face channel are not estimated (they are 0 by construction, see the NOTE above).
   No distributional assumption: all intervals are percentile bootstraps.
 
 Seeds: 1974 (permutations), 42 (person/pair bootstrap), 8149 (pairing), 0 (KFold), 1111 (E11e null), 4343 (E11e boot).
 
 Subcommands
-  render                 PNGs (multiprocessing, 3 workers)
-  check                  V1 and V2 (pixel decoding of every L1a PNG); writes checks into v39-images.json
+  render [--set v39|v318|all]  PNGs (multiprocessing, 3 workers); existing files are kept
+  check [--set v39|v318]       V1 and V2 (pixel decoding of every L1a PNG); v318: re-render determinism of every glyph,
+                               perm = real identity of L2a, exact pixel decoding of L1a-agg, C4-like ridge decoding of
+                               the aggregates from cheap pixel features for all four glyphs; writes checks into
+                               v39-images.json
   probe                  <= 4 paid calls: 2 format probes (r5_scheduler.PacedCaller, train person 100000) and 2
                          transcription probes; caches in work/v39 (never work/r5). Run through tools/adaption_env.py.
-  analyze                V-M2-lite metrics from work/r5/img-*-<model>.jsonl (+ text caches) -> v39-images.json
-  e11e-pack              work/v39/e11e-upload/ (+ .tar): PNG, texts of the histories (no targets), manifest, GPU script
-  e11e-analyze           work/v39/e11e/e11e-<model>.npz (+ e11e-ijepa_vith14_1k.npz) -> e11e-crossmodal.json (E11e, H18)
-Scheduler hook: scheduler_jobs(block, data) is called by r5_scheduler for variant "img".
+  analyze                V-M2-lite metrics from work/r5/img-*-<model>.jsonl (+ text caches; + img-face caches, v3.18)
+                         -> v39-images.json
+  e11e-pack [--set v318] work/v39/e11e-upload/ (+ .tar): PNG, texts of the histories (no targets), manifest, GPU script;
+                         --set v318 adds the glyph paths to items.json and writes work/v39/e11e-upload-v318.tar with
+                         only the new PNG + items.json + manifest.json + GPU script (unpack on top of the first tar)
+  e11e-analyze           work/v39/e11e/e11e-<model>[-v318].npz (+ e11e-ijepa_vith14_1k[-v318].npz) -> e11e-crossmodal.json
+                         (E11e, H18, and v3.18 render comparison `v318_renders`)
+Scheduler hook: scheduler_jobs(block, data) is called by r5_scheduler for variants "img" (L1a) and "img-face" (L2a,
+v3.18). Optional block field "conds" (img-face only): subset of real, perm0..perm3 (default: all five).
 """
 
 import argparse
@@ -94,6 +129,10 @@ TEST_ALL = 400          # E11e people (test 0..399)
 TEST_VM2 = 200          # V-M2-lite people (test 0..199), perm scope = block test[0:200]
 TRAIN_K = 50            # training people 0..49 for k and m_j
 L1A_PX, L6_PX, L6_SEED = 768, 256, 0
+GLYPH_PX, GLYPH_FIG_IN = 256, 1.5           # v3.18: audit geometry (mapping_audit.ax_method) at 256 px
+GLYPHS = {"l2a": "l2_face", "l2b": "l2_andrews", "l3": "l3_colour", "l1agg": "l1_bars"}   # v3.18 kind -> ladder_render
+COND_KINDS = ("l1a", "l2a")                 # kinds rendered per condition (real / perm<d>)
+KS_V318 = (3, 5, 10, 20)
 PRIMARY_K = 10
 B_NULL, SEED_NULL, B_BOOT, SEED_BOOT = 1000, 1111, 1000, 4343
 
@@ -103,6 +142,12 @@ IMG_INSTRUCTION = INSTRUCTION.replace(
     "The chart shows one person's ratings of 20 numbered personality statements on a scale from 1 (disagree) to "
     "5 (agree); the length of each bar is the rating.")
 assert IMG_INSTRUCTION != INSTRUCTION
+# v3.18 face channel: same R5 instruction, first sentence replaced; no legend of the mapping (U1).
+FACE_INSTRUCTION = INSTRUCTION.replace(
+    "Below are one person's ratings of personality statements on a scale from 1 (disagree) to 5 (agree).",
+    "The face was drawn by a fixed algorithm from one person's ratings of 20 personality statements on a scale from "
+    "1 (disagree) to 5 (agree).")
+assert FACE_INSTRUCTION not in (INSTRUCTION, IMG_INSTRUCTION)
 READ_PROMPT = ("The chart shows one person's ratings of 20 numbered statements on a scale from 1 (disagree) to 5 "
                "(agree); the length of each bar is the rating. Read the rating of every statement from the chart. "
                'Return only JSON of the form {"ratings": [r1, r2, ..., r20]} with the 20 integer ratings in the '
@@ -141,7 +186,12 @@ def history_text(statements, cols, answers):
 
 
 def img_name(kind, pid, h, cond="real"):
-    return f"l1a-{pid}-h{h}-{cond}.png" if kind == "l1a" else f"l6-{pid}-h{h}.png"
+    """l1a and l2a carry the condition (real / perm<d>); l6 and the other v3.18 glyphs exist for real only."""
+    if kind in COND_KINDS:
+        return f"{kind}-{pid}-h{h}-{cond}.png"
+    if kind != "l6" and kind not in GLYPHS:
+        raise ValueError(kind)
+    return f"{kind}-{pid}-h{h}.png"
 
 
 # ---- rendering ----------------------------------------------------------------------------------------------
@@ -176,19 +226,57 @@ def draw_l6(z, path):
     Image.fromarray((np.clip(img, 0, 1) * 255).round().astype(np.uint8)).save(path, optimize=True)
 
 
+def glyph_array(kind, z):
+    """v3.18 glyph as an (256, 256, 3) uint8 array: mapping_audit.ax_method geometry (1.5 in square, axes = figure)."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    import ladder_render as L
+    fig = plt.figure(figsize=(GLYPH_FIG_IN, GLYPH_FIG_IN), dpi=GLYPH_PX / GLYPH_FIG_IN)
+    ax = fig.add_axes([0, 0, 1, 1])
+    getattr(L, GLYPHS[kind])(ax, z)
+    fig.canvas.draw()
+    img = np.asarray(fig.canvas.buffer_rgba())[..., :3].copy()
+    plt.close(fig)
+    if img.shape != (GLYPH_PX, GLYPH_PX, 3):
+        raise RuntimeError(f"glyph size {img.shape}")
+    return img
+
+
+def draw_glyph(kind, z, path):
+    from PIL import Image
+    Image.fromarray(glyph_array(kind, z)).save(path, optimize=True)
+
+
 def _render_task(task):
     kind, path, payload = task
     if Path(path).exists():
         return 0
     tmp = str(path) + ".tmp.png"
-    (draw_l1a if kind == "l1a" else draw_l6)(*payload, tmp)
+    if kind == "l1a":
+        draw_l1a(*payload, tmp)
+    elif kind == "l6":
+        draw_l6(*payload, tmp)
+    else:
+        draw_glyph(kind, *payload, tmp)
     os.replace(tmp, path)
     return 1
 
 
-def render_tasks():
+def permuted_row(row, cols, answers):
+    out = np.array(row, copy=True)
+    out[cols] = answers
+    return out
+
+
+def render_tasks(which="v39"):
+    """which = v39 (L1a, L6; unchanged), v318 (glyphs) or all."""
     train, test, statements, histories = load()
     tasks = []
+    if which in ("v318", "all"):
+        tasks += v318_tasks(train, test, histories)
+    if which == "v318":
+        return tasks
     for h, (cols, _) in enumerate(histories):
         labels = [f"{j + 1}. {clean(statements[c])}" for j, c in enumerate(cols)]
         for i in range(TEST_ALL):
@@ -205,10 +293,29 @@ def render_tasks():
     return tasks
 
 
+def v318_tasks(train, test, histories):
+    """v3.18 glyph tasks (kind, path, (profile,)). The profile is six_profile of the 20 history answers shown."""
+    tasks = []
+    for h, (cols, _) in enumerate(histories):
+        for i in range(TEST_ALL):
+            z = six_profile(test[i], cols)
+            for kind in ("l2a", "l2b", "l3", "l1agg"):
+                tasks.append((kind, IMG / img_name(kind, i, h), (z,)))
+        for i in range(TRAIN_K):
+            tasks.append(("l2a", IMG / img_name("l2a", 100000 + i, h), (six_profile(train[i], cols),)))
+    perms = perm_rows(test[:TEST_VM2], histories)
+    for h, (cols, _) in enumerate(histories):
+        for d in range(PERMS):
+            for i in range(TEST_VM2):
+                z = six_profile(permuted_row(test[i], cols, perms[h][d][i]), cols)
+                tasks.append(("l2a", IMG / img_name("l2a", i, h, f"perm{d}"), (z,)))
+    return tasks
+
+
 def cmd_render(args):
     from multiprocessing import Pool
     IMG.mkdir(parents=True, exist_ok=True)
-    tasks = render_tasks()
+    tasks = render_tasks(args.set)
     t0 = time.time()
     with Pool(args.workers) as pool:
         made = sum(pool.imap_unordered(_render_task, tasks, chunksize=8))
@@ -238,8 +345,141 @@ def decode_l1a(path):
     return np.rint(np.array(out)).astype(int)
 
 
+PROFILE_DIMS = ("E", "A", "ES", "O", "extremity", "acquiescence")
+ENCODES = {"l1agg": PROFILE_DIMS, "l2b": PROFILE_DIMS, "l2a": ("E", "A", "ES", "O"),
+           "l3": ("E", "A", "ES", "O", "extremity")}      # ladder_render mappings (manuscript §4.8.2 table)
+
+
+def _recheck(task):
+    """Re-render one glyph in this process and compare with the PNG on disk (pixels and file bytes)."""
+    import io
+    from PIL import Image
+    kind, path, (z,) = task
+    arr = glyph_array(kind, z)
+    disk = np.asarray(Image.open(path).convert("RGB"))
+    buf = io.BytesIO()
+    Image.fromarray(arr).save(buf, format="PNG", optimize=True)
+    return Path(path).name, bool(np.array_equal(arr, disk)), buf.getvalue() == Path(path).read_bytes()
+
+
+def l1agg_bands():
+    """Row index of the centre of each of the six bars, found from the pixels of an all-maximum profile."""
+    a = glyph_array("l1agg", {d: 1.0 for d in PROFILE_DIMS}).astype(int)
+    grey = (np.abs(a - 89) <= 3).all(axis=2)
+    col = grey[:, GLYPH_PX // 2]
+    edges = np.flatnonzero(np.diff(np.r_[0, col.astype(int), 0]))
+    runs = list(zip(edges[::2], edges[1::2]))
+    if len(runs) != 6:
+        raise RuntimeError(f"l1agg calibration found {len(runs)} bars")
+    return [(r0 + r1) // 2 for r0, r1 in runs]
+
+
+def decode_l1agg(path, bands):
+    """Six aggregates in [-1, 1] from the bar lengths (bars are 0.35 grey = 89; axes = whole canvas, x 1..5)."""
+    from PIL import Image
+    a = np.asarray(Image.open(path).convert("RGB")).astype(int)
+    grey = (np.abs(a - 89) <= 3).all(axis=2)
+    out = []
+    for r in bands:
+        xs = np.flatnonzero(grey[r])
+        v = 1.0 if xs.size == 0 else 1.0 + 4.0 * (xs.max() + 1) / a.shape[1]
+        out.append((v - 3.0) / 2.0)
+    return np.array(out)
+
+
+def c4_ridge(paths, Z):
+    """C4 of the audit on real profiles: cheap pixel features (between_images_demo.features on the PNG box-resized to
+    96 px, the audit's resolution), standardised; RidgeCV, 5-fold CV (KFold shuffle, seed 0); R^2 per dimension."""
+    from PIL import Image
+    from between_images_demo import features
+    from sklearn.linear_model import RidgeCV
+    from sklearn.model_selection import KFold
+    from sklearn.preprocessing import StandardScaler
+    F = np.array([features(np.asarray(Image.open(p).convert("RGB").resize((96, 96), Image.BOX)) / 255.0)
+                  for p in paths])
+    S = StandardScaler().fit_transform(F)
+    r2 = np.zeros((5, Z.shape[1]))
+    for f, (tr, te) in enumerate(KFold(5, shuffle=True, random_state=0).split(Z)):
+        pred = RidgeCV(alphas=np.logspace(-2, 3, 12)).fit(S[tr], Z[tr]).predict(S[te])
+        den = ((Z[te] - Z[te].mean(0)) ** 2).sum(0)
+        r2[f] = np.where(den > 0, 1 - ((pred - Z[te]) ** 2).sum(0) / np.where(den > 0, den, 1), np.nan)
+    return np.nanmean(r2, axis=0)
+
+
+def check_v318(args):
+    from multiprocessing import Pool
+    train, test, statements, histories = load()
+    tasks = v318_tasks(train, test, histories)
+    checks = {}
+    missing = [Path(p).name for _, p, _ in tasks if not Path(p).exists()]
+    checks["V318_png_present"] = {"expected": len(tasks), "got": len(tasks) - len(missing), "pass": not missing}
+    # determinism: every glyph re-rendered in a fresh worker equals the PNG on disk
+    with Pool(args.workers) as pool:
+        rec = list(pool.imap(_recheck, tasks, chunksize=16))
+    px_bad = [n for n, px, _ in rec if not px]
+    by_bad = [n for n, _, by in rec if not by]
+    checks["V318_rerender_bit_identical"] = {"expected": f"{len(tasks)}/{len(tasks)} pixel-identical",
+                                             "pixel_identical": len(tasks) - len(px_bad),
+                                             "png_bytes_identical": len(tasks) - len(by_bad),
+                                             "examples": px_bad[:5], "pass": not px_bad}
+    # perm pictures of the face: the six aggregates are invariant under within-key permutation
+    same = diff = 0
+    for h in range(len(histories)):
+        for i in range(TEST_VM2):
+            real = (IMG / img_name("l2a", i, h)).read_bytes()
+            for d in range(PERMS):
+                if (IMG / img_name("l2a", i, h, f"perm{d}")).read_bytes() == real:
+                    same += 1
+                else:
+                    diff += 1
+    checks["V318_l2a_perm_equals_real"] = {
+        "note": "within-key permutations keep keyed domain means, extremity and acquiescence -> identical profile",
+        "identical": same, "different": diff, "consequence": "C, C~ of the face channel are 0 by construction"}
+    # exact pixel decoding of L1a-agg (all 800 test PNG)
+    bands = l1agg_bands()
+    err, n, snap_ok = [], 0, 0
+    for h, (cols, _) in enumerate(histories):
+        for i in range(TEST_ALL):
+            z = six_profile(test[i], cols)
+            truth = np.array([z[d] for d in PROFILE_DIMS])
+            got = decode_l1agg(IMG / img_name("l1agg", i, h), bands)
+            err.append(np.abs(got - truth))
+            # every aggregate lies on a 0.025 grid (acquiescence: mean of 20 answers); 1 px < half a grid step
+            snap_ok += int(np.allclose(np.round(got / 0.025) * 0.025, truth, atol=1e-9))
+            n += 1
+    err = np.array(err)
+    tol = 2.0 / GLYPH_PX          # one pixel of the 1..5 axis = 4/256 rating units = 2/256 in [-1, 1]
+    checks["V318_l1agg_pixel_decode"] = {"expected": f"|error| <= 1 px = {tol:.4f} on every aggregate", "png": n,
+                                         "max_abs_error": float(err.max()), "mean_abs_error": float(err.mean()),
+                                         "within_1px_share": float((err <= tol + 1e-9).mean()),
+                                         "exact_after_snapping_to_0.025_grid": f"{snap_ok}/{n}",
+                                         "pass": bool((err <= tol + 1e-9).all())}
+    # C4-like ridge decoding (pixel features) of the aggregates, per history (two domains are constant 0 there)
+    c4 = {}
+    for kind in ("l1agg", "l2b", "l3", "l2a"):
+        per_h = {}
+        for h, (cols, _) in enumerate(histories):
+            Z = np.array([[six_profile(test[i], cols)[d] for d in PROFILE_DIMS] for i in range(TEST_ALL)])
+            r2 = c4_ridge([IMG / img_name(kind, i, h) for i in range(TEST_ALL)], Z)
+            per_h[f"h{h}"] = {d: (None if not np.isfinite(r) else round(float(r), 3))
+                              for d, r in zip(PROFILE_DIMS, r2)}
+        enc = [per_h[hh][d] for hh in per_h for d in ENCODES[kind] if per_h[hh][d] is not None]
+        c4[kind] = {"r2": per_h, "encoded_dims": list(ENCODES[kind]), "min_r2_encoded_nonconstant": min(enc)}
+    c4["note"] = ("audit C4 (synthetic, nu=0.5): min R^2 encoded L1a 0.999, L2b 0.854, L3 0.574, L2a 0.719; here real "
+                  "IPIP-4 test 0-399, nu=0, 5-fold CV, absent domains constant (None); L3 carries A only as a sign")
+    checks["V318_c4_pixel_ridge"] = c4
+    return checks
+
+
 def cmd_check(args):
     from adapter_identity_r5 import jobs_for
+    if getattr(args, "set", "v39") == "v318":
+        checks = check_v318(args)
+        res = read_json(OUT_JSON)
+        res["checks"] = {**res.get("checks", {}), **checks}
+        write_json(OUT_JSON, res)
+        print(json.dumps(checks, indent=1))
+        return
     train, test, statements, histories = load()
     checks = {}
     # V1: permutations equal the R5 text prompts of block test 0-200
@@ -299,9 +539,21 @@ def img_prompt_text(statements):
     return f"{IMG_INSTRUCTION}\n\nTarget statements:\n{targets}"
 
 
+def face_prompt_text(statements):
+    targets = "\n".join(f"{k + 1}. {clean(statements[t])}" for k, t in enumerate(TARGET))
+    return f"{FACE_INSTRUCTION}\n\nTarget statements:\n{targets}"
+
+
 def scheduler_jobs(block, data):
-    """Jobs (key, lazy content, seed) for r5_scheduler, variant "img". Keys: pid|h<h>|<cond>|img."""
+    """Jobs (key, lazy content, seed) for r5_scheduler.
+    variant "img"      (v3.9):  L1a picture, keys pid|h<h>|<cond>|img   -> cache img-<split>-<model>.jsonl
+    variant "img-face" (v3.18): L2a face,    keys pid|h<h>|<cond>|face  -> cache img-face-<split>-<model>.jsonl
+    Optional block["conds"] (img-face, test only): subset of CONDS; default all of CONDS."""
     _, _, statements, histories, _ = data
+    variant = block.get("variant", "img")
+    if variant not in ("img", "img-face"):
+        raise ValueError(f"scheduler_jobs: unknown picture variant {variant}")
+    kind, suffix = ("l2a", "face") if variant == "img-face" else ("l1a", "img")
     split, a, b = block["split"], block["start"], block["end"]
     if split == "train":
         offset, conds = 100000, ("real",)
@@ -309,17 +561,22 @@ def scheduler_jobs(block, data):
         if not (0 <= a < b <= TEST_VM2):
             raise ValueError(f"img test block must lie in 0..{TEST_VM2} (permutation scope of the rendered PNG)")
         offset, conds = 0, CONDS
+        if variant == "img-face" and block.get("conds"):
+            conds = tuple(c for c in CONDS if c in set(block["conds"]))
+            if set(block["conds"]) - set(CONDS) or "real" not in conds:
+                raise ValueError(f"conds must be a subset of {CONDS} containing 'real'")
     else:
-        raise ValueError("variant img is defined for IPIP-4 train/test only (plan v3.9)")
-    text = img_prompt_text(statements)
+        raise ValueError(f"variant {variant} is defined for IPIP-4 train/test only (plan v3.9 / v3.18)")
+    text = face_prompt_text(statements) if variant == "img-face" else img_prompt_text(statements)
+    render = "--set v318" if variant == "img-face" else ""
     jobs = []
     for h in range(len(histories)):
         for i in range(a, b):
             for cond in conds:
-                path = IMG / img_name("l1a", offset + i, h, cond)
+                path = IMG / img_name(kind, offset + i, h, cond)
                 if not path.exists():
-                    raise FileNotFoundError(f"{path} (run `v39_images.py render` first)")
-                jobs.append((f"{offset + i}|h{h}|{cond}|img", functools.partial(content_for, path, text), 0))
+                    raise FileNotFoundError(f"{path} (run `v39_images.py render {render}` first)")
+                jobs.append((f"{offset + i}|h{h}|{cond}|{suffix}", functools.partial(content_for, path, text), 0))
     return jobs
 
 
@@ -447,12 +704,16 @@ def cmd_analyze(args):
     res["analysis"] = {"plan": "input/ideas/text-vs-cohort-plan-v3.9.md", "created": time.strftime("%Y-%m-%d %H:%M"),
                        "models": {}}
     channels = {"img": ("img-test-{m}.jsonl", "img-train-{m}.jsonl", "{pid}|h{h}|{cond}|img"),
-                "text": ("test-{m}.jsonl", "train-{m}.jsonl", "{pid}|h{h}|{cond}")}
+                "text": ("test-{m}.jsonl", "train-{m}.jsonl", "{pid}|h{h}|{cond}"),
+                "face": ("img-face-test-{m}.jsonl", "img-face-train-{m}.jsonl", "{pid}|h{h}|{cond}|face")}   # v3.18
     for model in (args.models or MODELS):
         cdir = Path(args.cache_dir) if args.cache_dir else WORK / "r5"
         caches = {ch: (read_cache(cdir / f[0].format(m=model)), read_cache(cdir / f[1].format(m=model)))
                   for ch, f in channels.items()}
-        avail = {ch: {"test_prefix_complete": prefix_n(caches[ch][0], channels[ch][2], TEST_VM2, CONDS),
+        # v3.18 face: the perm conditions may be absent ("conds": ["real"]); img and text always need all of CONDS
+        conds_of = {ch: (CONDS if ch != "face" or channels[ch][2].format(pid=0, h=0, cond="perm0") in caches[ch][0]
+                         else ("real",)) for ch in channels}
+        avail = {ch: {"test_prefix_complete": prefix_n(caches[ch][0], channels[ch][2], TEST_VM2, conds_of[ch]),
                       "train_complete_0_49": channel_complete(caches[ch][1], channels[ch][2],
                                                              range(100000, 100000 + TRAIN_K), ("real",))}
                  for ch in channels}
@@ -482,49 +743,70 @@ def cmd_analyze(args):
             if ch == "text" and n_common < n:
                 mres["channels"]["text"] = {"status": f"pending or partial: complete prefix {n_common} < {n}"}
                 continue
+            if ch == "face" and (avail["face"]["test_prefix_complete"] < n or not avail["face"]["train_complete_0_49"]):
+                if avail["face"]["test_prefix_complete"] or avail["face"]["train_complete_0_49"]:
+                    mres["channels"]["face"] = {"status": f"pending or partial: complete prefix "
+                                                          f"{avail['face']['test_prefix_complete']} < {n}"}
+                continue
+            has_perm = conds_of[ch] == CONDS
             te, tr = caches[ch]
             bad = [0]
             real, mode, perm, trn = [], [], [], []
             for h in range(len(histories)):
                 r_, m_ = forecasts(te, keyfmt, range(n), h, "real", p1, bad)
                 real.append(r_); mode.append(m_)
-                perm.append([forecasts(te, keyfmt, range(n), h, f"perm{d}", p1, bad)[0] for d in range(PERMS)])
+                if has_perm:
+                    perm.append([forecasts(te, keyfmt, range(n), h, f"perm{d}", p1, bad)[0] for d in range(PERMS)])
                 trn.append(forecasts(tr, keyfmt, range(100000, 100000 + TRAIN_K), h, "real", p1, bad)[0])
             mse = r7.person_mse(real, truth)
-            mse_perm = r7.person_mse([np.mean(q, axis=0) for q in perm], truth)
             k = r7.scale_factor(p4_cf, trn)
-            vals, s_vals = r7.pairing_values(real, perm, truth, u, v)
+            if has_perm:
+                mse_perm = r7.person_mse([np.mean(q, axis=0) for q in perm], truth)
+                vals, s_vals = r7.pairing_values(real, perm, truth, u, v)
             ybar = y[:TRAIN_K].mean(0)
             same = [p - t.mean(0) + ybar for p, t in zip(real, trn)]          # V6 primary: X - (m_j(X) - ybar_j)
             mse_mc = r7.person_mse(same, truth)
             lit = r7.mse_decomposition(real, trn, p1, truth)
             out = {"invalid_replaced": bad[0], "mse": float(mse.mean()), "mse_ci95": r7.person_boot(mse, pdraws)["ci95"],
                    "delta_P4": r7.person_boot(mse - mse_p4, pdraws), "delta_P1": r7.person_boot(mse - mse_p1, pdraws),
-                   "real_minus_perm_mse": r7.person_boot(mse - mse_perm, pdraws),
                    "L_D_same_people_0_49": {"L_level": r7.person_boot(mse - mse_mc, pdraws),
                                             "D_deviations": r7.person_boot(mse_mc - mse_p1, pdraws)},
                    "L_D_r7_literal": {"L_level": r7.person_boot(lit["L"], pdraws),
                                       "D_deviations": r7.person_boot(lit["D"], pdraws)},
                    "k_scale": k, "train_between_person_sd_0_49": r7.between_person_sd(trn),
                    "test_between_person_sd": r7.between_person_sd(real),
-                   "C": r7.contrast_summary(vals, draws), "C_tilde": r7.normalized_contrast(vals, draws, k),
                    "variant_accuracy_rint_expectation": r7.variant_accuracy(real, truth),
-                   "variant_accuracy_mode": r7.variant_accuracy(mode, truth),
-                   "S_centered_real": float(s_vals.mean())}
-            if k is not None:
-                out["C_tilde_equivalence_0.25_C_P4"] = r7.equivalence_check(out["C_tilde"]["ci90"], c_p4["mean"])
+                   "variant_accuracy_mode": r7.variant_accuracy(mode, truth)}
+            if has_perm:
+                out["real_minus_perm_mse"] = r7.person_boot(mse - mse_perm, pdraws)
+                out["C"] = r7.contrast_summary(vals, draws)
+                out["C_tilde"] = r7.normalized_contrast(vals, draws, k)
+                out["S_centered_real"] = float(s_vals.mean())
+                if k is not None:
+                    out["C_tilde_equivalence_0.25_C_P4"] = r7.equivalence_check(out["C_tilde"]["ci90"], c_p4["mean"])
+            else:
+                out["C"] = ("not estimated: perm conditions not requested; the L2a perm pictures are bit-identical to "
+                            "the real ones (six aggregates invariant under within-key permutation), so C = 0 by "
+                            "construction up to API nondeterminism")
+            if ch == "face":
+                out["conds_cached"] = list(conds_of[ch])
+                out["prompt"] = "R5 base with FACE_INSTRUCTION (no legend), L2a 256 px"
             mres["channels"][ch] = out
-            pair_store[ch] = (mse, vals.mean(axis=1) * (k or 0.0))
-        if "text" in pair_store:
-            d_mse = pair_store["img"][0] - pair_store["text"][0]
-            d_ct = pair_store["img"][1] - pair_store["text"][1]
-            boot = d_ct[draws].mean(axis=1)
-            mres["img_minus_text"] = {"mse": r7.person_boot(d_mse, pdraws),
-                                      "C_tilde": {"mean": float(d_ct.mean()),
-                                                  "ci95": np.quantile(boot, [.025, .975]).tolist()},
-                                      "note": "same people, same pairs; C~ difference by pair bootstrap with k fixed"}
+            pair_store[ch] = (mse, vals.mean(axis=1) * (k or 0.0) if has_perm else None)
+        for a_, b_ in (("img", "text"), ("face", "img"), ("face", "text")):
+            if a_ not in pair_store or b_ not in pair_store:
+                continue
+            d_mse = pair_store[a_][0] - pair_store[b_][0]
+            row = {"mse": r7.person_boot(d_mse, pdraws),
+                   "note": "same people, same pairs; C~ difference by pair bootstrap with k fixed"}
+            if pair_store[a_][1] is not None and pair_store[b_][1] is not None:
+                d_ct = pair_store[a_][1] - pair_store[b_][1]
+                boot = d_ct[draws].mean(axis=1)
+                row["C_tilde"] = {"mean": float(d_ct.mean()), "ci95": np.quantile(boot, [.025, .975]).tolist()}
+            mres[f"{a_}_minus_{b_}"] = row
         mres["author_forecast_v39"] = ("picture not more accurate than text and not more accurate than P4; "
                                        "C~(picture) <= C~(text)")
+        mres["author_forecast_v318"] = "face (L2a) not better than bars (L1a): MSE(face) >= MSE(img)"
     write_json(out_path, res)
     print(json.dumps(res["analysis"], indent=1)[:4000])
 
@@ -532,34 +814,54 @@ def cmd_analyze(args):
 # ---- E11e: upload pack and kernel analysis ------------------------------------------------------------------
 
 def cmd_e11e_pack(args):
+    """v39: e11e-upload.tar (L1a, L6). v318: items.json gains l2a/l2b/l3/l1agg; e11e-upload-v318.tar carries only the
+    new PNG + items.json + manifest.json (sha256 of ALL files, old and new) + GPU script; unpack it on top of the first
+    tar in the same folder (/workspace/t5 -> e11e/)."""
     import shutil
     import tarfile
+    which = getattr(args, "set", "v39")
+    new_kinds = ("l2a", "l2b", "l3", "l1agg") if which == "v318" else ()
+    kinds = ("l1a", "l6") + new_kinds
     _, test, statements, histories = load()
     (UPLOAD / "img").mkdir(parents=True, exist_ok=True)
-    items, files = [], {}
+    items, files, new_files = [], {}, []
     for i in range(TEST_ALL):
         for h, (cols, _) in enumerate(histories):
-            rec = {"pid": i, "h": h, "text": history_text(statements, cols, test[i]),
-                   "l1a": f"img/{img_name('l1a', i, h)}", "l6": f"img/{img_name('l6', i, h)}"}
-            for kind in ("l1a", "l6"):
+            rec = {"pid": i, "h": h, "text": history_text(statements, cols, test[i])}
+            for kind in kinds:
+                rec[kind] = f"img/{img_name(kind, i, h)}"
                 src = IMG / Path(rec[kind]).name
                 dst = UPLOAD / rec[kind]
                 if not dst.exists():
                     shutil.copyfile(src, dst)
                 files[rec[kind]] = hashlib.sha256(dst.read_bytes()).hexdigest()
+                if hashlib.sha256(src.read_bytes()).hexdigest() != files[rec[kind]]:
+                    raise SystemExit(f"{dst} differs from {src}")
+                if kind in new_kinds:
+                    new_files.append(rec[kind])
             items.append(rec)
     (UPLOAD / "items.json").write_text(json.dumps(items))
     shutil.copyfile(GPU_SCRIPT, UPLOAD / GPU_SCRIPT.name)
-    manifest = {"plan": "text-vs-cohort-plan-v3.9 E11e", "n_items": len(items), "order": "pid 0..399, h 0..1",
+    manifest = {"plan": "text-vs-cohort-plan-v3.9 E11e" + (" + v3.18 glyphs (l2a, l2b, l3, l1agg)" if new_kinds else ""),
+                "n_items": len(items), "order": "pid 0..399, h 0..1",
                 "contents": "histories only (20 answers per item as text and as pictures); no target answers",
                 "items_sha256": hashlib.sha256((UPLOAD / "items.json").read_bytes()).hexdigest(), "files": files}
+    if new_kinds:
+        manifest["v318"] = {"kinds": list(new_kinds), "px": GLYPH_PX,
+                            "profile": "six_profile of the 20 history answers (as L6), nu = 0",
+                            "geometry": "prototypes/mapping_audit.ax_method at dpi 256/1.5"}
     (UPLOAD / "manifest.json").write_text(json.dumps(manifest, indent=1))
-    tar = V39 / "e11e-upload.tar"
-    with tarfile.open(tar, "w") as t:
-        t.add(UPLOAD, arcname="e11e")
+    tar = V39 / ("e11e-upload-v318.tar" if new_kinds else "e11e-upload.tar")
+    members = ["items.json", "manifest.json", GPU_SCRIPT.name] + (new_files if new_kinds else sorted(files))
+    tmp = tar.with_name(tar.name + ".tmp")
+    with tarfile.open(tmp, "w") as t:
+        for rel in members:
+            t.add(UPLOAD / rel, arcname=f"e11e/{rel}")
+    os.replace(tmp, tar)
     size = sum(p.stat().st_size for p in UPLOAD.rglob("*") if p.is_file())
-    print(json.dumps({"items": len(items), "png": len(files), "dir_mb": round(size / 1e6, 1),
-                      "tar": str(tar), "tar_mb": round(tar.stat().st_size / 1e6, 1)}))
+    print(json.dumps({"set": which, "items": len(items), "png_in_manifest": len(files), "png_in_tar": len(members) - 3,
+                      "dir_mb": round(size / 1e6, 1), "tar": str(tar), "tar_mb": round(tar.stat().st_size / 1e6, 2),
+                      "tar_sha256": hashlib.sha256(tar.read_bytes()).hexdigest()}))
 
 
 def answer_kernel(x):
@@ -670,6 +972,239 @@ def rows_of(order, h):
     return rows
 
 
+def load_readers(files):
+    """Merge e11e-<name>.npz (v3.9 part) and e11e-<name>-v318.npz (glyph part) by meta name.
+    Returns {name: (dict of arrays incl. "layers" and "_parts", meta of the base part if present, order)}."""
+    out = {}
+    for f in files:
+        if f.name.endswith(".tmp.npz"):
+            continue
+        z, meta, order = load_e11e(f)
+        name, part = meta["name"], meta.get("part", "base")
+        arrays = {k: z[k] for k in z.files if k.endswith("_mean")}
+        layers = [int(x) for x in z["layers"]]
+        if name not in out:
+            out[name] = ({**arrays, "layers": np.array(layers), "_parts": {part}}, meta, order)
+            continue
+        d, m0, o0 = out[name]
+        if o0 != order or [int(x) for x in d["layers"]] != layers:
+            raise SystemExit(f"{name}: parts disagree in item order or kept layers ({f.name})")
+        d.update(arrays)
+        d["_parts"].add(part)
+        if part == "base":
+            out[name] = (d, meta, order)
+    return out
+
+
+V318_KINDS = ("l1a", "l1agg", "l2b", "l3", "l2a", "l6")
+V318_CONTRASTS = (("l1a", "l1agg"), ("l1agg", "l2b"), ("l2b", "l3"), ("l3", "l2a"), ("l2a", "l1agg"), ("l6", "l1agg"))
+V318_FORECAST = (("l1a", "l1agg", ">"), ("l1agg", "l2b", "~"), ("l2b", "l3", ">"), ("l3", "l2a", "~"),
+                 ("l2a", "l1agg", "not >"))
+V318_METRICS = tuple(f"mknn{k}" for k in KS_V318) + ("rsa", "cka")
+
+
+def agg_kernel(people, cols):
+    """Descriptive reference: cosine kernel of the z-scored non-constant six aggregates of the history profile."""
+    Z = np.array([[six_profile(r, cols)[d] for d in PROFILE_DIMS] for r in people])
+    Z = Z[:, Z.std(0) > 0]
+    return cos_kernel((Z - Z.mean(0)) / Z.std(0))
+
+
+class PreparedK:
+    def __init__(self, k_mat, ks=KS_V318):
+        from scipy.stats import rankdata
+        n = len(k_mat)
+        s = np.array(k_mat, dtype=float)
+        np.fill_diagonal(s, -np.inf)
+        order = np.argsort(-s, axis=1, kind="stable")
+        self.masks = {}
+        for k in ks:
+            m = np.zeros((n, n), dtype=bool)
+            m[np.arange(n)[:, None], order[:, :k]] = True
+            self.masks[k] = m
+        tri = np.triu_indices(n, 1)
+        r = np.zeros((n, n))
+        r[tri] = rankdata(k_mat[tri])
+        self.rank = r + r.T
+        self.c = centre(k_mat)
+
+
+def metrics_k(a, b, perm=None, ks=KS_V318):
+    n = len(a.c)
+    tri = np.triu_indices(n, 1)
+    ix = (lambda m: m) if perm is None else (lambda m: m[np.ix_(perm, perm)])
+    out = {f"mknn{k}": float((a.masks[k] & ix(b.masks[k])).sum(axis=1).mean() / k) for k in ks}
+    rb = ix(b.rank)[tri]
+    ra = a.rank[tri]
+    ra, rb = ra - ra.mean(), rb - rb.mean()
+    out["rsa"] = float((ra @ rb) / np.sqrt((ra @ ra) * (rb @ rb)))
+    cb = ix(b.c)
+    out["cka"] = float((a.c * cb).sum() / np.sqrt((a.c * a.c).sum() * (cb * cb).sum()))
+    return out
+
+
+def boot_prep_k(k_mat, idx, excl, sel, ks=KS_V318):
+    """As boot_prep, with mutual-kNN masks for every k (duplicated people excluded as neighbours)."""
+    from scipy.stats import rankdata
+    a = k_mat[np.ix_(idx, idx)]
+    n = len(idx)
+    s = np.array(a, dtype=float)
+    np.fill_diagonal(s, -np.inf)
+    s[excl] = -np.inf
+    order = np.argsort(-s, axis=1, kind="stable")
+    masks = {}
+    for k in ks:
+        m = np.zeros((n, n), dtype=bool)
+        m[np.arange(n)[:, None], order[:, :k]] = True
+        masks[k] = m
+    tri = np.triu_indices(n, 1)
+    r = rankdata(a[tri][sel])
+    return masks, r - r.mean(), centre(a)
+
+
+def metrics_boot_k(pa, pb, ks=KS_V318):
+    (ma, ra, ca), (mb, rb, cb) = pa, pb
+    out = {f"mknn{k}": float((ma[k] & mb[k]).sum(axis=1).mean() / k) for k in ks}
+    out["rsa"] = float((ra @ rb) / np.sqrt((ra @ ra) * (rb @ rb)))
+    out["cka"] = float((ca * cb).sum() / np.sqrt((ca * ca).sum() * (cb * cb).sum()))
+    return out
+
+
+def render_block(K, kinds, with_inference, b_null, b_boot):
+    """v3.18: every render kernel against ans_hist and ans_C (null + people bootstrap), against agg6 (point only),
+    text (if present) as a reference; contrasts V318_CONTRASTS with bootstrap draws kept for pooling over histories."""
+    targets = ("ans_hist", "ans_C")
+    refs = [x for x in ("text",) if x in K]
+    infer_pairs = [(a, t) for a in list(kinds) + refs + ["agg6"] for t in targets]
+    point_pairs = [(a, "agg6") for a in list(kinds) + refs]
+    used = sorted({x for p in infer_pairs + point_pairs for x in p})
+    prep = {name: PreparedK(K[name]) for name in used}
+    n = len(K[used[0]])
+    out, draws, boot = {}, {}, {}
+    if with_inference:
+        rng = np.random.default_rng(SEED_NULL)
+        nperm = [rng.permutation(n) for _ in range(b_null)]
+        brng = np.random.default_rng(SEED_BOOT)
+        boot = {p: [] for p in infer_pairs}
+        tri = np.triu_indices(n, 1)
+        for _ in range(b_boot):
+            idx = brng.integers(0, n, n)
+            excl = idx[:, None] == idx[None, :]
+            np.fill_diagonal(excl, False)
+            sel = ~excl[tri]
+            bp = {name: boot_prep_k(K[name], idx, excl, sel) for name in {x for p in infer_pairs for x in p}}
+            for a, b in infer_pairs:
+                boot[(a, b)].append(metrics_boot_k(bp[a], bp[b]))
+    for a, b in infer_pairs + point_pairs:
+        pt = metrics_k(prep[a], prep[b])
+        row = {"point": pt}
+        if with_inference and (a, b) in boot:
+            null = [metrics_k(prep[a], prep[b], p) for p in nperm]
+            row["null_mean"] = {m: float(np.mean([x[m] for x in null])) for m in pt}
+            row["null_q95"] = {m: float(np.quantile([x[m] for x in null], .95)) for m in pt}
+            row["p_perm"] = {m: float((1 + sum(x[m] >= pt[m] for x in null)) / (1 + b_null)) for m in pt}
+            row["boot_ci95"] = {m: np.quantile([x[m] for x in boot[(a, b)]], [.025, .975]).tolist() for m in pt}
+            draws[(a, b)] = {m: np.array([x[m] for x in boot[(a, b)]]) for m in pt}
+        out[f"{a}~{b}"] = row
+    for t in targets:
+        for a1, a2 in V318_CONTRASTS:
+            if a1 not in kinds or a2 not in kinds:
+                continue
+            pt = {m: out[f"{a1}~{t}"]["point"][m] - out[f"{a2}~{t}"]["point"][m] for m in V318_METRICS}
+            row = {"point": pt}
+            if with_inference:
+                d = {m: draws[(a1, t)][m] - draws[(a2, t)][m] for m in pt}
+                row["boot_ci95"] = {m: np.quantile(v, [.025, .975]).tolist() for m, v in d.items()}
+                draws[("contrast", a1, a2, t)] = d
+            out[f"({a1}~{t}) - ({a2}~{t})"] = row
+    return out, draws
+
+
+def symbol(ci):
+    return ">" if ci[0] > 0 else "<" if ci[1] < 0 else "~"
+
+
+def pool_histories(blocks, draws, kinds, with_inference):
+    """Mean over the two histories; contrast CIs from the per-draw mean (the same people are resampled in both
+    histories: one bootstrap seed). Adds the ranking of the renders and the v3.18 forecast reading."""
+    mean = {key: {"point": {m: float(np.mean([b[key]["point"][m] for b in blocks])) for m in blocks[0][key]["point"]}}
+            for key in blocks[0]}
+    reading = {}
+    for t in ("ans_hist", "ans_C"):
+        ranking = {m: sorted(kinds, key=lambda a: -mean[f"{a}~{t}"]["point"][m]) for m in V318_METRICS}
+        rt = {"ranking_by_point": ranking}
+        if with_inference:
+            for a1, a2 in V318_CONTRASTS:
+                if a1 in kinds and a2 in kinds:
+                    key = f"({a1}~{t}) - ({a2}~{t})"
+                    pooled = {m: (draws[0][("contrast", a1, a2, t)][m] + draws[1][("contrast", a1, a2, t)][m]) / 2
+                              for m in V318_METRICS}
+                    mean[key]["boot_ci95"] = {m: np.quantile(v, [.025, .975]).tolist() for m, v in pooled.items()}
+            fc = {}
+            for a1, a2, exp in V318_FORECAST:
+                key = f"({a1}~{t}) - ({a2}~{t})"
+                if key not in mean or "boot_ci95" not in mean[key]:
+                    continue
+                got = {m: symbol(mean[key]["boot_ci95"][m]) for m in V318_METRICS}
+                fc[f"{a1} vs {a2}"] = {"forecast": exp, "observed": got,
+                                       "agrees": {m: (g != ">") if exp == "not >" else (g == exp) for m, g in got.items()}}
+            rt["forecast_v318"] = fc
+        reading[t] = rt
+    return mean, reading
+
+
+def e11e_v318(readers, test, histories, ans, kc, args):
+    """v3.18 render comparison (E4)."""
+    people = test[:TEST_ALL]
+    agg = {h: agg_kernel(people, cols) for h, (cols, _) in enumerate(histories)}
+    out = {"plan": "input/ideas/text-vs-cohort-plan-v3.18.md item 1",
+           "renders": {"l1a": "20 item bars with labels (768 px)", "l1agg": "6 aggregate bars (256 px, audit geometry)",
+                       "l2b": "Andrews curve of the 6 aggregates", "l3": "colour field (E, A sign, ES, O, extremity)",
+                       "l2a": "Chernoff face (E, A, ES, O)", "l6": "rich 3D of the 6 aggregates (nu = 0, 256 px)"},
+           "metrics": "mutual-kNN k in {3, 5, 10, 20} (chance k/399), RSA (Spearman), linear CKA; cosine kernels",
+           "inference": (f"null = people relabelling ({args.b_null}, seed {SEED_NULL}); people bootstrap "
+                         f"({args.b_boot}, seed {SEED_BOOT}); MLLM last layer and I-JEPA with inference, MLLM mid "
+                         "layer point only; pairs with agg6 point only"),
+           "forecast": "L1a > L1a-agg ~ L2b > L3 ~ L2a (kernel similarity to the answers); face not better than bars",
+           "reading_rule": "'>' if the people-bootstrap CI of the contrast (mean over histories) lies above 0, '<' below, "
+                           "'~' otherwise (rule fixed in code before any v3.18 hidden state existed)",
+           "limitation": ("L2a/L2b/L3/L1a-agg/L6 carry the 6 aggregates, L1a all 20 answers: L1a vs the rest mixes "
+                          "encoding with information volume; L1a-agg is the same-information bars control"),
+           "agg6_reference": {}, "readers": {}}
+    for h in range(len(histories)):
+        out["agg6_reference"][f"h{h}"] = {t: metrics_k(PreparedK(agg[h]), PreparedK(K_))
+                                          for t, K_ in (("ans_hist", ans[h]), ("ans_C", kc))}
+    for name, (z, meta, order) in readers.items():
+        kinds = [k for k in V318_KINDS if f"{k}_mean" in z]
+        if not any(k in kinds for k in ("l1agg", "l2a", "l2b", "l3")):
+            continue
+        layers = [int(x) for x in z["layers"]]
+        if name == JEPA_NAME:
+            layer_list = [("last", layers[-1], 0)]
+        else:
+            nl = meta["n_layers"]
+            layer_list = [("last", nl, layers.index(nl)), ("mid", nl // 2, layers.index(nl // 2))]
+        rres = {"parts": sorted(z["_parts"]), "kinds": kinds, "layers": {}}
+        for lname, lidx, li in layer_list:
+            infer = (not args.quick) and lname == "last"
+            blocks, draws = [], []
+            for h in range(len(histories)):
+                rows = rows_of(order, h)
+                K = {k: cos_kernel(z[f"{k}_mean"][li][rows].astype(np.float32)) for k in kinds}
+                if "text_mean" in z:
+                    K["text"] = cos_kernel(z["text_mean"][li][rows].astype(np.float32))
+                K["ans_hist"], K["ans_C"], K["agg6"] = ans[h], kc, agg[h]
+                b, d = render_block(K, kinds, infer, args.b_null, args.b_boot)
+                blocks.append(b); draws.append(d)
+            mean, reading = pool_histories(blocks, draws, kinds, infer)
+            rres["layers"][f"{lname} (hidden_states[{lidx}])" if name != JEPA_NAME else f"last ({lidx})"] = {
+                "h0": blocks[0], "h1": blocks[1], "mean_over_histories": mean, "reading": reading}
+        out["readers"][name] = rres
+    if not out["readers"]:
+        out["status"] = "pending (no -v318 npz yet)"
+    return out
+
+
 def cmd_e11e_analyze(args):
     _, test, _, histories = load()
     folder = Path(args.input_dir) if args.input_dir else E11E_IN
@@ -687,16 +1222,19 @@ def cmd_e11e_analyze(args):
         ans[h], undefined[f"h{h}_hist"] = answer_kernel(people[:, cols])
     kc, undefined["C"] = answer_kernel(people[:, TARGET])
     res["constant_answer_people"] = undefined
+    readers = load_readers(files)
     llm, jepa = {}, None
-    for f in files:
-        z, meta, order = load_e11e(f)
-        if meta["name"] == JEPA_NAME:
+    for name, (z, meta, order) in readers.items():
+        if name == JEPA_NAME:
             jepa = (z, meta, order)
         else:
-            llm[meta["name"]] = (z, meta, order)
+            llm[name] = (z, meta, order)
     if jepa is not None:
         res["ijepa_meta"] = jepa[1]
+    res["parts_loaded"] = {name: sorted(z["_parts"]) for name, (z, _, _) in readers.items()}
     for name, (z, meta, order) in llm.items():
+        if args.only_v318 or not all(f"{r}_mean" in z for r in ("text", "l1a", "l6")):
+            continue                                   # v3.9 part absent (or skipped): only the v3.18 block below
         layers = [int(x) for x in z["layers"]]
         nl = meta["n_layers"]
         mres = {"meta": {k: meta[k] for k in meta if k != "n_tokens"}, "layers": {}}
@@ -716,7 +1254,7 @@ def cmd_e11e_analyze(args):
                     per_h.append(kernel_block(K, PAIRS, CONTRASTS, infer and not center, b_null, b_boot))
                 lres[tag] = {"h0": per_h[0], "h1": per_h[1], "mean_over_histories": mean_blocks(per_h)}
             mres["layers"][f"{lname} (hidden_states[{lidx}])"] = lres
-            if jepa is not None:
+            if jepa is not None and all(f"{k}_mean" in jepa[0] for k in ("l1a", "l6")):
                 jz, _, jorder = jepa
                 for kind in ("l1a", "l6"):
                     per_h = []
@@ -738,6 +1276,7 @@ def cmd_e11e_analyze(args):
     res["H18_reading"] = ("v3.13: (3) >= (2) > (1) -> the picture carries what text loses (LeCun); (1) ~ (2) ~ (3) with "
                           "high mutual similarity -> convergence (PRH); all low -> no people structure. Author forecast: "
                           "(1) ~ (2) > (3) for similarity to C answers.")
+    res["v318_renders"] = e11e_v318(readers, test, histories, ans, kc, args)
     write_json(Path(args.out) if args.out else E11E_JSON, res)
     brief = {m: {l: {p: r["cosine"]["mean_over_histories"][p]["point"] for p in r["cosine"]["mean_over_histories"]}
                  for l, r in v["layers"].items()} for m, v in res["models"].items()}
@@ -809,15 +1348,18 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("render"); p.add_argument("--workers", type=int, default=3)
-    sub.add_parser("check")
+    p.add_argument("--set", default="v39", choices=("v39", "v318", "all"))
+    p = sub.add_parser("check"); p.add_argument("--set", default="v39", choices=("v39", "v318"))
+    p.add_argument("--workers", type=int, default=3)
     p = sub.add_parser("probe"); p.add_argument("--what", nargs="+", default=["format", "read"], choices=("format", "read"))
     p = sub.add_parser("analyze"); p.add_argument("--cache-dir", default=None, help="default work/r5")
     p.add_argument("--out", default=None, help="default A/v39-images.json"); p.add_argument("--models", nargs="*", default=None)
-    sub.add_parser("e11e-pack")
+    p = sub.add_parser("e11e-pack"); p.add_argument("--set", default="v39", choices=("v39", "v318"))
     p = sub.add_parser("e11e-analyze"); p.add_argument("--quick", action="store_true", help="point estimates only")
     p.add_argument("--input-dir", default=None, help="default work/v39/e11e")
     p.add_argument("--out", default=None, help="default A/e11e-crossmodal.json")
     p.add_argument("--b-null", type=int, default=B_NULL); p.add_argument("--b-boot", type=int, default=B_BOOT)
+    p.add_argument("--only-v318", action="store_true", help="skip the v3.9/v3.13 blocks (models, H18)")
     a = ap.parse_args()
     {"render": cmd_render, "check": cmd_check, "probe": cmd_probe, "analyze": cmd_analyze,
      "e11e-pack": cmd_e11e_pack, "e11e-analyze": cmd_e11e_analyze}[a.cmd](a)
