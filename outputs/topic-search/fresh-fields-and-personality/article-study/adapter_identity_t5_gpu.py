@@ -53,7 +53,7 @@ def merge(base, adapter, out):
     keys = _adapter_keys(adapter)
     multimodal = any(".language_model." in k for k in keys)
     cls = AutoModelForImageTextToText if multimodal else AutoModelForCausalLM
-    model = cls.from_pretrained(base, dtype=torch.bfloat16, device_map="cuda")
+    model = cls.from_pretrained(base, dtype=torch.bfloat16, device_map="cpu")   # merge on CPU: frees GPU for vLLM (27B OOM, 2026-12-05)
     model = PeftModel.from_pretrained(model, adapter)
     lora_b = [p for n, p in model.named_parameters() if "lora_B" in n]
     assert lora_b, "adapter loaded no LoRA modules"
@@ -134,7 +134,12 @@ def run(args):
         model_dir = str(Path(args.workdir) / f"merged-{args.name}")
         record["merge"] = merge(args.base, args.adapter, model_dir)
         record["merge_seconds"] = round(time.time() - t0, 1)
-    reader = Reader(model_dir)
+    try:
+        reader = Reader(model_dir)
+    except Exception:
+        if args.adapter and not args.keep_merged:
+            shutil.rmtree(model_dir, ignore_errors=True)
+        raise
     record["load_seconds"] = round(time.time() - t0, 1)
     shown, y = data["shown_format"], data["fmt_targets"]
     ftexts = texts_for(statements, hcols, shown)            # (200 x 2 x 1 x 10)
