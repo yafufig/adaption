@@ -104,6 +104,72 @@ def l4_shape(ax, z):
     ax.set_xlim(-1.3, 1.3); ax.set_ylim(-1.3, 1.3); ax.set_aspect("equal"); ax.axis("off")
 
 
+# ---- L4 v2 (plan v3 par. 7.4; hypothesis-pretests.md H5 point 4): a NEW version of the method, l4_shape is kept ----
+# Defect of l4_shape (v1), seen by eye in the VLM pilot and confirmed by geometry (l4v2_audit.py `geometry`):
+#   (1) the "round" end (A = +1) is not round: its base is 1 + 0.18 cos 3t, a rounded TRIANGLE (three lobes, three
+#       concave flanks); the spike term only shrinks the trefoil, so the pleasant end is the trefoil, not a circle;
+#   (2) the "angular" end (A = -1) is a triangle wave in POLAR coordinates: r grows linearly with the angle, so its
+#       flanks are spiral arcs (petals) and the figure reads as a flower/sun, not as a kiki star with straight edges;
+#   (3) the ES raggedness is a regular sine (40 bumps) ADDED to the radius: on the small trefoil it is a ring of
+#       equal teeth (gear/flower) rather than a torn contour, and its absolute size does not scale with the figure;
+#   (4) area is not controlled: it grows with spikiness (E r^2 = 1 + spike^2/3), so A also moves size.
+#   Net effect in the pilot: the pleasant image looked like a triangle with a ragged edge, the unpleasant one like a
+#   smooth star-flower, and both VLMs read A with the reversed sign (gemma r = -0.75, qwen r = -0.82, congruent).
+# Fix (only the renderer changes; channels and directions are the same: A -> round vs angular, ES -> smooth vs
+# ragged, all other dimensions unencoded):
+#   (1) A = +1 is an exact circle (no lobed base); (2) A = -1 is a regular 7-point star polygon with STRAIGHT edges
+#   and sharp tips (inner/outer radius 0.38, a tip pointing up); in between the radius is the linear mix
+#   (1 - s) * circle + s * star, s = (1 - A) / 2, so angularity is monotone in A and the tips are corners for any
+#   s > 0; (3) ES raggedness is an aperiodic, high-frequency, MULTIPLICATIVE perturbation (six fixed incommensurate
+#   frequencies 29..71 with fixed phases; constants of the method, not nuisance), amplitude g = 0.09 (1 - ES) / 2 of
+#   the local radius: a torn contour that is smooth at ES = +1 and keeps the coarse silhouette; (4) the figure is
+#   rescaled to constant area (pi, the unit circle's), so A changes the contour only, not the size.
+#   Deterministic (no seed), same canvas and grey as v1. Encodes A and ES only, like v1.
+# Stage-2 audit (prototypes/l4v2_audit.py -> mapping-audit-l4v2.json, constants fixed before the run): passes C1-C5,
+#   C7, K1-K5 but FAILS C6 (trustworthiness 0.797 < 0.8; systematic: mean 0.779 over 6 synthetic draws, v1 0.816)
+#   -> by Appendix V not taken to Stage 3; not used in E11e or VLM runs. Any further fix is a new version (v3).
+L4V2_POINTS, L4V2_INNER, L4V2_RAG_MAX, L4V2_SCALE, L4V2_N = 7, 0.38, 0.09, 0.66, 2520
+L4V2_FREQS = np.array([29, 37, 43, 53, 61, 71])
+L4V2_PHASES = np.array([0.37, 2.11, 4.02, 1.29, 5.53, 3.18])     # fixed constants (radians), not a nuisance seed
+
+
+def _l4v2_star_radius(th, k=L4V2_POINTS, inner=L4V2_INNER):
+    """Distance from the centre to the boundary of a regular k-point star polygon (outer radius 1, inner `inner`,
+    one tip at pi/2) along the ray at angle th: exact straight edges."""
+    seg = np.pi / k
+    phi0 = np.pi / 2
+    j = np.floor(((th - phi0) % (2 * np.pi)) / seg).astype(int)
+    a0, a1 = phi0 + j * seg, phi0 + (j + 1) * seg
+    r0 = np.where(j % 2 == 0, 1.0, inner)
+    r1 = np.where(j % 2 == 0, inner, 1.0)
+    p0 = np.stack([r0 * np.cos(a0), r0 * np.sin(a0)], -1)
+    d = np.stack([r1 * np.cos(a1), r1 * np.sin(a1)], -1) - p0
+    u = np.stack([np.cos(th), np.sin(th)], -1)
+    cross = lambda a, b: a[..., 0] * b[..., 1] - a[..., 1] * b[..., 0]
+    return cross(p0, d) / cross(u, d)
+
+
+def l4v2_contour(z, n=L4V2_N):
+    """(x, y) contour of L4 v2 in figure units (before the axes scale), and the parameters used."""
+    th = np.linspace(0, 2 * np.pi, n, endpoint=False)
+    s = float(np.clip((1 - z["A"]) / 2, 0, 1))                    # 0 = round (A = +1), 1 = star (A = -1)
+    g = float(L4V2_RAG_MAX * np.clip((1 - z["ES"]) / 2, 0, 1))     # 0 = smooth (ES = +1)
+    r = (1 - s) + s * _l4v2_star_radius(th)
+    r = r * np.sqrt(np.pi / (0.5 * np.mean(r ** 2) * 2 * np.pi))  # constant area pi
+    rag = np.sin(np.outer(th, L4V2_FREQS) + L4V2_PHASES).sum(1)
+    rag = rag / np.abs(np.sin(np.outer(np.linspace(0, 2 * np.pi, 20000), L4V2_FREQS) + L4V2_PHASES).sum(1)).max()
+    r = r * (1 + g * rag)
+    return np.column_stack([r * np.cos(th), r * np.sin(th)]), {"s_angular": s, "ragged_amplitude": g}
+
+
+def l4_shape_v2(ax, z):
+    """L4 v2, bouba-kiki axis: A -> circle (A = +1) .. straight-edged star (A = -1); ES -> smooth (+1) .. torn (-1).
+    See the block comment above for the v1 defect and what is fixed."""
+    xy, _ = l4v2_contour(z)
+    ax.add_patch(Polygon(xy * L4V2_SCALE, fc="0.25", ec="none"))
+    ax.set_xlim(-1.3, 1.3); ax.set_ylim(-1.3, 1.3); ax.set_aspect("equal"); ax.axis("off")
+
+
 def l5_composition(ax, z, seed=0):
     """Balance (ES): centre of mass near centre vs tilted to a corner; density (E); complexity (O)."""
     rng = np.random.default_rng(seed)
