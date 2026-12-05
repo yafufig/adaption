@@ -41,7 +41,7 @@ from pathlib import Path
 
 import numpy as np
 
-ITEMS_SHA256 = "1dd6e507aa004c67c4b2a79585bac85c44b457430348d2b8e3f1413a7447e056"   # v39_images.py e11e-pack
+ITEMS_SHA256 = "ec4c19f17f91b740a7d770132067ba70cde095953b44720e1bb4180d8264422a"   # v3.18 pack (e11e-upload-v318.tar; texts identical to v3.9 pack 1dd6e507…, checked 2026-12-06)
 POOLING = "mean over non-special tokens; plain text, no chat template, add_special_tokens=True, no padding"
 
 # (name, base directory under ROOT/models, adapter directory under ROOT/adapters or None); small models first.
