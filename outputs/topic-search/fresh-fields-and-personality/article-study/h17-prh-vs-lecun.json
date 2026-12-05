@@ -7,11 +7,11 @@
   "input/ideas/text-vs-cohort-plan-v3.10.md (H14, H15)"
  ],
  "status": "описательно (v3.12); T5 и E11 — открытый IPIP‑4 / IPIP‑1 (разведка); вердиктов нет",
- "generated": "2026-12-05 22:29:08",
+ "generated": "2026-12-06 01:36:40",
  "script_sha256": "cc36c9ce095492497a54e168b809441aa8a2a1e1d8ed50949835e5d4e4c13fcd",
  "inputs_sha256": {
-  "e11_json": "13550bef5db20e3847ab0c98e48e8122445d7180e371518c5d34f76263d61217",
-  "t5_json": "9919b0d173319f3b1fdf5f56d2cfa1c4a64d37f9d3856ceb3ec5617e33242672",
+  "e11_json": "3371c0e66a4ae55868128f2c32286d2bb55ecb53bda5cf56f2b0c6756afc172e",
+  "t5_json": "5c3aa790042d512007b60e6f7184a6ccbb71fe514259fe940622264815230e9b",
   "confirm5_json": null,
   "confirm5_py": "7834b850e21c9c82229fe39d19aed947f8dd63f84716fd9efe8299ae474be649"
  },
@@ -58,12 +58,12 @@
  },
  "kernel_ceiling_mknn5_signed": 0.8960000000000001,
  "status_of_inputs": {
-  "kernels_hidden_states": "ждёт данных: в e11-platonic-kernel.json нет `hidden_states` (нужны work/e11/hs-*.npz и `e11_platonic_kernel.py analyze`)",
-  "kernels_bootstrap": "нет файлов work/e11/hs-*.npz",
+  "kernels_hidden_states": "есть",
+  "kernels_bootstrap": "есть",
   "kernels_R5": {
    "gemma-4-31b-it": "нет данных",
-   "deepseek-v4-flash": "нет данных",
-   "qwen3.5-397b": "кэш пар неполный: 170 из 1 225",
+   "deepseek-v4-flash": "кэш пар неполный: 608 из 1 225",
+   "qwen3.5-397b": "work/e11/r5-pairs-qwen3.5-397b.jsonl",
    "glm-5.2": "нет данных"
   },
   "T5_behaviour": {
@@ -97,10 +97,60 @@
    "size_source": "Qwen/Qwen3.5-2B",
    "kernel": "base-Qwen3.5-2B",
    "behaviour": "t5-2b-real",
-   "kernel_values": {},
-   "adapter_kernel_values": {},
-   "kernel_source": null,
-   "n_params_loaded": null,
+   "kernel_values": {
+    "kernel:last|signed|mknn3": 0.17333333333333334,
+    "kernel:last|signed|mknn5": 0.256,
+    "kernel:last|signed|mknn10": 0.324,
+    "kernel:last|signed|rsa": 0.020707969974286616,
+    "kernel:last|signed|cka": 0.4200239475222574,
+    "kernel:last|abs|mknn3": 0.19333333333333333,
+    "kernel:last|abs|mknn5": 0.268,
+    "kernel:last|abs|mknn10": 0.394,
+    "kernel:last|abs|rsa": 0.21848928804800877,
+    "kernel:last|abs|cka": 0.6159794018290485,
+    "kernel:mid|signed|mknn3": 0.25333333333333335,
+    "kernel:mid|signed|mknn5": 0.368,
+    "kernel:mid|signed|mknn10": 0.394,
+    "kernel:mid|signed|rsa": 0.11183024596461749,
+    "kernel:mid|signed|cka": 0.5117137189228375,
+    "kernel:mid|abs|mknn3": 0.27999999999999997,
+    "kernel:mid|abs|mknn5": 0.33999999999999997,
+    "kernel:mid|abs|mknn10": 0.438,
+    "kernel:mid|abs|rsa": 0.24862113850434137,
+    "kernel:mid|abs|cka": 0.6781039912717931,
+    "kernel:last|signed|mknn20": 0.454,
+    "kernel:last|abs|mknn20": 0.511,
+    "kernel:mid|signed|mknn20": 0.46900000000000003,
+    "kernel:mid|abs|mknn20": 0.5309999999999999
+   },
+   "adapter_kernel_values": {
+    "kernel:last|signed|mknn3": 0.16666666666666666,
+    "kernel:last|signed|mknn5": 0.26,
+    "kernel:last|signed|mknn10": 0.32599999999999996,
+    "kernel:last|signed|rsa": 0.0222092817551164,
+    "kernel:last|signed|cka": 0.42218347911235676,
+    "kernel:last|abs|mknn3": 0.19333333333333333,
+    "kernel:last|abs|mknn5": 0.272,
+    "kernel:last|abs|mknn10": 0.394,
+    "kernel:last|abs|rsa": 0.2182291774784955,
+    "kernel:last|abs|cka": 0.6171369043808371,
+    "kernel:mid|signed|mknn3": 0.24,
+    "kernel:mid|signed|mknn5": 0.368,
+    "kernel:mid|signed|mknn10": 0.396,
+    "kernel:mid|signed|rsa": 0.11742562604160751,
+    "kernel:mid|signed|cka": 0.5167048830243859,
+    "kernel:mid|abs|mknn3": 0.26666666666666666,
+    "kernel:mid|abs|mknn5": 0.33599999999999997,
+    "kernel:mid|abs|mknn10": 0.44000000000000006,
+    "kernel:mid|abs|rsa": 0.24779080963543657,
+    "kernel:mid|abs|cka": 0.6782443345553245,
+    "kernel:last|signed|mknn20": 0.453,
+    "kernel:last|abs|mknn20": 0.51,
+    "kernel:mid|signed|mknn20": 0.483,
+    "kernel:mid|abs|mknn20": 0.534
+   },
+   "kernel_source": "work/e11/hs-base-Qwen3.5-2B.npz",
+   "n_params_loaded": 1881825088,
    "behaviour_values": {
     "C_tilde_bar": 0.055349856241134476,
     "C_tilde_single": 0.05499516885150038,
@@ -129,7 +179,7 @@
    "gate_passed": true,
    "P4_C_tilde_bar_same_people": 0.09362063338740503,
    "C_tilde_bar_ratio_to_P4": 0.5912142893980976,
-   "kernel_mknn5_share_of_ceiling": null
+   "kernel_mknn5_share_of_ceiling": 0.2857142857142857
   },
   {
    "id": "t5-4b",
@@ -139,10 +189,60 @@
    "size_source": "Qwen/Qwen3.5-4B",
    "kernel": "base-Qwen3.5-4B",
    "behaviour": "t5-4b-real",
-   "kernel_values": {},
-   "adapter_kernel_values": {},
-   "kernel_source": null,
-   "n_params_loaded": null,
+   "kernel_values": {
+    "kernel:last|signed|mknn3": 0.15333333333333335,
+    "kernel:last|signed|mknn5": 0.22799999999999998,
+    "kernel:last|signed|mknn10": 0.306,
+    "kernel:last|signed|rsa": 0.01991418427077193,
+    "kernel:last|signed|cka": 0.409904789093864,
+    "kernel:last|abs|mknn3": 0.19333333333333333,
+    "kernel:last|abs|mknn5": 0.248,
+    "kernel:last|abs|mknn10": 0.366,
+    "kernel:last|abs|rsa": 0.19346950525724155,
+    "kernel:last|abs|cka": 0.5951533526656312,
+    "kernel:mid|signed|mknn3": 0.2866666666666667,
+    "kernel:mid|signed|mknn5": 0.36,
+    "kernel:mid|signed|mknn10": 0.4,
+    "kernel:mid|signed|rsa": 0.11302333657769796,
+    "kernel:mid|signed|cka": 0.5078916558633355,
+    "kernel:mid|abs|mknn3": 0.26,
+    "kernel:mid|abs|mknn5": 0.308,
+    "kernel:mid|abs|mknn10": 0.42800000000000005,
+    "kernel:mid|abs|rsa": 0.22545181857408542,
+    "kernel:mid|abs|cka": 0.6706518433787161,
+    "kernel:last|signed|mknn20": 0.446,
+    "kernel:last|abs|mknn20": 0.503,
+    "kernel:mid|signed|mknn20": 0.472,
+    "kernel:mid|abs|mknn20": 0.521
+   },
+   "adapter_kernel_values": {
+    "kernel:last|signed|mknn3": 0.16,
+    "kernel:last|signed|mknn5": 0.22799999999999998,
+    "kernel:last|signed|mknn10": 0.308,
+    "kernel:last|signed|rsa": 0.020122339310928286,
+    "kernel:last|signed|cka": 0.4123380767069763,
+    "kernel:last|abs|mknn3": 0.19333333333333333,
+    "kernel:last|abs|mknn5": 0.256,
+    "kernel:last|abs|mknn10": 0.368,
+    "kernel:last|abs|rsa": 0.19850635849772208,
+    "kernel:last|abs|cka": 0.5974106223122007,
+    "kernel:mid|signed|mknn3": 0.2866666666666667,
+    "kernel:mid|signed|mknn5": 0.376,
+    "kernel:mid|signed|mknn10": 0.4,
+    "kernel:mid|signed|rsa": 0.11716346571254929,
+    "kernel:mid|signed|cka": 0.5123915503579894,
+    "kernel:mid|abs|mknn3": 0.24666666666666667,
+    "kernel:mid|abs|mknn5": 0.308,
+    "kernel:mid|abs|mknn10": 0.42800000000000005,
+    "kernel:mid|abs|rsa": 0.22443831692546512,
+    "kernel:mid|abs|cka": 0.6705083590905458,
+    "kernel:last|signed|mknn20": 0.44400000000000006,
+    "kernel:last|abs|mknn20": 0.503,
+    "kernel:mid|signed|mknn20": 0.47800000000000004,
+    "kernel:mid|abs|mknn20": 0.514
+   },
+   "kernel_source": "work/e11/hs-base-Qwen3.5-4B.npz",
+   "n_params_loaded": 4205751296,
    "behaviour_values": {
     "C_tilde_bar": 0.04601589488515397,
     "C_tilde_single": 0.045738047936080425,
@@ -171,7 +271,7 @@
    "gate_passed": true,
    "P4_C_tilde_bar_same_people": 0.09362063338740503,
    "C_tilde_bar_ratio_to_P4": 0.49151445808680655,
-   "kernel_mknn5_share_of_ceiling": null
+   "kernel_mknn5_share_of_ceiling": 0.25446428571428564
   },
   {
    "id": "t5-9b",
@@ -181,10 +281,60 @@
    "size_source": "Qwen/Qwen3.5-9B",
    "kernel": "base-Qwen3.5-9B",
    "behaviour": "t5-9b-real",
-   "kernel_values": {},
-   "adapter_kernel_values": {},
-   "kernel_source": null,
-   "n_params_loaded": null,
+   "kernel_values": {
+    "kernel:last|signed|mknn3": 0.16666666666666666,
+    "kernel:last|signed|mknn5": 0.24,
+    "kernel:last|signed|mknn10": 0.32799999999999996,
+    "kernel:last|signed|rsa": 0.032445226051268795,
+    "kernel:last|signed|cka": 0.4118751263601275,
+    "kernel:last|abs|mknn3": 0.18666666666666668,
+    "kernel:last|abs|mknn5": 0.244,
+    "kernel:last|abs|mknn10": 0.374,
+    "kernel:last|abs|rsa": 0.20389116821279898,
+    "kernel:last|abs|cka": 0.6000143623031651,
+    "kernel:mid|signed|mknn3": 0.27999999999999997,
+    "kernel:mid|signed|mknn5": 0.372,
+    "kernel:mid|signed|mknn10": 0.386,
+    "kernel:mid|signed|rsa": 0.12366942209183837,
+    "kernel:mid|signed|cka": 0.4904726281803231,
+    "kernel:mid|abs|mknn3": 0.26,
+    "kernel:mid|abs|mknn5": 0.312,
+    "kernel:mid|abs|mknn10": 0.378,
+    "kernel:mid|abs|rsa": 0.2006990659232698,
+    "kernel:mid|abs|cka": 0.6282050541848764,
+    "kernel:last|signed|mknn20": 0.45199999999999996,
+    "kernel:last|abs|mknn20": 0.49800000000000005,
+    "kernel:mid|signed|mknn20": 0.477,
+    "kernel:mid|abs|mknn20": 0.514
+   },
+   "adapter_kernel_values": {
+    "kernel:last|signed|mknn3": 0.17333333333333334,
+    "kernel:last|signed|mknn5": 0.23199999999999998,
+    "kernel:last|signed|mknn10": 0.32999999999999996,
+    "kernel:last|signed|rsa": 0.030804837432526027,
+    "kernel:last|signed|cka": 0.4113068722688078,
+    "kernel:last|abs|mknn3": 0.19333333333333333,
+    "kernel:last|abs|mknn5": 0.24,
+    "kernel:last|abs|mknn10": 0.374,
+    "kernel:last|abs|rsa": 0.20402947475890845,
+    "kernel:last|abs|cka": 0.5980412657539338,
+    "kernel:mid|signed|mknn3": 0.2866666666666667,
+    "kernel:mid|signed|mknn5": 0.376,
+    "kernel:mid|signed|mknn10": 0.386,
+    "kernel:mid|signed|rsa": 0.12306820933920061,
+    "kernel:mid|signed|cka": 0.48993078935968903,
+    "kernel:mid|abs|mknn3": 0.26,
+    "kernel:mid|abs|mknn5": 0.312,
+    "kernel:mid|abs|mknn10": 0.378,
+    "kernel:mid|abs|rsa": 0.19985231939431564,
+    "kernel:mid|abs|cka": 0.62675871143024,
+    "kernel:last|signed|mknn20": 0.453,
+    "kernel:last|abs|mknn20": 0.501,
+    "kernel:mid|signed|mknn20": 0.47300000000000003,
+    "kernel:mid|abs|mknn20": 0.511
+   },
+   "kernel_source": "work/e11/hs-base-Qwen3.5-9B.npz",
+   "n_params_loaded": 8953803264,
    "behaviour_values": {
     "C_tilde_bar": 0.06375544617986785,
     "C_tilde_single": 0.05835147174136084,
@@ -213,7 +363,7 @@
    "gate_passed": true,
    "P4_C_tilde_bar_same_people": 0.09362063338740503,
    "C_tilde_bar_ratio_to_P4": 0.6809978086352596,
-   "kernel_mknn5_share_of_ceiling": null
+   "kernel_mknn5_share_of_ceiling": 0.2678571428571428
   },
   {
    "id": "t5-27b",
@@ -223,10 +373,60 @@
    "size_source": "Qwen/Qwen3.6-27B",
    "kernel": "base-Qwen3.6-27B",
    "behaviour": "t5-27b-real",
-   "kernel_values": {},
-   "adapter_kernel_values": {},
-   "kernel_source": null,
-   "n_params_loaded": null,
+   "kernel_values": {
+    "kernel:last|signed|mknn3": 0.13999999999999999,
+    "kernel:last|signed|mknn5": 0.22000000000000003,
+    "kernel:last|signed|mknn10": 0.3,
+    "kernel:last|signed|rsa": 0.04303511943113297,
+    "kernel:last|signed|cka": 0.36521850486819285,
+    "kernel:last|abs|mknn3": 0.18000000000000002,
+    "kernel:last|abs|mknn5": 0.21200000000000002,
+    "kernel:last|abs|mknn10": 0.33199999999999996,
+    "kernel:last|abs|rsa": 0.18448527861389255,
+    "kernel:last|abs|cka": 0.5342384424777263,
+    "kernel:mid|signed|mknn3": 0.26666666666666666,
+    "kernel:mid|signed|mknn5": 0.344,
+    "kernel:mid|signed|mknn10": 0.378,
+    "kernel:mid|signed|rsa": 0.11761673021574046,
+    "kernel:mid|signed|cka": 0.5081145912240315,
+    "kernel:mid|abs|mknn3": 0.26,
+    "kernel:mid|abs|mknn5": 0.308,
+    "kernel:mid|abs|mknn10": 0.386,
+    "kernel:mid|abs|rsa": 0.17401093553245114,
+    "kernel:mid|abs|cka": 0.647945559194925,
+    "kernel:last|signed|mknn20": 0.449,
+    "kernel:last|abs|mknn20": 0.503,
+    "kernel:mid|signed|mknn20": 0.476,
+    "kernel:mid|abs|mknn20": 0.496
+   },
+   "adapter_kernel_values": {
+    "kernel:last|signed|mknn3": 0.13999999999999999,
+    "kernel:last|signed|mknn5": 0.22000000000000003,
+    "kernel:last|signed|mknn10": 0.298,
+    "kernel:last|signed|rsa": 0.04303857268845548,
+    "kernel:last|signed|cka": 0.3656940996990589,
+    "kernel:last|abs|mknn3": 0.18000000000000002,
+    "kernel:last|abs|mknn5": 0.20800000000000002,
+    "kernel:last|abs|mknn10": 0.33199999999999996,
+    "kernel:last|abs|rsa": 0.18394365902968038,
+    "kernel:last|abs|cka": 0.5341251175720524,
+    "kernel:mid|signed|mknn3": 0.26666666666666666,
+    "kernel:mid|signed|mknn5": 0.348,
+    "kernel:mid|signed|mknn10": 0.384,
+    "kernel:mid|signed|rsa": 0.11854925330654284,
+    "kernel:mid|signed|cka": 0.5097708882553675,
+    "kernel:mid|abs|mknn3": 0.25333333333333335,
+    "kernel:mid|abs|mknn5": 0.312,
+    "kernel:mid|abs|mknn10": 0.39,
+    "kernel:mid|abs|rsa": 0.17501499784253016,
+    "kernel:mid|abs|cka": 0.6498203396126382,
+    "kernel:last|signed|mknn20": 0.449,
+    "kernel:last|abs|mknn20": 0.501,
+    "kernel:mid|signed|mknn20": 0.48,
+    "kernel:mid|abs|mknn20": 0.502
+   },
+   "kernel_source": "work/e11/hs-base-Qwen3.6-27B.npz",
+   "n_params_loaded": 26895998464,
    "behaviour_values": {
     "C_tilde_bar": 0.08004551477592049,
     "C_tilde_single": 0.08164679070955656,
@@ -255,7 +455,7 @@
    "gate_passed": true,
    "P4_C_tilde_bar_same_people": 0.09186914468763856,
    "C_tilde_bar_ratio_to_P4": 0.8712992272659202,
-   "kernel_mknn5_share_of_ceiling": null
+   "kernel_mknn5_share_of_ceiling": 0.24553571428571427
   },
   {
    "id": "gemma-4-31b-it",
@@ -283,7 +483,7 @@
    "kernel": "R5:deepseek-v4-flash",
    "behaviour": null,
    "kernel_values": {},
-   "kernel_source": null,
+   "kernel_source": "кэш пар неполный: 608 из 1 225",
    "behaviour_values": null,
    "ci95_stored": null,
    "n_people": null,
@@ -299,14 +499,39 @@
    "size_source": "Qwen/Qwen3.5-397B-A17B",
    "kernel": "R5:qwen3.5-397b",
    "behaviour": null,
-   "kernel_values": {},
-   "kernel_source": "кэш пар неполный: 170 из 1 225",
+   "kernel_values": {
+    "kernel:last|signed|mknn3": 0.7133333333333334,
+    "kernel:last|signed|mknn5": 0.784,
+    "kernel:last|signed|mknn10": 0.738,
+    "kernel:last|signed|rsa": 0.8312880764850482,
+    "kernel:last|signed|cka": 0.928244997223931,
+    "kernel:last|abs|mknn3": 0.5466666666666666,
+    "kernel:last|abs|mknn5": 0.692,
+    "kernel:last|abs|mknn10": 0.85,
+    "kernel:last|abs|rsa": 0.7002214130476778,
+    "kernel:last|abs|cka": 0.9177983638694908,
+    "kernel:mid|signed|mknn3": 0.7133333333333334,
+    "kernel:mid|signed|mknn5": 0.784,
+    "kernel:mid|signed|mknn10": 0.738,
+    "kernel:mid|signed|rsa": 0.8312880764850482,
+    "kernel:mid|signed|cka": 0.928244997223931,
+    "kernel:mid|abs|mknn3": 0.5466666666666666,
+    "kernel:mid|abs|mknn5": 0.692,
+    "kernel:mid|abs|mknn10": 0.85,
+    "kernel:mid|abs|rsa": 0.7002214130476778,
+    "kernel:mid|abs|cka": 0.9177983638694908,
+    "kernel:last|signed|mknn20": 0.743,
+    "kernel:last|abs|mknn20": 0.727,
+    "kernel:mid|signed|mknn20": 0.743,
+    "kernel:mid|abs|mknn20": 0.727
+   },
+   "kernel_source": "work/e11/r5-pairs-qwen3.5-397b.jsonl",
    "behaviour_values": null,
    "ci95_stored": null,
    "n_people": null,
    "gate_passed": null,
    "C_tilde_bar_ratio_to_P4": null,
-   "kernel_mknn5_share_of_ceiling": null
+   "kernel_mknn5_share_of_ceiling": 0.8749999999999999
   },
   {
    "id": "glm-5.2",
@@ -398,435 +623,991 @@
     },
     "kernel:last|signed|mknn3": {
      "measure": "kernel:last|signed|mknn3",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
-     "missing": [
+     "members": [
       "t5-2b",
       "t5-4b",
       "t5-9b",
       "t5-27b"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139
+     ],
+     "values": [
+      0.17333333333333334,
+      0.15333333333333335,
+      0.16666666666666666,
+      0.13999999999999999
+     ],
+     "missing": [],
+     "rho": -0.7999999999999999,
+     "perm_p_two_sided": 0.3333333333333333,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -0.9486832980505138,
+      -0.4
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.0,
+     "boot_share_rho_lt0": 1.0,
+     "significant": true,
+     "direction": "-",
+     "S1_item_boot_ci95": [
+      -1.0,
+      0.8
+     ],
+     "S1_item_boot_excludes_0": false
     },
     "kernel:last|signed|mknn5": {
      "measure": "kernel:last|signed|mknn5",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
-     "missing": [
+     "members": [
       "t5-2b",
       "t5-4b",
       "t5-9b",
       "t5-27b"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139
+     ],
+     "values": [
+      0.256,
+      0.22799999999999998,
+      0.24,
+      0.22000000000000003
+     ],
+     "missing": [],
+     "rho": -0.7999999999999999,
+     "perm_p_two_sided": 0.3333333333333333,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -0.8,
+      -0.4
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.0,
+     "boot_share_rho_lt0": 1.0,
+     "significant": true,
+     "direction": "-",
+     "S1_item_boot_ci95": [
+      -1.0,
+      0.8
+     ],
+     "S1_item_boot_excludes_0": false
     },
     "kernel:last|signed|mknn10": {
      "measure": "kernel:last|signed|mknn10",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
-     "missing": [
+     "members": [
       "t5-2b",
       "t5-4b",
       "t5-9b",
       "t5-27b"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139
+     ],
+     "values": [
+      0.324,
+      0.306,
+      0.32799999999999996,
+      0.3
+     ],
+     "missing": [],
+     "rho": -0.39999999999999997,
+     "perm_p_two_sided": 0.75,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -0.8,
+      0.0
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.0,
+     "boot_share_rho_lt0": 0.947,
+     "significant": false,
+     "direction": "0",
+     "S1_item_boot_ci95": [
+      -1.0,
+      0.8
+     ],
+     "S1_item_boot_excludes_0": false
     },
     "kernel:last|signed|mknn20": {
      "measure": "kernel:last|signed|mknn20",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
-     "missing": [
+     "members": [
       "t5-2b",
       "t5-4b",
       "t5-9b",
       "t5-27b"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139
+     ],
+     "values": [
+      0.454,
+      0.446,
+      0.45199999999999996,
+      0.449
+     ],
+     "missing": [],
+     "rho": -0.39999999999999997,
+     "perm_p_two_sided": 0.75,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -0.8,
+      0.8
+     ],
+     "boot_valid_draws": 999,
+     "boot_undefined_draws": 1,
+     "boot_share_rho_gt0": 0.3913913913913914,
+     "boot_share_rho_lt0": 0.5515515515515516,
+     "significant": false,
+     "direction": "0"
     },
     "kernel:last|signed|rsa": {
      "measure": "kernel:last|signed|rsa",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
-     "missing": [
+     "members": [
       "t5-2b",
       "t5-4b",
       "t5-9b",
       "t5-27b"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139
+     ],
+     "values": [
+      0.020707969974286616,
+      0.01991418427077193,
+      0.032445226051268795,
+      0.04303511943113297
+     ],
+     "missing": [],
+     "rho": 0.7999999999999999,
+     "perm_p_two_sided": 0.3333333333333333,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      0.8,
+      1.0
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 1.0,
+     "boot_share_rho_lt0": 0.0,
+     "significant": true,
+     "direction": "+",
+     "S1_item_boot_ci95": [
+      -0.8,
+      1.0
+     ],
+     "S1_item_boot_excludes_0": false
     },
     "kernel:last|signed|cka": {
      "measure": "kernel:last|signed|cka",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
-     "missing": [
+     "members": [
       "t5-2b",
       "t5-4b",
       "t5-9b",
       "t5-27b"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139
+     ],
+     "values": [
+      0.4200239475222574,
+      0.409904789093864,
+      0.4118751263601275,
+      0.36521850486819285
+     ],
+     "missing": [],
+     "rho": -0.7999999999999999,
+     "perm_p_two_sided": 0.3333333333333333,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -0.8,
+      -0.8
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.0,
+     "boot_share_rho_lt0": 1.0,
+     "significant": true,
+     "direction": "-",
+     "S1_item_boot_ci95": [
+      -1.0,
+      -0.2
+     ],
+     "S1_item_boot_excludes_0": true
     },
     "kernel:last|abs|mknn3": {
      "measure": "kernel:last|abs|mknn3",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
-     "missing": [
+     "members": [
       "t5-2b",
       "t5-4b",
       "t5-9b",
       "t5-27b"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139
+     ],
+     "values": [
+      0.19333333333333333,
+      0.19333333333333333,
+      0.18666666666666668,
+      0.18000000000000002
+     ],
+     "missing": [],
+     "rho": -0.9486832980505139,
+     "perm_p_two_sided": 0.16666666666666666,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -1.0,
+      -0.6324555320336759
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.0,
+     "boot_share_rho_lt0": 1.0,
+     "significant": true,
+     "direction": "-",
+     "S1_item_boot_ci95": [
+      -1.0,
+      0.7378647873726218
+     ],
+     "S1_item_boot_excludes_0": false
     },
     "kernel:last|abs|mknn5": {
      "measure": "kernel:last|abs|mknn5",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
-     "missing": [
+     "members": [
       "t5-2b",
       "t5-4b",
       "t5-9b",
       "t5-27b"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139
+     ],
+     "values": [
+      0.268,
+      0.248,
+      0.244,
+      0.21200000000000002
+     ],
+     "missing": [],
+     "rho": -1.0,
+     "perm_p_two_sided": 0.08333333333333333,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -1.0,
+      -0.8
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.0,
+     "boot_share_rho_lt0": 1.0,
+     "significant": true,
+     "direction": "-",
+     "S1_item_boot_ci95": [
+      -1.0,
+      0.31622776601683794
+     ],
+     "S1_item_boot_excludes_0": false
     },
     "kernel:last|abs|mknn10": {
      "measure": "kernel:last|abs|mknn10",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
-     "missing": [
+     "members": [
       "t5-2b",
       "t5-4b",
       "t5-9b",
       "t5-27b"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139
+     ],
+     "values": [
+      0.394,
+      0.366,
+      0.374,
+      0.33199999999999996
+     ],
+     "missing": [],
+     "rho": -0.7999999999999999,
+     "perm_p_two_sided": 0.3333333333333333,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -0.9486832980505138,
+      -0.8
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.0,
+     "boot_share_rho_lt0": 1.0,
+     "significant": true,
+     "direction": "-",
+     "S1_item_boot_ci95": [
+      -1.0,
+      0.2
+     ],
+     "S1_item_boot_excludes_0": false
     },
     "kernel:last|abs|mknn20": {
      "measure": "kernel:last|abs|mknn20",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
-     "missing": [
+     "members": [
       "t5-2b",
       "t5-4b",
       "t5-9b",
       "t5-27b"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139
+     ],
+     "values": [
+      0.511,
+      0.503,
+      0.49800000000000005,
+      0.503
+     ],
+     "missing": [],
+     "rho": -0.632455532033676,
+     "perm_p_two_sided": 0.5,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -1.0,
+      -0.4
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.004,
+     "boot_share_rho_lt0": 0.996,
+     "significant": true,
+     "direction": "-"
     },
     "kernel:last|abs|rsa": {
      "measure": "kernel:last|abs|rsa",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
-     "missing": [
+     "members": [
       "t5-2b",
       "t5-4b",
       "t5-9b",
       "t5-27b"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139
+     ],
+     "values": [
+      0.21848928804800877,
+      0.19346950525724155,
+      0.20389116821279898,
+      0.18448527861389255
+     ],
+     "missing": [],
+     "rho": -0.7999999999999999,
+     "perm_p_two_sided": 0.3333333333333333,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -1.0,
+      -0.4
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.0,
+     "boot_share_rho_lt0": 1.0,
+     "significant": true,
+     "direction": "-",
+     "S1_item_boot_ci95": [
+      -1.0,
+      0.8
+     ],
+     "S1_item_boot_excludes_0": false
     },
     "kernel:last|abs|cka": {
      "measure": "kernel:last|abs|cka",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
-     "missing": [
+     "members": [
       "t5-2b",
       "t5-4b",
       "t5-9b",
       "t5-27b"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139
+     ],
+     "values": [
+      0.6159794018290485,
+      0.5951533526656312,
+      0.6000143623031651,
+      0.5342384424777263
+     ],
+     "missing": [],
+     "rho": -0.7999999999999999,
+     "perm_p_two_sided": 0.3333333333333333,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -0.8,
+      -0.8
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.0,
+     "boot_share_rho_lt0": 1.0,
+     "significant": true,
+     "direction": "-",
+     "S1_item_boot_ci95": [
+      -1.0,
+      -0.2
+     ],
+     "S1_item_boot_excludes_0": true
     },
     "kernel:mid|signed|mknn3": {
      "measure": "kernel:mid|signed|mknn3",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
-     "missing": [
+     "members": [
       "t5-2b",
       "t5-4b",
       "t5-9b",
       "t5-27b"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139
+     ],
+     "values": [
+      0.25333333333333335,
+      0.2866666666666667,
+      0.27999999999999997,
+      0.26666666666666666
+     ],
+     "missing": [],
+     "rho": 0.19999999999999998,
+     "perm_p_two_sided": 0.9166666666666666,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -0.6324555320336759,
+      0.7745966692414834
+     ],
+     "boot_valid_draws": 998,
+     "boot_undefined_draws": 2,
+     "boot_share_rho_gt0": 0.7675350701402806,
+     "boot_share_rho_lt0": 0.17234468937875752,
+     "significant": false,
+     "direction": "0",
+     "S1_item_boot_ci95": [
+      -1.0,
+      0.9486832980505138
+     ],
+     "S1_item_boot_excludes_0": false
     },
     "kernel:mid|signed|mknn5": {
      "measure": "kernel:mid|signed|mknn5",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
-     "missing": [
+     "members": [
       "t5-2b",
       "t5-4b",
       "t5-9b",
       "t5-27b"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139
+     ],
+     "values": [
+      0.368,
+      0.36,
+      0.372,
+      0.344
+     ],
+     "missing": [],
+     "rho": -0.39999999999999997,
+     "perm_p_two_sided": 0.75,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -0.9486832980505138,
+      -0.2
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.0,
+     "boot_share_rho_lt0": 1.0,
+     "significant": true,
+     "direction": "-",
+     "S1_item_boot_ci95": [
+      -1.0,
+      0.8
+     ],
+     "S1_item_boot_excludes_0": false
     },
     "kernel:mid|signed|mknn10": {
      "measure": "kernel:mid|signed|mknn10",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
-     "missing": [
+     "members": [
       "t5-2b",
       "t5-4b",
       "t5-9b",
       "t5-27b"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139
+     ],
+     "values": [
+      0.394,
+      0.4,
+      0.386,
+      0.378
+     ],
+     "missing": [],
+     "rho": -0.7999999999999999,
+     "perm_p_two_sided": 0.3333333333333333,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -1.0,
+      -0.6
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.0,
+     "boot_share_rho_lt0": 1.0,
+     "significant": true,
+     "direction": "-",
+     "S1_item_boot_ci95": [
+      -1.0,
+      0.8
+     ],
+     "S1_item_boot_excludes_0": false
     },
     "kernel:mid|signed|mknn20": {
      "measure": "kernel:mid|signed|mknn20",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
-     "missing": [
+     "members": [
       "t5-2b",
       "t5-4b",
       "t5-9b",
       "t5-27b"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139
+     ],
+     "values": [
+      0.46900000000000003,
+      0.472,
+      0.477,
+      0.476
+     ],
+     "missing": [],
+     "rho": 0.7999999999999999,
+     "perm_p_two_sided": 0.3333333333333333,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -0.8,
+      1.0
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.526,
+     "boot_share_rho_lt0": 0.423,
+     "significant": false,
+     "direction": "0"
     },
     "kernel:mid|signed|rsa": {
      "measure": "kernel:mid|signed|rsa",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
-     "missing": [
+     "members": [
       "t5-2b",
       "t5-4b",
       "t5-9b",
       "t5-27b"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139
+     ],
+     "values": [
+      0.11183024596461749,
+      0.11302333657769796,
+      0.12366942209183837,
+      0.11761673021574046
+     ],
+     "missing": [],
+     "rho": 0.7999999999999999,
+     "perm_p_two_sided": 0.3333333333333333,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -0.4,
+      0.8
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.872,
+     "boot_share_rho_lt0": 0.087,
+     "significant": false,
+     "direction": "0",
+     "S1_item_boot_ci95": [
+      -1.0,
+      1.0
+     ],
+     "S1_item_boot_excludes_0": false
     },
     "kernel:mid|signed|cka": {
      "measure": "kernel:mid|signed|cka",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
-     "missing": [
+     "members": [
       "t5-2b",
       "t5-4b",
       "t5-9b",
       "t5-27b"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139
+     ],
+     "values": [
+      0.5117137189228375,
+      0.5078916558633355,
+      0.4904726281803231,
+      0.5081145912240315
+     ],
+     "missing": [],
+     "rho": -0.39999999999999997,
+     "perm_p_two_sided": 0.75,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -0.8,
+      -0.4
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.001,
+     "boot_share_rho_lt0": 0.999,
+     "significant": true,
+     "direction": "-",
+     "S1_item_boot_ci95": [
+      -1.0,
+      0.8
+     ],
+     "S1_item_boot_excludes_0": false
     },
     "kernel:mid|abs|mknn3": {
      "measure": "kernel:mid|abs|mknn3",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
-     "missing": [
+     "members": [
       "t5-2b",
       "t5-4b",
       "t5-9b",
       "t5-27b"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139
+     ],
+     "values": [
+      0.27999999999999997,
+      0.26,
+      0.26,
+      0.26
+     ],
+     "missing": [],
+     "rho": -0.7745966692414834,
+     "perm_p_two_sided": 0.5,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -1.0,
+      0.11686847791955168
+     ],
+     "boot_valid_draws": 998,
+     "boot_undefined_draws": 2,
+     "boot_share_rho_gt0": 0.03507014028056112,
+     "boot_share_rho_lt0": 0.9498997995991983,
+     "significant": false,
+     "direction": "0",
+     "S1_item_boot_ci95": [
+      -1.0,
+      0.9486832980505138
+     ],
+     "S1_item_boot_excludes_0": false
     },
     "kernel:mid|abs|mknn5": {
      "measure": "kernel:mid|abs|mknn5",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
-     "missing": [
+     "members": [
       "t5-2b",
       "t5-4b",
       "t5-9b",
       "t5-27b"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139
+     ],
+     "values": [
+      0.33999999999999997,
+      0.308,
+      0.312,
+      0.308
+     ],
+     "missing": [],
+     "rho": -0.632455532033676,
+     "perm_p_two_sided": 0.5,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -1.0,
+      -0.2
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.0,
+     "boot_share_rho_lt0": 1.0,
+     "significant": true,
+     "direction": "-",
+     "S1_item_boot_ci95": [
+      -1.0,
+      0.6324555320336759
+     ],
+     "S1_item_boot_excludes_0": false
     },
     "kernel:mid|abs|mknn10": {
      "measure": "kernel:mid|abs|mknn10",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
-     "missing": [
+     "members": [
       "t5-2b",
       "t5-4b",
       "t5-9b",
       "t5-27b"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139
+     ],
+     "values": [
+      0.438,
+      0.42800000000000005,
+      0.378,
+      0.386
+     ],
+     "missing": [],
+     "rho": -0.7999999999999999,
+     "perm_p_two_sided": 0.3333333333333333,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -1.0,
+      -0.8
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.0,
+     "boot_share_rho_lt0": 1.0,
+     "significant": true,
+     "direction": "-",
+     "S1_item_boot_ci95": [
+      -1.0,
+      0.0
+     ],
+     "S1_item_boot_excludes_0": false
     },
     "kernel:mid|abs|mknn20": {
      "measure": "kernel:mid|abs|mknn20",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
-     "missing": [
+     "members": [
       "t5-2b",
       "t5-4b",
       "t5-9b",
       "t5-27b"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139
+     ],
+     "values": [
+      0.5309999999999999,
+      0.521,
+      0.514,
+      0.496
+     ],
+     "missing": [],
+     "rho": -1.0,
+     "perm_p_two_sided": 0.08333333333333333,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -1.0,
+      -0.8
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.0,
+     "boot_share_rho_lt0": 1.0,
+     "significant": true,
+     "direction": "-"
     },
     "kernel:mid|abs|rsa": {
      "measure": "kernel:mid|abs|rsa",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
-     "missing": [
+     "members": [
       "t5-2b",
       "t5-4b",
       "t5-9b",
       "t5-27b"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139
+     ],
+     "values": [
+      0.24862113850434137,
+      0.22545181857408542,
+      0.2006990659232698,
+      0.17401093553245114
+     ],
+     "missing": [],
+     "rho": -1.0,
+     "perm_p_two_sided": 0.08333333333333333,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -1.0,
+      -1.0
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.0,
+     "boot_share_rho_lt0": 1.0,
+     "significant": true,
+     "direction": "-",
+     "S1_item_boot_ci95": [
+      -1.0,
+      -0.2
+     ],
+     "S1_item_boot_excludes_0": true
     },
     "kernel:mid|abs|cka": {
      "measure": "kernel:mid|abs|cka",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
-     "missing": [
+     "members": [
       "t5-2b",
       "t5-4b",
       "t5-9b",
       "t5-27b"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139
+     ],
+     "values": [
+      0.6781039912717931,
+      0.6706518433787161,
+      0.6282050541848764,
+      0.647945559194925
+     ],
+     "missing": [],
+     "rho": -0.7999999999999999,
+     "perm_p_two_sided": 0.3333333333333333,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -0.8,
+      -0.8
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.0,
+     "boot_share_rho_lt0": 1.0,
+     "significant": true,
+     "direction": "-",
+     "S1_item_boot_ci95": [
+      -0.8,
+      0.2
+     ],
+     "S1_item_boot_excludes_0": false
     },
     "L": {
      "measure": "L",
@@ -872,14 +1653,13 @@
      "text": "(iii) ни структура, ни уровень не отличимы от 0 → потолок знания о людях в этой области"
     },
     "kernel:last|signed|mknn5 × L": {
-     "outcome": "na",
-     "text": "нет данных"
+     "outcome": "out",
+     "text": "вне правила v3.12 (комбинация, которой нет среди трёх исходов)"
     }
    },
    "overall": {
-    "outcome": "iii",
-    "text": "(iii) ни структура, ни уровень не отличимы от 0 → потолок знания о людях в этой области",
-    "note": "предварительно: только C_tilde_bar × L; вторая мера структуры ждёт данных"
+    "outcome": "split",
+    "text": "структура расходится: C_tilde_bar × L: (iii) ни структура, ни уровень не отличимы от 0 → потолок знания о людях в этой области; kernel:last|signed|mknn5 × L: вне правила v3.12 (комбинация, которой нет среди трёх исходов)"
    },
    "level_alt": {
     "measure": "L_literal",
@@ -923,435 +1703,991 @@
    "tests": {
     "kernel:last|signed|mknn5": {
      "measure": "kernel:last|signed|mknn5",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
-     "missing": [
+     "members": [
       "t5-2b",
       "t5-4b",
       "t5-9b",
       "t5-27b"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139
+     ],
+     "values": [
+      0.26,
+      0.22799999999999998,
+      0.23199999999999998,
+      0.22000000000000003
+     ],
+     "missing": [],
+     "rho": -0.7999999999999999,
+     "perm_p_two_sided": 0.3333333333333333,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -0.9486832980505138,
+      -0.31622776601683794
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.0,
+     "boot_share_rho_lt0": 1.0,
+     "significant": true,
+     "direction": "-",
+     "S1_item_boot_ci95": [
+      -1.0,
+      0.8
+     ],
+     "S1_item_boot_excludes_0": false
     },
     "kernel:last|signed|mknn3": {
      "measure": "kernel:last|signed|mknn3",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
-     "missing": [
+     "members": [
       "t5-2b",
       "t5-4b",
       "t5-9b",
       "t5-27b"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139
+     ],
+     "values": [
+      0.16666666666666666,
+      0.16,
+      0.17333333333333334,
+      0.13999999999999999
+     ],
+     "missing": [],
+     "rho": -0.39999999999999997,
+     "perm_p_two_sided": 0.75,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -0.9486832980505138,
+      -0.2
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.0,
+     "boot_share_rho_lt0": 1.0,
+     "significant": true,
+     "direction": "-",
+     "S1_item_boot_ci95": [
+      -1.0,
+      0.8
+     ],
+     "S1_item_boot_excludes_0": false
     },
     "kernel:last|signed|mknn10": {
      "measure": "kernel:last|signed|mknn10",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
-     "missing": [
+     "members": [
       "t5-2b",
       "t5-4b",
       "t5-9b",
       "t5-27b"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139
+     ],
+     "values": [
+      0.32599999999999996,
+      0.308,
+      0.32999999999999996,
+      0.298
+     ],
+     "missing": [],
+     "rho": -0.39999999999999997,
+     "perm_p_two_sided": 0.75,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -0.8,
+      -0.21081851067789195
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.0,
+     "boot_share_rho_lt0": 0.976,
+     "significant": true,
+     "direction": "-",
+     "S1_item_boot_ci95": [
+      -1.0,
+      0.8
+     ],
+     "S1_item_boot_excludes_0": false
     },
     "kernel:last|signed|mknn20": {
      "measure": "kernel:last|signed|mknn20",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
-     "missing": [
+     "members": [
       "t5-2b",
       "t5-4b",
       "t5-9b",
       "t5-27b"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139
+     ],
+     "values": [
+      0.453,
+      0.44400000000000006,
+      0.453,
+      0.449
+     ],
+     "missing": [],
+     "rho": -0.21081851067789195,
+     "perm_p_two_sided": 0.8333333333333334,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -0.8,
+      0.8
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.482,
+     "boot_share_rho_lt0": 0.442,
+     "significant": false,
+     "direction": "0"
     },
     "kernel:last|signed|rsa": {
      "measure": "kernel:last|signed|rsa",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
-     "missing": [
+     "members": [
       "t5-2b",
       "t5-4b",
       "t5-9b",
       "t5-27b"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139
+     ],
+     "values": [
+      0.0222092817551164,
+      0.020122339310928286,
+      0.030804837432526027,
+      0.04303857268845548
+     ],
+     "missing": [],
+     "rho": 0.7999999999999999,
+     "perm_p_two_sided": 0.3333333333333333,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      0.8,
+      1.0
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 1.0,
+     "boot_share_rho_lt0": 0.0,
+     "significant": true,
+     "direction": "+",
+     "S1_item_boot_ci95": [
+      -0.8,
+      1.0
+     ],
+     "S1_item_boot_excludes_0": false
     },
     "kernel:last|signed|cka": {
      "measure": "kernel:last|signed|cka",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
-     "missing": [
+     "members": [
       "t5-2b",
       "t5-4b",
       "t5-9b",
       "t5-27b"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139
+     ],
+     "values": [
+      0.42218347911235676,
+      0.4123380767069763,
+      0.4113068722688078,
+      0.3656940996990589
+     ],
+     "missing": [],
+     "rho": -1.0,
+     "perm_p_two_sided": 0.08333333333333333,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -1.0,
+      -0.8
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.0,
+     "boot_share_rho_lt0": 1.0,
+     "significant": true,
+     "direction": "-",
+     "S1_item_boot_ci95": [
+      -1.0,
+      -0.2
+     ],
+     "S1_item_boot_excludes_0": true
     },
     "kernel:last|abs|mknn3": {
      "measure": "kernel:last|abs|mknn3",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
-     "missing": [
+     "members": [
       "t5-2b",
       "t5-4b",
       "t5-9b",
       "t5-27b"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139
+     ],
+     "values": [
+      0.19333333333333333,
+      0.19333333333333333,
+      0.19333333333333333,
+      0.18000000000000002
+     ],
+     "missing": [],
+     "rho": -0.7745966692414834,
+     "perm_p_two_sided": 0.5,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -1.0,
+      -0.31622776601683794
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.003,
+     "boot_share_rho_lt0": 0.996,
+     "significant": true,
+     "direction": "-",
+     "S1_item_boot_ci95": [
+      -1.0,
+      0.6324555320336759
+     ],
+     "S1_item_boot_excludes_0": false
     },
     "kernel:last|abs|mknn5": {
      "measure": "kernel:last|abs|mknn5",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
-     "missing": [
+     "members": [
       "t5-2b",
       "t5-4b",
       "t5-9b",
       "t5-27b"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139
+     ],
+     "values": [
+      0.272,
+      0.256,
+      0.24,
+      0.20800000000000002
+     ],
+     "missing": [],
+     "rho": -1.0,
+     "perm_p_two_sided": 0.08333333333333333,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -1.0,
+      -0.8
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.0,
+     "boot_share_rho_lt0": 1.0,
+     "significant": true,
+     "direction": "-",
+     "S1_item_boot_ci95": [
+      -1.0,
+      0.31622776601683794
+     ],
+     "S1_item_boot_excludes_0": false
     },
     "kernel:last|abs|mknn10": {
      "measure": "kernel:last|abs|mknn10",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
-     "missing": [
+     "members": [
       "t5-2b",
       "t5-4b",
       "t5-9b",
       "t5-27b"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139
+     ],
+     "values": [
+      0.394,
+      0.368,
+      0.374,
+      0.33199999999999996
+     ],
+     "missing": [],
+     "rho": -0.7999999999999999,
+     "perm_p_two_sided": 0.3333333333333333,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -1.0,
+      -0.8
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.0,
+     "boot_share_rho_lt0": 1.0,
+     "significant": true,
+     "direction": "-",
+     "S1_item_boot_ci95": [
+      -1.0,
+      0.0026352313834712526
+     ],
+     "S1_item_boot_excludes_0": false
     },
     "kernel:last|abs|mknn20": {
      "measure": "kernel:last|abs|mknn20",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
-     "missing": [
+     "members": [
       "t5-2b",
       "t5-4b",
       "t5-9b",
       "t5-27b"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139
+     ],
+     "values": [
+      0.51,
+      0.503,
+      0.501,
+      0.501
+     ],
+     "missing": [],
+     "rho": -0.9486832980505139,
+     "perm_p_two_sided": 0.16666666666666666,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -1.0,
+      -0.4
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.001,
+     "boot_share_rho_lt0": 0.996,
+     "significant": true,
+     "direction": "-"
     },
     "kernel:last|abs|rsa": {
      "measure": "kernel:last|abs|rsa",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
-     "missing": [
+     "members": [
       "t5-2b",
       "t5-4b",
       "t5-9b",
       "t5-27b"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139
+     ],
+     "values": [
+      0.2182291774784955,
+      0.19850635849772208,
+      0.20402947475890845,
+      0.18394365902968038
+     ],
+     "missing": [],
+     "rho": -0.7999999999999999,
+     "perm_p_two_sided": 0.3333333333333333,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -1.0,
+      -0.8
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.0,
+     "boot_share_rho_lt0": 1.0,
+     "significant": true,
+     "direction": "-",
+     "S1_item_boot_ci95": [
+      -1.0,
+      0.8
+     ],
+     "S1_item_boot_excludes_0": false
     },
     "kernel:last|abs|cka": {
      "measure": "kernel:last|abs|cka",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
-     "missing": [
+     "members": [
       "t5-2b",
       "t5-4b",
       "t5-9b",
       "t5-27b"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139
+     ],
+     "values": [
+      0.6171369043808371,
+      0.5974106223122007,
+      0.5980412657539338,
+      0.5341251175720524
+     ],
+     "missing": [],
+     "rho": -0.7999999999999999,
+     "perm_p_two_sided": 0.3333333333333333,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -1.0,
+      -0.8
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.0,
+     "boot_share_rho_lt0": 1.0,
+     "significant": true,
+     "direction": "-",
+     "S1_item_boot_ci95": [
+      -1.0,
+      -0.2
+     ],
+     "S1_item_boot_excludes_0": true
     },
     "kernel:mid|signed|mknn3": {
      "measure": "kernel:mid|signed|mknn3",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
-     "missing": [
+     "members": [
       "t5-2b",
       "t5-4b",
       "t5-9b",
       "t5-27b"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139
+     ],
+     "values": [
+      0.24,
+      0.2866666666666667,
+      0.2866666666666667,
+      0.26666666666666666
+     ],
+     "missing": [],
+     "rho": 0.316227766016838,
+     "perm_p_two_sided": 0.6666666666666666,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      0.10540925533894598,
+      0.8037170824512595
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.981,
+     "boot_share_rho_lt0": 0.014,
+     "significant": true,
+     "direction": "+",
+     "S1_item_boot_ci95": [
+      -1.0,
+      0.9486832980505138
+     ],
+     "S1_item_boot_excludes_0": false
     },
     "kernel:mid|signed|mknn5": {
      "measure": "kernel:mid|signed|mknn5",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
-     "missing": [
+     "members": [
       "t5-2b",
       "t5-4b",
       "t5-9b",
       "t5-27b"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139
+     ],
+     "values": [
+      0.368,
+      0.376,
+      0.376,
+      0.348
+     ],
+     "missing": [],
+     "rho": -0.316227766016838,
+     "perm_p_two_sided": 0.6666666666666666,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -0.9486832980505138,
+      -0.2
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.0,
+     "boot_share_rho_lt0": 1.0,
+     "significant": true,
+     "direction": "-",
+     "S1_item_boot_ci95": [
+      -1.0,
+      0.8
+     ],
+     "S1_item_boot_excludes_0": false
     },
     "kernel:mid|signed|mknn10": {
      "measure": "kernel:mid|signed|mknn10",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
-     "missing": [
+     "members": [
       "t5-2b",
       "t5-4b",
       "t5-9b",
       "t5-27b"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139
+     ],
+     "values": [
+      0.396,
+      0.4,
+      0.386,
+      0.384
+     ],
+     "missing": [],
+     "rho": -0.7999999999999999,
+     "perm_p_two_sided": 0.3333333333333333,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -1.0,
+      -0.6
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.0,
+     "boot_share_rho_lt0": 1.0,
+     "significant": true,
+     "direction": "-",
+     "S1_item_boot_ci95": [
+      -1.0,
+      0.8
+     ],
+     "S1_item_boot_excludes_0": false
     },
     "kernel:mid|signed|mknn20": {
      "measure": "kernel:mid|signed|mknn20",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
-     "missing": [
+     "members": [
       "t5-2b",
       "t5-4b",
       "t5-9b",
       "t5-27b"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139
+     ],
+     "values": [
+      0.483,
+      0.47800000000000004,
+      0.47300000000000003,
+      0.48
+     ],
+     "missing": [],
+     "rho": -0.39999999999999997,
+     "perm_p_two_sided": 0.75,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -1.0,
+      0.31622776601683794
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.072,
+     "boot_share_rho_lt0": 0.908,
+     "significant": false,
+     "direction": "0"
     },
     "kernel:mid|signed|rsa": {
      "measure": "kernel:mid|signed|rsa",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
-     "missing": [
+     "members": [
       "t5-2b",
       "t5-4b",
       "t5-9b",
       "t5-27b"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139
+     ],
+     "values": [
+      0.11742562604160751,
+      0.11716346571254929,
+      0.12306820933920061,
+      0.11854925330654284
+     ],
+     "missing": [],
+     "rho": 0.6000000000000001,
+     "perm_p_two_sided": 0.4166666666666667,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -0.8,
+      0.8
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.562,
+     "boot_share_rho_lt0": 0.327,
+     "significant": false,
+     "direction": "0",
+     "S1_item_boot_ci95": [
+      -1.0,
+      1.0
+     ],
+     "S1_item_boot_excludes_0": false
     },
     "kernel:mid|signed|cka": {
      "measure": "kernel:mid|signed|cka",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
-     "missing": [
+     "members": [
       "t5-2b",
       "t5-4b",
       "t5-9b",
       "t5-27b"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139
+     ],
+     "values": [
+      0.5167048830243859,
+      0.5123915503579894,
+      0.48993078935968903,
+      0.5097708882553675
+     ],
+     "missing": [],
+     "rho": -0.7999999999999999,
+     "perm_p_two_sided": 0.3333333333333333,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -0.8,
+      -0.8
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.0,
+     "boot_share_rho_lt0": 1.0,
+     "significant": true,
+     "direction": "-",
+     "S1_item_boot_ci95": [
+      -1.0,
+      0.4
+     ],
+     "S1_item_boot_excludes_0": false
     },
     "kernel:mid|abs|mknn3": {
      "measure": "kernel:mid|abs|mknn3",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
-     "missing": [
+     "members": [
       "t5-2b",
       "t5-4b",
       "t5-9b",
       "t5-27b"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139
+     ],
+     "values": [
+      0.26666666666666666,
+      0.24666666666666667,
+      0.26,
+      0.25333333333333335
+     ],
+     "missing": [],
+     "rho": -0.39999999999999997,
+     "perm_p_two_sided": 0.75,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -0.9486832980505138,
+      0.7745966692414834
+     ],
+     "boot_valid_draws": 993,
+     "boot_undefined_draws": 7,
+     "boot_share_rho_gt0": 0.19234642497482377,
+     "boot_share_rho_lt0": 0.7804632426988922,
+     "significant": false,
+     "direction": "0",
+     "S1_item_boot_ci95": [
+      -1.0,
+      0.9486832980505138
+     ],
+     "S1_item_boot_excludes_0": false
     },
     "kernel:mid|abs|mknn5": {
      "measure": "kernel:mid|abs|mknn5",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
-     "missing": [
+     "members": [
       "t5-2b",
       "t5-4b",
       "t5-9b",
       "t5-27b"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139
+     ],
+     "values": [
+      0.33599999999999997,
+      0.308,
+      0.312,
+      0.312
+     ],
+     "missing": [],
+     "rho": -0.316227766016838,
+     "perm_p_two_sided": 1.0,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -0.9486832980505138,
+      -0.2
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.0,
+     "boot_share_rho_lt0": 1.0,
+     "significant": true,
+     "direction": "-",
+     "S1_item_boot_ci95": [
+      -1.0,
+      0.45184464391329665
+     ],
+     "S1_item_boot_excludes_0": false
     },
     "kernel:mid|abs|mknn10": {
      "measure": "kernel:mid|abs|mknn10",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
-     "missing": [
+     "members": [
       "t5-2b",
       "t5-4b",
       "t5-9b",
       "t5-27b"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139
+     ],
+     "values": [
+      0.44000000000000006,
+      0.42800000000000005,
+      0.378,
+      0.39
+     ],
+     "missing": [],
+     "rho": -0.7999999999999999,
+     "perm_p_two_sided": 0.3333333333333333,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -0.9486832980505138,
+      -0.8
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.0,
+     "boot_share_rho_lt0": 1.0,
+     "significant": true,
+     "direction": "-",
+     "S1_item_boot_ci95": [
+      -1.0,
+      0.2
+     ],
+     "S1_item_boot_excludes_0": false
     },
     "kernel:mid|abs|mknn20": {
      "measure": "kernel:mid|abs|mknn20",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
-     "missing": [
+     "members": [
       "t5-2b",
       "t5-4b",
       "t5-9b",
       "t5-27b"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139
+     ],
+     "values": [
+      0.534,
+      0.514,
+      0.511,
+      0.502
+     ],
+     "missing": [],
+     "rho": -1.0,
+     "perm_p_two_sided": 0.08333333333333333,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -1.0,
+      -0.4
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.0,
+     "boot_share_rho_lt0": 1.0,
+     "significant": true,
+     "direction": "-"
     },
     "kernel:mid|abs|rsa": {
      "measure": "kernel:mid|abs|rsa",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
-     "missing": [
+     "members": [
       "t5-2b",
       "t5-4b",
       "t5-9b",
       "t5-27b"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139
+     ],
+     "values": [
+      0.24779080963543657,
+      0.22443831692546512,
+      0.19985231939431564,
+      0.17501499784253016
+     ],
+     "missing": [],
+     "rho": -1.0,
+     "perm_p_two_sided": 0.08333333333333333,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -1.0,
+      -1.0
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.0,
+     "boot_share_rho_lt0": 1.0,
+     "significant": true,
+     "direction": "-",
+     "S1_item_boot_ci95": [
+      -1.0,
+      -0.2
+     ],
+     "S1_item_boot_excludes_0": true
     },
     "kernel:mid|abs|cka": {
      "measure": "kernel:mid|abs|cka",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
-     "missing": [
+     "members": [
       "t5-2b",
       "t5-4b",
       "t5-9b",
       "t5-27b"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139
+     ],
+     "values": [
+      0.6782443345553245,
+      0.6705083590905458,
+      0.62675871143024,
+      0.6498203396126382
+     ],
+     "missing": [],
+     "rho": -0.7999999999999999,
+     "perm_p_two_sided": 0.3333333333333333,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -0.8,
+      -0.8
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.0,
+     "boot_share_rho_lt0": 1.0,
+     "significant": true,
+     "direction": "-",
+     "S1_item_boot_ci95": [
+      -0.8,
+      0.2
+     ],
+     "S1_item_boot_excludes_0": false
     },
     "L": {
      "measure": "L",
@@ -1393,13 +2729,14 @@
    },
    "readings": {
     "kernel:last|signed|mknn5 × L": {
-     "outcome": "na",
-     "text": "нет данных"
+     "outcome": "out",
+     "text": "вне правила v3.12 (комбинация, которой нет среди трёх исходов)"
     }
    },
    "overall": {
-    "outcome": "na",
-    "text": "нет данных"
+    "outcome": "out",
+    "text": "вне правила v3.12 (комбинация, которой нет среди трёх исходов)",
+    "note": "предварительно: только kernel:last|signed|mknn5 × L; вторая мера структуры ждёт данных"
    }
   },
   "R5": {
@@ -1442,14 +2779,19 @@
     },
     "kernel:last|signed|mknn3": {
      "measure": "kernel:last|signed|mknn3",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
+     "members": [
+      "qwen3.5-397b"
+     ],
+     "n": 1,
+     "log_params": [
+      26.723189328452353
+     ],
+     "values": [
+      0.7133333333333334
+     ],
      "missing": [
       "gemma-4-31b-it",
       "deepseek-v4-flash",
-      "qwen3.5-397b",
       "glm-5.2"
      ],
      "rho": null,
@@ -1460,14 +2802,19 @@
     },
     "kernel:last|signed|mknn5": {
      "measure": "kernel:last|signed|mknn5",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
+     "members": [
+      "qwen3.5-397b"
+     ],
+     "n": 1,
+     "log_params": [
+      26.723189328452353
+     ],
+     "values": [
+      0.784
+     ],
      "missing": [
       "gemma-4-31b-it",
       "deepseek-v4-flash",
-      "qwen3.5-397b",
       "glm-5.2"
      ],
      "rho": null,
@@ -1478,14 +2825,19 @@
     },
     "kernel:last|signed|mknn10": {
      "measure": "kernel:last|signed|mknn10",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
+     "members": [
+      "qwen3.5-397b"
+     ],
+     "n": 1,
+     "log_params": [
+      26.723189328452353
+     ],
+     "values": [
+      0.738
+     ],
      "missing": [
       "gemma-4-31b-it",
       "deepseek-v4-flash",
-      "qwen3.5-397b",
       "glm-5.2"
      ],
      "rho": null,
@@ -1496,14 +2848,19 @@
     },
     "kernel:last|signed|mknn20": {
      "measure": "kernel:last|signed|mknn20",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
+     "members": [
+      "qwen3.5-397b"
+     ],
+     "n": 1,
+     "log_params": [
+      26.723189328452353
+     ],
+     "values": [
+      0.743
+     ],
      "missing": [
       "gemma-4-31b-it",
       "deepseek-v4-flash",
-      "qwen3.5-397b",
       "glm-5.2"
      ],
      "rho": null,
@@ -1514,14 +2871,19 @@
     },
     "kernel:last|signed|rsa": {
      "measure": "kernel:last|signed|rsa",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
+     "members": [
+      "qwen3.5-397b"
+     ],
+     "n": 1,
+     "log_params": [
+      26.723189328452353
+     ],
+     "values": [
+      0.8312880764850482
+     ],
      "missing": [
       "gemma-4-31b-it",
       "deepseek-v4-flash",
-      "qwen3.5-397b",
       "glm-5.2"
      ],
      "rho": null,
@@ -1532,14 +2894,19 @@
     },
     "kernel:last|signed|cka": {
      "measure": "kernel:last|signed|cka",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
+     "members": [
+      "qwen3.5-397b"
+     ],
+     "n": 1,
+     "log_params": [
+      26.723189328452353
+     ],
+     "values": [
+      0.928244997223931
+     ],
      "missing": [
       "gemma-4-31b-it",
       "deepseek-v4-flash",
-      "qwen3.5-397b",
       "glm-5.2"
      ],
      "rho": null,
@@ -1550,14 +2917,19 @@
     },
     "kernel:last|abs|mknn3": {
      "measure": "kernel:last|abs|mknn3",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
+     "members": [
+      "qwen3.5-397b"
+     ],
+     "n": 1,
+     "log_params": [
+      26.723189328452353
+     ],
+     "values": [
+      0.5466666666666666
+     ],
      "missing": [
       "gemma-4-31b-it",
       "deepseek-v4-flash",
-      "qwen3.5-397b",
       "glm-5.2"
      ],
      "rho": null,
@@ -1568,14 +2940,19 @@
     },
     "kernel:last|abs|mknn5": {
      "measure": "kernel:last|abs|mknn5",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
+     "members": [
+      "qwen3.5-397b"
+     ],
+     "n": 1,
+     "log_params": [
+      26.723189328452353
+     ],
+     "values": [
+      0.692
+     ],
      "missing": [
       "gemma-4-31b-it",
       "deepseek-v4-flash",
-      "qwen3.5-397b",
       "glm-5.2"
      ],
      "rho": null,
@@ -1586,14 +2963,19 @@
     },
     "kernel:last|abs|mknn10": {
      "measure": "kernel:last|abs|mknn10",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
+     "members": [
+      "qwen3.5-397b"
+     ],
+     "n": 1,
+     "log_params": [
+      26.723189328452353
+     ],
+     "values": [
+      0.85
+     ],
      "missing": [
       "gemma-4-31b-it",
       "deepseek-v4-flash",
-      "qwen3.5-397b",
       "glm-5.2"
      ],
      "rho": null,
@@ -1604,14 +2986,19 @@
     },
     "kernel:last|abs|mknn20": {
      "measure": "kernel:last|abs|mknn20",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
+     "members": [
+      "qwen3.5-397b"
+     ],
+     "n": 1,
+     "log_params": [
+      26.723189328452353
+     ],
+     "values": [
+      0.727
+     ],
      "missing": [
       "gemma-4-31b-it",
       "deepseek-v4-flash",
-      "qwen3.5-397b",
       "glm-5.2"
      ],
      "rho": null,
@@ -1622,14 +3009,19 @@
     },
     "kernel:last|abs|rsa": {
      "measure": "kernel:last|abs|rsa",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
+     "members": [
+      "qwen3.5-397b"
+     ],
+     "n": 1,
+     "log_params": [
+      26.723189328452353
+     ],
+     "values": [
+      0.7002214130476778
+     ],
      "missing": [
       "gemma-4-31b-it",
       "deepseek-v4-flash",
-      "qwen3.5-397b",
       "glm-5.2"
      ],
      "rho": null,
@@ -1640,14 +3032,19 @@
     },
     "kernel:last|abs|cka": {
      "measure": "kernel:last|abs|cka",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
+     "members": [
+      "qwen3.5-397b"
+     ],
+     "n": 1,
+     "log_params": [
+      26.723189328452353
+     ],
+     "values": [
+      0.9177983638694908
+     ],
      "missing": [
       "gemma-4-31b-it",
       "deepseek-v4-flash",
-      "qwen3.5-397b",
       "glm-5.2"
      ],
      "rho": null,
@@ -1658,14 +3055,19 @@
     },
     "kernel:mid|signed|mknn3": {
      "measure": "kernel:mid|signed|mknn3",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
+     "members": [
+      "qwen3.5-397b"
+     ],
+     "n": 1,
+     "log_params": [
+      26.723189328452353
+     ],
+     "values": [
+      0.7133333333333334
+     ],
      "missing": [
       "gemma-4-31b-it",
       "deepseek-v4-flash",
-      "qwen3.5-397b",
       "glm-5.2"
      ],
      "rho": null,
@@ -1676,14 +3078,19 @@
     },
     "kernel:mid|signed|mknn5": {
      "measure": "kernel:mid|signed|mknn5",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
+     "members": [
+      "qwen3.5-397b"
+     ],
+     "n": 1,
+     "log_params": [
+      26.723189328452353
+     ],
+     "values": [
+      0.784
+     ],
      "missing": [
       "gemma-4-31b-it",
       "deepseek-v4-flash",
-      "qwen3.5-397b",
       "glm-5.2"
      ],
      "rho": null,
@@ -1694,14 +3101,19 @@
     },
     "kernel:mid|signed|mknn10": {
      "measure": "kernel:mid|signed|mknn10",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
+     "members": [
+      "qwen3.5-397b"
+     ],
+     "n": 1,
+     "log_params": [
+      26.723189328452353
+     ],
+     "values": [
+      0.738
+     ],
      "missing": [
       "gemma-4-31b-it",
       "deepseek-v4-flash",
-      "qwen3.5-397b",
       "glm-5.2"
      ],
      "rho": null,
@@ -1712,14 +3124,19 @@
     },
     "kernel:mid|signed|mknn20": {
      "measure": "kernel:mid|signed|mknn20",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
+     "members": [
+      "qwen3.5-397b"
+     ],
+     "n": 1,
+     "log_params": [
+      26.723189328452353
+     ],
+     "values": [
+      0.743
+     ],
      "missing": [
       "gemma-4-31b-it",
       "deepseek-v4-flash",
-      "qwen3.5-397b",
       "glm-5.2"
      ],
      "rho": null,
@@ -1730,14 +3147,19 @@
     },
     "kernel:mid|signed|rsa": {
      "measure": "kernel:mid|signed|rsa",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
+     "members": [
+      "qwen3.5-397b"
+     ],
+     "n": 1,
+     "log_params": [
+      26.723189328452353
+     ],
+     "values": [
+      0.8312880764850482
+     ],
      "missing": [
       "gemma-4-31b-it",
       "deepseek-v4-flash",
-      "qwen3.5-397b",
       "glm-5.2"
      ],
      "rho": null,
@@ -1748,14 +3170,19 @@
     },
     "kernel:mid|signed|cka": {
      "measure": "kernel:mid|signed|cka",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
+     "members": [
+      "qwen3.5-397b"
+     ],
+     "n": 1,
+     "log_params": [
+      26.723189328452353
+     ],
+     "values": [
+      0.928244997223931
+     ],
      "missing": [
       "gemma-4-31b-it",
       "deepseek-v4-flash",
-      "qwen3.5-397b",
       "glm-5.2"
      ],
      "rho": null,
@@ -1766,14 +3193,19 @@
     },
     "kernel:mid|abs|mknn3": {
      "measure": "kernel:mid|abs|mknn3",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
+     "members": [
+      "qwen3.5-397b"
+     ],
+     "n": 1,
+     "log_params": [
+      26.723189328452353
+     ],
+     "values": [
+      0.5466666666666666
+     ],
      "missing": [
       "gemma-4-31b-it",
       "deepseek-v4-flash",
-      "qwen3.5-397b",
       "glm-5.2"
      ],
      "rho": null,
@@ -1784,14 +3216,19 @@
     },
     "kernel:mid|abs|mknn5": {
      "measure": "kernel:mid|abs|mknn5",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
+     "members": [
+      "qwen3.5-397b"
+     ],
+     "n": 1,
+     "log_params": [
+      26.723189328452353
+     ],
+     "values": [
+      0.692
+     ],
      "missing": [
       "gemma-4-31b-it",
       "deepseek-v4-flash",
-      "qwen3.5-397b",
       "glm-5.2"
      ],
      "rho": null,
@@ -1802,14 +3239,19 @@
     },
     "kernel:mid|abs|mknn10": {
      "measure": "kernel:mid|abs|mknn10",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
+     "members": [
+      "qwen3.5-397b"
+     ],
+     "n": 1,
+     "log_params": [
+      26.723189328452353
+     ],
+     "values": [
+      0.85
+     ],
      "missing": [
       "gemma-4-31b-it",
       "deepseek-v4-flash",
-      "qwen3.5-397b",
       "glm-5.2"
      ],
      "rho": null,
@@ -1820,14 +3262,19 @@
     },
     "kernel:mid|abs|mknn20": {
      "measure": "kernel:mid|abs|mknn20",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
+     "members": [
+      "qwen3.5-397b"
+     ],
+     "n": 1,
+     "log_params": [
+      26.723189328452353
+     ],
+     "values": [
+      0.727
+     ],
      "missing": [
       "gemma-4-31b-it",
       "deepseek-v4-flash",
-      "qwen3.5-397b",
       "glm-5.2"
      ],
      "rho": null,
@@ -1838,14 +3285,19 @@
     },
     "kernel:mid|abs|rsa": {
      "measure": "kernel:mid|abs|rsa",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
+     "members": [
+      "qwen3.5-397b"
+     ],
+     "n": 1,
+     "log_params": [
+      26.723189328452353
+     ],
+     "values": [
+      0.7002214130476778
+     ],
      "missing": [
       "gemma-4-31b-it",
       "deepseek-v4-flash",
-      "qwen3.5-397b",
       "glm-5.2"
      ],
      "rho": null,
@@ -1856,14 +3308,19 @@
     },
     "kernel:mid|abs|cka": {
      "measure": "kernel:mid|abs|cka",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
+     "members": [
+      "qwen3.5-397b"
+     ],
+     "n": 1,
+     "log_params": [
+      26.723189328452353
+     ],
+     "values": [
+      0.9177983638694908
+     ],
      "missing": [
       "gemma-4-31b-it",
       "deepseek-v4-flash",
-      "qwen3.5-397b",
       "glm-5.2"
      ],
      "rho": null,
@@ -1952,25 +3409,52 @@
     },
     "kernel:last|signed|mknn5": {
      "measure": "kernel:last|signed|mknn5",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
-     "missing": [
+     "members": [
       "t5-2b",
       "t5-4b",
       "t5-9b",
       "t5-27b",
+      "qwen3.5-397b"
+     ],
+     "n": 5,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139,
+      26.723189328452353
+     ],
+     "values": [
+      0.256,
+      0.22799999999999998,
+      0.24,
+      0.22000000000000003,
+      0.784
+     ],
+     "missing": [
       "gemma-4-31b-it",
       "deepseek-v4-flash",
-      "qwen3.5-397b",
       "glm-5.2"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "rho": 0.09999999999999999,
+     "perm_p_two_sided": 0.95,
+     "perm_p_min_attainable": 0.016666666666666666,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      0.1,
+      0.3
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 1.0,
+     "boot_share_rho_lt0": 0.0,
+     "significant": true,
+     "direction": "+",
+     "S1_item_boot_ci95": [
+      0.0,
+      0.9
+     ],
+     "S1_item_boot_excludes_0": false
     },
     "L": {
      "measure": "L",
@@ -2021,14 +3505,13 @@
      "text": "(iii) ни структура, ни уровень не отличимы от 0 → потолок знания о людях в этой области"
     },
     "kernel:last|signed|mknn5 × L": {
-     "outcome": "na",
-     "text": "нет данных"
+     "outcome": "ii",
+     "text": "(ii) структура растёт, уровень — нет → форма без калибровки («плохие виды»; Balestriero & LeCun 2026; Dawid & LeCun 2024)"
     }
    },
    "overall": {
-    "outcome": "iii",
-    "text": "(iii) ни структура, ни уровень не отличимы от 0 → потолок знания о людях в этой области",
-    "note": "предварительно: только C_tilde_bar × L; вторая мера структуры ждёт данных"
+    "outcome": "split",
+    "text": "структура расходится: C_tilde_bar × L: (iii) ни структура, ни уровень не отличимы от 0 → потолок знания о людях в этой области; kernel:last|signed|mknn5 × L: (ii) структура растёт, уровень — нет → форма без калибровки («плохие виды»; Balestriero & LeCun 2026; Dawid & LeCun 2024)"
    },
    "note": "описательно: смешаны семейства и режимы (адаптер на людях против промпта); L — R7‑буквальный; R5 нет — ряд совпадает с T5 (кроме L: R7‑буквальный вместо same‑people)"
   }
@@ -2062,7 +3545,98 @@
    }
   }
  },
- "other_bases_outside_ladder": {},
+ "other_bases_outside_ladder": {
+  "base-gemma-3-4b-pt": {
+   "values": {
+    "kernel:last|signed|mknn3": 0.15333333333333335,
+    "kernel:last|signed|mknn5": 0.22000000000000003,
+    "kernel:last|signed|mknn10": 0.318,
+    "kernel:last|signed|rsa": 0.04506517778400104,
+    "kernel:last|signed|cka": 0.4505650097974869,
+    "_ci95_people:last|signed|mknn5": [
+     0.2,
+     0.23199999999999998
+    ],
+    "kernel:last|abs|mknn3": 0.18000000000000002,
+    "kernel:last|abs|mknn5": 0.23199999999999998,
+    "kernel:last|abs|mknn10": 0.366,
+    "kernel:last|abs|rsa": 0.20057494449655883,
+    "kernel:last|abs|cka": 0.619099618972716,
+    "_ci95_people:last|abs|mknn5": [
+     0.22000000000000003,
+     0.252
+    ],
+    "kernel:mid|signed|mknn3": 0.20666666666666667,
+    "kernel:mid|signed|mknn5": 0.288,
+    "kernel:mid|signed|mknn10": 0.346,
+    "kernel:mid|signed|rsa": 0.07979832716120706,
+    "kernel:mid|signed|cka": 0.3349334412368742,
+    "_ci95_people:mid|signed|mknn5": [
+     0.264,
+     0.296
+    ],
+    "kernel:mid|abs|mknn3": 0.19333333333333333,
+    "kernel:mid|abs|mknn5": 0.252,
+    "kernel:mid|abs|mknn10": 0.33799999999999997,
+    "kernel:mid|abs|rsa": 0.14551946716696468,
+    "kernel:mid|abs|cka": 0.42029058723669976,
+    "_ci95_people:mid|abs|mknn5": [
+     0.24,
+     0.27599999999999997
+    ],
+    "kernel:last|signed|mknn20": 0.45599999999999996,
+    "kernel:last|abs|mknn20": 0.5,
+    "kernel:mid|signed|mknn20": 0.453,
+    "kernel:mid|abs|mknn20": 0.485
+   },
+   "n_params_loaded": 4300079472
+  },
+  "base-Qwen3-4B-Base": {
+   "values": {
+    "kernel:last|signed|mknn3": 0.11333333333333334,
+    "kernel:last|signed|mknn5": 0.192,
+    "kernel:last|signed|mknn10": 0.268,
+    "kernel:last|signed|rsa": -0.013062203674291903,
+    "kernel:last|signed|cka": 0.31178935995337637,
+    "_ci95_people:last|signed|mknn5": [
+     0.172,
+     0.20400000000000001
+    ],
+    "kernel:last|abs|mknn3": 0.17333333333333334,
+    "kernel:last|abs|mknn5": 0.20400000000000001,
+    "kernel:last|abs|mknn10": 0.316,
+    "kernel:last|abs|rsa": 0.14727318659927266,
+    "kernel:last|abs|cka": 0.45446038833548236,
+    "_ci95_people:last|abs|mknn5": [
+     0.184,
+     0.22000000000000003
+    ],
+    "kernel:mid|signed|mknn3": 0.19999999999999998,
+    "kernel:mid|signed|mknn5": 0.264,
+    "kernel:mid|signed|mknn10": 0.354,
+    "kernel:mid|signed|rsa": 0.07850378650644597,
+    "kernel:mid|signed|cka": 0.3194534218462806,
+    "_ci95_people:mid|signed|mknn5": [
+     0.24,
+     0.272
+    ],
+    "kernel:mid|abs|mknn3": 0.19999999999999998,
+    "kernel:mid|abs|mknn5": 0.26,
+    "kernel:mid|abs|mknn10": 0.356,
+    "kernel:mid|abs|rsa": 0.15691312740430594,
+    "kernel:mid|abs|cka": 0.43277459458192297,
+    "_ci95_people:mid|abs|mknn5": [
+     0.24,
+     0.27599999999999997
+    ],
+    "kernel:last|signed|mknn20": 0.41600000000000004,
+    "kernel:last|abs|mknn20": 0.472,
+    "kernel:mid|signed|mknn20": 0.458,
+    "kernel:mid|abs|mknn20": 0.499
+   },
+   "n_params_loaded": 4022468096
+  }
+ },
  "checks": {
   "A1_t5-2b-real_probs_sha256_matches_t5_json": true,
   "A1_t5-2b-real_analysis_cache_key_matches_probs": true,
@@ -2072,6 +3646,270 @@
   "A1_t5-9b-real_analysis_cache_key_matches_probs": true,
   "A1_t5-27b-real_probs_sha256_matches_t5_json": true,
   "A1_t5-27b-real_analysis_cache_key_matches_probs": true,
+  "A1_kernel_base-Qwen3.5-2B|kernel:last|signed|mknn3_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-2B|kernel:last|signed|mknn5_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-2B|kernel:last|signed|mknn10_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-2B|kernel:last|signed|rsa_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-2B|kernel:last|signed|cka_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-2B|kernel:last|abs|mknn3_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-2B|kernel:last|abs|mknn5_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-2B|kernel:last|abs|mknn10_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-2B|kernel:last|abs|rsa_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-2B|kernel:last|abs|cka_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-2B|kernel:mid|signed|mknn3_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-2B|kernel:mid|signed|mknn5_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-2B|kernel:mid|signed|mknn10_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-2B|kernel:mid|signed|rsa_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-2B|kernel:mid|signed|cka_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-2B|kernel:mid|abs|mknn3_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-2B|kernel:mid|abs|mknn5_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-2B|kernel:mid|abs|mknn10_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-2B|kernel:mid|abs|rsa_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-2B|kernel:mid|abs|cka_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-4B|kernel:last|signed|mknn3_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-4B|kernel:last|signed|mknn5_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-4B|kernel:last|signed|mknn10_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-4B|kernel:last|signed|rsa_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-4B|kernel:last|signed|cka_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-4B|kernel:last|abs|mknn3_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-4B|kernel:last|abs|mknn5_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-4B|kernel:last|abs|mknn10_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-4B|kernel:last|abs|rsa_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-4B|kernel:last|abs|cka_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-4B|kernel:mid|signed|mknn3_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-4B|kernel:mid|signed|mknn5_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-4B|kernel:mid|signed|mknn10_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-4B|kernel:mid|signed|rsa_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-4B|kernel:mid|signed|cka_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-4B|kernel:mid|abs|mknn3_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-4B|kernel:mid|abs|mknn5_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-4B|kernel:mid|abs|mknn10_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-4B|kernel:mid|abs|rsa_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-4B|kernel:mid|abs|cka_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-9B|kernel:last|signed|mknn3_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-9B|kernel:last|signed|mknn5_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-9B|kernel:last|signed|mknn10_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-9B|kernel:last|signed|rsa_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-9B|kernel:last|signed|cka_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-9B|kernel:last|abs|mknn3_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-9B|kernel:last|abs|mknn5_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-9B|kernel:last|abs|mknn10_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-9B|kernel:last|abs|rsa_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-9B|kernel:last|abs|cka_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-9B|kernel:mid|signed|mknn3_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-9B|kernel:mid|signed|mknn5_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-9B|kernel:mid|signed|mknn10_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-9B|kernel:mid|signed|rsa_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-9B|kernel:mid|signed|cka_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-9B|kernel:mid|abs|mknn3_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-9B|kernel:mid|abs|mknn5_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-9B|kernel:mid|abs|mknn10_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-9B|kernel:mid|abs|rsa_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-9B|kernel:mid|abs|cka_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.6-27B|kernel:last|signed|mknn3_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.6-27B|kernel:last|signed|mknn5_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.6-27B|kernel:last|signed|mknn10_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.6-27B|kernel:last|signed|rsa_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.6-27B|kernel:last|signed|cka_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.6-27B|kernel:last|abs|mknn3_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.6-27B|kernel:last|abs|mknn5_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.6-27B|kernel:last|abs|mknn10_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.6-27B|kernel:last|abs|rsa_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.6-27B|kernel:last|abs|cka_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.6-27B|kernel:mid|signed|mknn3_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.6-27B|kernel:mid|signed|mknn5_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.6-27B|kernel:mid|signed|mknn10_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.6-27B|kernel:mid|signed|rsa_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.6-27B|kernel:mid|signed|cka_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.6-27B|kernel:mid|abs|mknn3_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.6-27B|kernel:mid|abs|mknn5_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.6-27B|kernel:mid|abs|mknn10_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.6-27B|kernel:mid|abs|rsa_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.6-27B|kernel:mid|abs|cka_matches_e11_json": true,
+  "A1_kernel_t5-2b-real|kernel:last|signed|mknn3_matches_e11_json": true,
+  "A1_kernel_t5-2b-real|kernel:last|signed|mknn5_matches_e11_json": true,
+  "A1_kernel_t5-2b-real|kernel:last|signed|mknn10_matches_e11_json": true,
+  "A1_kernel_t5-2b-real|kernel:last|signed|rsa_matches_e11_json": true,
+  "A1_kernel_t5-2b-real|kernel:last|signed|cka_matches_e11_json": true,
+  "A1_kernel_t5-2b-real|kernel:last|abs|mknn3_matches_e11_json": true,
+  "A1_kernel_t5-2b-real|kernel:last|abs|mknn5_matches_e11_json": true,
+  "A1_kernel_t5-2b-real|kernel:last|abs|mknn10_matches_e11_json": true,
+  "A1_kernel_t5-2b-real|kernel:last|abs|rsa_matches_e11_json": true,
+  "A1_kernel_t5-2b-real|kernel:last|abs|cka_matches_e11_json": true,
+  "A1_kernel_t5-2b-real|kernel:mid|signed|mknn3_matches_e11_json": true,
+  "A1_kernel_t5-2b-real|kernel:mid|signed|mknn5_matches_e11_json": true,
+  "A1_kernel_t5-2b-real|kernel:mid|signed|mknn10_matches_e11_json": true,
+  "A1_kernel_t5-2b-real|kernel:mid|signed|rsa_matches_e11_json": true,
+  "A1_kernel_t5-2b-real|kernel:mid|signed|cka_matches_e11_json": true,
+  "A1_kernel_t5-2b-real|kernel:mid|abs|mknn3_matches_e11_json": true,
+  "A1_kernel_t5-2b-real|kernel:mid|abs|mknn5_matches_e11_json": true,
+  "A1_kernel_t5-2b-real|kernel:mid|abs|mknn10_matches_e11_json": true,
+  "A1_kernel_t5-2b-real|kernel:mid|abs|rsa_matches_e11_json": true,
+  "A1_kernel_t5-2b-real|kernel:mid|abs|cka_matches_e11_json": true,
+  "A1_kernel_t5-4b-real|kernel:last|signed|mknn3_matches_e11_json": true,
+  "A1_kernel_t5-4b-real|kernel:last|signed|mknn5_matches_e11_json": true,
+  "A1_kernel_t5-4b-real|kernel:last|signed|mknn10_matches_e11_json": true,
+  "A1_kernel_t5-4b-real|kernel:last|signed|rsa_matches_e11_json": true,
+  "A1_kernel_t5-4b-real|kernel:last|signed|cka_matches_e11_json": true,
+  "A1_kernel_t5-4b-real|kernel:last|abs|mknn3_matches_e11_json": true,
+  "A1_kernel_t5-4b-real|kernel:last|abs|mknn5_matches_e11_json": true,
+  "A1_kernel_t5-4b-real|kernel:last|abs|mknn10_matches_e11_json": true,
+  "A1_kernel_t5-4b-real|kernel:last|abs|rsa_matches_e11_json": true,
+  "A1_kernel_t5-4b-real|kernel:last|abs|cka_matches_e11_json": true,
+  "A1_kernel_t5-4b-real|kernel:mid|signed|mknn3_matches_e11_json": true,
+  "A1_kernel_t5-4b-real|kernel:mid|signed|mknn5_matches_e11_json": true,
+  "A1_kernel_t5-4b-real|kernel:mid|signed|mknn10_matches_e11_json": true,
+  "A1_kernel_t5-4b-real|kernel:mid|signed|rsa_matches_e11_json": true,
+  "A1_kernel_t5-4b-real|kernel:mid|signed|cka_matches_e11_json": true,
+  "A1_kernel_t5-4b-real|kernel:mid|abs|mknn3_matches_e11_json": true,
+  "A1_kernel_t5-4b-real|kernel:mid|abs|mknn5_matches_e11_json": true,
+  "A1_kernel_t5-4b-real|kernel:mid|abs|mknn10_matches_e11_json": true,
+  "A1_kernel_t5-4b-real|kernel:mid|abs|rsa_matches_e11_json": true,
+  "A1_kernel_t5-4b-real|kernel:mid|abs|cka_matches_e11_json": true,
+  "A1_kernel_t5-9b-real|kernel:last|signed|mknn3_matches_e11_json": true,
+  "A1_kernel_t5-9b-real|kernel:last|signed|mknn5_matches_e11_json": true,
+  "A1_kernel_t5-9b-real|kernel:last|signed|mknn10_matches_e11_json": true,
+  "A1_kernel_t5-9b-real|kernel:last|signed|rsa_matches_e11_json": true,
+  "A1_kernel_t5-9b-real|kernel:last|signed|cka_matches_e11_json": true,
+  "A1_kernel_t5-9b-real|kernel:last|abs|mknn3_matches_e11_json": true,
+  "A1_kernel_t5-9b-real|kernel:last|abs|mknn5_matches_e11_json": true,
+  "A1_kernel_t5-9b-real|kernel:last|abs|mknn10_matches_e11_json": true,
+  "A1_kernel_t5-9b-real|kernel:last|abs|rsa_matches_e11_json": true,
+  "A1_kernel_t5-9b-real|kernel:last|abs|cka_matches_e11_json": true,
+  "A1_kernel_t5-9b-real|kernel:mid|signed|mknn3_matches_e11_json": true,
+  "A1_kernel_t5-9b-real|kernel:mid|signed|mknn5_matches_e11_json": true,
+  "A1_kernel_t5-9b-real|kernel:mid|signed|mknn10_matches_e11_json": true,
+  "A1_kernel_t5-9b-real|kernel:mid|signed|rsa_matches_e11_json": true,
+  "A1_kernel_t5-9b-real|kernel:mid|signed|cka_matches_e11_json": true,
+  "A1_kernel_t5-9b-real|kernel:mid|abs|mknn3_matches_e11_json": true,
+  "A1_kernel_t5-9b-real|kernel:mid|abs|mknn5_matches_e11_json": true,
+  "A1_kernel_t5-9b-real|kernel:mid|abs|mknn10_matches_e11_json": true,
+  "A1_kernel_t5-9b-real|kernel:mid|abs|rsa_matches_e11_json": true,
+  "A1_kernel_t5-9b-real|kernel:mid|abs|cka_matches_e11_json": true,
+  "A1_kernel_t5-27b-real|kernel:last|signed|mknn3_matches_e11_json": true,
+  "A1_kernel_t5-27b-real|kernel:last|signed|mknn5_matches_e11_json": true,
+  "A1_kernel_t5-27b-real|kernel:last|signed|mknn10_matches_e11_json": true,
+  "A1_kernel_t5-27b-real|kernel:last|signed|rsa_matches_e11_json": true,
+  "A1_kernel_t5-27b-real|kernel:last|signed|cka_matches_e11_json": true,
+  "A1_kernel_t5-27b-real|kernel:last|abs|mknn3_matches_e11_json": true,
+  "A1_kernel_t5-27b-real|kernel:last|abs|mknn5_matches_e11_json": true,
+  "A1_kernel_t5-27b-real|kernel:last|abs|mknn10_matches_e11_json": true,
+  "A1_kernel_t5-27b-real|kernel:last|abs|rsa_matches_e11_json": true,
+  "A1_kernel_t5-27b-real|kernel:last|abs|cka_matches_e11_json": true,
+  "A1_kernel_t5-27b-real|kernel:mid|signed|mknn3_matches_e11_json": true,
+  "A1_kernel_t5-27b-real|kernel:mid|signed|mknn5_matches_e11_json": true,
+  "A1_kernel_t5-27b-real|kernel:mid|signed|mknn10_matches_e11_json": true,
+  "A1_kernel_t5-27b-real|kernel:mid|signed|rsa_matches_e11_json": true,
+  "A1_kernel_t5-27b-real|kernel:mid|signed|cka_matches_e11_json": true,
+  "A1_kernel_t5-27b-real|kernel:mid|abs|mknn3_matches_e11_json": true,
+  "A1_kernel_t5-27b-real|kernel:mid|abs|mknn5_matches_e11_json": true,
+  "A1_kernel_t5-27b-real|kernel:mid|abs|mknn10_matches_e11_json": true,
+  "A1_kernel_t5-27b-real|kernel:mid|abs|rsa_matches_e11_json": true,
+  "A1_kernel_t5-27b-real|kernel:mid|abs|cka_matches_e11_json": true,
+  "A1_kernel_base-gemma-3-4b-pt|kernel:last|signed|mknn3_matches_e11_json": true,
+  "A1_kernel_base-gemma-3-4b-pt|kernel:last|signed|mknn5_matches_e11_json": true,
+  "A1_kernel_base-gemma-3-4b-pt|kernel:last|signed|mknn10_matches_e11_json": true,
+  "A1_kernel_base-gemma-3-4b-pt|kernel:last|signed|rsa_matches_e11_json": true,
+  "A1_kernel_base-gemma-3-4b-pt|kernel:last|signed|cka_matches_e11_json": true,
+  "A1_kernel_base-gemma-3-4b-pt|kernel:last|abs|mknn3_matches_e11_json": true,
+  "A1_kernel_base-gemma-3-4b-pt|kernel:last|abs|mknn5_matches_e11_json": true,
+  "A1_kernel_base-gemma-3-4b-pt|kernel:last|abs|mknn10_matches_e11_json": true,
+  "A1_kernel_base-gemma-3-4b-pt|kernel:last|abs|rsa_matches_e11_json": true,
+  "A1_kernel_base-gemma-3-4b-pt|kernel:last|abs|cka_matches_e11_json": true,
+  "A1_kernel_base-gemma-3-4b-pt|kernel:mid|signed|mknn3_matches_e11_json": true,
+  "A1_kernel_base-gemma-3-4b-pt|kernel:mid|signed|mknn5_matches_e11_json": true,
+  "A1_kernel_base-gemma-3-4b-pt|kernel:mid|signed|mknn10_matches_e11_json": true,
+  "A1_kernel_base-gemma-3-4b-pt|kernel:mid|signed|rsa_matches_e11_json": true,
+  "A1_kernel_base-gemma-3-4b-pt|kernel:mid|signed|cka_matches_e11_json": true,
+  "A1_kernel_base-gemma-3-4b-pt|kernel:mid|abs|mknn3_matches_e11_json": true,
+  "A1_kernel_base-gemma-3-4b-pt|kernel:mid|abs|mknn5_matches_e11_json": true,
+  "A1_kernel_base-gemma-3-4b-pt|kernel:mid|abs|mknn10_matches_e11_json": true,
+  "A1_kernel_base-gemma-3-4b-pt|kernel:mid|abs|rsa_matches_e11_json": true,
+  "A1_kernel_base-gemma-3-4b-pt|kernel:mid|abs|cka_matches_e11_json": true,
+  "A1_kernel_base-Qwen3-4B-Base|kernel:last|signed|mknn3_matches_e11_json": true,
+  "A1_kernel_base-Qwen3-4B-Base|kernel:last|signed|mknn5_matches_e11_json": true,
+  "A1_kernel_base-Qwen3-4B-Base|kernel:last|signed|mknn10_matches_e11_json": true,
+  "A1_kernel_base-Qwen3-4B-Base|kernel:last|signed|rsa_matches_e11_json": true,
+  "A1_kernel_base-Qwen3-4B-Base|kernel:last|signed|cka_matches_e11_json": true,
+  "A1_kernel_base-Qwen3-4B-Base|kernel:last|abs|mknn3_matches_e11_json": true,
+  "A1_kernel_base-Qwen3-4B-Base|kernel:last|abs|mknn5_matches_e11_json": true,
+  "A1_kernel_base-Qwen3-4B-Base|kernel:last|abs|mknn10_matches_e11_json": true,
+  "A1_kernel_base-Qwen3-4B-Base|kernel:last|abs|rsa_matches_e11_json": true,
+  "A1_kernel_base-Qwen3-4B-Base|kernel:last|abs|cka_matches_e11_json": true,
+  "A1_kernel_base-Qwen3-4B-Base|kernel:mid|signed|mknn3_matches_e11_json": true,
+  "A1_kernel_base-Qwen3-4B-Base|kernel:mid|signed|mknn5_matches_e11_json": true,
+  "A1_kernel_base-Qwen3-4B-Base|kernel:mid|signed|mknn10_matches_e11_json": true,
+  "A1_kernel_base-Qwen3-4B-Base|kernel:mid|signed|rsa_matches_e11_json": true,
+  "A1_kernel_base-Qwen3-4B-Base|kernel:mid|signed|cka_matches_e11_json": true,
+  "A1_kernel_base-Qwen3-4B-Base|kernel:mid|abs|mknn3_matches_e11_json": true,
+  "A1_kernel_base-Qwen3-4B-Base|kernel:mid|abs|mknn5_matches_e11_json": true,
+  "A1_kernel_base-Qwen3-4B-Base|kernel:mid|abs|mknn10_matches_e11_json": true,
+  "A1_kernel_base-Qwen3-4B-Base|kernel:mid|abs|rsa_matches_e11_json": true,
+  "A1_kernel_base-Qwen3-4B-Base|kernel:mid|abs|cka_matches_e11_json": true,
+  "A1_kernel_R5:qwen3.5-397b|kernel:last|signed|mknn3_matches_e11_json": true,
+  "A1_kernel_R5:qwen3.5-397b|kernel:last|signed|mknn5_matches_e11_json": true,
+  "A1_kernel_R5:qwen3.5-397b|kernel:last|signed|mknn10_matches_e11_json": true,
+  "A1_kernel_R5:qwen3.5-397b|kernel:last|signed|rsa_matches_e11_json": true,
+  "A1_kernel_R5:qwen3.5-397b|kernel:last|signed|cka_matches_e11_json": true,
+  "A1_kernel_R5:qwen3.5-397b|kernel:last|abs|mknn3_matches_e11_json": true,
+  "A1_kernel_R5:qwen3.5-397b|kernel:last|abs|mknn5_matches_e11_json": true,
+  "A1_kernel_R5:qwen3.5-397b|kernel:last|abs|mknn10_matches_e11_json": true,
+  "A1_kernel_R5:qwen3.5-397b|kernel:last|abs|rsa_matches_e11_json": true,
+  "A1_kernel_R5:qwen3.5-397b|kernel:last|abs|cka_matches_e11_json": true,
+  "A1_kernel_R5:qwen3.5-397b|kernel:mid|signed|mknn3_matches_e11_json": true,
+  "A1_kernel_R5:qwen3.5-397b|kernel:mid|signed|mknn5_matches_e11_json": true,
+  "A1_kernel_R5:qwen3.5-397b|kernel:mid|signed|mknn10_matches_e11_json": true,
+  "A1_kernel_R5:qwen3.5-397b|kernel:mid|signed|rsa_matches_e11_json": true,
+  "A1_kernel_R5:qwen3.5-397b|kernel:mid|signed|cka_matches_e11_json": true,
+  "A1_kernel_R5:qwen3.5-397b|kernel:mid|abs|mknn3_matches_e11_json": true,
+  "A1_kernel_R5:qwen3.5-397b|kernel:mid|abs|mknn5_matches_e11_json": true,
+  "A1_kernel_R5:qwen3.5-397b|kernel:mid|abs|mknn10_matches_e11_json": true,
+  "A1_kernel_R5:qwen3.5-397b|kernel:mid|abs|rsa_matches_e11_json": true,
+  "A1_kernel_R5:qwen3.5-397b|kernel:mid|abs|cka_matches_e11_json": true,
+  "A1_kernel_base-Qwen3.5-2B|last|signed|mknn5_ci_matches_e11": true,
+  "A1_kernel_base-Qwen3.5-2B|last|abs|mknn5_ci_matches_e11": true,
+  "A1_kernel_base-Qwen3.5-2B|mid|signed|mknn5_ci_matches_e11": true,
+  "A1_kernel_base-Qwen3.5-2B|mid|abs|mknn5_ci_matches_e11": true,
+  "A1_kernel_base-Qwen3.5-4B|last|signed|mknn5_ci_matches_e11": true,
+  "A1_kernel_base-Qwen3.5-4B|last|abs|mknn5_ci_matches_e11": true,
+  "A1_kernel_base-Qwen3.5-4B|mid|signed|mknn5_ci_matches_e11": true,
+  "A1_kernel_base-Qwen3.5-4B|mid|abs|mknn5_ci_matches_e11": true,
+  "A1_kernel_base-Qwen3.5-9B|last|signed|mknn5_ci_matches_e11": true,
+  "A1_kernel_base-Qwen3.5-9B|last|abs|mknn5_ci_matches_e11": true,
+  "A1_kernel_base-Qwen3.5-9B|mid|signed|mknn5_ci_matches_e11": true,
+  "A1_kernel_base-Qwen3.5-9B|mid|abs|mknn5_ci_matches_e11": true,
+  "A1_kernel_base-Qwen3.6-27B|last|signed|mknn5_ci_matches_e11": true,
+  "A1_kernel_base-Qwen3.6-27B|last|abs|mknn5_ci_matches_e11": true,
+  "A1_kernel_base-Qwen3.6-27B|mid|signed|mknn5_ci_matches_e11": true,
+  "A1_kernel_base-Qwen3.6-27B|mid|abs|mknn5_ci_matches_e11": true,
+  "A1_kernel_t5-2b-real|last|signed|mknn5_ci_matches_e11": true,
+  "A1_kernel_t5-2b-real|last|abs|mknn5_ci_matches_e11": true,
+  "A1_kernel_t5-2b-real|mid|signed|mknn5_ci_matches_e11": true,
+  "A1_kernel_t5-2b-real|mid|abs|mknn5_ci_matches_e11": true,
+  "A1_kernel_t5-4b-real|last|signed|mknn5_ci_matches_e11": true,
+  "A1_kernel_t5-4b-real|last|abs|mknn5_ci_matches_e11": true,
+  "A1_kernel_t5-4b-real|mid|signed|mknn5_ci_matches_e11": true,
+  "A1_kernel_t5-4b-real|mid|abs|mknn5_ci_matches_e11": true,
+  "A1_kernel_t5-9b-real|last|signed|mknn5_ci_matches_e11": true,
+  "A1_kernel_t5-9b-real|last|abs|mknn5_ci_matches_e11": true,
+  "A1_kernel_t5-9b-real|mid|signed|mknn5_ci_matches_e11": true,
+  "A1_kernel_t5-9b-real|mid|abs|mknn5_ci_matches_e11": true,
+  "A1_kernel_t5-27b-real|last|signed|mknn5_ci_matches_e11": true,
+  "A1_kernel_t5-27b-real|last|abs|mknn5_ci_matches_e11": true,
+  "A1_kernel_t5-27b-real|mid|signed|mknn5_ci_matches_e11": true,
+  "A1_kernel_t5-27b-real|mid|abs|mknn5_ci_matches_e11": true,
+  "A1_kernel_base-gemma-3-4b-pt|last|signed|mknn5_ci_matches_e11": true,
+  "A1_kernel_base-gemma-3-4b-pt|last|abs|mknn5_ci_matches_e11": true,
+  "A1_kernel_base-gemma-3-4b-pt|mid|signed|mknn5_ci_matches_e11": true,
+  "A1_kernel_base-gemma-3-4b-pt|mid|abs|mknn5_ci_matches_e11": true,
+  "A1_kernel_base-Qwen3-4B-Base|last|signed|mknn5_ci_matches_e11": true,
+  "A1_kernel_base-Qwen3-4B-Base|last|abs|mknn5_ci_matches_e11": true,
+  "A1_kernel_base-Qwen3-4B-Base|mid|signed|mknn5_ci_matches_e11": true,
+  "A1_kernel_base-Qwen3-4B-Base|mid|abs|mknn5_ci_matches_e11": true,
+  "A1_kernel_R5:qwen3.5-397b|last|signed|mknn5_ci_matches_e11": true,
+  "A1_kernel_R5:qwen3.5-397b|last|abs|mknn5_ci_matches_e11": true,
+  "A1_kernel_R5:qwen3.5-397b|mid|signed|mknn5_ci_matches_e11": true,
+  "A1_kernel_R5:qwen3.5-397b|mid|abs|mknn5_ci_matches_e11": true,
   "A1_t5-2b-real_n_people": true,
   "A1_t5-2b-real_C_tilde_bar_equals_k_mean_psi": true,
   "A1_t5-2b-real_L_same_mean": true,
@@ -2099,10 +3937,11 @@
   "A1_t5-27b-real_L_literal_mean": true,
   "A1_t5-27b-real_C_tilde_bar_ci_reproduced": true,
   "A1_t5-27b-real_L_ci_reproduced": true,
-  "A1_t5-27b-real_L_literal_ci_reproduced": true
+  "A1_t5-27b-real_L_literal_ci_reproduced": true,
+  "A3_size_ranks_hf_equal_loaded": true
  },
  "checks_all_ok": true,
  "author_prediction": "(ii): структура растёт, уровень — нет (v3.12)",
  "caveat_small_n": "4 точки в ряду T5 и 4 в R5: вывод описательный; бутстрэп людей отражает точность точек, а не выборку моделей; перестановочный p при n = 4 не опускается ниже 0,083",
- "seconds": 0.2
+ "seconds": 30.4
 }
