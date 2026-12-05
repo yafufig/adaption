@@ -255,6 +255,47 @@ def l4_shape_v4(ax, z):
     ax.set_xlim(-1.3, 1.3); ax.set_ylim(-1.3, 1.3); ax.set_aspect("equal"); ax.axis("off")
 
 
+# ---- L4 v5 (LAST iteration; rule pre-registered in knowledge/_meta/log.md): v4 with ONE change of the ES channel:
+# raggedness amplitude 0.09 -> 0.22, six fixed frequencies from 11-31 (11, 13, 17, 19, 23, 29: primes, pairwise
+# incommensurate periods; phases unchanged = L4V2_PHASES), outline width limited to 0.3-2.0 pt (was 0.3-3.5).
+# Everything else exactly as v4 (A star, O lobes, area pi, E size 0.38-0.58, extremity outline grey, acq lean).
+# Constants and source sha256 frozen in prototypes/l4v5-constants.json before the audit.
+# RESULT (l4v5_audit.py -> mapping-audit-l4v5.json): (a) FAILS - C4 R^2 of ES 0.359 < 0.5 (C1, C2, C6 T 0.957,
+# K1 pass; K2 0.664 reported); (b) 6/6, (c) 0.002, (d) K5 pass -> NOT ADMITTED; L4 finally not used.
+L4V5_RAG_MAX = 0.22
+L4V5_FREQS = np.array([11, 13, 17, 19, 23, 29])
+L4V5_LW = (0.3, 2.0)
+
+
+def l4v5_contour(z, n=L4V2_N):
+    th = np.linspace(0, 2 * np.pi, n, endpoint=False)
+    s = float(np.clip((1 - z["A"]) / 2, 0, 1))
+    o = float(np.clip(z["O"], -1, 1))
+    r = (1 - s) + s * _l4v2_star_radius(th)
+    lobes = L4V4_LOBES_POS if o > 0 else L4V4_LOBES_NEG
+    r = r * (1 + L4V4_LOBE_AMP * abs(o) * np.cos(lobes * (th - np.pi / 2)))
+    r = r * np.sqrt(np.pi / (0.5 * np.mean(r ** 2) * 2 * np.pi))            # constant area pi
+    g = float(L4V5_RAG_MAX * np.clip((1 - z["ES"]) / 2, 0, 1))
+    rag = np.sin(np.outer(th, L4V5_FREQS) + L4V2_PHASES).sum(1)
+    rag = rag / np.abs(np.sin(np.outer(np.linspace(0, 2 * np.pi, 20000), L4V5_FREQS) + L4V2_PHASES).sum(1)).max()
+    r = r * (1 + g * rag)
+    e = float(np.clip((z["E"] + 1) / 2, 0, 1))
+    size = L4V4_SIZE[0] + (L4V4_SIZE[1] - L4V4_SIZE[0]) * e
+    x, y = size * r * np.cos(th), size * r * np.sin(th)
+    x = x + L4V4_SHEAR * float(np.clip(z["acquiescence"], -1, 1)) * y
+    t = float(np.clip((z["extremity"] + 1) / 2, 0, 1))
+    style = {"lw": L4V5_LW[0] + (L4V5_LW[1] - L4V5_LW[0]) * t,
+             "edge_grey": L4V4_EDGE[0] + (L4V4_EDGE[1] - L4V4_EDGE[0]) * t}
+    return np.column_stack([x, y]), style
+
+
+def l4_shape_v5(ax, z):
+    """L4 v5 = v4 with a coarser, stronger ES raggedness (0.22; frequencies 11-29) and a thinner outline (<= 2 pt)."""
+    xy, st = l4v5_contour(z)
+    ax.add_patch(Polygon(xy, fc=str(L4V4_FILL), ec=str(round(st["edge_grey"], 6)), lw=st["lw"], joinstyle="round"))
+    ax.set_xlim(-1.3, 1.3); ax.set_ylim(-1.3, 1.3); ax.set_aspect("equal"); ax.axis("off")
+
+
 def l5_composition(ax, z, seed=0):
     """Balance (ES): centre of mass near centre vs tilted to a corner; density (E); complexity (O)."""
     rng = np.random.default_rng(seed)
