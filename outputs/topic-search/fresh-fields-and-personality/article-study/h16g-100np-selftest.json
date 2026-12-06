@@ -4,6 +4,7 @@
  "calibration_item_shift_invariance_maxabs": 4.440892098500626e-16,
  "cohort_curve_direct_maxabs": 0.0,
  "synthetic_full_pipeline_passed": true,
+ "synthetic_cache_gate_and_fallback_passed": true,
  "domain_groups_checked": [
   4,
   4

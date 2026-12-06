@@ -157,8 +157,8 @@ def data_and_forecasts():
     train_arr, test_arr = load_array(TRAIN_ARRAY), load_array(TEST_ARRAY)
     e = test_arr["expect"]
     etr = train_arr["expect"][:, :, 0]
-    invalid_test = int((~np.isfinite(e[:, :, 0])).sum())
-    invalid_train = int((~np.isfinite(etr)).sum())
+    invalid_test = int((test_arr["status"][:, :, 0] == 2).sum())
+    invalid_train = int((train_arr["status"][:, :, 0] == 2).sum())
     e = np.where(np.isfinite(e), e, cohort_mean)
     etr = np.where(np.isfinite(etr), etr, cohort_mean)
     real = [e[:, h, 0] for h in range(2)]
@@ -421,11 +421,38 @@ def cmd_selftest(_args):
     assert sum(counts.values()) == 6
     fits = calibrated_losses(synthetic)
     assert all(value["M"].shape == (SUBSAMPLES, N_TEST) and np.isfinite(value["M"]).all() for value in fits.values())
+    import tempfile
+    original_paths = (TRAIN_CACHE, TEST_CACHE, TRAIN_ARRAY, TEST_ARRAY)
+    with tempfile.TemporaryDirectory(dir=ROOT / "work") as temporary:
+        temporary = Path(temporary)
+        probabilities = [[0.2] * 5 for _ in range(10)]
+        invalid_train_key = f"{NP100_TRAIN_OFFSET}|h0|real"
+        invalid_test_key = f"{NP100_TEST_OFFSET}|h0|real"
+        for training, filename in ((True, "train.jsonl"), (False, "test.jsonl")):
+            with (temporary / filename).open("w") as stream:
+                for key in sorted(expected_keys(training)):
+                    probs = None if key in (invalid_train_key, invalid_test_key) else probabilities
+                    stream.write(json.dumps({"key": key, "probs": probs}) + "\n")
+        globals()["TRAIN_CACHE"], globals()["TEST_CACHE"] = temporary / "train.jsonl", temporary / "test.jsonl"
+        _tc, train_arr, train_info, train_ok = cache_audit(True)
+        _sc, test_arr, test_info, test_ok = cache_audit(False)
+        assert train_ok and test_ok and train_info["records"] == 376 and test_info["records"] == 2695
+        for filename, arr in (("train.npz", train_arr), ("test.npz", test_arr)):
+            with (temporary / filename).open("wb") as stream:
+                np.savez_compressed(stream, **arr)
+        globals()["TRAIN_ARRAY"], globals()["TEST_ARRAY"] = temporary / "train.npz", temporary / "test.npz"
+        fake = data_and_forecasts()
+        assert fake.invalid_train == 1 and fake.invalid_test == 1
+        assert np.allclose(fake.train_pred[0][0], fake.cohort_mean)
+        assert np.allclose(fake.real[0][0], fake.cohort_mean)
+        assert np.allclose(fake.train_pred[1][0], 3.0) and np.allclose(fake.real[1][0], 3.0)
+    globals()["TRAIN_CACHE"], globals()["TEST_CACHE"], globals()["TRAIN_ARRAY"], globals()["TEST_ARRAY"] = original_paths
     out = {"status": "synthetic/mechanics only; no 100NP Gemma result",
            "wide_reduces_to_h16_delta_maxabs": max_difference,
            "calibration_item_shift_invariance_maxabs": calibration_shift_error,
            "cohort_curve_direct_maxabs": curve_error,
            "synthetic_full_pipeline_passed": True,
+           "synthetic_cache_gate_and_fallback_passed": True,
            "domain_groups_checked": [len(groups) for _cols, groups in histories], "passed": True}
     dump(HERE / "h16g-100np-selftest.json", out, "w")
     print(json.dumps(out, indent=1))
