@@ -1,0 +1,81 @@
+{
+ "block": "IPIP-5 reserve predictions (plan v3.21, H16-G)",
+ "plan": "input/ideas/text-vs-cohort-plan-v3.21.md",
+ "plan_version": "v3.21",
+ "hypothesis": "H16-G: Δ100 = median MSE(Gemma-cal_100) − median MSE(min(P1_100, P4_100)) < 0 (верхняя 95 % < 0)",
+ "targets_seen": false,
+ "model": "gemma-4-31b-it",
+ "variant": "base",
+ "split": "reserve",
+ "pid": "700000 + i, i = 0..799",
+ "reserve_rows": "indices[1600:2400] of the frozen ipip5_access permutation",
+ "index_list_sha256_reserve800": "3af97b0fefdbbcdb2ab36ecf4b956a8b7ff2b692e7eafb4274c48240db6face5",
+ "blind_manifest_sha256": "c998153f307c77b066d35db4c37e4127552cd7f27d19aa24a23bf92e57976d62",
+ "cache": {
+  "path": "work/ipip5/reserve-gemma-4-31b-it.jsonl",
+  "sha256": "695247139e12d9a0d1b447aaec72a4d5777a42f5795a7f00b9d2eff8e8f174c8",
+  "bytes": 7643382,
+  "records": 8800,
+  "unparsed_lines": 0,
+  "unexpected_keys": 0,
+  "complete_people": 800,
+  "complete_prefix": 800,
+  "calls_present": 8800,
+  "calls_valid": 8800,
+  "calls_expected": 8800,
+  "valid_share_present": 1.0,
+  "invalid_real_perm": 0,
+  "invalid_none": 0
+ },
+ "array": {
+  "path": "work/ipip5/r5arr-base-gemma-reserve.npz",
+  "sha256": "57d45d1fbfaa84c9570c95867fc9df19c75a5c4a42f22e0ee7e8312f6a3b1eae",
+  "bytes": 69413,
+  "sha256_array_expect": "fb21c4c4a5786762727f15422ea31889f3b32d49c974a27ce7d711ddd55580d4",
+  "sha256_array_none_expect": "9ef1107d988c795efbafc7825ad05f49095c85f334236bfd1e006d2b7c943f3e",
+  "sha256_array_status": "e5e5b1b3da18135387e9d2b54e1c39404a7e77ca2afb40b092af9f6281ebd047",
+  "format": "probs (n,2,5,10,5) float32 NaN = missing/invalid; expect = sum d p(d); status 0 missing 1 valid 2 invalid; axis 2 = real, perm0..3; base: none_*, rep_* (no repeat on the reserve)"
+ },
+ "complete_people": 800,
+ "n_people_required": 800,
+ "technical_gate": {
+  "rule": "доля валидных ответов среди всех вызовов (real, perm0..3, none) ≥ 0.95; 800 полных людей",
+  "valid_share": 1.0,
+  "passed": true
+ },
+ "training_array_for_calibration": {
+  "path": "work/ipip5/r5arr-train-base-gemma-4-31b-it.npz",
+  "sha256": "773031b189c3767ad2c9a88026304e7bf0fea8ca83fde5ca6b2a33e3402776b3",
+  "gate_train": {
+   "valid_share_train": 1.0,
+   "signal_sd": 0.23703922527462518,
+   "between_sd_raw": 0.2673203082539601,
+   "var_repeat_mean": 0.012293274755856962,
+   "repeat_people": 100,
+   "passed": true,
+   "train_people_with_real": 400
+  }
+ },
+ "permutation_blocks": [
+  [
+   0,
+   800
+  ]
+ ],
+ "permutation_note": "r5_scheduler: jobs_for over all 800 reserve people at once (default_rng(1974))",
+ "code_sha256": {
+  "h16g_reserve.py": "9b32589a4a069b61a21224f2a932286a306d12cac5b4f699b4157836b00aade2",
+  "adapter_identity_confirm5.py": "d6560faa522c8e595ddafa9e27baa017a5683c81d319b4de1fc66b2eeda172e2",
+  "adapter_identity_predict5.py": "2ca7be4b665de681db58243898392a2579186ab2353e6ef63ea9646a4ff87084",
+  "ipip5_access.py": "5bc2550ff52732f8a932e9887b603df9b25701847b6004f87ffdc6faab35d6d1",
+  "r5_scheduler.py": "55f1b3f2cf08eda3af974cd207407253ab324881f3ececb8213ec4d0649f4445",
+  "adapter_identity_r5.py": "c08fee8481d9090a7778b4c70ebd1b1a069e31635bdfe3f44827412618d4cd4e",
+  "adapter_identity_r7.py": "c1b50e7032e356f594552c05cb3da2bae3c55698437c59cdcb3453a0c3a2dd6b",
+  "adapter_identity_audit.py": "5b0954ef7842cf6b2b53af31cf1409bf3160d31fe5e1f1e824c330234fdd62d1",
+  "adapter_identity_vm1.py": "62dd1293f4b75c2f093cf623a6cb69e991be478dd778fae7eba7122de1534bf6",
+  "calibration_v34.py": "019cdd496dcc6192b8b842e04b44a800d28415c16a1b21db72b3dfa5ba169772"
+ },
+ "git_head": "07fefb3b3a5b6ed58ce344a285e9b66901be9fde",
+ "written": "2026-12-06 15:34:52",
+ "seal": "после коммита этого файла ipip5_access.load_reserve_targets открывает цели; один прогон `h16g_reserve.py run --corpus reserve`"
+}
