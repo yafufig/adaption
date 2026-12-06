@@ -1,0 +1,319 @@
+{
+  "plan": "v3.19 §7; v3.20 п. 7",
+  "corpus": "ipip5 (подтверждающий блок, вскрыт после коммита манифеста)",
+  "n_people": 400,
+  "people": "первые 400 тестовых IPIP-5",
+  "code": "adapter_identity_confirm5 (импорт, без изменений)",
+  "code_sha256": {
+    "t5_relabel_ratio_ipip5.py": "f914444b4d4b3be3c65f62641d68785a6d4f93650b7be9e10fdb0a7608ebc3e3",
+    "adapter_identity_confirm5.py": "d6560faa522c8e595ddafa9e27baa017a5683c81d319b4de1fc66b2eeda172e2"
+  },
+  "bootstrap": {
+    "B_person": 10000,
+    "rng": 42,
+    "pairings": "PAIR_SEEDS 8149..8198",
+    "shared_weights": true
+  },
+  "manifest_entry": {
+    "id": "t5-2b-relabel",
+    "family": "T5",
+    "role": "описательно (v3.19 §7; R на IPIP-5 по v3.20 п. 7)",
+    "plan": "v3.19 §7",
+    "status": "есть",
+    "files": [
+      {
+        "file": "work/t5/probs/probs-t5-2b-relabel.npz",
+        "sha256": "eed5621428d3431c24a68cec50b201dac8120de2bd67e0d5344602ca36bedadc",
+        "ipip5_shape": [
+          400,
+          2,
+          5,
+          10,
+          5
+        ],
+        "ipip5_array_sha256": "71113223b275f81c313e841433ffce690dd118d15ad573baae70c006bda5fd63"
+      }
+    ],
+    "addendum": "добавлено отдельным коммитом после регистрации манифеста и ДО чтения целей IPIP-5 (генератор черновика не включал X вне фиксированного списка)"
+  },
+  "checks": {
+    "relabel_file_sha256_matches_manifest": true,
+    "relabel_ipip5_array_sha256_matches_manifest": true,
+    "relabel_ipip5_shape": [
+      400,
+      2,
+      5,
+      10,
+      5
+    ],
+    "ipip5_target_commitment_matches_addendum": true,
+    "t5_inputs_ipip5_perms_equal_shared": true,
+    "t5_inputs_ipip5_real_histories_equal": true,
+    "selfcheck_real_1600_C_tilde_bar_absdiff": 0.0,
+    "selfcheck_real_1600_ci95_absdiff": 0.0,
+    "selfcheck_real_1600_mse_absdiff": 0.0,
+    "selfcheck_relabel_400_C_tilde_bar_absdiff": 0.0,
+    "selfcheck_relabel_400_ci95_absdiff": 0.0,
+    "selfchecks_pass_1e-9": true
+  },
+  "t5-2b-real": {
+    "gate": {
+      "train_mean_digit_mass": 0.9998269081115723,
+      "train_valid_share": 1.0,
+      "test_valid_share": 1.0,
+      "signal_sd": 0.2850227701981197,
+      "var_repeat": 0.0,
+      "nonfinite_test": 0,
+      "nonfinite_train": 0,
+      "passed": true
+    },
+    "format": "chat",
+    "file": "work/t5/probs/probs-t5-2b-real.npz",
+    "sha256": "0a5bf8e968ce214db5a7b2c85592e7ef285556e2f8be4a42be3e21f25651f434",
+    "mse": 1.3423017436334899,
+    "delta_P4": {
+      "mean": 0.014823854235575154,
+      "ci95": [
+        -0.008491670851448769,
+        0.03715622448278582
+      ],
+      "ci90": [
+        -0.004542611179308089,
+        0.03382245596812931
+      ]
+    },
+    "delta_P4CV": {
+      "mean": 0.020858401616859257,
+      "ci95": [
+        -0.00012565560118859062,
+        0.04067289513431248
+      ],
+      "ci90": [
+        0.003244721716345486,
+        0.03766355580980703
+      ]
+    },
+    "C_tilde_bar": {
+      "mean": 0.04041933917884323,
+      "ci95": [
+        0.019380007691894963,
+        0.06157539412457813
+      ],
+      "ci90": [
+        0.023011895717548303,
+        0.058022591964974765
+      ],
+      "ci_source": "influence (primary, v3.4 §3.2)",
+      "secondary_decomposition": null
+    },
+    "C_bar": {
+      "mean": 0.031214782187532666,
+      "sd_over_50": 0.006845251263581559,
+      "ci95_influence": [
+        0.014966665244538567,
+        0.04755304155779602
+      ],
+      "ci90_influence": [
+        0.017771475910755934,
+        0.04480930680555981
+      ],
+      "C_single_8149_from_multipair": 0.030821888834970754
+    },
+    "k_scale": 1.2948781425419302
+  },
+  "t5-2b-relabel": {
+    "gate": {
+      "train_mean_digit_mass": 0.9998490810394287,
+      "train_valid_share": 1.0,
+      "test_valid_share": 1.0,
+      "signal_sd": 0.17853348035390992,
+      "var_repeat": 0.0,
+      "nonfinite_test": 0,
+      "nonfinite_train": 0,
+      "passed": true
+    },
+    "format": "chat",
+    "file": "work/t5/probs/probs-t5-2b-relabel.npz",
+    "sha256": "eed5621428d3431c24a68cec50b201dac8120de2bd67e0d5344602ca36bedadc",
+    "mse": 1.3658914972786322,
+    "delta_P4": {
+      "mean": 0.038413607880717716,
+      "ci95": [
+        0.00894789055890644,
+        0.06764597709096833
+      ],
+      "ci90": [
+        0.013608989439528726,
+        0.06325092594032618
+      ]
+    },
+    "delta_P4CV": {
+      "mean": 0.044448155262001826,
+      "ci95": [
+        0.01772582784809287,
+        0.07059684050501817
+      ],
+      "ci90": [
+        0.02187378292979302,
+        0.0667656773902859
+      ]
+    },
+    "C_tilde_bar": {
+      "mean": 0.022617831654703328,
+      "ci95": [
+        0.006229460128762751,
+        0.03977320698718975
+      ],
+      "ci90": [
+        0.008833326608409823,
+        0.03691993412208684
+      ],
+      "ci_source": "influence (primary, v3.4 §3.2)",
+      "secondary_decomposition": null
+    },
+    "C_bar": {
+      "mean": 0.010941130086828281,
+      "sd_over_50": 0.0027142844553168393,
+      "ci95_influence": [
+        0.00301343358992285,
+        0.019239856333739192
+      ],
+      "ci90_influence": [
+        0.0042730256815735074,
+        0.017859616615498276
+      ],
+      "C_single_8149_from_multipair": 0.014336761632259006
+    },
+    "k_scale": 2.067229936506495
+  },
+  "t5-2b-perm": {
+    "gate": {
+      "train_mean_digit_mass": 0.9998760223388672,
+      "train_valid_share": 1.0,
+      "test_valid_share": 1.0,
+      "signal_sd": 0.20795168455842516,
+      "var_repeat": 0.0,
+      "nonfinite_test": 0,
+      "nonfinite_train": 0,
+      "passed": true
+    },
+    "format": "chat",
+    "file": "work/t5/probs/probs-t5-2b-perm.npz",
+    "sha256": "42bcc7cccda43f7d4eb7fc65bd1ed6500c05368fbdbdce5f3c718cf2fdc01715",
+    "mse": 1.368199854947959,
+    "delta_P4": {
+      "mean": 0.04072196555004437,
+      "ci95": [
+        0.009208952518778952,
+        0.07239955948302258
+      ],
+      "ci90": [
+        0.014242667486613061,
+        0.06735466355980538
+      ]
+    },
+    "delta_P4CV": {
+      "mean": 0.04675651293132847,
+      "ci95": [
+        0.01795014795819918,
+        0.0753349946545829
+      ],
+      "ci90": [
+        0.022637375630819686,
+        0.07082881400800904
+      ]
+    },
+    "C_tilde_bar": {
+      "mean": 0.003086851256903133,
+      "ci95": [
+        -0.00311429557491138,
+        0.009308337338857577
+      ],
+      "ci90": [
+        -0.002122905006292105,
+        0.008292660030893797
+      ],
+      "ci_source": "influence (primary, v3.4 §3.2)",
+      "secondary_decomposition": null
+    },
+    "C_bar": {
+      "mean": 0.0017392807449326934,
+      "sd_over_50": 0.0011903160553505695,
+      "ci95_influence": [
+        -0.0017547441961640435,
+        0.005244765799650273
+      ],
+      "ci90_influence": [
+        -0.0011961469774443827,
+        0.0046724842616733655
+      ],
+      "C_single_8149_from_multipair": -0.0011586115037956922
+    },
+    "k_scale": 1.7747860809110423
+  },
+  "P4_same_people": {
+    "mse": 1.3274778893979147,
+    "mse_P4CV": 1.3214433420166307,
+    "C_bar": {
+      "mean": 0.07334085121815298,
+      "sd_over_50": 0.012544552983047267,
+      "ci95_influence": [
+        0.04106159270340399,
+        0.10634467115805303
+      ],
+      "ci90_influence": [
+        0.04620930058439963,
+        0.10031794720088338
+      ],
+      "C_single_8149_from_multipair": 0.06558816328309518
+    }
+  },
+  "R": {
+    "point": 0.5595794516735254,
+    "ci95_person_influence": [
+      0.21944369800564922,
+      0.9016390625690612
+    ],
+    "ci90_person_influence": [
+      0.2913874292690957,
+      0.8293016213539416
+    ],
+    "reading_v3.19": "не различено",
+    "share_bootstrap_denominator_le_0": 0.0
+  },
+  "paired": {
+    "C_tilde_bar_relabel_minus_real": {
+      "mean": -0.017801507524139882,
+      "ci95": [
+        -0.032475178336868235,
+        -0.0027427883208906356
+      ],
+      "ci90": [
+        -0.030450651407229475,
+        -0.005235694324620803
+      ]
+    },
+    "mse_relabel_minus_real": {
+      "mean": 0.023589753645142562,
+      "ci95": [
+        0.005929802430963965,
+        0.041088159969976445
+      ],
+      "ci90": [
+        0.009034477864486832,
+        0.03832582861189172
+      ]
+    },
+    "C_tilde_bar_perm_minus_real": {
+      "mean": -0.037332487921940084,
+      "ci95": [
+        -0.058422581087891244,
+        -0.016485975370952453
+      ],
+      "ci90": [
+        -0.05501664970533539,
+        -0.01992383530235272
+      ]
+    }
+  }
+}
