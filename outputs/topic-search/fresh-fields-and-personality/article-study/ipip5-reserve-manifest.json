@@ -1,0 +1,25 @@
+{
+  "block": "IPIP-5 reserve (plan v3.21, H16-G)",
+  "plan": "input/ideas/text-vs-cohort-plan-v3.21.md",
+  "answers_seen": false,
+  "targets_seen": false,
+  "selection": "indices[1600:2400] of the frozen ipip5_access permutation (default_rng(50506))",
+  "frozen_manifest_checks": {
+    "archive_sha256": true,
+    "rows_passed_second_lottery": true,
+    "eligible_rows": true,
+    "index_list_sha256_test1600": true,
+    "index_list_sha256_all": true
+  },
+  "eligible_rows": 5917,
+  "reserve_rows_total": 4317,
+  "reserve_rows_used": 800,
+  "index_list_sha256_reserve800": "3af97b0fefdbbcdb2ab36ecf4b956a8b7ff2b692e7eafb4274c48240db6face5",
+  "index_list_sha256_reserve800_block_0_400": "ae5dad228d056cc48061cf97bf458c58b95940bf130c9b1375d100cd5936fb5c",
+  "index_list_sha256_reserve800_block_400_800": "35f0939c5c1faf0a93c65d561e04c38b47ccdd170cad34ed0169163088a6d85e",
+  "hash_convention": "sha256(','.join(str(i))) over 0-based data-row indices, permutation order",
+  "index_overlap_with_ipip5_test1600": 0,
+  "first_lottery_pool_size": 25218,
+  "index_overlap_with_first_lottery_pool_ipip1_4": 0,
+  "seal": "ipip5-reserve-predictions-manifest.json must be committed before load_reserve_targets opens"
+}

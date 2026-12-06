@@ -8,6 +8,9 @@ factored out here so that history inputs and CSN targets can be loaded separatel
 - load_ipip5_inputs(path): the 40 history columns (EXT, AGR, EST, OPN) of the 1 600 test people.
 - load_ipip5_targets(path): the 10 CSN columns of the 1 600 test people; refuses to run until
   ipip5-predictions-manifest.json is tracked by git and unchanged relative to HEAD.
+- load_reserve_inputs / load_reserve_targets (plan v3.21): the same for reserve rows indices[1600:2400];
+  targets refuse until ipip5-reserve-predictions-manifest.json is committed. `python ipip5_access.py
+  --reserve-manifest` writes ipip5-reserve-manifest.json (index hashes and counts only).
 
 Both loaders re-check the archive SHA-256 and the two index-list hashes against the frozen
 ipip5-manifest.json and raise on any mismatch.
@@ -205,3 +208,110 @@ def load_ipip5_targets(path):
     indices, drawn, eligible = select_ipip5_rows(path)
     verify_selection(path, indices, drawn, eligible)
     return _read_answers(path, indices[:TEST_ROWS], TARGET)
+
+
+# --- Reserve block (plan amendment v3.21, H16-G) -------------------------------------------------
+# The reserve is indices[TEST_ROWS:] of the same frozen permutation (pinned by index_list_sha256_all).
+# v3.21 pre-registers its first RESERVE_ROWS rows: indices[1600:2400]. Targets of the reserve open only
+# after ipip5-reserve-predictions-manifest.json is committed (same seal as load_ipip5_targets).
+RESERVE_ROWS = 800
+RESERVE_PREDICTIONS_MANIFEST = HERE / "ipip5-reserve-predictions-manifest.json"
+RESERVE_BLIND_MANIFEST = HERE / "ipip5-reserve-manifest.json"
+
+
+def first_lottery_pool(path):
+    """Archive data-row indices with random.Random(28477).random() < 0.025: the pool IPIP-1..4 are drawn
+    from (same rule as ipip5_manifest.first_lottery_pool). Rows are enumerated, no answer is parsed."""
+    lottery, pool = random.Random(28477), set()
+    with ZipFile(path) as archive, archive.open(MEMBER) as zipped:
+        reader = csv_reader(zipped)
+        next(reader)
+        for index, _ in enumerate(reader):
+            if lottery.random() < 0.025:
+                pool.add(index)
+    return pool
+
+
+def reserve_indices(indices, start=0, end=RESERVE_ROWS):
+    """Archive indices of reserve rows [start, end) (0-based within the reserve), after index-level
+    disjointness checks against the 1 600 IPIP-5 test rows. Raises on any violation."""
+    if not (0 <= start < end <= RESERVE_ROWS):
+        raise ValueError(f"reserve block must lie in 0..{RESERVE_ROWS} (plan v3.21), got [{start}, {end})")
+    rows = np.asarray(indices[TEST_ROWS + start:TEST_ROWS + end], dtype=np.int64)
+    if len(rows) != end - start or len(set(rows.tolist())) != len(rows):
+        raise ValueError("reserve slice is short or has duplicate indices")
+    if set(rows.tolist()) & set(np.asarray(indices[:TEST_ROWS]).tolist()):
+        raise RuntimeError("reserve indices overlap the 1 600 IPIP-5 test rows")
+    return rows
+
+
+def load_reserve_inputs(path, start=0, end=RESERVE_ROWS):
+    """History inputs of reserve rows [start, end) (archive indices indices[1600+start:1600+end]); no CSN
+    answers are read. Same return format as load_ipip5_inputs: (inputs, prompts, histories, indices,
+    drawn, eligible) with inputs of shape (end - start, 50), NaN in CSN columns 20..29."""
+    indices, drawn, eligible = select_ipip5_rows(path)
+    verify_selection(path, indices, drawn, eligible)
+    rows = reserve_indices(indices, start, end)
+    inputs = np.full((len(rows), len(COLUMNS)), np.nan, dtype=np.float64)
+    inputs[:, HISTORY] = _read_answers(path, rows, HISTORY)
+    prompts, histories = _prompts_and_histories(path)
+    return inputs, prompts, histories, indices, drawn, eligible
+
+
+def load_reserve_targets(path, start=0, end=RESERVE_ROWS):
+    """CSN1..CSN10 answers (int64, shape (end - start, 10)) of reserve rows [start, end).
+
+    Raises PermissionError until ipip5-reserve-predictions-manifest.json is committed (tracked by git and
+    unchanged relative to HEAD). This module never creates that file.
+    """
+    if not predictions_committed(RESERVE_PREDICTIONS_MANIFEST):
+        raise PermissionError(f"{RESERVE_PREDICTIONS_MANIFEST.name} is not committed and unchanged at HEAD; "
+                              "reserve targets stay closed")
+    indices, drawn, eligible = select_ipip5_rows(path)
+    verify_selection(path, indices, drawn, eligible)
+    return _read_answers(path, reserve_indices(indices, start, end), TARGET)
+
+
+def reserve_blind_manifest(path):
+    """Counts and index hashes of the v3.21 reserve block; no answer is read (select_ipip5_rows parses
+    only the validity filter, as for the frozen IPIP-5 manifest). Index-level checks: disjoint from the
+    1 600 test rows and from the first-lottery pool that IPIP-1..4 are drawn from."""
+    indices, drawn, eligible = select_ipip5_rows(path)
+    checks = verify_selection(path, indices, drawn, eligible)
+    rows = reserve_indices(indices, 0, RESERVE_ROWS)
+    pool = first_lottery_pool(path)
+    overlap_pool = int(sum(int(i) in pool for i in rows))
+    overlap_test = len(set(rows.tolist()) & set(np.asarray(indices[:TEST_ROWS]).tolist()))
+    if overlap_pool or overlap_test:
+        raise RuntimeError("reserve indices overlap IPIP-1..4 pool or IPIP-5 test rows")
+    return {
+        "block": "IPIP-5 reserve (plan v3.21, H16-G)",
+        "plan": "input/ideas/text-vs-cohort-plan-v3.21.md",
+        "answers_seen": False,
+        "targets_seen": False,
+        "selection": "indices[1600:2400] of the frozen ipip5_access permutation (default_rng(50506))",
+        "frozen_manifest_checks": checks,
+        "eligible_rows": eligible,
+        "reserve_rows_total": eligible - TEST_ROWS,
+        "reserve_rows_used": RESERVE_ROWS,
+        "index_list_sha256_reserve800": index_digest(rows),
+        "index_list_sha256_reserve800_block_0_400": index_digest(rows[:400]),
+        "index_list_sha256_reserve800_block_400_800": index_digest(rows[400:]),
+        "hash_convention": "sha256(','.join(str(i))) over 0-based data-row indices, permutation order",
+        "index_overlap_with_ipip5_test1600": overlap_test,
+        "first_lottery_pool_size": len(pool),
+        "index_overlap_with_first_lottery_pool_ipip1_4": overlap_pool,
+        "seal": f"{RESERVE_PREDICTIONS_MANIFEST.name} must be committed before load_reserve_targets opens",
+    }
+
+
+if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser(description="Write the blind (index-hash only) manifest of the v3.21 reserve.")
+    parser.add_argument("--reserve-manifest", action="store_true", required=True)
+    parser.add_argument("--archive", type=Path, default=HERE.parents[3] / "work" / "adapter-evidence" / "ipip50.zip")
+    args = parser.parse_args()
+    text = json.dumps(reserve_blind_manifest(args.archive), indent=2, allow_nan=False) + "\n"
+    with RESERVE_BLIND_MANIFEST.open("x") as output:
+        output.write(text)
+    print(text, end="")

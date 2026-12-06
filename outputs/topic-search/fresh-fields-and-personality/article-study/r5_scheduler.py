@@ -4,9 +4,14 @@ Measured 2026-12-04: about 25 requests/min per organisation, all models together
 (`--shard k --shards n`) takes the jobs whose key hash falls in its shard and paces itself with a token bucket.
 Blocks run in the priority order of the queue file. Caches are append-only JSONL in work/ (never in git).
 
-Queue lines (JSON): {"model":..., "variant": "base|icl|point|t1|img|img-face", "split": "train|test|ipip5",
+Queue lines (JSON): {"model":..., "variant": "base|icl|point|t1|img|img-face", "split": "train|test|ipip5|reserve",
                      "start": int, "end": int, "repeat": int (base only), "conds": [...] (img-face only)}
 IPIP-5 histories come only from ipip5_access.load_ipip5_inputs (targets are never loaded here).
+Split "reserve" (plan v3.21, H16-G; base only): histories of reserve rows 0..800 from ipip5_access.load_reserve_inputs,
+pid 700000 + i, cache work/ipip5/reserve-<model>.jsonl. Jobs (real, 4 perm, none) are built by jobs_for over all 800
+reserve people at once (perm rng default_rng(1974), as for every R5 block) and then sliced to [start, end), so the perm
+prompts do not depend on how the 800 people are split into queue blocks.
+`--dry-run` prints job counts and the first prompt of each block and makes no call.
 Variant "img" (plan v3.9, V-M2-lite): the history is a pre-rendered L1a picture (v39_images.scheduler_jobs, IPIP-4
 train/test only); the job's prompt is a callable that builds the multimodal message content when the call is made.
 Variant "img-face" (plan v3.18): the same with the L2a Chernoff face of the six-number history profile; cache
@@ -100,6 +105,12 @@ class PacedCaller(VariantCaller):
 
 
 def cache_path(block):
+    if block["split"] == "reserve":
+        if block["variant"] != "base":
+            raise ValueError("split 'reserve' supports variant 'base' only (plan v3.21)")
+        folder = ROOT / "ipip5"
+        folder.mkdir(parents=True, exist_ok=True)
+        return folder / f"reserve-{block['model']}.jsonl"
     if block["split"] == "ipip5":
         folder = ROOT / "ipip5"
     else:
@@ -115,9 +126,20 @@ class Args:  # adapter for adapter_identity_r5x.jobs
         self.variant, self.split = variant, split
 
 
-def block_jobs(block, data):
+RESERVE_OFFSET = 700000
+
+
+def block_jobs(block, data, reserve=None):
     train, test, statements, histories, ipip5 = data
     v, split, a, b = block["variant"], block["split"], block["start"], block["end"]
+    if split == "reserve":
+        if v != "base" or block.get("repeat"):
+            raise ValueError("split 'reserve' supports variant 'base' without repeat only (plan v3.21)")
+        if reserve is None or not (0 <= a < b <= len(reserve)):
+            raise ValueError(f"reserve block [{a}, {b}) outside the loaded reserve")
+        lo, hi = RESERVE_OFFSET + a, RESERVE_OFFSET + b
+        return [(k, p, 0) for k, p in jobs_for(reserve, statements, histories, ("real", "perm", "none"), RESERVE_OFFSET)
+                if lo <= int(k.split("|")[0]) < hi]
     if split == "train":
         people, offset_id = train[a:b], 100000 + a
     elif split == "test":
@@ -146,6 +168,7 @@ def main():
     ap.add_argument("queue", type=Path)
     ap.add_argument("--shard", type=int, required=True); ap.add_argument("--shards", type=int, required=True)
     ap.add_argument("--rpm", type=float, default=22.0); ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--dry-run", action="store_true", help="print job counts and first prompts; no API call")
     args = ap.parse_args()
     train, test, statements, histories, *_ = load_ipip(ROOT / "adapter-evidence" / "ipip50.zip", offset=OFFSET)
     queue = [json.loads(l) for l in args.queue.read_text().splitlines() if l.strip() and not l.startswith("#")]
@@ -153,7 +176,27 @@ def main():
     if any(b["split"] == "ipip5" for b in queue):
         from ipip5_access import load_ipip5_inputs
         ipip5 = load_ipip5_inputs(ROOT / "adapter-evidence" / "ipip50.zip")[0]
+    reserve = None
+    if any(b["split"] == "reserve" for b in queue):
+        from ipip5_access import RESERVE_ROWS, load_reserve_inputs
+        reserve = load_reserve_inputs(ROOT / "adapter-evidence" / "ipip50.zip", 0, RESERVE_ROWS)[0]
     data = (train, test, statements, histories, ipip5)
+    if args.dry_run:
+        for block in queue:
+            jobs = block_jobs(block, data, reserve)
+            mine = [j for j in jobs if shard_of(j[0], args.shards) == args.shard]
+            conds = {}
+            for k, _, _ in jobs:
+                c = k.split("|")[-1].rstrip("0123456789")
+                conds[c] = conds.get(c, 0) + 1
+            print(json.dumps({"block": block, "cache": str(cache_path(block)), "jobs": len(jobs), "by_condition": conds,
+                              "people": len({k.split("|")[0] for k, _, _ in jobs}),
+                              "shard": args.shard, "jobs_in_shard": len(mine)}))
+            shown = [jobs[0]] + [j for j in jobs if j[0].endswith("|real")][:1]
+            for key, prompt, _ in shown:
+                print(f"--- first prompt, key {key} ---")
+                print(prompt() if callable(prompt) else prompt)
+        return
     bucket = Bucket(args.rpm)
     for block in queue:
         caller = PacedCaller(bucket, (0, 1, 2) if block["variant"] in ("base", "img", "img-face") else (0, 1000, 2000),
@@ -161,7 +204,7 @@ def main():
                              max_tokens=block.get("max_tokens", 1500),
                              temperature=1.0 if block["variant"] == "t1" else 0.0,
                              parser=parse_point if block["variant"] == "point" else parse)
-        jobs = [j for j in block_jobs(block, data) if shard_of(j[0], args.shards) == args.shard]
+        jobs = [j for j in block_jobs(block, data, reserve) if shard_of(j[0], args.shards) == args.shard]
         todo = [j for j in jobs if j[0] not in caller.cache]
         print(json.dumps({"block": block, "shard": args.shard, "jobs": len(jobs), "todo": len(todo),
                           "t": time.strftime("%H:%M:%S")}), flush=True)
