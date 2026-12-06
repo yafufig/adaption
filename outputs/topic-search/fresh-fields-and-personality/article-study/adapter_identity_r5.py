@@ -42,8 +42,9 @@ def clean(text):
     return " ".join(text.split())
 
 
-def build_prompt(statements, cols, answers):
-    targets = "\n".join(f"{k + 1}. {clean(statements[t])}" for k, t in enumerate(TARGET))
+def build_prompt(statements, cols, answers, target=None):
+    target = TARGET if target is None else target
+    targets = "\n".join(f"{k + 1}. {clean(statements[t])}" for k, t in enumerate(target))
     if cols is None:
         return f"{INSTRUCTION_NONE}\n\nTarget statements:\n{targets}"
     history = "\n".join(f"- {clean(statements[c])} → {int(answers[c])}" for c in cols)
@@ -115,23 +116,23 @@ class Caller:
         return rec
 
 
-def jobs_for(people, statements, histories, conditions, offset_id):
+def jobs_for(people, statements, histories, conditions, offset_id, target=None):
     from adapter_identity_audit import shuffle_within_key
     rng = np.random.default_rng(1974)
     jobs = []
     if "none" in conditions:
         for i in range(len(people)):
-            jobs.append((f"{offset_id + i}|none", build_prompt(statements, None, None)))
+            jobs.append((f"{offset_id + i}|none", build_prompt(statements, None, None, target=target)))
     for h, (cols, groups) in enumerate(histories):
         known = people[:, cols]
         perms = [shuffle_within_key(known, groups, rng) for _ in range(PERMS)]
         for i, person in enumerate(people):
             if "real" in conditions:
-                jobs.append((f"{offset_id + i}|h{h}|real", build_prompt(statements, cols, person)))
+                jobs.append((f"{offset_id + i}|h{h}|real", build_prompt(statements, cols, person, target=target)))
             if "perm" in conditions:
                 for d, draw in enumerate(perms):
                     row = person.copy(); row[cols] = draw[i]
-                    jobs.append((f"{offset_id + i}|h{h}|perm{d}", build_prompt(statements, cols, row)))
+                    jobs.append((f"{offset_id + i}|h{h}|perm{d}", build_prompt(statements, cols, row, target=target)))
     return jobs
 
 

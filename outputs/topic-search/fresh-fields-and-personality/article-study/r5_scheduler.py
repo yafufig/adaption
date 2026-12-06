@@ -4,9 +4,12 @@ Measured 2026-12-04: about 25 requests/min per organisation, all models together
 (`--shard k --shards n`) takes the jobs whose key hash falls in its shard and paces itself with a token bucket.
 Blocks run in the priority order of the queue file. Caches are append-only JSONL in work/ (never in git).
 
-Queue lines (JSON): {"model":..., "variant": "base|icl|point|t1|img|img-face", "split": "train|test|ipip5|reserve",
+Queue lines (JSON): {"model":..., "variant": "base|icl|point|t1|img|img-face", "split": "train|test|ipip5|reserve|100np-train|100np-test",
                      "start": int, "end": int, "repeat": int (base only), "conds": [...] (img-face only)}
 IPIP-5 histories come only from ipip5_access.load_ipip5_inputs (targets are never loaded here).
+Splits "100np-train" / "100np-test" (plan v3.22; base only) use adapter_identity_100np.load_cohort unchanged:
+188 training real-history calls and 245 test people with real, four permutations and no history. IDs start at
+800000 / 810000; caches stay under work/100np/. Permutations are built once over each full split before slicing.
 Split "reserve" (plan v3.21, H16-G; base only): histories of reserve rows 0..800 from ipip5_access.load_reserve_inputs,
 pid 700000 + i, cache work/ipip5/reserve-<model>.jsonl. Jobs (real, 4 perm, none) are built by jobs_for over all 800
 reserve people at once (perm rng default_rng(1974), as for every R5 block) and then sliced to [start, end), so the perm
@@ -105,6 +108,12 @@ class PacedCaller(VariantCaller):
 
 
 def cache_path(block):
+    if block["split"] in ("100np-train", "100np-test"):
+        if block["variant"] != "base" or block.get("repeat"):
+            raise ValueError("100NP supports base without repeat only (plan v3.22)")
+        folder = ROOT / "100np"
+        folder.mkdir(parents=True, exist_ok=True)
+        return folder / f"{block['split']}-{block['model']}.jsonl"
     if block["split"] == "reserve":
         if block["variant"] != "base":
             raise ValueError("split 'reserve' supports variant 'base' only (plan v3.21)")
@@ -127,11 +136,27 @@ class Args:  # adapter for adapter_identity_r5x.jobs
 
 
 RESERVE_OFFSET = 700000
+NP100_TRAIN_OFFSET = 800000
+NP100_TEST_OFFSET = 810000
 
 
-def block_jobs(block, data, reserve=None):
+def block_jobs(block, data, reserve=None, np100=None):
     train, test, statements, histories, ipip5 = data
     v, split, a, b = block["variant"], block["split"], block["start"], block["end"]
+    if split in ("100np-train", "100np-test"):
+        if v != "base" or block.get("repeat"):
+            raise ValueError("100NP supports base without repeat only (plan v3.22)")
+        if np100 is None:
+            raise ValueError("100NP queue block without the frozen 100NP loader")
+        train100, test100, _ytr, _yte, hist100, target100, items100, _info = np100
+        training = split == "100np-train"
+        people = train100 if training else test100
+        offset = NP100_TRAIN_OFFSET if training else NP100_TEST_OFFSET
+        if not 0 <= a < b <= len(people):
+            raise ValueError(f"100NP block [{a}, {b}) outside {len(people)} people")
+        conditions = ("real",) if training else ("real", "perm", "none")
+        jobs = jobs_for(people, items100, hist100, conditions, offset, target=target100)
+        return [(k, p, 0) for k, p in jobs if offset + a <= int(k.split("|")[0]) < offset + b]
     if split == "reserve":
         if v != "base" or block.get("repeat"):
             raise ValueError("split 'reserve' supports variant 'base' without repeat only (plan v3.21)")
@@ -180,10 +205,14 @@ def main():
     if any(b["split"] == "reserve" for b in queue):
         from ipip5_access import RESERVE_ROWS, load_reserve_inputs
         reserve = load_reserve_inputs(ROOT / "adapter-evidence" / "ipip50.zip", 0, RESERVE_ROWS)[0]
+    np100 = None
+    if any(b["split"] in ("100np-train", "100np-test") for b in queue):
+        from adapter_identity_100np import load_cohort
+        np100 = load_cohort(ROOT / "adapter-evidence" / "100np.RData")
     data = (train, test, statements, histories, ipip5)
     if args.dry_run:
         for block in queue:
-            jobs = block_jobs(block, data, reserve)
+            jobs = block_jobs(block, data, reserve, np100)
             mine = [j for j in jobs if shard_of(j[0], args.shards) == args.shard]
             conds = {}
             for k, _, _ in jobs:
@@ -204,7 +233,7 @@ def main():
                              max_tokens=block.get("max_tokens", 1500),
                              temperature=1.0 if block["variant"] == "t1" else 0.0,
                              parser=parse_point if block["variant"] == "point" else parse)
-        jobs = [j for j in block_jobs(block, data, reserve) if shard_of(j[0], args.shards) == args.shard]
+        jobs = [j for j in block_jobs(block, data, reserve, np100) if shard_of(j[0], args.shards) == args.shard]
         todo = [j for j in jobs if j[0] not in caller.cache]
         print(json.dumps({"block": block, "shard": args.shard, "jobs": len(jobs), "todo": len(todo),
                           "t": time.strftime("%H:%M:%S")}), flush=True)
