@@ -1,0 +1,43 @@
+{
+ "archive_sha256": "c52a8b3e8c190dd1aafb79b32e919e348315f60aeba790d16e0d1b42da22786e",
+ "funnel": {
+  "source_people": 871,
+  "excluded_hexaco": 416,
+  "remaining": 455,
+  "initial_train": 200,
+  "initial_test": 255,
+  "complete_train": 188,
+  "complete_test": 245
+ },
+ "unit": "person; one T1 row and one T2 row per person",
+ "history_items": [
+  25,
+  15
+ ],
+ "target_items": 10,
+ "exact_T1_50_answer_duplicates_train_test": 0,
+ "exact_history_duplicates_train_test": [
+  0,
+  0
+ ],
+ "train_target_value_counts": {
+  "1.0": 113,
+  "1.8": 231,
+  "2.6": 312,
+  "3.4": 0,
+  "4.2": 482,
+  "5.0": 247
+ },
+ "test_target_value_counts": {
+  "1.0": 122,
+  "1.8": 278,
+  "2.6": 417,
+  "3.4": 0,
+  "4.2": 558,
+  "5.0": 344
+ },
+ "train_target_item_sd_min": 0.7085330007332842,
+ "test_target_item_sd_min": 0.7838367176906169,
+ "selection_access": "domain/key selection and scale transformations use the frozen loader and training rows only; test targets determine complete-case eligibility only",
+ "audit_scope": "source data only; no Gemma predictions or H16 result"
+}
