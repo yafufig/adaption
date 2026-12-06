@@ -1,0 +1,3811 @@
+{
+  "status": "REGISTERED — зарегистрированный манифест прогнозов IPIP-5; закоммичен до чтения целей по решению пользователя («вскрывай», вариант 1)",
+  "generated": "2026-12-06 12:41:30 MSK",
+  "corpus": "ipip5",
+  "task": "v3 §10, задача 15: закрытый список X (v3.6 §4)",
+  "code": "outputs/topic-search/fresh-fields-and-personality/article-study/adapter_identity_confirm5.py",
+  "code_sha256": {
+    "adapter_identity_confirm5.py": "d6560faa522c8e595ddafa9e27baa017a5683c81d319b4de1fc66b2eeda172e2",
+    "adapter_identity_r7.py": "c1b50e7032e356f594552c05cb3da2bae3c55698437c59cdcb3453a0c3a2dd6b",
+    "calibration_v34.py": "019cdd496dcc6192b8b842e04b44a800d28415c16a1b21db72b3dfa5ba169772",
+    "adapter_identity_audit.py": "5b0954ef7842cf6b2b53af31cf1409bf3160d31fe5e1f1e824c330234fdd62d1",
+    "adapter_identity_ipip.py": "2afe40ab8a95d78560c07f53117e06b8d06ac9d8df4baca42d1d0728ca6d96bd",
+    "adapter_identity_ridge_reference.py": "fba26e4dc2c0f140144e1a46c3cc5fbac478268e5cfe22a7882772372a065fc7",
+    "adapter_identity_lora.py": "b5630c3eacc4968e70c533fb69bd0f7927e56a195f9265a2a5c004418b8586a4",
+    "adapter_identity_r4.py": "2741d119d8b9ed1093db88c1d84de04c66b85000a664a97b16955f87f2224117",
+    "ipip5_access.py": "3ad28f6f281425baa2e5ea28a31800f04d0624bcef5bd5095185b972ddf7708a",
+    "adapter_identity_r5.py": "c08fee8481d9090a7778b4c70ebd1b1a069e31635bdfe3f44827412618d4cd4e",
+    "r5_scheduler.py": "5e5c184fcfb90a44dbe6fd81a433acbff45cd52cc44738bf3ef7eea8a4812a41",
+    "adapter_identity_r5x.py": "2174982ddffb5ea18048d5a29618f79d57286f57cb4cefe6c4f3bae03d71c76b",
+    "adapter_identity_predict5.py": "2ca7be4b665de681db58243898392a2579186ab2353e6ef63ea9646a4ff87084"
+  },
+  "environment": {
+    "python": "3.13.13",
+    "numpy": "2.5.1",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "git_head": "c292237dd59966794b6a7070db29b351251792bb",
+    "git_dirty_article_study": [
+      "M outputs/topic-search/fresh-fields-and-personality/article-study/knowledge/_meta/log.md",
+      " M outputs/topic-search/fresh-fields-and-personality/article-study/t5x-runs-s2.json",
+      " M outputs/topic-search/fresh-fields-and-personality/article-study/t5x-runs-s3.json",
+      " M outputs/topic-search/fresh-fields-and-personality/article-study/t5x-runs.json"
+    ],
+    "OMP_NUM_THREADS": "3"
+  },
+  "registered_manifest_committed": false,
+  "plan_versions": {
+    "v3": "df30ee8be9f6d4136a08c844b1535511e9063d1bb54a049645fbcb470525739d",
+    "v3.1": "01e1a6b7c74f2a70e6a42ccbf11f492afd552358cb16346a390a9d4db2f6f5c3",
+    "v3.2": "8d9962ee3be83cb70b61d857bd577cf4b9bdec5c1a241f1311612e1370e873d3",
+    "v3.3": "8fce614f8e1668b24ee7f7bd2b3665d25a61fbc95b2fd832f14d6c6d6cb7778f",
+    "v3.4": "294666525fce4dc832b0bbd099fa8f06fc7a0db133923e34851bd2444cc5f9a4",
+    "v3.5": "45ee07bab9c12db185a24565fce1a0dad0b5493e7d943fcddfe4687a1fe94175",
+    "v3.5.1": "32056a9134955ae93d197d2ca4e1afd19385fae45f1acc960307ff346e5204b8",
+    "v3.6": "c5fdb355f13b5f4d17791960b31513c331c2b6d16046a4c41e2eecdbe37f10ed",
+    "v3.7": "d45b99eb8b170b8124f303c698c847bcab64a2b3bca591f3c24e9d78b463952c",
+    "v3.8": "6fbbd7e8689db951409e23cc30302bc455030d969bf19b462274f92471b30209",
+    "v3.9": "01c5b767dabaf68050dc228e0fbedfde7837b2e38998746931c903d4983ce140",
+    "v3.10": "e5de83ed5f747a101baf6320b8fba57d4f706f478e3bf292553b229a76b2fa11",
+    "v3.11": "3826fdac1f742fc376ea7ba47dcf3f0a6368eebe72a728826307dafff94e9833",
+    "v3.12": "bbe3f232d76d819e1f6f8708f68c341266574cbfcc11d1fd971437b84b8addef",
+    "v3.13": "4afeff48da5f027f67bd31f26919faf9175c0f4d1ce9e0d33a1044260753a3c9",
+    "v3.14": "76c7c179fb31bc6ce11810931b18daedb54ee12c71da0681b1364c118a9ed756",
+    "v3.15": "b9359fde083b5d7f82bbd68f58ca0c0198e0f0657090ca216ca0988ff4a38611",
+    "v3.16": "cd07f9876136cf386ce69f319cdd151f34b6925cb16264dc42970ae74dab0fc8",
+    "v3.17": "60dd68c63835125bf7590ad685c1a3042a83536870cd0ebfc9c0b9423e16201a",
+    "v3.18": "2841ae05a9c5532e005b1825c7e4588aa464fe12cbcb36a4467e1b27f883a3dd",
+    "v3.19": "6a9b9d0f632e45042b2b5ee9c06f84a8d79af9709a01d8187c197ec5200838ef",
+    "v3.20": "input/ideas/text-vs-cohort-plan-v3.20.md"
+  },
+  "r5_arrays_written": true,
+  "rules_recorded_in_advance": {
+    "T5_substitution_v3.2": "если прогнозы T5-9B на IPIP-5 не сохранены к задаче 15, H11 проверяется на T5-4B и сообщается как «класс 4B»",
+    "rule_800_v2_v3.3_v3.7": "если блок R5 IPIP-5 800–1599 не завершён у всех 4 моделей к отсечке 2026-12-06 15:00 (v3.11 §1; было 05:00 по v3.7), подтверждающий анализ R5 — на первых 800; прочие X — на 1 600 и, для сравнения, на тех же 800",
+    "R5_icl_v3.7": "H12 — на людях, у которых R5-icl есть у всех 4 моделей (≥ 400), иначе «не проверена (срок)»; k и stack icl — по обучающим 0–99",
+    "cutoff_v3.11": "2026-12-06 15:00 MSK для прогнозов IPIP-5 (v3.11 §1; заменяет 05:00 из v3.7 §3)",
+    "unblinding_v3.11": "вскрытие IPIP-5 (коммит манифеста прогнозов) — только по явному решению пользователя после отсечки; до этого load_ipip5_targets не вызывается никем (v3.11 §2)",
+    "H16_v3.14": "наклон X-cal сжат к 1: b = 1 + (b_OLS − 1)·N/(N + 20), N ≤ 2 — сдвиг; кандидаты R5, R5-icl, T1; сетка до 200; ΔN — медиана по подвыборкам",
+    "S_stack_v3.19": "чувствительность H10b/H11b/H12b: β_j по OLS без свободного члена на открытых тестовых IPIP-4 (T5 — все его люди теста, 27B — 800; R5 — первые 200 при полном блоке; R5-icl — нет ответов на тесте IPIP-4 → «не проверено»), применяется к IPIP-5 без изменений; порог −0,005; основные вердикты не меняются",
+    "N_star_v3.19": "N*₀ / N*_trained; огибающая-чувствительность min(P1, P2, P3, P4, P4-CV) на тех же подвыборках v3.6 (rng 6060, 200); лог-линейная интерполяция N*; ρ(T5) без 27B",
+    "P8_mice_v3.19": "IterativeImputer(BayesianRidge, max_iter=10, sample_posterior=False, random_state=0) на 2 000 обучающих IPIP-4; описательно, без вердикта",
+    "refutation_rule_v3.14": "«опровергнута» = 95 % граница по ту сторону порога И Holm-p < 0,05 внутри гипотезы; H3 — по v3.4",
+    "post_opening": "SD бутстрэпа обучающих для S1p (B = 1 000, rng 4343), LOO-калибровка S1c, конверсия кэшей R5 по r5arr-файлам этого манифеста; ротация целей на IPIP-5 невозможна по построению"
+  },
+  "r5_common_N": {
+    "N": 1600,
+    "rule": "все 4 модели полны 0–1599 → N = 1 600",
+    "per_model": {
+      "qwen3.5-397b": {
+        "complete_prefix": 1600,
+        "complete_people": 1600,
+        "complete_0_799": true,
+        "complete_800_1599": true,
+        "valid_share_present": 1.0,
+        "blocks": [
+          [
+            0,
+            800
+          ],
+          [
+            800,
+            1600
+          ]
+        ]
+      },
+      "deepseek-v4-flash": {
+        "complete_prefix": 1600,
+        "complete_people": 1600,
+        "complete_0_799": true,
+        "complete_800_1599": true,
+        "valid_share_present": 1.0,
+        "blocks": [
+          [
+            0,
+            800
+          ],
+          [
+            800,
+            1600
+          ]
+        ]
+      },
+      "glm-5.2": {
+        "complete_prefix": 1600,
+        "complete_people": 1600,
+        "complete_0_799": true,
+        "complete_800_1599": true,
+        "valid_share_present": 1.0,
+        "blocks": [
+          [
+            0,
+            800
+          ],
+          [
+            800,
+            1600
+          ]
+        ]
+      },
+      "gemma-4-31b-it": {
+        "complete_prefix": 1600,
+        "complete_people": 1600,
+        "complete_0_799": true,
+        "complete_800_1599": true,
+        "valid_share_present": 1.0,
+        "blocks": [
+          [
+            0,
+            800
+          ],
+          [
+            800,
+            1600
+          ]
+        ]
+      }
+    }
+  },
+  "r5_icl_common_N": {
+    "N": 800,
+    "common_complete_prefix": 800,
+    "min_required": 400
+  },
+  "closed_list": [
+    {
+      "id": "P0_midpoint",
+      "family": "local",
+      "role": "соперник H9 без когорты",
+      "plan": "v2 задача 7; v3 §2; v3.4; v3.6",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/pred-P0_midpoint.npz",
+          "sha256": "137379649c35182ef2ff5a8efc232dfefc6facbfbbad4dd4e3a419c01aec7c4a",
+          "bytes": 1604880,
+          "n_people": 1600,
+          "shapes": {
+            "real": [
+              1600,
+              2,
+              10
+            ],
+            "perm": [
+              1600,
+              2,
+              4,
+              10
+            ],
+            "train": [
+              2000,
+              2,
+              10
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "P1_item_mean",
+      "family": "local",
+      "role": "эталон L/D, H10a, H4",
+      "plan": "v2 задача 7; v3 §2; v3.4; v3.6",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/pred-P1_item_mean.npz",
+          "sha256": "3d1363c6731b8ab7a5b731bb87077667c166fc6f33bf1e2f057bec64aa2b8359",
+          "bytes": 1604896,
+          "n_people": 1600,
+          "shapes": {
+            "real": [
+              1600,
+              2,
+              10
+            ],
+            "perm": [
+              1600,
+              2,
+              4,
+              10
+            ],
+            "train": [
+              2000,
+              2,
+              10
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "PS_style_ridge",
+      "family": "local",
+      "role": "соперник P (описательно)",
+      "plan": "v2 задача 7; v3 §2; v3.4; v3.6",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/pred-PS_style_ridge.npz",
+          "sha256": "a3eea3d2a8930f8dff8acb6568b564af91de3c2414a6f964fbd7dcea77ee081b",
+          "bytes": 1604904,
+          "n_people": 1600,
+          "shapes": {
+            "real": [
+              1600,
+              2,
+              10
+            ],
+            "perm": [
+              1600,
+              2,
+              4,
+              10
+            ],
+            "train": [
+              2000,
+              2,
+              10
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "P2_domain_ridge",
+      "family": "local",
+      "role": "соперник P (описательно)",
+      "plan": "v2 задача 7; v3 §2; v3.4; v3.6",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/pred-P2_domain_ridge.npz",
+          "sha256": "bcbc5e34481843791f1403c3a994caa9a118c7dd7ef3f7583facda261b5f85f2",
+          "bytes": 1604908,
+          "n_people": 1600,
+          "shapes": {
+            "real": [
+              1600,
+              2,
+              10
+            ],
+            "perm": [
+              1600,
+              2,
+              4,
+              10
+            ],
+            "train": [
+              2000,
+              2,
+              10
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "P3_factor_model",
+      "family": "local",
+      "role": "соперник P (описательно)",
+      "plan": "v2 задача 7; v3 §2; v3.4; v3.6",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/pred-P3_factor_model.npz",
+          "sha256": "54d2046176e5f8288c00507d378f80fd6d02d4bc7cebcb1f989afed68ff7ace6",
+          "bytes": 1604908,
+          "n_people": 1600,
+          "shapes": {
+            "real": [
+              1600,
+              2,
+              10
+            ],
+            "perm": [
+              1600,
+              2,
+              4,
+              10
+            ],
+            "train": [
+              2000,
+              2,
+              10
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "P4_item_ridge",
+      "family": "local",
+      "role": "основной эталон (H1-H13)",
+      "plan": "v2 задача 7; v3 §2; v3.4; v3.6",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/pred-P4_item_ridge.npz",
+          "sha256": "008d03e3ec923931924402fbdd6d2ddf88c56ed22bdb91fe233df82a2ea33f12",
+          "bytes": 1604960,
+          "n_people": 1600,
+          "shapes": {
+            "real": [
+              1600,
+              2,
+              10
+            ],
+            "perm": [
+              1600,
+              2,
+              4,
+              10
+            ],
+            "train": [
+              2000,
+              2,
+              10
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "P5_knn",
+      "family": "local",
+      "role": "соперник P (описательно)",
+      "plan": "v2 задача 7; v3 §2; v3.4; v3.6",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/pred-P5_knn.npz",
+          "sha256": "c6d82d76e1a0cb14866d3d428ab46a4b4845395f85e618865fbbe582ece23b01",
+          "bytes": 1604976,
+          "n_people": 1600,
+          "shapes": {
+            "real": [
+              1600,
+              2,
+              10
+            ],
+            "perm": [
+              1600,
+              2,
+              4,
+              10
+            ],
+            "train": [
+              2000,
+              2,
+              10
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "P6_softimpute",
+      "family": "local",
+      "role": "соперник P (описательно)",
+      "plan": "v2 задача 7; v3 §2; v3.4; v3.6",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/pred-P6_softimpute.npz",
+          "sha256": "61dae0c6ae4e9ae21a33021c1884ca6f96b9dfa5b46558ec819285793da018ef",
+          "bytes": 1605124,
+          "n_people": 1600,
+          "shapes": {
+            "real": [
+              1600,
+              2,
+              10
+            ],
+            "perm": [
+              1600,
+              2,
+              4,
+              10
+            ],
+            "train": [
+              2000,
+              2,
+              10
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "P7_hgb",
+      "family": "local",
+      "role": "соперник P (описательно)",
+      "plan": "v2 задача 7; v3 §2; v3.4; v3.6",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/pred-P7_hgb.npz",
+          "sha256": "e9010ad5c929515559fd41ced4c13ccea985e3fffad5bdca80733c2df6b6e500",
+          "bytes": 1604872,
+          "n_people": 1600,
+          "shapes": {
+            "real": [
+              1600,
+              2,
+              10
+            ],
+            "perm": [
+              1600,
+              2,
+              4,
+              10
+            ],
+            "train": [
+              2000,
+              2,
+              10
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "T0_text_ridge",
+      "family": "local",
+      "role": "соперник P (описательно)",
+      "plan": "v2 задача 7; v3 §2; v3.4; v3.6",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/pred-T0_text_ridge.npz",
+          "sha256": "d75205efbbb5371fedd326a5ca3a69b4fed4f90625b97fff28734ed373119d5b",
+          "bytes": 1604900,
+          "n_people": 1600,
+          "shapes": {
+            "real": [
+              1600,
+              2,
+              10
+            ],
+            "perm": [
+              1600,
+              2,
+              4,
+              10
+            ],
+            "train": [
+              2000,
+              2,
+              10
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "H9a_text_rule",
+      "family": "local",
+      "role": "соперник H9 без когорты",
+      "plan": "v2 задача 7; v3 §2; v3.4; v3.6",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/pred-H9a_text_rule.npz",
+          "sha256": "f3f644b464eceffd58e55e8726b7553ffe6105deeb487a1c1ff4393d4fd18b70",
+          "bytes": 1604888,
+          "n_people": 1600,
+          "shapes": {
+            "real": [
+              1600,
+              2,
+              10
+            ],
+            "perm": [
+              1600,
+              2,
+              4,
+              10
+            ],
+            "train": [
+              2000,
+              2,
+              10
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "H9b_abdurahman",
+      "family": "local",
+      "role": "соперник H9 (Abdurahman 2023)",
+      "plan": "v2 задача 7; v3 §2; v3.4; v3.6",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/pred-H9b_abdurahman.npz",
+          "sha256": "20aae61e16ef9ee160b6394a68a78c35b71191c7130c92d104c33f871cd61585",
+          "bytes": 1605132,
+          "n_people": 1600,
+          "shapes": {
+            "real": [
+              1600,
+              2,
+              10
+            ],
+            "perm": [
+              1600,
+              2,
+              4,
+              10
+            ],
+            "train": [
+              2000,
+              2,
+              10
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "H9b_abdurahman_K5",
+      "family": "local",
+      "role": "описательно (H9-b, K=5)",
+      "plan": "v2 задача 7; v3 §2; v3.4; v3.6",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/pred-H9b_abdurahman_K5.npz",
+          "sha256": "1e5201116e59575fbd7b717cc6e77ec5acae67fb4e9667a46626cf36d4dc1384",
+          "bytes": 1605008,
+          "n_people": 1600,
+          "shapes": {
+            "real": [
+              1600,
+              2,
+              10
+            ],
+            "perm": [
+              1600,
+              2,
+              4,
+              10
+            ],
+            "train": [
+              2000,
+              2,
+              10
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "P4cv_ridge",
+      "family": "local",
+      "role": "квалификатор P4-CV (v3.4 §6)",
+      "plan": "v2 задача 7; v3 §2; v3.4; v3.6",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/pred-P4cv_ridge.npz",
+          "sha256": "6413bab15008c1e106364eae0c9267d268c89f77efd7dc8d02f5b8102c3ac782",
+          "bytes": 1605328,
+          "n_people": 1600,
+          "shapes": {
+            "real": [
+              1600,
+              2,
+              10
+            ],
+            "perm": [
+              1600,
+              2,
+              4,
+              10
+            ],
+            "train": [
+              2000,
+              2,
+              10
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "PS_plus_P4",
+      "family": "local",
+      "role": "соперник H13",
+      "plan": "v2 задача 7; v3 §2; v3.4; v3.6",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/pred-PS_plus_P4.npz",
+          "sha256": "50754b80771d54322b28171428486cd4919677e507af455c0a30ba345b525c74",
+          "bytes": 1605184,
+          "n_people": 1600,
+          "shapes": {
+            "real": [
+              1600,
+              2,
+              10
+            ],
+            "perm": [
+              1600,
+              2,
+              4,
+              10
+            ],
+            "train": [
+              2000,
+              2,
+              10
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "VM1",
+      "family": "local",
+      "role": "H13 (V-M1)",
+      "plan": "v2 задача 7; v3 §2; v3.4; v3.6",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/pred-VM1.npz",
+          "sha256": "aa21526dbf702a8390b41eb45573be10565afc70e2fd6c9b072a46aea3db05f6",
+          "bytes": 1605312,
+          "n_people": 1600,
+          "shapes": {
+            "real": [
+              1600,
+              2,
+              10
+            ],
+            "perm": [
+              1600,
+              2,
+              4,
+              10
+            ],
+            "train": [
+              2000,
+              2,
+              10
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "VM1_v11_best_mix",
+      "family": "local",
+      "role": "описательно (V-M1 v1.1)",
+      "plan": "v2 задача 7; v3 §2; v3.4; v3.6",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/pred-VM1_v11_best_mix.npz",
+          "sha256": "6a0bb4927113f0c9c67f5253e719ef99202ef2a263a7dcdbbe4345bea1b816a4",
+          "bytes": 1605496,
+          "n_people": 1600,
+          "shapes": {
+            "real": [
+              1600,
+              2,
+              10
+            ],
+            "perm": [
+              1600,
+              2,
+              4,
+              10
+            ],
+            "train": [
+              2000,
+              2,
+              10
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ridge_a3",
+      "family": "local",
+      "role": "контроль пути S1p",
+      "plan": "v2 задача 7; v3 §2; v3.4; v3.6",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/pred-ridge_a3.npz",
+          "sha256": "990461fe669a4265fcd20b44997edec42d8f19fb613eb1e030748b4f671bec4e",
+          "bytes": 1605264,
+          "n_people": 1600,
+          "shapes": {
+            "real": [
+              1600,
+              2,
+              10
+            ],
+            "perm": [
+              1600,
+              2,
+              4,
+              10
+            ],
+            "train": [
+              2000,
+              2,
+              10
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ridge_a100",
+      "family": "local",
+      "role": "плацебо-ворота H3",
+      "plan": "v2 задача 7; v3 §2; v3.4; v3.6",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/pred-ridge_a100.npz",
+          "sha256": "d6c4e86ceb40b06199a7b0708ffc32930a460a6d7b5cb86c7c6e26daf4a61f2b",
+          "bytes": 1609180,
+          "n_people": 1600,
+          "shapes": {
+            "real": [
+              1600,
+              2,
+              10
+            ],
+            "perm": [
+              1600,
+              2,
+              4,
+              10
+            ],
+            "train": [
+              2000,
+              2,
+              10
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ridge_a1000",
+      "family": "local",
+      "role": "плацебо-ворота H3",
+      "plan": "v2 задача 7; v3 §2; v3.4; v3.6",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/pred-ridge_a1000.npz",
+          "sha256": "19d9c294689b3dfb9e40463aedf6618a656204b162e699cb2b8551367ca50ac5",
+          "bytes": 1609192,
+          "n_people": 1600,
+          "shapes": {
+            "real": [
+              1600,
+              2,
+              10
+            ],
+            "perm": [
+              1600,
+              2,
+              4,
+              10
+            ],
+            "train": [
+              2000,
+              2,
+              10
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ridge_a3000",
+      "family": "local",
+      "role": "контроль пути S1p",
+      "plan": "v2 задача 7; v3 §2; v3.4; v3.6",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/pred-ridge_a3000.npz",
+          "sha256": "49b183f22dcc1712795403ee9654be5ef6a996bd00d3bb07cb1e37e00b8852cc",
+          "bytes": 1605300,
+          "n_people": 1600,
+          "shapes": {
+            "real": [
+              1600,
+              2,
+              10
+            ],
+            "perm": [
+              1600,
+              2,
+              4,
+              10
+            ],
+            "train": [
+              2000,
+              2,
+              10
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "T1_personal_lora",
+      "family": "local",
+      "role": "T1 (H1, H1+, H2a, H2b, H3)",
+      "plan": "v2 задача 7; v3 §2; v3.4; v3.6",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/pred-T1_personal_lora.npz",
+          "sha256": "79a41802ddef780df1c905e023950401a8225e6590862080cde4aae67aef2b88",
+          "bytes": 1608336,
+          "n_people": 1600,
+          "shapes": {
+            "real": [
+              1600,
+              2,
+              10
+            ],
+            "perm": [
+              1600,
+              2,
+              4,
+              10
+            ],
+            "train": [
+              2000,
+              2,
+              10
+            ],
+            "pooled": [
+              10
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "P8_mice",
+      "family": "local",
+      "role": "описательно, без вердикта (MICE: IterativeImputer + BayesianRidge)",
+      "plan": "v3.19 §4",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/pred-P8_mice.npz",
+          "sha256": "0666e58fc91769fcc6dace5d933c3372c5453e6209151ece95b5d01748f88440",
+          "bytes": 1611136,
+          "n_people": 1600,
+          "shapes": {
+            "real": [
+              1600,
+              2,
+              10
+            ],
+            "perm": [
+              1600,
+              2,
+              4,
+              10
+            ],
+            "train": [
+              2000,
+              2,
+              10
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "T1_personal_lora:train_crossfit5",
+      "family": "local-train",
+      "role": "k для C̃ T1 (v3.6 §2)",
+      "plan": "v3.6 §2",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/train-T1_personal_lora_crossfit5.npz",
+          "sha256": "4f72d8d0cc34019cef489ac5a4af0f88f08fdb67c1b18d81b5d71dfa26af6a1b",
+          "bytes": 329588,
+          "n_people": null,
+          "shapes": {
+            "train": [
+              2000,
+              2,
+              10
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "trainperm:PS_style_ridge",
+      "family": "trainperm",
+      "role": "контроль утечки (обязательно)",
+      "plan": "v3.4 §5; v3.6 §3",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/trainperm-PS_style_ridge.npz",
+          "sha256": "21b5e953295527b4ebabafcbd311ed469be471f13ce2e1d91fb7d2b14a586210",
+          "bytes": 64009404,
+          "n_people": 1600,
+          "shapes": {
+            "pred": [
+              100,
+              1600,
+              2,
+              5,
+              10
+            ],
+            "seeds": [
+              100
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "trainperm:P2_domain_ridge",
+      "family": "trainperm",
+      "role": "контроль утечки (обязательно)",
+      "plan": "v3.4 §5; v3.6 §3",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/trainperm-P2_domain_ridge.npz",
+          "sha256": "0b1ca2c10b72a25adfaddcba074a7b39d7609fbfdd168cfff40c10f64b4a625b",
+          "bytes": 64009408,
+          "n_people": 1600,
+          "shapes": {
+            "pred": [
+              100,
+              1600,
+              2,
+              5,
+              10
+            ],
+            "seeds": [
+              100
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "trainperm:P3_factor_model",
+      "family": "trainperm",
+      "role": "контроль утечки (обязательно)",
+      "plan": "v3.4 §5; v3.6 §3",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/trainperm-P3_factor_model.npz",
+          "sha256": "f3b26af7be6212c1ae1b554de94e84db66ee9251185db223605c9491bd15383d",
+          "bytes": 64009408,
+          "n_people": 1600,
+          "shapes": {
+            "pred": [
+              100,
+              1600,
+              2,
+              5,
+              10
+            ],
+            "seeds": [
+              100
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "trainperm:P4_item_ridge",
+      "family": "trainperm",
+      "role": "контроль утечки (обязательно)",
+      "plan": "v3.4 §5; v3.6 §3",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/trainperm-P4_item_ridge.npz",
+          "sha256": "fb101ff54b44cfbf2df530105724500b5100892f42f75a872fcbb81333e09975",
+          "bytes": 64009400,
+          "n_people": 1600,
+          "shapes": {
+            "pred": [
+              100,
+              1600,
+              2,
+              5,
+              10
+            ],
+            "seeds": [
+              100
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "trainperm:P5_knn",
+      "family": "trainperm",
+      "role": "контроль утечки (обязательно)",
+      "plan": "v3.4 §5; v3.6 §3",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/trainperm-P5_knn.npz",
+          "sha256": "90476909b0610fdee8d5f82923034112bae298f54f0620404562537e3060213b",
+          "bytes": 64009372,
+          "n_people": 1600,
+          "shapes": {
+            "pred": [
+              100,
+              1600,
+              2,
+              5,
+              10
+            ],
+            "seeds": [
+              100
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "trainperm:P6_softimpute",
+      "family": "trainperm",
+      "role": "контроль утечки (обязательно)",
+      "plan": "v3.4 §5; v3.6 §3",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/trainperm-P6_softimpute.npz",
+          "sha256": "bea56010bbb2997a1587c4a802bd4c5b7a72b1f1692b874eecd6b339b4f5eadf",
+          "bytes": 64009400,
+          "n_people": 1600,
+          "shapes": {
+            "pred": [
+              100,
+              1600,
+              2,
+              5,
+              10
+            ],
+            "seeds": [
+              100
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "trainperm:P7_hgb",
+      "family": "trainperm",
+      "role": "контроль утечки (обязательно)",
+      "plan": "v3.4 §5; v3.6 §3",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/trainperm-P7_hgb.npz",
+          "sha256": "bc7d1235eacdb2371a7bb65376b20e017b504b0ec2af1ee295089cebd89215f8",
+          "bytes": 64009372,
+          "n_people": 1600,
+          "shapes": {
+            "pred": [
+              100,
+              1600,
+              2,
+              5,
+              10
+            ],
+            "seeds": [
+              100
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "trainperm:T0_text_ridge",
+      "family": "trainperm",
+      "role": "контроль утечки (обязательно)",
+      "plan": "v3.4 §5; v3.6 §3",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/trainperm-T0_text_ridge.npz",
+          "sha256": "5eb8f3202a26bbeb0ce13bf8432a0f5d3c44d44444530803a36c78dfcf2c7f77",
+          "bytes": 64009400,
+          "n_people": 1600,
+          "shapes": {
+            "pred": [
+              100,
+              1600,
+              2,
+              5,
+              10
+            ],
+            "seeds": [
+              100
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "trainperm:P4cv_ridge",
+      "family": "trainperm",
+      "role": "контроль утечки (обязательно)",
+      "plan": "v3.4 §5; v3.6 §3",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/trainperm-P4cv_ridge.npz",
+          "sha256": "5339f81d72eb14632c26cc3b5254c7cf72ebb6d1e384c5c2bdb7b079852f3d3d",
+          "bytes": 64009388,
+          "n_people": 1600,
+          "shapes": {
+            "pred": [
+              100,
+              1600,
+              2,
+              5,
+              10
+            ],
+            "seeds": [
+              100
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "trainperm:PS_plus_P4",
+      "family": "trainperm",
+      "role": "контроль утечки (обязательно)",
+      "plan": "v3.4 §5; v3.6 §3",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/trainperm-PS_plus_P4.npz",
+          "sha256": "d27d0d2b3e1fdd0c4d0146019e4c872e7842c28382ac0b0b820d785e82a29d56",
+          "bytes": 64009388,
+          "n_people": 1600,
+          "shapes": {
+            "pred": [
+              100,
+              1600,
+              2,
+              5,
+              10
+            ],
+            "seeds": [
+              100
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "trainperm:VM1",
+      "family": "trainperm",
+      "role": "контроль утечки (обязательно)",
+      "plan": "v3.4 §5; v3.6 §3",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/trainperm-VM1.npz",
+          "sha256": "f6073fa581f818ad855b1a856c272153da9654e7a1e1d90608a93a083c2cf1ba",
+          "bytes": 64009360,
+          "n_people": 1600,
+          "shapes": {
+            "pred": [
+              100,
+              1600,
+              2,
+              5,
+              10
+            ],
+            "seeds": [
+              100
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "trainperm:VM1_v11_best_mix",
+      "family": "trainperm",
+      "role": "контроль утечки (описательно)",
+      "plan": "v3.4 §5; v3.6 §3",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/trainperm-VM1_v11_best_mix.npz",
+          "sha256": "38c73053d08e0b7f2c9b656d0e553ff0a189eb11a2d95fd73b3b613f52350f8f",
+          "bytes": 64009260,
+          "n_people": 1600,
+          "shapes": {
+            "pred": [
+              100,
+              1600,
+              2,
+              5,
+              10
+            ],
+            "seeds": [
+              100
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "trainperm:ridge_a3",
+      "family": "trainperm",
+      "role": "контроль утечки (описательно)",
+      "plan": "v3.4 §5; v3.6 §3",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/trainperm-ridge_a3.npz",
+          "sha256": "55f6045b2d81f819a04b61b9c22f5acffa3647661e731b4eb8d64ebc8d51bbc9",
+          "bytes": 64009228,
+          "n_people": 1600,
+          "shapes": {
+            "pred": [
+              100,
+              1600,
+              2,
+              5,
+              10
+            ],
+            "seeds": [
+              100
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "trainperm:ridge_a100",
+      "family": "trainperm",
+      "role": "контроль утечки (описательно)",
+      "plan": "v3.4 §5; v3.6 §3",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/trainperm-ridge_a100.npz",
+          "sha256": "b20aa71d21d2a6a8aaade39db44e8121936d76ee6d8ad8810c4a678bd537c86f",
+          "bytes": 64009236,
+          "n_people": 1600,
+          "shapes": {
+            "pred": [
+              100,
+              1600,
+              2,
+              5,
+              10
+            ],
+            "seeds": [
+              100
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "trainperm:ridge_a1000",
+      "family": "trainperm",
+      "role": "контроль утечки (описательно)",
+      "plan": "v3.4 §5; v3.6 §3",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/trainperm-ridge_a1000.npz",
+          "sha256": "f2db5a168a0479b098c811e3e84a871852cad33115800cc3f2c567834c1109d9",
+          "bytes": 64009240,
+          "n_people": 1600,
+          "shapes": {
+            "pred": [
+              100,
+              1600,
+              2,
+              5,
+              10
+            ],
+            "seeds": [
+              100
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "trainperm:ridge_a3000",
+      "family": "trainperm",
+      "role": "контроль утечки (описательно)",
+      "plan": "v3.4 §5; v3.6 §3",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/trainperm-ridge_a3000.npz",
+          "sha256": "4e244d0740284628d1a4615bb96663b4d47ba43dc48549b2c3afc80db78d3602",
+          "bytes": 64009240,
+          "n_people": 1600,
+          "shapes": {
+            "pred": [
+              100,
+              1600,
+              2,
+              5,
+              10
+            ],
+            "seeds": [
+              100
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "curve:N1",
+      "family": "curve",
+      "role": "кривая когорты H4",
+      "plan": "v3.6 §1",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/curve-N0001.npz",
+          "sha256": "507399c181ceb5d4b5c68805ca0a5d6d13e88d5a28926c538e0255baadc22ca0",
+          "bytes": 25068,
+          "n_people": null,
+          "shapes": {
+            "idx": [
+              200,
+              1
+            ],
+            "P1": [
+              200,
+              10
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "curve:N2",
+      "family": "curve",
+      "role": "кривая когорты H4",
+      "plan": "v3.6 §1",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/curve-N0002.npz",
+          "sha256": "a171c5c32416e2b08096a43300596f874e6bf8b5c4f6633e0851bc7e8a879ff6",
+          "bytes": 25468,
+          "n_people": null,
+          "shapes": {
+            "idx": [
+              200,
+              2
+            ],
+            "P1": [
+              200,
+              10
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "curve:N5",
+      "family": "curve",
+      "role": "кривая когорты H4",
+      "plan": "v3.6 §1",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/curve-N0005.npz",
+          "sha256": "f7704476be3929015fcf6cf8f3dfe964faed51e449bf8199b88f74f8e0779e37",
+          "bytes": 26668,
+          "n_people": null,
+          "shapes": {
+            "idx": [
+              200,
+              5
+            ],
+            "P1": [
+              200,
+              10
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "curve:N10",
+      "family": "curve",
+      "role": "кривая когорты H4",
+      "plan": "v3.6 §1",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/curve-N0010.npz",
+          "sha256": "79b468ff592fbb984f3ad2f2831fa16fdda1c6053924db2fcc5673b40ee3f871",
+          "bytes": 28672,
+          "n_people": null,
+          "shapes": {
+            "idx": [
+              200,
+              10
+            ],
+            "P1": [
+              200,
+              10
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "curve:N20",
+      "family": "curve",
+      "role": "кривая когорты H4",
+      "plan": "v3.6 §1",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/curve-N0020.npz",
+          "sha256": "facba14e06a84119f01bae44bd9c063765cf7c0cc493ae0ca3466a9a9638f862",
+          "bytes": 32672,
+          "n_people": null,
+          "shapes": {
+            "idx": [
+              200,
+              20
+            ],
+            "P1": [
+              200,
+              10
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "curve:N50",
+      "family": "curve",
+      "role": "кривая когорты H4",
+      "plan": "v3.6 §1",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/curve-N0050.npz",
+          "sha256": "52835bb20d67426ee8470fa2ef3aea9719e357e27df10fdbeed32d4af74ee31f",
+          "bytes": 51244908,
+          "n_people": 1600,
+          "shapes": {
+            "idx": [
+              200,
+              50
+            ],
+            "P1": [
+              200,
+              10
+            ],
+            "P4": [
+              200,
+              1600,
+              2,
+              10
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "curve:N100",
+      "family": "curve",
+      "role": "кривая когорты H4",
+      "plan": "v3.6 §1",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/curve-N0100.npz",
+          "sha256": "3a5a9beaffb9bbe01dc87bec4592c0abe50f9c60d79248374a13f55d0be96897",
+          "bytes": 51264912,
+          "n_people": 1600,
+          "shapes": {
+            "idx": [
+              200,
+              100
+            ],
+            "P1": [
+              200,
+              10
+            ],
+            "P4": [
+              200,
+              1600,
+              2,
+              10
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "curve:N200",
+      "family": "curve",
+      "role": "кривая когорты H4",
+      "plan": "v3.6 §1",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/curve-N0200.npz",
+          "sha256": "22cfa0660f852ed39d9a30adce49250e62975a0889c9ac252e335b4bc846bf7a",
+          "bytes": 51304912,
+          "n_people": 1600,
+          "shapes": {
+            "idx": [
+              200,
+              200
+            ],
+            "P1": [
+              200,
+              10
+            ],
+            "P4": [
+              200,
+              1600,
+              2,
+              10
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "curve:N500",
+      "family": "curve",
+      "role": "кривая когорты H4",
+      "plan": "v3.6 §1",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/curve-N0500.npz",
+          "sha256": "62e893705b0606ef473529938d72de814f59e5eef2d2128cfea182a4695dcd5d",
+          "bytes": 51424912,
+          "n_people": 1600,
+          "shapes": {
+            "idx": [
+              200,
+              500
+            ],
+            "P1": [
+              200,
+              10
+            ],
+            "P4": [
+              200,
+              1600,
+              2,
+              10
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "curve:N1000",
+      "family": "curve",
+      "role": "кривая когорты H4",
+      "plan": "v3.6 §1",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/curve-N1000.npz",
+          "sha256": "0252021abda3963dc3697aa9e9b115c847daa66c2a75eba0a184a4fb81ec7559",
+          "bytes": 51624916,
+          "n_people": 1600,
+          "shapes": {
+            "idx": [
+              200,
+              1000
+            ],
+            "P1": [
+              200,
+              10
+            ],
+            "P4": [
+              200,
+              1600,
+              2,
+              10
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "curve:N2000",
+      "family": "curve",
+      "role": "кривая когорты H4",
+      "plan": "v3.6 §1",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/curve-N2000.npz",
+          "sha256": "ba7380a516d48bc712e66ba50d2bc81fd88371f3d8b9436e5760225e46b27abf",
+          "bytes": 268988,
+          "n_people": 1600,
+          "shapes": {
+            "idx": [
+              1,
+              2000
+            ],
+            "P1": [
+              1,
+              10
+            ],
+            "P4": [
+              1,
+              1600,
+              2,
+              10
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "r3-4b-base",
+      "family": "T2",
+      "role": "T2 (R3, Qwen3-4B-Base; H1, H1+, H2, H3 при допуске)",
+      "plan": "v2; v3 §2, задача 4′",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/t5/probs/probs-r3-4b-base.npz",
+          "sha256": "740c4fd6e75c94d94a69b8a0eb90ccd1bf3ef361146cbb260c342604bffcd01d",
+          "bytes": 3606733,
+          "n_people": 1600,
+          "shapes": {
+            "train": [
+              400,
+              2,
+              1,
+              10,
+              5
+            ],
+            "mass_train": [
+              400,
+              2,
+              1,
+              10
+            ],
+            "test4": [
+              1600,
+              2,
+              5,
+              10,
+              5
+            ],
+            "mass_test4": [
+              1600,
+              2,
+              5,
+              10
+            ],
+            "ipip5": [
+              1600,
+              2,
+              5,
+              10,
+              5
+            ],
+            "mass_ipip5": [
+              1600,
+              2,
+              5,
+              10
+            ]
+          },
+          "sha256_array_ipip5": "874d7abf0f6bef3b79ade20f6a1966cc7cbab5c3285a19181ca13e0ef66f8b23",
+          "scorer_record": {
+            "path": "work/t5/probs/probs-r3-4b-base.npz.json",
+            "sha256": "922ec9840e7f511fb6c044b1e8a509ed2abdb5f9483017939a30d487a2cbf204",
+            "probs_sha256_match": true,
+            "train_mean_digit_mass": 0.9999369097961673,
+            "train_valid_share": 1.0,
+            "ipip5_valid_share": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "t5-2b-real",
+      "family": "T5",
+      "role": "ряд по размеру (описательно)",
+      "plan": "v3 H11; v3.2 §2",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/t5/probs/probs-t5-2b-real.npz",
+          "sha256": "0a5bf8e968ce214db5a7b2c85592e7ef285556e2f8be4a42be3e21f25651f434",
+          "bytes": 5731834,
+          "n_people": 1600,
+          "shapes": {
+            "train": [
+              400,
+              2,
+              1,
+              10,
+              5
+            ],
+            "mass_train": [
+              400,
+              2,
+              1,
+              10
+            ],
+            "test4": [
+              1600,
+              2,
+              5,
+              10,
+              5
+            ],
+            "mass_test4": [
+              1600,
+              2,
+              5,
+              10
+            ],
+            "ipip5": [
+              1600,
+              2,
+              5,
+              10,
+              5
+            ],
+            "mass_ipip5": [
+              1600,
+              2,
+              5,
+              10
+            ]
+          },
+          "sha256_array_ipip5": "c69a5fc7ca0740d85eba4d76ea60b93556f7a5f69ec711093efca0a08b79a793",
+          "scorer_record": {
+            "path": "work/t5/probs/probs-t5-2b-real.npz.json",
+            "sha256": "7342b398a82400420e27ebbe1afaf054019c9b67d8f2ce43f244fbc76be1b57a",
+            "probs_sha256_match": true,
+            "train_mean_digit_mass": 0.99982694028119,
+            "train_valid_share": 1.0,
+            "ipip5_valid_share": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "t5-2b-perm",
+      "family": "T5",
+      "role": "ряд по размеру (описательно)",
+      "plan": "v3 H11; v3.2 §2",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/t5/probs/probs-t5-2b-perm.npz",
+          "sha256": "42bcc7cccda43f7d4eb7fc65bd1ed6500c05368fbdbdce5f3c718cf2fdc01715",
+          "bytes": 5598067,
+          "n_people": 1600,
+          "shapes": {
+            "train": [
+              400,
+              2,
+              1,
+              10,
+              5
+            ],
+            "mass_train": [
+              400,
+              2,
+              1,
+              10
+            ],
+            "test4": [
+              1600,
+              2,
+              5,
+              10,
+              5
+            ],
+            "mass_test4": [
+              1600,
+              2,
+              5,
+              10
+            ],
+            "ipip5": [
+              1600,
+              2,
+              5,
+              10,
+              5
+            ],
+            "mass_ipip5": [
+              1600,
+              2,
+              5,
+              10
+            ]
+          },
+          "sha256_array_ipip5": "ca0cf7322b73f4b81fc6e1b2a5fb5f2f5611904e0771af76d8c8dd3be859b1c4",
+          "scorer_record": {
+            "path": "work/t5/probs/probs-t5-2b-perm.npz.json",
+            "sha256": "579110fb5576b0acb4838ef0405f7269868f07653e77ec773d1f85f375f5658d",
+            "probs_sha256_match": true,
+            "train_mean_digit_mass": 0.9998760534807178,
+            "train_valid_share": 1.0,
+            "ipip5_valid_share": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "t5-4b-real",
+      "family": "T5",
+      "role": "запасная H11 (4B, v3.2 §2)",
+      "plan": "v3 H11; v3.2 §2",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/t5/probs/probs-t5-4b-real.npz",
+          "sha256": "b3d3390476d45fb535f09cd89279439fbaa8462478ec074f65e46cd1802f885f",
+          "bytes": 5528894,
+          "n_people": 1600,
+          "shapes": {
+            "train": [
+              400,
+              2,
+              1,
+              10,
+              5
+            ],
+            "mass_train": [
+              400,
+              2,
+              1,
+              10
+            ],
+            "test4": [
+              1600,
+              2,
+              5,
+              10,
+              5
+            ],
+            "mass_test4": [
+              1600,
+              2,
+              5,
+              10
+            ],
+            "ipip5": [
+              1600,
+              2,
+              5,
+              10,
+              5
+            ],
+            "mass_ipip5": [
+              1600,
+              2,
+              5,
+              10
+            ]
+          },
+          "sha256_array_ipip5": "25a1ccf665c52a6b94f6c5ae27cd291f97df175efef9e4012278ff550a487522",
+          "scorer_record": {
+            "path": "work/t5/probs/probs-t5-4b-real.npz.json",
+            "sha256": "b652815f0fdf228c7c014b55f5552cc0ecca566c3841e9127b3173e48cf6e534",
+            "probs_sha256_match": true,
+            "train_mean_digit_mass": 0.9998368238729822,
+            "train_valid_share": 1.0,
+            "ipip5_valid_share": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "t5-4b-perm",
+      "family": "T5",
+      "role": "запасная H11 (4B, v3.2 §2)",
+      "plan": "v3 H11; v3.2 §2",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/t5/probs/probs-t5-4b-perm.npz",
+          "sha256": "8902d176c10438b7638486626a2b1471dd4424d5fdb244395676590320b55a01",
+          "bytes": 5447423,
+          "n_people": 1600,
+          "shapes": {
+            "train": [
+              400,
+              2,
+              1,
+              10,
+              5
+            ],
+            "mass_train": [
+              400,
+              2,
+              1,
+              10
+            ],
+            "test4": [
+              1600,
+              2,
+              5,
+              10,
+              5
+            ],
+            "mass_test4": [
+              1600,
+              2,
+              5,
+              10
+            ],
+            "ipip5": [
+              1600,
+              2,
+              5,
+              10,
+              5
+            ],
+            "mass_ipip5": [
+              1600,
+              2,
+              5,
+              10
+            ]
+          },
+          "sha256_array_ipip5": "bce30bf61559d8a501139049235f1cb87445efedae8f44f0745ee2d1e64ef103",
+          "scorer_record": {
+            "path": "work/t5/probs/probs-t5-4b-perm.npz.json",
+            "sha256": "4f7f4833c37c5e94b39770fb140adbb8fd3375fa3f19fee6f813c11eec341253",
+            "probs_sha256_match": true,
+            "train_mean_digit_mass": 0.9998728778169098,
+            "train_valid_share": 1.0,
+            "ipip5_valid_share": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "t5-4b-rep",
+      "family": "T5",
+      "role": "шум рецепта (T5-rep)",
+      "plan": "v3 H11; v3.2 §2",
+      "status": "не проверено",
+      "reason": "прогнозы утрачены: вычислены на GPU‑машине 1 (vast 64116109), не скачаны до её уничтожения 2026-12-06 02:25; повторная оценка требует GPU (бюджет vast исчерпан). Вторичный X (шум рецепта), вердиктов не несёт."
+    },
+    {
+      "id": "t5-9b-real",
+      "family": "T5",
+      "role": "H11 основная (9B)",
+      "plan": "v3 H11; v3.2 §2",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/t5/probs/probs-t5-9b-real.npz",
+          "sha256": "724440eb3915d311f919277e27223b3cd01c6f3f447718a13b4b2adeb9557f54",
+          "bytes": 5616317,
+          "n_people": 1600,
+          "shapes": {
+            "train": [
+              400,
+              2,
+              1,
+              10,
+              5
+            ],
+            "mass_train": [
+              400,
+              2,
+              1,
+              10
+            ],
+            "test4": [
+              1600,
+              2,
+              5,
+              10,
+              5
+            ],
+            "mass_test4": [
+              1600,
+              2,
+              5,
+              10
+            ],
+            "ipip5": [
+              1600,
+              2,
+              5,
+              10,
+              5
+            ],
+            "mass_ipip5": [
+              1600,
+              2,
+              5,
+              10
+            ]
+          },
+          "sha256_array_ipip5": "d5daf7910e85da1cf16f9d5252efe3ee9734ff2e9e5604c64cb616f9d62e8925",
+          "scorer_record": {
+            "path": "work/t5/probs/probs-t5-9b-real.npz.json",
+            "sha256": "203c69a877a561032f78c2a7db185ccf8b2dd65c467b806ae614de2710c50da8",
+            "probs_sha256_match": true,
+            "train_mean_digit_mass": 0.9998630953247034,
+            "train_valid_share": 1.0,
+            "ipip5_valid_share": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "t5-9b-perm",
+      "family": "T5",
+      "role": "H11c контроль (9B)",
+      "plan": "v3 H11; v3.2 §2",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/t5/probs/probs-t5-9b-perm.npz",
+          "sha256": "4a0532fbfc273f7d52cb33913d926ae472dacec98756e5992d25ebe29d50b0b1",
+          "bytes": 5444692,
+          "n_people": 1600,
+          "shapes": {
+            "train": [
+              400,
+              2,
+              1,
+              10,
+              5
+            ],
+            "mass_train": [
+              400,
+              2,
+              1,
+              10
+            ],
+            "test4": [
+              1600,
+              2,
+              5,
+              10,
+              5
+            ],
+            "mass_test4": [
+              1600,
+              2,
+              5,
+              10
+            ],
+            "ipip5": [
+              1600,
+              2,
+              5,
+              10,
+              5
+            ],
+            "mass_ipip5": [
+              1600,
+              2,
+              5,
+              10
+            ]
+          },
+          "sha256_array_ipip5": "6b0688c19cde33bcab571be6d4aae67b976368622e4d107c5086eaca851e3670",
+          "scorer_record": {
+            "path": "work/t5/probs/probs-t5-9b-perm.npz.json",
+            "sha256": "70b79af550dcde2a5ccf16fa4de4ff611565baca4bfa6fa9153abc1b3fe5b5e5",
+            "probs_sha256_match": true,
+            "train_mean_digit_mass": 0.9998563274442451,
+            "train_valid_share": 1.0,
+            "ipip5_valid_share": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "t5-9b-rep",
+      "family": "T5",
+      "role": "шум рецепта (T5-rep)",
+      "plan": "v3 H11; v3.2 §2",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/t5/probs/probs-t5-9b-rep.npz",
+          "sha256": "496197ea3ad28721532dc0dd3be271172b792f7528baafc20591f97d883132ff",
+          "bytes": 5530542,
+          "n_people": 1600,
+          "shapes": {
+            "train": [
+              400,
+              2,
+              1,
+              10,
+              5
+            ],
+            "mass_train": [
+              400,
+              2,
+              1,
+              10
+            ],
+            "test4": [
+              1600,
+              2,
+              5,
+              10,
+              5
+            ],
+            "mass_test4": [
+              1600,
+              2,
+              5,
+              10
+            ],
+            "ipip5": [
+              1600,
+              2,
+              5,
+              10,
+              5
+            ],
+            "mass_ipip5": [
+              1600,
+              2,
+              5,
+              10
+            ]
+          },
+          "sha256_array_ipip5": "029c635efb3ecfd720a52a97310566525b5f89c6cb99ed1da74c974b51dadbe9",
+          "scorer_record": {
+            "path": "work/t5/probs/probs-t5-9b-rep.npz.json",
+            "sha256": "c2801c789e9fb7d43d78c7193132ddb8337784366940a671a38ee236600b0446",
+            "probs_sha256_match": true,
+            "train_mean_digit_mass": 0.9998525368442895,
+            "train_valid_share": 1.0,
+            "ipip5_valid_share": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "t5-27b-real",
+      "family": "T5",
+      "role": "ряд по размеру (описательно)",
+      "plan": "v3 H11; v3.2 §2",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/t5/probs/probs-t5-27b-real.npz",
+          "sha256": "adeda1c8383153578af67c043078822965be344c442e2d4b2b816ac08bd620a8",
+          "bytes": 2916614,
+          "n_people": 800,
+          "shapes": {
+            "train": [
+              400,
+              2,
+              1,
+              10,
+              5
+            ],
+            "mass_train": [
+              400,
+              2,
+              1,
+              10
+            ],
+            "test4": [
+              800,
+              2,
+              5,
+              10,
+              5
+            ],
+            "mass_test4": [
+              800,
+              2,
+              5,
+              10
+            ],
+            "ipip5": [
+              800,
+              2,
+              5,
+              10,
+              5
+            ],
+            "mass_ipip5": [
+              800,
+              2,
+              5,
+              10
+            ]
+          },
+          "sha256_array_ipip5": "d75ef41152771936254279dbb2d95972ce45b7bcabc47bc6856c5b254c8391fb",
+          "scorer_record": {
+            "path": "work/t5/probs/probs-t5-27b-real.npz.json",
+            "sha256": "aa579c5931fb10ad60c927f4d15bcfa7e17e0ba6ffb9096381a81dc46d81b539",
+            "probs_sha256_match": true,
+            "train_mean_digit_mass": 0.9998892614511551,
+            "train_valid_share": 1.0,
+            "ipip5_valid_share": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "t5-27b-perm",
+      "family": "T5",
+      "role": "ряд по размеру (описательно)",
+      "plan": "v3 H11; v3.2 §2",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/t5/probs/probs-t5-27b-perm.npz",
+          "sha256": "9b8eef3d81dd893a4e57e4214a44aaaf5b3aa024f1cf9c2b6527b895d3b2eaee",
+          "bytes": 2849358,
+          "n_people": 800,
+          "shapes": {
+            "train": [
+              400,
+              2,
+              1,
+              10,
+              5
+            ],
+            "mass_train": [
+              400,
+              2,
+              1,
+              10
+            ],
+            "test4": [
+              800,
+              2,
+              5,
+              10,
+              5
+            ],
+            "mass_test4": [
+              800,
+              2,
+              5,
+              10
+            ],
+            "ipip5": [
+              800,
+              2,
+              5,
+              10,
+              5
+            ],
+            "mass_ipip5": [
+              800,
+              2,
+              5,
+              10
+            ]
+          },
+          "sha256_array_ipip5": "d06f1f3d0444b7c7924042ea507ac69e05a1a7ee1c3047eafbc75712b17ed9b9",
+          "scorer_record": {
+            "path": "work/t5/probs/probs-t5-27b-perm.npz.json",
+            "sha256": "551420bc640e4e5a7a9d7645ebf750ca7e13c58b72db993ebff6937262144970",
+            "probs_sha256_match": true,
+            "train_mean_digit_mass": 0.9998863802813248,
+            "train_valid_share": 1.0,
+            "ipip5_valid_share": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "t5-auto-9b",
+      "family": "T5-v3.5",
+      "role": "устойчивость к рецепту/семейству (описательно)",
+      "plan": "v3.5",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/t5/probs/probs-t5-auto-9b.npz",
+          "sha256": "1e557c3d08ab5ef82ab10baa053b5def6179bcc93f3262d7baa2b1c3a2d2618e",
+          "bytes": 1568773,
+          "n_people": 400,
+          "shapes": {
+            "train": [
+              400,
+              2,
+              1,
+              10,
+              5
+            ],
+            "mass_train": [
+              400,
+              2,
+              1,
+              10
+            ],
+            "test4": [
+              400,
+              2,
+              5,
+              10,
+              5
+            ],
+            "mass_test4": [
+              400,
+              2,
+              5,
+              10
+            ],
+            "ipip5": [
+              400,
+              2,
+              5,
+              10,
+              5
+            ],
+            "mass_ipip5": [
+              400,
+              2,
+              5,
+              10
+            ]
+          },
+          "sha256_array_ipip5": "87ea149fbbbfd0177d5b9354f201ec4c435822fdf00c7a2ab6043baab6853179",
+          "scorer_record": {
+            "path": "work/t5/probs/probs-t5-auto-9b.npz.json",
+            "sha256": "050021668afac754276bc69f7fd6f69301a1c053ca42ff7c11bfb8ece96baee1",
+            "probs_sha256_match": true,
+            "train_mean_digit_mass": 0.9999035069069869,
+            "train_valid_share": 1.0,
+            "ipip5_valid_share": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "t5-hp-9b",
+      "family": "T5-v3.5",
+      "role": "устойчивость к рецепту/семейству (описательно)",
+      "plan": "v3.5",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/t5/probs/probs-t5-hp-9b.npz",
+          "sha256": "039df66825ec429143539dcf01b85f4370a9619ba81ed5de155d1c685c1d4f63",
+          "bytes": 1653317,
+          "n_people": 400,
+          "shapes": {
+            "train": [
+              400,
+              2,
+              1,
+              10,
+              5
+            ],
+            "mass_train": [
+              400,
+              2,
+              1,
+              10
+            ],
+            "test4": [
+              400,
+              2,
+              5,
+              10,
+              5
+            ],
+            "mass_test4": [
+              400,
+              2,
+              5,
+              10
+            ],
+            "ipip5": [
+              400,
+              2,
+              5,
+              10,
+              5
+            ],
+            "mass_ipip5": [
+              400,
+              2,
+              5,
+              10
+            ]
+          },
+          "sha256_array_ipip5": "07c89300cdceaf9854d962072a9b32150305543869a9128270ca83753c22b32a",
+          "scorer_record": {
+            "path": "work/t5/probs/probs-t5-hp-9b.npz.json",
+            "sha256": "5342da53f405b71cfe70214d2ea47c9eab996facfba20a8d2376449dbc01dcda",
+            "probs_sha256_match": true,
+            "train_mean_digit_mass": 0.9998826927283476,
+            "train_valid_share": 1.0,
+            "ipip5_valid_share": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "t5-g4b",
+      "family": "T5-v3.5",
+      "role": "устойчивость к рецепту/семейству (описательно)",
+      "plan": "v3.5",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/t5/probs/probs-t5-g4b.npz",
+          "sha256": "8ba9fed50642e3c2cfe644f01b37de6561c57d97e3073f6c5ea7643a05f49eb3",
+          "bytes": 1337726,
+          "n_people": 400,
+          "shapes": {
+            "train": [
+              400,
+              2,
+              1,
+              10,
+              5
+            ],
+            "mass_train": [
+              400,
+              2,
+              1,
+              10
+            ],
+            "test4": [
+              400,
+              2,
+              5,
+              10,
+              5
+            ],
+            "mass_test4": [
+              400,
+              2,
+              5,
+              10
+            ],
+            "ipip5": [
+              400,
+              2,
+              5,
+              10,
+              5
+            ],
+            "mass_ipip5": [
+              400,
+              2,
+              5,
+              10
+            ]
+          },
+          "sha256_array_ipip5": "093ba6c9d218093da9a933c0274d5feb0328da565dc6c91c044295926f031c61",
+          "scorer_record": {
+            "path": "work/t5/probs/probs-t5-g4b.npz.json",
+            "sha256": "d54c6ed81cdc121c9b95a858f24d8e1bd635439637dff8be8ca218447d5863c0",
+            "probs_sha256_match": true,
+            "train_mean_digit_mass": 0.9932400099862739,
+            "train_valid_share": 1.0,
+            "ipip5_valid_share": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "t5-oss20b",
+      "family": "T5-v3.5",
+      "role": "устойчивость к рецепту/семейству (описательно)",
+      "plan": "v3.5",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/t5/probs/probs-t5-oss20b.npz",
+          "sha256": "1ce11fe780bb3321a47882daea88f5b8a9949b2ad02cdfad13bd2807c1c97bf6",
+          "bytes": 1285057,
+          "n_people": 400,
+          "shapes": {
+            "train": [
+              400,
+              2,
+              1,
+              10,
+              5
+            ],
+            "mass_train": [
+              400,
+              2,
+              1,
+              10
+            ],
+            "test4": [
+              400,
+              2,
+              5,
+              10,
+              5
+            ],
+            "mass_test4": [
+              400,
+              2,
+              5,
+              10
+            ],
+            "ipip5": [
+              400,
+              2,
+              5,
+              10,
+              5
+            ],
+            "mass_ipip5": [
+              400,
+              2,
+              5,
+              10
+            ]
+          },
+          "sha256_array_ipip5": "46edf686cbb696f0e120f6fb567438a91c8c7eb836414436d690b74d6f4674b1",
+          "scorer_record": {
+            "path": "work/t5/probs/probs-t5-oss20b.npz.json",
+            "sha256": "22215a1d4d1e69d11d78a703fe4785b04cb1d88428d2e1b66b6bd0fd8e322b42",
+            "probs_sha256_match": true,
+            "train_mean_digit_mass": 0.9948998751318969,
+            "train_valid_share": 1.0,
+            "ipip5_valid_share": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "t5-bs-9b",
+      "family": "T5-v3.5.1",
+      "role": "малый батч (разведка)",
+      "plan": "v3.5.1",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/t5/probs/probs-t5-bs-9b.npz",
+          "sha256": "9496b8a167f08e0b68b5acdbd6b455f169caa855bcb60a0836a0ad27d27d9122",
+          "bytes": 1530730,
+          "n_people": 400,
+          "shapes": {
+            "train": [
+              400,
+              2,
+              1,
+              10,
+              5
+            ],
+            "mass_train": [
+              400,
+              2,
+              1,
+              10
+            ],
+            "test4": [
+              400,
+              2,
+              5,
+              10,
+              5
+            ],
+            "mass_test4": [
+              400,
+              2,
+              5,
+              10
+            ],
+            "ipip5": [
+              400,
+              2,
+              5,
+              10,
+              5
+            ],
+            "mass_ipip5": [
+              400,
+              2,
+              5,
+              10
+            ]
+          },
+          "sha256_array_ipip5": "a6c8d47ca5d8455efe894dd02de5ab6a6bc0a3e6da524c5c6c8d47f35d597d7d",
+          "scorer_record": {
+            "path": "work/t5/probs/probs-t5-bs-9b.npz.json",
+            "sha256": "d33bc86b7dd97beef1598c1135053c17ab941a1d89ae9b89ffe8107c4cfc7f1a",
+            "probs_sha256_match": true,
+            "train_mean_digit_mass": 0.9998445040065234,
+            "train_valid_share": 1.0,
+            "ipip5_valid_share": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "t5-bs-4b",
+      "family": "T5-v3.5.1",
+      "role": "малый батч (разведка)",
+      "plan": "v3.5.1",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/t5/probs/probs-t5-bs-4b.npz",
+          "sha256": "fb3a5a508606b18993471a2e8ca3e6d11529a44ab152d49ea92f1cfeef8c420a",
+          "bytes": 1482711,
+          "n_people": 400,
+          "shapes": {
+            "train": [
+              400,
+              2,
+              1,
+              10,
+              5
+            ],
+            "mass_train": [
+              400,
+              2,
+              1,
+              10
+            ],
+            "test4": [
+              400,
+              2,
+              5,
+              10,
+              5
+            ],
+            "mass_test4": [
+              400,
+              2,
+              5,
+              10
+            ],
+            "ipip5": [
+              400,
+              2,
+              5,
+              10,
+              5
+            ],
+            "mass_ipip5": [
+              400,
+              2,
+              5,
+              10
+            ]
+          },
+          "sha256_array_ipip5": "01a7a7dd9ed280c8e63d560680e17e29fe70bec994d83bc1900f5f2f357848bf",
+          "scorer_record": {
+            "path": "work/t5/probs/probs-t5-bs-4b.npz.json",
+            "sha256": "f6d784ab950c87cb771fc26c57a78c089480206bbf90d79f65fb891e44327e94",
+            "probs_sha256_match": true,
+            "train_mean_digit_mass": 0.9998544058225585,
+            "train_valid_share": 1.0,
+            "ipip5_valid_share": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "R5:qwen3.5-397b",
+      "family": "R5",
+      "role": "T3·m (H1, H1+, H2, H3, H4, H9, H10)",
+      "plan": "v2; v3; v3.3; v3.7",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/base-ipip5-qwen3.5-397b.jsonl",
+          "sha256": "3eeb862e1425e56428baae76f65462d69b246087bc7c4ec1aaf163190881bde2",
+          "bytes": 9997293,
+          "records": 17600,
+          "unparsed_lines": 0
+        },
+        {
+          "path": "work/ipip5/r5arr-base-qwen3.5-397b.npz",
+          "sha256": "5e275a2d4320590c2753326b63e4847c791ab555e3302939315df0805502ef31",
+          "bytes": 239210
+        },
+        {
+          "path": "work/r5/train-qwen3.5-397b.jsonl",
+          "sha256": "f974425fad0b4f23f42d1d3ca0ec0ac94372b32c81d434ae29aa549cb67970a9",
+          "records": 4600,
+          "unparsed_lines": 0,
+          "people_with_real": 400,
+          "real_prefix": 400,
+          "array": {
+            "path": "work/ipip5/r5arr-train-base-qwen3.5-397b.npz",
+            "sha256": "ceabfe6b8b524d5cf65fcda7d30e25567b18066805aca83209de99ad9f1669ff"
+          }
+        },
+        {
+          "path": "work/ipip5/r5arr-train-base-qwen3.5-397b.npz",
+          "sha256": "ceabfe6b8b524d5cf65fcda7d30e25567b18066805aca83209de99ad9f1669ff"
+        }
+      ],
+      "n_people": 1600,
+      "detail": {
+        "cache": {
+          "path": "work/ipip5/base-ipip5-qwen3.5-397b.jsonl",
+          "sha256": "3eeb862e1425e56428baae76f65462d69b246087bc7c4ec1aaf163190881bde2",
+          "bytes": 9997293,
+          "records": 17600,
+          "unparsed_lines": 0
+        },
+        "complete_people": 1600,
+        "complete_prefix": 1600,
+        "complete_0_799": true,
+        "complete_800_1599": true,
+        "valid_share_present": 1.0,
+        "blocks": [
+          [
+            0,
+            800
+          ],
+          [
+            800,
+            1600
+          ]
+        ],
+        "none_valid_share_present": 1.0,
+        "array": {
+          "path": "work/ipip5/r5arr-base-qwen3.5-397b.npz",
+          "sha256": "5e275a2d4320590c2753326b63e4847c791ab555e3302939315df0805502ef31",
+          "bytes": 239210
+        }
+      }
+    },
+    {
+      "id": "R5-mc:qwen3.5-397b",
+      "family": "R5-derived",
+      "role": "H10a, N*(R5-mc)",
+      "plan": "v3 §2 (без новых вызовов; параметры на обучающих 0–399)",
+      "status": "есть (производная)",
+      "derived_from": [
+        "R5:qwen3.5-397b",
+        "train:qwen3.5-397b"
+      ],
+      "files": [
+        {
+          "path": "work/r5/train-qwen3.5-397b.jsonl",
+          "sha256": "f974425fad0b4f23f42d1d3ca0ec0ac94372b32c81d434ae29aa549cb67970a9",
+          "records": 4600,
+          "unparsed_lines": 0,
+          "people_with_real": 400,
+          "real_prefix": 400
+        }
+      ],
+      "n_people": 1600
+    },
+    {
+      "id": "R5-cal:qwen3.5-397b",
+      "family": "R5-derived",
+      "role": "H10c, N*(R5-cal)",
+      "plan": "v3 §2 (без новых вызовов; параметры на обучающих 0–399)",
+      "status": "есть (производная)",
+      "derived_from": [
+        "R5:qwen3.5-397b",
+        "train:qwen3.5-397b"
+      ],
+      "files": [
+        {
+          "path": "work/r5/train-qwen3.5-397b.jsonl",
+          "sha256": "f974425fad0b4f23f42d1d3ca0ec0ac94372b32c81d434ae29aa549cb67970a9",
+          "records": 4600,
+          "unparsed_lines": 0,
+          "people_with_real": 400,
+          "real_prefix": 400
+        }
+      ],
+      "n_people": 1600
+    },
+    {
+      "id": "R5-stack:qwen3.5-397b",
+      "family": "R5-derived",
+      "role": "H10b",
+      "plan": "v3 §2 (без новых вызовов; параметры на обучающих 0–399)",
+      "status": "есть (производная)",
+      "derived_from": [
+        "R5:qwen3.5-397b",
+        "train:qwen3.5-397b"
+      ],
+      "files": [
+        {
+          "path": "work/r5/train-qwen3.5-397b.jsonl",
+          "sha256": "f974425fad0b4f23f42d1d3ca0ec0ac94372b32c81d434ae29aa549cb67970a9",
+          "records": 4600,
+          "unparsed_lines": 0,
+          "people_with_real": 400,
+          "real_prefix": 400
+        }
+      ],
+      "n_people": 1600
+    },
+    {
+      "id": "R5:deepseek-v4-flash",
+      "family": "R5",
+      "role": "T3·m (H1, H1+, H2, H3, H4, H9, H10)",
+      "plan": "v2; v3; v3.3; v3.7",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/base-ipip5-deepseek-v4-flash.jsonl",
+          "sha256": "876ffe4b71eefefebcc06f7dd40436d2e6c107dafe778b786c99543351d40db1",
+          "bytes": 14204959,
+          "records": 17600,
+          "unparsed_lines": 0
+        },
+        {
+          "path": "work/ipip5/r5arr-base-deepseek-v4-flash.npz",
+          "sha256": "fe1d8c08fb4aea18f8d1fdfc3acdcf0678284c3354628c3cb76bea31042f8af7",
+          "bytes": 94103
+        },
+        {
+          "path": "work/r5/train-deepseek-v4-flash.jsonl",
+          "sha256": "26b43f8e0a9c6e85ec29e8218ebd01a4fe0181f60c4da747fc0e8f228de2e795",
+          "records": 4600,
+          "unparsed_lines": 0,
+          "people_with_real": 400,
+          "real_prefix": 400,
+          "array": {
+            "path": "work/ipip5/r5arr-train-base-deepseek-v4-flash.npz",
+            "sha256": "d77b4a128d86ea3008f8dcd314a4fac80af1df26b118021a1bf9e7063c0f6536"
+          }
+        },
+        {
+          "path": "work/ipip5/r5arr-train-base-deepseek-v4-flash.npz",
+          "sha256": "d77b4a128d86ea3008f8dcd314a4fac80af1df26b118021a1bf9e7063c0f6536"
+        }
+      ],
+      "n_people": 1600,
+      "detail": {
+        "cache": {
+          "path": "work/ipip5/base-ipip5-deepseek-v4-flash.jsonl",
+          "sha256": "876ffe4b71eefefebcc06f7dd40436d2e6c107dafe778b786c99543351d40db1",
+          "bytes": 14204959,
+          "records": 17600,
+          "unparsed_lines": 0
+        },
+        "complete_people": 1600,
+        "complete_prefix": 1600,
+        "complete_0_799": true,
+        "complete_800_1599": true,
+        "valid_share_present": 1.0,
+        "blocks": [
+          [
+            0,
+            800
+          ],
+          [
+            800,
+            1600
+          ]
+        ],
+        "none_valid_share_present": 1.0,
+        "array": {
+          "path": "work/ipip5/r5arr-base-deepseek-v4-flash.npz",
+          "sha256": "fe1d8c08fb4aea18f8d1fdfc3acdcf0678284c3354628c3cb76bea31042f8af7",
+          "bytes": 94103
+        }
+      }
+    },
+    {
+      "id": "R5-mc:deepseek-v4-flash",
+      "family": "R5-derived",
+      "role": "H10a, N*(R5-mc)",
+      "plan": "v3 §2 (без новых вызовов; параметры на обучающих 0–399)",
+      "status": "есть (производная)",
+      "derived_from": [
+        "R5:deepseek-v4-flash",
+        "train:deepseek-v4-flash"
+      ],
+      "files": [
+        {
+          "path": "work/r5/train-deepseek-v4-flash.jsonl",
+          "sha256": "26b43f8e0a9c6e85ec29e8218ebd01a4fe0181f60c4da747fc0e8f228de2e795",
+          "records": 4600,
+          "unparsed_lines": 0,
+          "people_with_real": 400,
+          "real_prefix": 400
+        }
+      ],
+      "n_people": 1600
+    },
+    {
+      "id": "R5-cal:deepseek-v4-flash",
+      "family": "R5-derived",
+      "role": "H10c, N*(R5-cal)",
+      "plan": "v3 §2 (без новых вызовов; параметры на обучающих 0–399)",
+      "status": "есть (производная)",
+      "derived_from": [
+        "R5:deepseek-v4-flash",
+        "train:deepseek-v4-flash"
+      ],
+      "files": [
+        {
+          "path": "work/r5/train-deepseek-v4-flash.jsonl",
+          "sha256": "26b43f8e0a9c6e85ec29e8218ebd01a4fe0181f60c4da747fc0e8f228de2e795",
+          "records": 4600,
+          "unparsed_lines": 0,
+          "people_with_real": 400,
+          "real_prefix": 400
+        }
+      ],
+      "n_people": 1600
+    },
+    {
+      "id": "R5-stack:deepseek-v4-flash",
+      "family": "R5-derived",
+      "role": "H10b",
+      "plan": "v3 §2 (без новых вызовов; параметры на обучающих 0–399)",
+      "status": "есть (производная)",
+      "derived_from": [
+        "R5:deepseek-v4-flash",
+        "train:deepseek-v4-flash"
+      ],
+      "files": [
+        {
+          "path": "work/r5/train-deepseek-v4-flash.jsonl",
+          "sha256": "26b43f8e0a9c6e85ec29e8218ebd01a4fe0181f60c4da747fc0e8f228de2e795",
+          "records": 4600,
+          "unparsed_lines": 0,
+          "people_with_real": 400,
+          "real_prefix": 400
+        }
+      ],
+      "n_people": 1600
+    },
+    {
+      "id": "R5:glm-5.2",
+      "family": "R5",
+      "role": "T3·m (H1, H1+, H2, H3, H4, H9, H10)",
+      "plan": "v2; v3; v3.3; v3.7",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/base-ipip5-glm-5.2.jsonl",
+          "sha256": "34a76852be83f0cc4524deb9209b8ac7fd2ea15fae50b2e01d127788082b53a4",
+          "bytes": 10233245,
+          "records": 17600,
+          "unparsed_lines": 0
+        },
+        {
+          "path": "work/ipip5/r5arr-base-glm-5.2.npz",
+          "sha256": "36533909bfdd0061372720ea7bc846ff72ec7bd986e689486dba6d3776a153bc",
+          "bytes": 382280
+        },
+        {
+          "path": "work/r5/train-glm-5.2.jsonl",
+          "sha256": "8509498298e8d145ff8a12546747a6bd108d7ddc37a50f9011afc96672e4f210",
+          "records": 4600,
+          "unparsed_lines": 0,
+          "people_with_real": 400,
+          "real_prefix": 400,
+          "array": {
+            "path": "work/ipip5/r5arr-train-base-glm-5.2.npz",
+            "sha256": "df2a441e2c785fd4651cff1fbe7ad3b3009e1910a80df002618fdec489123ca3"
+          }
+        },
+        {
+          "path": "work/ipip5/r5arr-train-base-glm-5.2.npz",
+          "sha256": "df2a441e2c785fd4651cff1fbe7ad3b3009e1910a80df002618fdec489123ca3"
+        }
+      ],
+      "n_people": 1600,
+      "detail": {
+        "cache": {
+          "path": "work/ipip5/base-ipip5-glm-5.2.jsonl",
+          "sha256": "34a76852be83f0cc4524deb9209b8ac7fd2ea15fae50b2e01d127788082b53a4",
+          "bytes": 10233245,
+          "records": 17600,
+          "unparsed_lines": 0
+        },
+        "complete_people": 1600,
+        "complete_prefix": 1600,
+        "complete_0_799": true,
+        "complete_800_1599": true,
+        "valid_share_present": 1.0,
+        "blocks": [
+          [
+            0,
+            800
+          ],
+          [
+            800,
+            1600
+          ]
+        ],
+        "none_valid_share_present": 1.0,
+        "array": {
+          "path": "work/ipip5/r5arr-base-glm-5.2.npz",
+          "sha256": "36533909bfdd0061372720ea7bc846ff72ec7bd986e689486dba6d3776a153bc",
+          "bytes": 382280
+        }
+      }
+    },
+    {
+      "id": "R5-mc:glm-5.2",
+      "family": "R5-derived",
+      "role": "H10a, N*(R5-mc)",
+      "plan": "v3 §2 (без новых вызовов; параметры на обучающих 0–399)",
+      "status": "есть (производная)",
+      "derived_from": [
+        "R5:glm-5.2",
+        "train:glm-5.2"
+      ],
+      "files": [
+        {
+          "path": "work/r5/train-glm-5.2.jsonl",
+          "sha256": "8509498298e8d145ff8a12546747a6bd108d7ddc37a50f9011afc96672e4f210",
+          "records": 4600,
+          "unparsed_lines": 0,
+          "people_with_real": 400,
+          "real_prefix": 400
+        }
+      ],
+      "n_people": 1600
+    },
+    {
+      "id": "R5-cal:glm-5.2",
+      "family": "R5-derived",
+      "role": "H10c, N*(R5-cal)",
+      "plan": "v3 §2 (без новых вызовов; параметры на обучающих 0–399)",
+      "status": "есть (производная)",
+      "derived_from": [
+        "R5:glm-5.2",
+        "train:glm-5.2"
+      ],
+      "files": [
+        {
+          "path": "work/r5/train-glm-5.2.jsonl",
+          "sha256": "8509498298e8d145ff8a12546747a6bd108d7ddc37a50f9011afc96672e4f210",
+          "records": 4600,
+          "unparsed_lines": 0,
+          "people_with_real": 400,
+          "real_prefix": 400
+        }
+      ],
+      "n_people": 1600
+    },
+    {
+      "id": "R5-stack:glm-5.2",
+      "family": "R5-derived",
+      "role": "H10b",
+      "plan": "v3 §2 (без новых вызовов; параметры на обучающих 0–399)",
+      "status": "есть (производная)",
+      "derived_from": [
+        "R5:glm-5.2",
+        "train:glm-5.2"
+      ],
+      "files": [
+        {
+          "path": "work/r5/train-glm-5.2.jsonl",
+          "sha256": "8509498298e8d145ff8a12546747a6bd108d7ddc37a50f9011afc96672e4f210",
+          "records": 4600,
+          "unparsed_lines": 0,
+          "people_with_real": 400,
+          "real_prefix": 400
+        }
+      ],
+      "n_people": 1600
+    },
+    {
+      "id": "R5:gemma-4-31b-it",
+      "family": "R5",
+      "role": "T3·m (H1, H1+, H2, H3, H4, H9, H10)",
+      "plan": "v2; v3; v3.3; v3.7",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/base-ipip5-gemma-4-31b-it.jsonl",
+          "sha256": "91c1dd986d9a844f2c3097bd07fddf8e474c1f7afaabd4c72147daad6a70c602",
+          "bytes": 15259386,
+          "records": 17600,
+          "unparsed_lines": 0
+        },
+        {
+          "path": "work/ipip5/r5arr-base-gemma-4-31b-it.npz",
+          "sha256": "244dae6254b0412446c2aeaae88824c95d34165ae9b2b77882bc2a7bfc3e2fa0",
+          "bytes": 133765
+        },
+        {
+          "path": "work/r5/train-gemma-4-31b-it.jsonl",
+          "sha256": "2b83b02ec3fe9ca0ece23ce77622a1e9bd933384c99662ae97de9226cfee49de",
+          "records": 4600,
+          "unparsed_lines": 0,
+          "people_with_real": 400,
+          "real_prefix": 400,
+          "array": {
+            "path": "work/ipip5/r5arr-train-base-gemma-4-31b-it.npz",
+            "sha256": "773031b189c3767ad2c9a88026304e7bf0fea8ca83fde5ca6b2a33e3402776b3"
+          }
+        },
+        {
+          "path": "work/ipip5/r5arr-train-base-gemma-4-31b-it.npz",
+          "sha256": "773031b189c3767ad2c9a88026304e7bf0fea8ca83fde5ca6b2a33e3402776b3"
+        }
+      ],
+      "n_people": 1600,
+      "detail": {
+        "cache": {
+          "path": "work/ipip5/base-ipip5-gemma-4-31b-it.jsonl",
+          "sha256": "91c1dd986d9a844f2c3097bd07fddf8e474c1f7afaabd4c72147daad6a70c602",
+          "bytes": 15259386,
+          "records": 17600,
+          "unparsed_lines": 0
+        },
+        "complete_people": 1600,
+        "complete_prefix": 1600,
+        "complete_0_799": true,
+        "complete_800_1599": true,
+        "valid_share_present": 1.0,
+        "blocks": [
+          [
+            0,
+            800
+          ],
+          [
+            800,
+            1600
+          ]
+        ],
+        "none_valid_share_present": 1.0,
+        "array": {
+          "path": "work/ipip5/r5arr-base-gemma-4-31b-it.npz",
+          "sha256": "244dae6254b0412446c2aeaae88824c95d34165ae9b2b77882bc2a7bfc3e2fa0",
+          "bytes": 133765
+        }
+      }
+    },
+    {
+      "id": "R5-mc:gemma-4-31b-it",
+      "family": "R5-derived",
+      "role": "H10a, N*(R5-mc)",
+      "plan": "v3 §2 (без новых вызовов; параметры на обучающих 0–399)",
+      "status": "есть (производная)",
+      "derived_from": [
+        "R5:gemma-4-31b-it",
+        "train:gemma-4-31b-it"
+      ],
+      "files": [
+        {
+          "path": "work/r5/train-gemma-4-31b-it.jsonl",
+          "sha256": "2b83b02ec3fe9ca0ece23ce77622a1e9bd933384c99662ae97de9226cfee49de",
+          "records": 4600,
+          "unparsed_lines": 0,
+          "people_with_real": 400,
+          "real_prefix": 400
+        }
+      ],
+      "n_people": 1600
+    },
+    {
+      "id": "R5-cal:gemma-4-31b-it",
+      "family": "R5-derived",
+      "role": "H10c, N*(R5-cal)",
+      "plan": "v3 §2 (без новых вызовов; параметры на обучающих 0–399)",
+      "status": "есть (производная)",
+      "derived_from": [
+        "R5:gemma-4-31b-it",
+        "train:gemma-4-31b-it"
+      ],
+      "files": [
+        {
+          "path": "work/r5/train-gemma-4-31b-it.jsonl",
+          "sha256": "2b83b02ec3fe9ca0ece23ce77622a1e9bd933384c99662ae97de9226cfee49de",
+          "records": 4600,
+          "unparsed_lines": 0,
+          "people_with_real": 400,
+          "real_prefix": 400
+        }
+      ],
+      "n_people": 1600
+    },
+    {
+      "id": "R5-stack:gemma-4-31b-it",
+      "family": "R5-derived",
+      "role": "H10b",
+      "plan": "v3 §2 (без новых вызовов; параметры на обучающих 0–399)",
+      "status": "есть (производная)",
+      "derived_from": [
+        "R5:gemma-4-31b-it",
+        "train:gemma-4-31b-it"
+      ],
+      "files": [
+        {
+          "path": "work/r5/train-gemma-4-31b-it.jsonl",
+          "sha256": "2b83b02ec3fe9ca0ece23ce77622a1e9bd933384c99662ae97de9226cfee49de",
+          "records": 4600,
+          "unparsed_lines": 0,
+          "people_with_real": 400,
+          "real_prefix": 400
+        }
+      ],
+      "n_people": 1600
+    },
+    {
+      "id": "R5-icl:qwen3.5-397b",
+      "family": "R5-icl",
+      "role": "H12a–c (+ R5-icl-stack)",
+      "plan": "v3.2 §1; v3.7",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/icl-ipip5-qwen3.5-397b.jsonl",
+          "sha256": "6fd2cfbb5c785a6e73cd6c07a4c74cef14ad391f76149a48947c34f263a2f36b",
+          "bytes": 4391612,
+          "records": 8000,
+          "unparsed_lines": 0
+        },
+        {
+          "path": "work/ipip5/r5arr-icl-qwen3.5-397b.npz",
+          "sha256": "4110663adcc140e01b34faa146dd07f5828dd648d8b7f7a574a05a3c7e14834a",
+          "bytes": 197739
+        },
+        {
+          "path": "work/r5/icl-train-qwen3.5-397b.jsonl",
+          "sha256": "fa27a88bbaeeb8f923c078ad555462cb1c79d78e3d74980f5dee5c3d03b7a6ec",
+          "records": 1000,
+          "unparsed_lines": 0,
+          "people_with_real": 100,
+          "real_prefix": 100,
+          "array": {
+            "path": "work/ipip5/r5arr-train-icl-qwen3.5-397b.npz",
+            "sha256": "8ea626ca50a767a2adc453330ba08458dff87872a825aeaed0850d0cfc8fc454"
+          }
+        },
+        {
+          "path": "work/ipip5/r5arr-train-icl-qwen3.5-397b.npz",
+          "sha256": "8ea626ca50a767a2adc453330ba08458dff87872a825aeaed0850d0cfc8fc454"
+        }
+      ],
+      "n_people": 800,
+      "detail": {
+        "cache": {
+          "path": "work/ipip5/icl-ipip5-qwen3.5-397b.jsonl",
+          "sha256": "6fd2cfbb5c785a6e73cd6c07a4c74cef14ad391f76149a48947c34f263a2f36b",
+          "bytes": 4391612,
+          "records": 8000,
+          "unparsed_lines": 0
+        },
+        "complete_people": 800,
+        "complete_prefix": 800,
+        "complete_0_799": true,
+        "complete_800_1599": false,
+        "valid_share_present": 1.0,
+        "blocks": [
+          [
+            0,
+            400
+          ],
+          [
+            400,
+            800
+          ]
+        ],
+        "array": {
+          "path": "work/ipip5/r5arr-icl-qwen3.5-397b.npz",
+          "sha256": "4110663adcc140e01b34faa146dd07f5828dd648d8b7f7a574a05a3c7e14834a",
+          "bytes": 197739
+        }
+      }
+    },
+    {
+      "id": "R5-icl:deepseek-v4-flash",
+      "family": "R5-icl",
+      "role": "H12a–c (+ R5-icl-stack)",
+      "plan": "v3.2 §1; v3.7",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/icl-ipip5-deepseek-v4-flash.jsonl",
+          "sha256": "c0431a6b30324e0b786f9fec835b0fe2251814ced0e5c72f0ce31bd5ff4c0ea2",
+          "bytes": 7144087,
+          "records": 8000,
+          "unparsed_lines": 0
+        },
+        {
+          "path": "work/ipip5/r5arr-icl-deepseek-v4-flash.npz",
+          "sha256": "b1af3f6a172eb2fb54713d6977aefdf3bca9efd108ee78592de6c0c9359586a7",
+          "bytes": 117269
+        },
+        {
+          "path": "work/r5/icl-train-deepseek-v4-flash.jsonl",
+          "sha256": "b54b0922ad7daa7004c621ebad84ed0b9284038f650229dbefaf835ac351f77a",
+          "records": 1000,
+          "unparsed_lines": 0,
+          "people_with_real": 100,
+          "real_prefix": 100,
+          "array": {
+            "path": "work/ipip5/r5arr-train-icl-deepseek-v4-flash.npz",
+            "sha256": "1e02756583832dee3039ba4a89ed72b23de2924c3809eab43c37939bd65c2eee"
+          }
+        },
+        {
+          "path": "work/ipip5/r5arr-train-icl-deepseek-v4-flash.npz",
+          "sha256": "1e02756583832dee3039ba4a89ed72b23de2924c3809eab43c37939bd65c2eee"
+        }
+      ],
+      "n_people": 800,
+      "detail": {
+        "cache": {
+          "path": "work/ipip5/icl-ipip5-deepseek-v4-flash.jsonl",
+          "sha256": "c0431a6b30324e0b786f9fec835b0fe2251814ced0e5c72f0ce31bd5ff4c0ea2",
+          "bytes": 7144087,
+          "records": 8000,
+          "unparsed_lines": 0
+        },
+        "complete_people": 800,
+        "complete_prefix": 800,
+        "complete_0_799": true,
+        "complete_800_1599": false,
+        "valid_share_present": 1.0,
+        "blocks": [
+          [
+            0,
+            400
+          ],
+          [
+            400,
+            800
+          ]
+        ],
+        "array": {
+          "path": "work/ipip5/r5arr-icl-deepseek-v4-flash.npz",
+          "sha256": "b1af3f6a172eb2fb54713d6977aefdf3bca9efd108ee78592de6c0c9359586a7",
+          "bytes": 117269
+        }
+      }
+    },
+    {
+      "id": "R5-icl:glm-5.2",
+      "family": "R5-icl",
+      "role": "H12a–c (+ R5-icl-stack)",
+      "plan": "v3.2 §1; v3.7",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/icl-ipip5-glm-5.2.jsonl",
+          "sha256": "ae3685f9ae3077615dadd293bbc64fa5218828ac214848e13d0b9b83c89c546d",
+          "bytes": 4367449,
+          "records": 8000,
+          "unparsed_lines": 0
+        },
+        {
+          "path": "work/ipip5/r5arr-icl-glm-5.2.npz",
+          "sha256": "fb3673a86ca13cd8d85888a6d5e97d1232dd366a9575bdc2ce276495239e7768",
+          "bytes": 201326
+        },
+        {
+          "path": "work/r5/icl-train-glm-5.2.jsonl",
+          "sha256": "20843169f987a78c257ad2ed3ce03f9a6fea4bf67778c917a61e77da3b15499c",
+          "records": 1000,
+          "unparsed_lines": 0,
+          "people_with_real": 100,
+          "real_prefix": 100,
+          "array": {
+            "path": "work/ipip5/r5arr-train-icl-glm-5.2.npz",
+            "sha256": "2e3c5c6c1d91b12f16bfdb90c8dc6254dc78e1b056ea0c405892f98ac3d9dbd5"
+          }
+        },
+        {
+          "path": "work/ipip5/r5arr-train-icl-glm-5.2.npz",
+          "sha256": "2e3c5c6c1d91b12f16bfdb90c8dc6254dc78e1b056ea0c405892f98ac3d9dbd5"
+        }
+      ],
+      "n_people": 800,
+      "detail": {
+        "cache": {
+          "path": "work/ipip5/icl-ipip5-glm-5.2.jsonl",
+          "sha256": "ae3685f9ae3077615dadd293bbc64fa5218828ac214848e13d0b9b83c89c546d",
+          "bytes": 4367449,
+          "records": 8000,
+          "unparsed_lines": 0
+        },
+        "complete_people": 800,
+        "complete_prefix": 800,
+        "complete_0_799": true,
+        "complete_800_1599": false,
+        "valid_share_present": 1.0,
+        "blocks": [
+          [
+            0,
+            400
+          ],
+          [
+            400,
+            800
+          ]
+        ],
+        "array": {
+          "path": "work/ipip5/r5arr-icl-glm-5.2.npz",
+          "sha256": "fb3673a86ca13cd8d85888a6d5e97d1232dd366a9575bdc2ce276495239e7768",
+          "bytes": 201326
+        }
+      }
+    },
+    {
+      "id": "R5-icl:gemma-4-31b-it",
+      "family": "R5-icl",
+      "role": "H12a–c (+ R5-icl-stack)",
+      "plan": "v3.2 §1; v3.7",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip5/icl-ipip5-gemma-4-31b-it.jsonl",
+          "sha256": "c7eb27126a97419431e6592ffbbb12796f21d79a0303534db65d949523bcf6d1",
+          "bytes": 6059869,
+          "records": 8000,
+          "unparsed_lines": 0
+        },
+        {
+          "path": "work/ipip5/r5arr-icl-gemma-4-31b-it.npz",
+          "sha256": "18ff9bace3ce0eb6d29553405d85484c5ee6fcafc19d3b6c14c504771953d710",
+          "bytes": 147259
+        },
+        {
+          "path": "work/r5/icl-train-gemma-4-31b-it.jsonl",
+          "sha256": "6c9de877f1aa4a2d508455f70634766dd624e6e75a8617658fb6b260664e6ff4",
+          "records": 1427,
+          "unparsed_lines": 0,
+          "people_with_real": 100,
+          "real_prefix": 100,
+          "array": {
+            "path": "work/ipip5/r5arr-train-icl-gemma-4-31b-it.npz",
+            "sha256": "b5eac0ae15e6cedbad9e9cfb3c7cafaed834cae154cd6ac661de5e6da86cd61d"
+          }
+        },
+        {
+          "path": "work/ipip5/r5arr-train-icl-gemma-4-31b-it.npz",
+          "sha256": "b5eac0ae15e6cedbad9e9cfb3c7cafaed834cae154cd6ac661de5e6da86cd61d"
+        }
+      ],
+      "n_people": 800,
+      "detail": {
+        "cache": {
+          "path": "work/ipip5/icl-ipip5-gemma-4-31b-it.jsonl",
+          "sha256": "c7eb27126a97419431e6592ffbbb12796f21d79a0303534db65d949523bcf6d1",
+          "bytes": 6059869,
+          "records": 8000,
+          "unparsed_lines": 0
+        },
+        "complete_people": 800,
+        "complete_prefix": 800,
+        "complete_0_799": true,
+        "complete_800_1599": false,
+        "valid_share_present": 1.0,
+        "blocks": [
+          [
+            0,
+            400
+          ],
+          [
+            400,
+            800
+          ]
+        ],
+        "array": {
+          "path": "work/ipip5/r5arr-icl-gemma-4-31b-it.npz",
+          "sha256": "18ff9bace3ce0eb6d29553405d85484c5ee6fcafc19d3b6c14c504771953d710",
+          "bytes": 147259
+        }
+      }
+    },
+    {
+      "id": "R5-secondary:glm-5.3-flash",
+      "family": "R5-secondary",
+      "role": "вторично (v3.2 §3)",
+      "plan": "v3.2 §3; v3.7",
+      "status": "не проверено",
+      "reason": "не проверено (срок): блок 6 очереди v3.7 (журнал 2026-12-05 01:45)"
+    },
+    {
+      "id": "R5-secondary:qwen3.8-27b",
+      "family": "R5-secondary",
+      "role": "вторично (v3.2 §3)",
+      "plan": "v3.2 §3; v3.7",
+      "status": "не проверено",
+      "reason": "не проверено (срок): блок 6 очереди v3.7 (журнал 2026-12-05 01:45)"
+    },
+    {
+      "id": "R5-secondary:gemma-4-26b-a4b-it",
+      "family": "R5-secondary",
+      "role": "вторично (v3.2 §3)",
+      "plan": "v3.2 §3; v3.7",
+      "status": "не проверено",
+      "reason": "не проверено (срок): блок 6 очереди v3.7 (журнал 2026-12-05 01:45)"
+    },
+    {
+      "id": "R5-T1",
+      "family": "R5-robustness",
+      "role": "устойчивость (только тест IPIP-4)",
+      "plan": "v3.2 §4",
+      "status": "не проверено",
+      "reason": "по v3.2 §4 только тест IPIP-4 (разведка), на IPIP-5 не предусмотрено; на тесте IPIP-4 — не проверено (срок, журнал 2026-12-05 01:45)"
+    },
+    {
+      "id": "R5-point",
+      "family": "R5-robustness",
+      "role": "устойчивость (только тест IPIP-4)",
+      "plan": "v3.2 §4",
+      "status": "не проверено",
+      "reason": "по v3.2 §4 только тест IPIP-4 (разведка), на IPIP-5 не предусмотрено; на тесте IPIP-4 — не проверено (срок, журнал 2026-12-05 01:45)"
+    },
+    {
+      "id": "R5-cot",
+      "family": "R5-robustness",
+      "role": "устойчивость (только тест IPIP-4)",
+      "plan": "v3.2 §4",
+      "status": "не проверено",
+      "reason": "по v3.2 §4 только тест IPIP-4 (разведка), на IPIP-5 не предусмотрено; на тесте IPIP-4 — не проверено (срок, журнал 2026-12-05 01:45)"
+    },
+    {
+      "id": "V-M2",
+      "family": "V",
+      "role": "разведка (только тест IPIP-4, первые 800)",
+      "plan": "v3.2 §5",
+      "status": "не проверено",
+      "reason": "V-M2 (v3.2 §5): на IPIP-5 не переносится; на IPIP-4 — разведка"
+    },
+    {
+      "id": "OPPU-7-8B",
+      "family": "GPU",
+      "role": "персональные адаптеры 7–8B (вторично)",
+      "plan": "v3 §2",
+      "status": "не проверено",
+      "reason": "протокол OPPU/Aplaud не зарегистрирован, GPU-бюджет занят рядом T5 (v3 §2: вторично)"
+    },
+    {
+      "id": "E11",
+      "family": "E11",
+      "role": "платоническое ядро (разведка)",
+      "plan": "v3.8",
+      "status": "не проверено",
+      "reason": "v3.8: IPIP-5 не используется (разведка на открытых данных)"
+    },
+    {
+      "id": "E11e",
+      "family": "E11",
+      "role": "кросс-модальное ядро (разведка)",
+      "plan": "v3.9",
+      "status": "не проверено",
+      "reason": "v3.9: IPIP-5 не используется (разведка на открытых данных)"
+    },
+    {
+      "id": "V-M2-lite",
+      "family": "V",
+      "role": "картинка против текста (разведка, тест IPIP-4 0–199)",
+      "plan": "v3.9",
+      "status": "не проверено",
+      "reason": "V-M2-lite (v3.9): на IPIP-5 не переносится; на IPIP-4 — разведка"
+    },
+    {
+      "id": "curve:N400",
+      "family": "curve-extra",
+      "role": "огибающая H16 при N = 400 (v3.10 Q3)",
+      "plan": "v3.10",
+      "status": "не проверено",
+      "reason": "сетка кривой v3.6 не содержит N = 400; H16 сообщает Δ_400 как «не определено», если координатор не добавит curve-N0400 до манифеста"
+    },
+    {
+      "id": "S-stack-fit:P4_item_ridge@ipip4",
+      "family": "S-stack-fit",
+      "role": "P4 на тестовых IPIP-4 для β S-stack",
+      "plan": "v3.19 §1",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/ipip4/pred-P4_item_ridge.npz",
+          "sha256": "f53fe8f2724143ebc9127e8352ccc45285e7f2ec561b4a03a4f845cc774abb93",
+          "bytes": 1604212,
+          "n_people": 1600,
+          "shapes": {
+            "real": [
+              1600,
+              2,
+              10
+            ],
+            "perm": [
+              1600,
+              2,
+              4,
+              10
+            ],
+            "train": [
+              2000,
+              2,
+              10
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "S-stack-fit:R5:qwen3.5-397b",
+      "family": "S-stack-fit",
+      "role": "ответы R5 на тестовых IPIP-4 0–199 для β S-stack",
+      "plan": "v3.19 §1",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/r5/test-qwen3.5-397b.jsonl",
+          "sha256": "07c591b5010a256e9eb80352a8c851068d27136790cda031538d74e4d105fc74",
+          "records": 2660,
+          "unparsed_lines": 0,
+          "complete_prefix": 200
+        }
+      ],
+      "n_people": 200
+    },
+    {
+      "id": "S-stack-fit:R5-icl:qwen3.5-397b",
+      "family": "S-stack-fit",
+      "role": "ответы R5-icl на тестовых IPIP-4 0–199 для β S-stack",
+      "plan": "v3.19 §1",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/r5/icl-test-qwen3.5-397b.jsonl",
+          "sha256": "c8ba94c6a39e5e4755b8a03791cd14a02ae15621a825bb9383db22b7776ac595",
+          "records": 2000,
+          "unparsed_lines": 0,
+          "complete_prefix": 200
+        }
+      ],
+      "n_people": 200
+    },
+    {
+      "id": "S-stack-fit:R5:deepseek-v4-flash",
+      "family": "S-stack-fit",
+      "role": "ответы R5 на тестовых IPIP-4 0–199 для β S-stack",
+      "plan": "v3.19 §1",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/r5/test-deepseek-v4-flash.jsonl",
+          "sha256": "1197d5ecbda70767d76921f3c7d929240668cc71720e6e9324d0261b6ba8bba4",
+          "records": 2200,
+          "unparsed_lines": 0,
+          "complete_prefix": 200
+        }
+      ],
+      "n_people": 200
+    },
+    {
+      "id": "S-stack-fit:R5-icl:deepseek-v4-flash",
+      "family": "S-stack-fit",
+      "role": "ответы R5-icl на тестовых IPIP-4 0–199 для β S-stack",
+      "plan": "v3.19 §1",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/r5/icl-test-deepseek-v4-flash.jsonl",
+          "sha256": "b3f6d265a41ef719388a9b3085f545e62047e5fb5ce8a269ae0b6687d133c60e",
+          "records": 2000,
+          "unparsed_lines": 0,
+          "complete_prefix": 200
+        }
+      ],
+      "n_people": 200
+    },
+    {
+      "id": "S-stack-fit:R5:glm-5.2",
+      "family": "S-stack-fit",
+      "role": "ответы R5 на тестовых IPIP-4 0–199 для β S-stack",
+      "plan": "v3.19 §1",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/r5/test-glm-5.2.jsonl",
+          "sha256": "0f1f6089544d0744dde9f97894ead1cd06c87b1babd29f6a8852e029c0df3669",
+          "records": 2200,
+          "unparsed_lines": 0,
+          "complete_prefix": 200
+        }
+      ],
+      "n_people": 200
+    },
+    {
+      "id": "S-stack-fit:R5-icl:glm-5.2",
+      "family": "S-stack-fit",
+      "role": "ответы R5-icl на тестовых IPIP-4 0–199 для β S-stack",
+      "plan": "v3.19 §1",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/r5/icl-test-glm-5.2.jsonl",
+          "sha256": "26d41c7511794436b66e44e53a88ca2d04ab79a4073250ff19bd793c48fee27b",
+          "records": 2000,
+          "unparsed_lines": 0,
+          "complete_prefix": 200
+        }
+      ],
+      "n_people": 200
+    },
+    {
+      "id": "S-stack-fit:R5:gemma-4-31b-it",
+      "family": "S-stack-fit",
+      "role": "ответы R5 на тестовых IPIP-4 0–199 для β S-stack",
+      "plan": "v3.19 §1",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/r5/test-gemma-4-31b-it.jsonl",
+          "sha256": "fa6d80949a7db8067f9ed44c599d653464589b9b1859203e696561c76c369ae4",
+          "records": 8656,
+          "unparsed_lines": 0,
+          "complete_prefix": 750
+        }
+      ],
+      "n_people": 200
+    },
+    {
+      "id": "S-stack-fit:R5-icl:gemma-4-31b-it",
+      "family": "S-stack-fit",
+      "role": "ответы R5-icl на тестовых IPIP-4 0–199 для β S-stack",
+      "plan": "v3.19 §1",
+      "status": "есть",
+      "files": [
+        {
+          "path": "work/r5/icl-test-gemma-4-31b-it.jsonl",
+          "sha256": "5dfce5696f4c4ec0a2b9950e616555bf3adbd2bbf3aada5236c2cdf0781e4956",
+          "records": 2000,
+          "unparsed_lines": 0,
+          "complete_prefix": 200
+        }
+      ],
+      "n_people": 200
+    }
+  ],
+  "pending_in_draft": [
+    "t5-4b-rep"
+  ],
+  "counts": {
+    "есть": 84,
+    "не проверено": 13,
+    "есть (производная)": 12
+  },
+  "seconds": 4.7,
+  "registered_at": "2026-12-06 12:41:44 MSK"
+}
