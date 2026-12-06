@@ -10,7 +10,6 @@ Requires: `markdown` (pip install markdown); optional `pypdf` for a page count.
 from __future__ import annotations
 
 import argparse
-import datetime as dt
 import html
 import os
 import re
@@ -29,16 +28,15 @@ CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
 TITLE = ("How many people is a language model worth? Exchange rates between "
          "pretrained knowledge and survey data, their scaling, and the crossover point")
-STATUS = "Draft — exploratory results on open data; confirmatory section pending (sealed IPIP-5)"
+STATUS = "Preprint draft v1 — 2026-12-06"
 
 # Ordered parts: ("file", path) or ("md", literal markdown)
 PARTS = [
-    ("md", "## Abstract\n\n*[to be written after the confirmatory analysis]*\n"),
+    ("file", HERE / "preprint-v3-abstract.md"),
     ("file", HERE / "preprint-v3-S1-S2.md"),
     ("file", HERE / "preprint-v3-S3-design.md"),
     ("file", HERE / "preprint-v3-S4-exploratory.md"),
-    ("md", "## 5 Confirmatory results on IPIP-5\n\n*[pending the user's decision to "
-           "unseal after the 2026-12-06 15:00 cutoff]*\n"),
+    ("file", HERE / "preprint-v3-S5-confirmatory.md"),
     ("file", HERE / "preprint-v3-S6-discussion.md"),
     ("refs", None),
     ("file", HERE / "preprint-v3-appendix-B-images.md"),
@@ -448,12 +446,10 @@ def build(make_pdf: bool = True) -> dict:
     md = markdown.Markdown(extensions=["tables", "fenced_code", "sane_lists", "attr_list"])
     body_html = group_floats(md.convert(body_md))
 
-    today = dt.date.today().isoformat()
     head = (f'<div class="titleblock"><h1>{html.escape(TITLE)}</h1>'
-            f'<p class="status">{html.escape(STATUS)}</p>'
-            f'<p class="date">{today}</p></div>')
+            f'<p class="status">{html.escape(STATUS)}</p></div>')
     doc = ("<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">"
-           f"<title>Preprint v3 draft</title><style>{CSS}</style></head>"
+           f"<title>Preprint draft v1</title><style>{CSS}</style></head>"
            f"<body>{head}\n{body_html}\n</body></html>\n")
 
     BUILD.mkdir(exist_ok=True)
