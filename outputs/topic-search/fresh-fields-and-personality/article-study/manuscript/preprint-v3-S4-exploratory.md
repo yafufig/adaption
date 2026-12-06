@@ -9,14 +9,21 @@ Sources used (all paths relative to article-study/):
 - knowledge/_meta/log.md  (invalid-LoRA bug and rerun; G4B key remap; actual recipes from trainer_state: steps/epochs/rank/lr; batch_size ignored (v3.5.1); auto-9B 400 vs 1600; decisions taken after seeing IPIP-4 results)
 - e11-platonic-kernel.md  (E11a-d, hidden-state and judged kernels, N_eq)
 - h17-prh-vs-lecun.md  (H17 slopes, reading rule, S1 item-bootstrap caveat)
-- v39-images.md, e11f-platos-key.md  (design only; results pending)
+- e11e-crossmodal.json  (E11e/H18: keys H18, H18_reading, v318_renders incl. agg6_reference, forecast, reading_rule, limitation; ans_hist~ans_C reference under models/*; constant_answer_people) — 4.6, Table 7
+- e11f-platos-key.md / .json  (E11f: own readers vs P1, group transfer shares for C and history targets, 20 splits) — 4.6
+- input/ideas/text-vs-cohort-plan-v3.9.md, v3.13.md, v3.15.md, v3.18.md  (design of E11e, H18 reading rule, E11f, v3.18 renders and forecasts)
+- e11e_crossmodal_gpu.py docstring  (render list, picture feature = mean over image-token positions)
+- knowledge/_meta/log.md 2026-12-06 03:15 and 03:30  (orientation only; numbers re-read from the JSON/MD). NB: the log calls L6 a "glyph face" and L2a a "radar"; the JSON and v3.18 define L2a = Chernoff face, L6 = rich 3D of the six aggregates — the JSON labels are used.
+- v39-images.md  (design only)
 - adapter-identity-evidence.md  (earlier personal-LoRA result on IPIP-50, one sentence in 4.4)
 - figures/t5-size-ladder-ipip4.png, figures/e11-alignment.png, figures/h17-structure-vs-level.png
 - Style/terminology: manuscript/preprint-v3-S3-design.md, preprint-v3-S1-S2.md, outline/preprint-v3.md, final-package-checklist.md
 - Citation keys: manuscript/references-preprint-v3.bib only. Format [@key] as in S1-S2 (NB: S3 uses "[Author year]"; harmonise at assembly).
 
 Open spots:
-- [RESULTS PENDING: E11e/E11f/V-M2-lite] in 4.6
+- [PENDING: V-M2-lite] in 4.6 (v39_images.py analyze not yet run); Table 4 row says "V-M2-lite pending"
+- 4.6: no .bib entries for Chernoff (1973) or Andrews (1972); glyphs are named without citation
+- 4.6: person-bootstrap CIs of single CKA values lie above the point estimate in many cells (e11e-crossmodal.json); only contrast CIs are quoted
 - [PENDING] R5 and R5-icl on the IPIP-4 test block in 4.7 (and the R5 rows of Table 4, H14, H16, H17)
 - [TODO] number of optimiser steps for T1 and R3 is not in the sources (Table 6 shows "—")
 - [TODO] reason why T5-27B-perm keeps C̃̄ = 0.0167 is not analysed in the sources (4.2)
@@ -25,7 +32,7 @@ Open spots:
 - Outline thesis says model pairing lies "inside ridge's regularisation path"; on IPIP-4 the dry run reads H3 as refuted (T5-9B S1p > 0) — S4 reports this; thesis/abstract wording needs revisiting after IPIP-5.
 - Outline §4a expected kernels to converge with size and T5-real to shift them more than T5-perm; E11 shows neither (reported as is).
 - S1p, C̃̄ intervals, L and N* are taken from the dry run (0612). adapter-identity-t5-ipip4.md reports earlier v3.4-draft S1p values (e.g. 2B 0.0335) and same-people L; not used.
-- Word count: ~3,100 words of prose excluding tables/captions (budget 2,300-2,800 + tables).
+- Word count: ~3,100 words of prose excluding tables/captions (budget 2,300-2,800 + tables) before 4.6 was filled; 4.6 adds ~950 words + Table 7.
 -->
 
 ## 4 Exploratory results on open IPIP-4
@@ -45,7 +52,7 @@ Every number in this section comes from the open IPIP-4 test block of 1,600 peop
 | Does a language-model prior help a small cohort? | X-cal_N against the cohort envelope, H16 (4.3) | Not for the personal LoRA; hosted models pending |
 | Does a model's item kernel approach the human kernel? | E11 (4.5) | Hidden states: about 5–20 people, flat with size; judgments of a 397B model: about 130–180 people |
 | What does scale buy, structure or level? | H17 (4.5) | Behavioural pairing rises (not significant), the kernel does not, level is flat |
-| Do images or a shared rotation carry the same structure? | E11e, E11f, V-M2-lite (4.6) | Pending |
+| Do images or a shared rotation carry the same structure? | E11e (H18, v3.18 renders), E11f, V-M2-lite (4.6) | Text and pictures converge on each other and on the visible history (text first for the 20-answer bars; six-number glyphs higher, at the level of the six numbers' own kernel), not on the unseen C answers; no reader beats item means on C, so Plato's-key shares are undefined; V-M2-lite pending |
 | Do hosted models beat ridge by prompt or in context? | R5, R5-icl (4.7) | Pending |
 
 ### 4.1 What a 2,000-person ridge already captures
@@ -168,9 +175,35 @@ With four points a permutation p cannot fall below 0.083, and a person bootstrap
 
 ### 4.6 Images and Plato's key
 
-A history can be drawn as well as written. In E11e (H18), each person's 20 history answers are rendered as a labelled bar chart, a three-dimensional figure and classical glyphs, and read by two vision–language models (Qwen3.5-9B, Gemma-3-4B) and by I-JEPA, a vision model trained without language [@assran2023ijepa]. Kernels over 400 people from text, from image in a vision–language model and from image in I-JEPA are compared with the kernel of the same people's answers. E11f tests "Plato's key" [@cheng2026platoskey]: whether a reader of Conscientiousness answers fitted in one model's representation transfers to another by a single rotation. V-M2-lite asks hosted vision–language models to predict the target from the bar chart instead of text, for 200 test people. A shape glyph was dropped beforehand, because it failed the pre-registered rendering audit in every version tried.
+**Design.** E11e gives both histories of the first 400 IPIP-4 test people to three readers: as text to a language model, as a picture to the same model in its vision–language form (Qwen3.5-9B, Gemma-3-4B), and as a picture to I-JEPA, a vision model trained without language [@assran2023ijepa]. The registered picture, L1a, is a labelled bar chart of the 20 answers; amendment v3.18 added five glyphs of a six-number summary of the history: bars of the six numbers (L1a-agg, the same-information control), an Andrews curve (L2b), a colour field (L3), a Chernoff face (L2a) and a three-dimensional figure (L6). Each reader yields a 400 × 400 cosine kernel over people, compared with the kernel of the same people's history answers, which the reader sees, and of their ten Conscientiousness answers, which it does not. Metrics are mutual-kNN (k = 10, chance 0.025), RSA and linear CKA against 1,000 relabellings of people; we quote last-layer CKA (Table 7). A shape glyph was dropped beforehand, because it failed the pre-registered rendering audit in every version tried.
 
-[RESULTS PENDING: E11e/E11f/V-M2-lite]
+**Text first; nothing reaches the target.** For the E+A history, the text kernel lies closest to the history answers: CKA 0.442 in Qwen3.5-9B and 0.388 in Gemma-3-4B. The bar chart in the same models follows at 0.269 and 0.105, and I-JEPA at 0.149. Text beats both picture readers with intervals excluding zero (Qwen: picture − text −0.173 [−0.195, −0.134]). Which picture reader comes second depends on the model, and on the ES+O history I-JEPA (0.357) reaches Qwen's text (0.318) and exceeds Gemma's (0.249; +0.108 [+0.052, +0.149]). Against the unseen Conscientiousness answers, every representation drops to 0.013–0.046 by CKA and 0.021–0.032 by mutual-kNN. Many CKA values clear the permutation null, by at most 0.021, but the headroom is small: the kernel of the history answers themselves reaches only 0.039 (E+A) and 0.064 (ES+O) against the kernel of C.
+
+**Reading H18.** Under the rule of amendment v3.13, the L1a result fits neither the pattern that would favour LeCun's position (picture without language at or above picture in language, above text) nor "all low". The representations agree with each other: in Qwen3.5-9B, text and picture kernels reach CKA 0.683 (E+A) and 0.765 (ES+O), more than either reaches with the answers, and text against I-JEPA 0.533 and 0.481. Gemma's image path is the exception (text ~ picture 0.131). Models thus converge on each other across modality, as PRH describes [@huh2024platonic], but not on the person's unseen answers. With the three-dimensional figure L6, the global metrics do show the LeCun ordering on the history answers (I-JEPA 0.751, Qwen picture 0.604, text 0.442). Mutual-kNN does not separate the three, and the gain traces to compression rather than modality.
+
+**Which render (v3.18).** Against the author's forecast (L1a > L1a-agg ≈ L2b > L3 ≈ L2a; face no better than bars), the glyphs won by global metrics. On the E+A history, L6 (CKA 0.582–0.751 across readers) and the Chernoff face L2a (0.547–0.615) lie closer to the history answers than the 20-answer bars L1a (0.105–0.269) and than text; L2a falls to 0.307–0.342 on ES+O. Both beat the same-information bars L1a-agg in every reader (L6 − L1a-agg over both histories: +0.245 to +0.393, intervals above zero), so encoding matters at equal information. The caveat is information volume: L6 and L2a draw six numbers, whose own kernel already reaches 0.634 (E+A) and 0.513 (ES+O) against the full history answers. The glyphs approach that reference; they do not recover what the 20 answers add. On mutual-kNN the 20-answer bars still rank first among pictures for Qwen and, at k ≤ 5, for I-JEPA. Against C, no render separates from the others.
+
+**Plato's key (E11f).** Following Cheng et al. [@cheng2026platoskey], E11f fits a ridge reader of the ten C answers in one model's representation (people 0–199) and carries it to another model through one orthogonal rotation with a common scale, fitted on the same people without targets; people 200–399 evaluate. The transfer share divides the transferred reader's gain over item means (P1) by the receiving model's own reader's gain. The denominator is the problem. Against P1's MSE of 1.432, own readers gain at most 0.014. Of 19 spaces, only two have intervals excluding zero: Qwen3.5-9B's middle layer on text, 0.010 [0.001, 0.018], and I-JEPA on the bar chart, 0.014 [0.003, 0.025]. Group shares are therefore ratios of noise: fixed-split intervals run from −3.09 to 5.31, and medians over 20 random splits of 0.83–1.15 show only that the rotation does not destroy an already negligible gain. The author's four forecasts are formally met and uninformative. The procedure works when there is something to carry. For the visible history answers own readers gain 0.63–1.16 over P1 (MSE 1.386), and last-layer shares fall from 0.60 between sizes to 0.49 between text and picture and 0.28 to I-JEPA. For C the result is negative: in untrained hidden states of the history a linear reader finds almost no knowledge of the person's Conscientiousness beyond item means, so there is nothing to transfer.
+
+[PENDING: V-M2-lite] Hosted vision–language models predicting the target from the bar chart and the face have not yet been analysed.
+
+**Synthesis.** With Section 4.5, the account is consistent. Hidden states of text and pictures encode the visible history well enough to agree across models and modalities, but they neither lie near the person's unseen answers nor let a linear reader predict them beyond item means. Knowledge of the particular person enters only through the cohort: fine-tuned readers acquire pairing from it (Section 4.2), and ridge acquires it by regression. The explicit judgments of the 397B model carry the item structure, worth 130–180 respondents (Section 4.5). But an item kernel describes the population: a large model can know how the items hang together without knowing where a given person sits.
+
+**Table 7.** Similarity of person kernels to the kernel of the history answers (linear CKA, last layer; E+A / ES+O history; 400 open IPIP-4 people). Text and pictures in a column were read by the same vision–language model; I-JEPA reads pictures only. Permutation 95th percentiles are at most 0.052 for answer comparisons and 0.062 for mutual ones. Person-bootstrap intervals for single CKA values often lie above the point estimate, so intervals are given in the text only for contrasts.
+
+| Representation | Qwen3.5-9B | Gemma-3-4B | I-JEPA |
+|---|---|---|---|
+| Text of the history | 0.442 / 0.318 | 0.388 / 0.249 | — |
+| L1a: bars of the 20 answers | 0.269 / 0.271 | 0.105 / 0.146 | 0.149 / 0.357 |
+| L1a-agg: bars of the six numbers | 0.204 / 0.128 | 0.290 / 0.270 | 0.452 / 0.323 |
+| L2b: Andrews curve | 0.221 / 0.168 | 0.126 / 0.140 | 0.173 / 0.196 |
+| L3: colour field | 0.459 / 0.525 | 0.402 / 0.263 | 0.485 / 0.297 |
+| L2a: Chernoff face | 0.547 / 0.342 | 0.615 / 0.307 | 0.563 / 0.307 |
+| L6: three-dimensional figure | 0.604 / 0.514 | 0.582 / 0.468 | 0.751 / 0.601 |
+| Reference: the six numbers themselves | 0.634 / 0.513 | 0.634 / 0.513 | 0.634 / 0.513 |
+| Mutual: text ~ L1a in the same model | 0.683 / 0.765 | 0.131 / 0.113 | — |
+| Mutual: text ~ I-JEPA on L1a | 0.533 / 0.481 | 0.522 / 0.428 | — |
+| Any row above, against the C answers | 0.017–0.046 | 0.013–0.036 | 0.015–0.036 |
 
 ### 4.7 Hosted models by prompt (R5) and in context (R5-icl)
 
