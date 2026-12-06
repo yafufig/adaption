@@ -28,6 +28,8 @@ def main():
     ap.add_argument("--name", required=True); ap.add_argument("--people", type=int, default=400)
     ap.add_argument("--splits", nargs="+", default=["train", "test4", "ipip5"])
     ap.add_argument("--device", default=None); ap.add_argument("--check", type=Path, default=None)
+    ap.add_argument("--format-people", type=int, default=200, help="first N of the 200 format people (v3.19 deviation: 50)")
+    ap.add_argument("--real-only", action="store_true", help="keep only condition 0 (real histories) in test splits")
     ap.add_argument("--workdir", type=Path, default=Path("/Users/fufig/Documents/Codex/2026-12-01/b/adaption-handoff/work/t5"))
     a = ap.parse_args()
     import adapter_identity_t5 as t5
@@ -48,6 +50,10 @@ def main():
         k = f"shown_{s}"
         if k in data:
             data[k] = data[k][:a.people]
+            if a.real_only:
+                data[k] = data[k][:, :, :1]
+    data["shown_format"] = data["shown_format"][:a.format_people]
+    data["fmt_targets"] = data["fmt_targets"][:a.format_people]
     trimmed = a.workdir / f"inputs-{a.name}-{a.people}.npz"
     np.savez_compressed(trimmed, **data, allow_pickle=True)
 
@@ -55,6 +61,7 @@ def main():
                                 device=a.device, splits=a.splits, quick=False))
     rec = json.loads(Path(str(a.out) + ".json").read_text())
     rec["merge"] = info; rec["inputs_full"] = str(a.inputs); rec["people_limit"] = a.people
+    rec["format_people"] = a.format_people; rec["real_only"] = bool(a.real_only)
     Path(str(a.out) + ".json").write_text(json.dumps(rec, indent=2) + "\n")
     if a.check:
         mine, ref = np.load(a.out), np.load(a.check)

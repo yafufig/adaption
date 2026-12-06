@@ -178,7 +178,7 @@ R3, the pooled reader on Qwen3-4B-Base (92 optimiser steps), loses +0.0571 [+0.0
 
 ![Figure 2](../figures/e11-alignment.png)
 
-**Figure 2.** Item kernels against K_ref (signed). Top: similarity of K_N from N IPIP-4 people (median, 95% band over 200 subsamples), with lines for embedding models, the best base hidden state and the judged Qwen3.5-397B kernel; mutual-kNN (k = 5), RSA, CKA. Bottom: last-layer hidden-state similarity against parameters for base, T5-real and T5-perm models. [TODO: add a line for the scoring-key kernel K_key.]
+**Figure 2.** Item kernels against K_ref (signed family); columns: mutual-kNN (k = 5), RSA (Spearman), linear CKA. Top: similarity of K_N built from N IPIP-4 people (median and 95% band over 200 subsamples; N = 2,000 is the ceiling), with horizontal lines for the scoring-key kernel K_key (dashed), the best base-model hidden state (Qwen3.5-9B base, middle layer, chosen on mutual-kNN and drawn at the same kernel in all three columns), the two sentence-embedding models, and the judged kernels of the four hosted models (Qwen3.5-397B, DeepSeek-V4-Flash, Gemma-4-31B, GLM-5.2; on mutual-kNN their lines nearly coincide at 0.784–0.788). Bottom: last-layer hidden-state similarity of the Qwen3.5/3.6 ladder (2B, 4B, 9B, 27B) for the base models and for the same bases with T5-real and T5-perm adapters (adapters drawn at their base's size, slightly offset), with the K_key line for reference.
 
 **Structure against level (H17, descriptive).** Amendment v3.12 asked whether scale improves the structure of predictions, their level, or both. PRH would predict both; the counter-position, in the form of Balestriero and LeCun [@balestriero2026jepaprh; @lecun2022path], that structure may improve while level will not. The registered rule calls a slope significant at 5%. With four points per series a permutation p cannot fall below 0.083, so the rule cannot be met, and the person bootstrap measures the precision of each point, not the sampling of models. We therefore report H17 only as a description, across all metrics (Table 7), and draw no reading from it.
 
@@ -203,7 +203,7 @@ The table shows three things. First, the behavioural pairing of the fine-tuned r
 
 ![Figure 3](../figures/h17-structure-vs-level.png)
 
-**Figure 3.** T5 ladder on open IPIP-4. Left: structure as a share of the human reference, behavioural (C̃̄/C̃̄(P4), filled) and representational (base-model kernel share of the ceiling, open). Right: level L with 95% intervals. [TODO: regenerate the figure without the hosted judged kernel at 397B, which belonged to an earlier five-point version; English labels.]
+**Figure 3.** Structure and level against model size (descriptive; no outcome is read from it). Left: structure as a share of the human reference against total parameters (log scale). Filled circles: behavioural pairing of the T5-real readers on open IPIP-4, C̃̄/C̃̄(P4) on the same people (2B–27B). Open markers: kernel similarity to K_ref (mutual-kNN, k = 5, signed) as a share of the ceiling 0.896 — last-layer hidden-state kernels of the T5 base models (open circles, dashed line) and judged kernels of the four hosted models (Gemma-4-31B, DeepSeek-V4-Flash, Qwen3.5-397B, GLM-5.2; 31B–753B, total parameters of mixture-of-experts models), one marker shape and colour per family. No intervals are shown on the left. Right: level error L of the T5-real readers with 95% person-bootstrap intervals (×10⁻³; 27B on 800 people, the others on 1,600).
 
 ### 4.6 Images and Plato's key (Appendix B)
 
