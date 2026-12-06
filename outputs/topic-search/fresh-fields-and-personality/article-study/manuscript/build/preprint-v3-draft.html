@@ -1,0 +1,1258 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Preprint v3 draft</title><style>
+@page { size: A4; margin: 2cm; }
+:root { color-scheme: light; }
+html { background: #fff; }
+body { font-family: "Charter", "Georgia", "Times New Roman", "Noto Serif", serif;
+       font-size: 11pt; line-height: 1.38; color: #111; background: #fff; margin: 0;
+       text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.titleblock { text-align: center; margin: 0 0 1.6em; }
+.titleblock h1 { font-size: 17pt; line-height: 1.25; margin: 0 0 .5em; text-align: center; }
+.titleblock .status { font-style: italic; color: #8a1c1c; margin: .3em 0; }
+.titleblock .date { color: #444; }
+h1, h2, h3, h4 { font-family: inherit; text-align: left; line-height: 1.25;
+       break-after: avoid; page-break-after: avoid; break-inside: avoid; }
+h2 { font-size: 14pt; margin: 1.4em 0 .5em; }
+h3 { font-size: 12pt; margin: 1.1em 0 .4em; }
+h4 { font-size: 11pt; margin: 1em 0 .3em; font-style: italic; }
+p { margin: 0 0 .6em; orphans: 3; widows: 3; }
+a { color: #1a4c8b; text-decoration: none; word-break: break-all; }
+code { font-family: "Menlo", "Consolas", monospace; font-size: 9pt; }
+pre { font-size: 8.5pt; white-space: pre-wrap; break-inside: avoid; }
+table { border-collapse: collapse; margin: .3em auto 1em; font-size: 8.5pt; line-height: 1.22;
+        border-top: 1.2pt solid #000; border-bottom: 1.2pt solid #000;
+        break-inside: avoid; page-break-inside: avoid; text-align: left; max-width: 100%;
+        hyphens: manual; -webkit-hyphens: manual; }
+thead { display: table-header-group; }
+thead th { border-bottom: .7pt solid #000; }
+th, td { padding: 2pt 4pt; vertical-align: top; }
+tr { break-inside: avoid; page-break-inside: avoid; }
+tbody tr + tr td { border-top: .3pt solid #ccc; }
+.tblock, .fblock { break-inside: avoid; page-break-inside: avoid; margin: 1em 0; }
+.tblock.long, .tblock.long table { break-inside: auto; page-break-inside: auto; }
+p.caption { font-size: 9.5pt; line-height: 1.3; margin: 0 0 .3em; text-align: left;
+        break-after: avoid; page-break-after: avoid; }
+.fblock p.caption { margin-top: .3em; }
+img { max-width: 100%; height: auto; display: block; margin: .6em auto; }
+.fblock p:first-child { text-align: center; margin: 0; }
+figure { break-inside: avoid; page-break-inside: avoid; margin: 1em 0; }
+blockquote { margin: .6em 1.5em; color: #333; }
+ul, ol { margin: 0 0 .6em; padding-left: 1.6em; }
+li { margin: .15em 0; }
+.references p.ref { padding-left: 2em; text-indent: -2em; margin: 0 0 .45em;
+        text-align: left; font-size: 10pt; break-inside: avoid; }
+.placeholder { color: #8a1c1c; }
+</style></head><body><div class="titleblock"><h1>How many people is a language model worth? Exchange rates between pretrained knowledge and survey data, their scaling, and the crossover point</h1><p class="status">Draft — exploratory results on open data; confirmatory section pending (sealed IPIP-5)</p><p class="date">2026-12-06</p></div>
+<h2>Abstract</h2>
+<p><em>[to be written after the confirmatory analysis]</em></p>
+<h2>1 Introduction</h2>
+<p>Large language models are increasingly asked to stand in for survey respondents. Persona-prompted models serve as "silicon samples" (Argyle et al. 2023), although several studies question whether such samples reproduce real respondents (Bisbee et al. 2024; Santurkar et al. 2023; Dominguez-Olmedo et al. 2024; Wang et al. 2025). Interview-conditioned agents simulate a thousand individual people (Park et al. 2024), and purpose-built corpora of over 2,000 people support digital twins (Toubia et al. 2025). Three further routes use more data. Pooled and few-shot fine-tuning teach a 7–8B model to answer as a respondent whose other answers appear in the prompt; in the same study, a graph model without a language model does as well (Suh et al. 2026). Personalised parameter-efficient fine-tuning (PEFT) gives each user an adapter on top of a shared one (Tan et al. 2024) and has been applied to individual survey responses (Li et al. 2026). In-context imputation shows the model other respondents' rows and asks it to fill missing cells (Holtdirk et al. 2026). An older line from psychology predicts answers to unseen items from the text embeddings of answered ones (Abdurahman et al. 2024). All address one task: given some of a person's answers, predict the rest.</p>
+<p>That task already has a solution that reads no text. A regression fitted on a cohort that answered both the known and the target items uses exactly the answers the language model receives; for personality items, ridge on item-level answers is the natural linear choice (Elleman et al. 2020). The strongest claims for language models are rarely tested against such a rival on the same input. The closest precedent finds that the plain item mean scores higher than the released LLM predictions in all four data sets studied (Ahn et al. 2026). It reports a ridge on the person's records, trained on other participants' answers to the target item, as stronger still, but explicitly "as a reference for the signal in the records when such answers are available, not as a competitor on the same information" (Ahn et al. 2026). In-context imputation is at best competitive with multiple imputation and TabPFN, in a comparison of imputers over a shared table (Holtdirk et al. 2026). In the GEMS study, fine-tuned 7–8B models beat matrix factorisation, but a graph model that reads no text matches the best of them; neither the item mean nor ridge on the answers is among the rivals (Suh et al. 2026). Personalised PEFT for surveys is compared only with other language-model variants (Li et al. 2026).</p>
+<p>A second gap concerns what is measured. A prediction can lose to a cohort model through the wrong level, the wrong mean answer for each item, or through the wrong pairing, attaching a person's high answer to the wrong item. Ahn et al. warn that "[a] gain at one level does not show a gain at another" (Ahn et al. 2026). Their levels are levels of correspondence (item means, the spread of predictions, person-by-item signal), not the level component L defined below. Fine-tuned surrogates, for example, spread their predictions more like people do without recovering more person-by-item signal. Psychometrics gives pairing substance, since single items carry stable, rater-agreed variance beyond facets and domains (Mõttus et al. 2017). Yet pairing can be imitated by response style: a model of how a person uses the scale improves prediction of a withheld domain (Grimmond et al. 2025). None of the evaluations we found separates level from item–response pairing while holding response style fixed.</p>
+<p>We therefore ask one question, with the answer counted in people: how many surveyed people is a language model worth? For an approach X, the exchange rate N* is the smallest cohort size at which the better of the item mean and ridge, trained on that many random people, matches X's error on the same input. Three sub-questions follow. <em>Scaling:</em> does N* grow with model size (H14)? <em>Structure versus level:</em> when a model loses to the cohort, what share of the loss is level, and how much of the cohort's pairing does it reproduce (H15)? <em>Crossover:</em> a language-model prior recalibrated on N people may beat a cohort model trained on the same N people while N is small; at what N_x does the cohort take over (H16)?</p>
+<p>The question has a counterpart in representations. The Platonic Representation Hypothesis (PRH) holds that, as models grow, their representations converge on a shared statistical model of reality (Huh et al. 2024). For a questionnaire that reality is measurable: it is the kernel of people's joint answers to the items. We measure how close each model's item kernel lies to it and express the similarity as N_eq, the number of people whose answers yield an equally close kernel. The published scoring key of the items, which needs no respondents, serves as a baseline. As a counter-position, LeCun argues that much of human common-sense knowledge is not represented in any text, so that the common sense of text-trained models stays shallow, and, separately, that scaling such models is not enough (LeCun 2022). Balestriero and LeCun recast it as a conditional form of PRH: representations converge only under good views of the world, and next-token prediction gives poor ones (Balestriero &amp; LeCun 2026). On our reading, PRH predicts that both the structure and the level of predictions improve with scale, while the counter-position predicts that structure may improve and level will not (H17). We test implications of both positions on behavioural data from real respondents. With four model sizes per series these tests are descriptive and cannot decide between the positions (Section 4.5). Since answer profiles can also be drawn as pictures, we add a language-free reader, I-JEPA (Assran et al. 2023), and ask which channel's kernel of people lies closest to the human one (H18).</p>
+<p>The design fixes one task: from a person's 20 answers on two domains of the IPIP-50 markers (Goldberg 1992), predict their ten Conscientiousness answers. Every approach (hosted models prompted with or without 50 cohort rows, pooled LoRA readers from 2B to 27B parameters, a personal LoRA, item-embedding methods) receives the same answers and the same 2,000-person cohort, and faces a ladder of cohort rivals from the scale midpoint to tuned non-linear learners. Error is split into level and deviations. A pairing contrast permutes each history within domain and key, keeping the answer histogram but breaking which answer belongs to which item, and a path-controlled statistic asks whether any pairing signal lies outside ridge's regularisation path. Every instrument was calibrated on synthetic data with a known truth, and the defects found were repaired in registered amendments. All hypotheses and refutation rules were registered before the confirmatory block, IPIP-5, was opened: 1,600 people from a separate lottery over the same public archive, with access to their targets split in code from access to their histories. [RESULT: one-sentence summary of the IPIP-5 verdicts (H1/H1+, H2b, H3, H10–H12), to be inserted after unsealing.]</p>
+<p>The paper makes four contributions. Only the first is confirmatory. The other three are methodological or exploratory: they rest on open data, and several of the amendments behind them were written after exploration (Section 3.8).</p>
+<ol>
+<li><strong>Confirmatory: a sealed test</strong> of whether any of five classes of approach (prompting, in-context cohort, pooled fine-tuning across sizes, personal LoRA, item text) adds to a cohort regression, under rules registered before IPIP-5 was opened (H1–H4, H9–H13, H16). [RESULT: verdicts; N*₀ of the hosted models (H4); N_x (H16).]</li>
+<li><strong>Method: an equal-input audit.</strong> A cohort ladder, a level/deviation decomposition, an amplitude-normalised within-key pairing contrast and a test against the ridge path, each calibrated on synthetic nulls and checked by negative and leakage controls, with every amendment, instrument defect and negative result reported.</li>
+<li><strong>Exploratory: exchange rates in people.</strong> The value of a language model for individual survey prediction is expressed as the number of surveyed people that matches it. These are three different quantities, not one currency. N*₀ is the worth of an approach that uses no cohort answers. N*_trained, for readers fine-tuned on the cohort, is bounded by that cohort and measures cohort efficiency. N_eq measures how close an item kernel lies to the human one, not prediction. Their size trends are descriptive (H14, H15). [RESULT: N*₀ of the hosted models on IPIP-5.]</li>
+<li><strong>Exploratory: implications of the Platonic Representation Hypothesis and its world-model critique, tested on behavioural data from real respondents</strong>, with the human kernel read through text, vision–language and vision-only models and against the published scoring key. With four sizes per series, these comparisons describe; they do not discriminate between the positions (H17, H18, E11). [RESULT: hosted-model behavioural points for H17 from IPIP-5.]</li>
+</ol>
+<h2>2 Related work</h2>
+<p><strong>LLM simulation of people, digital twins and item-mean surrogates.</strong> Language models have been used to simulate large panels of individuals, with agents conditioned on qualitative interviews rather than on answer histories (Park et al. 2024) [CHECK: v1 cited; whether the variance compression and inflated item correlations reported in later versions also appear in v1 is unverified]. Purpose-built corpora such as Twin-2K-500 make individual-level evaluation possible (Toubia et al. 2025). A separate literature criticises silicon sampling. Simulated answers vary too little and depend on prompt wording and answer order (Bisbee et al. 2024; Boelaert et al. 2025; Dominguez-Olmedo et al. 2024). They diverge from the opinions of demographic groups and flatten them (Santurkar et al. 2023; Wang et al. 2025), and results depend on how the simulation is configured (Cummins 2026). The closest precedent is Ahn et al. (Ahn et al. 2026). Across four data sets, the item mean scores higher than the released LLM predictions. On Twin, the stable person-by-item signal is about 8.5 times the person-level signal. Earlier answers to the same items recover 58% of it, LLMs about 10%. A permutation of predictions across people serves as their null. We take from them the item-mean rival (P1), the de-meaned R² as a secondary metric and the distinction between level and individual information. They report ridge only as a reference. We test what they leave open: whether the loss persists when ridge on identical input is a registered rival, and whether it lies in level (L) or in deviations (D).</p>
+<p><strong>Personalised PEFT and fine-tuned simulators.</strong> OPPU trains a per-user PEFT module on top of a shared adapter (Tan et al. 2024) [CHECK: only the abstract was read; its evaluation is on LaMP, not questionnaires]. Aplaud extends this to personalised survey-response prediction on Pew and GSS panels of about 200 respondents per topic, and reports that personal adapters generally beat the shared one (Li et al. 2026). Its rivals are only language models; collaborative filtering is called inapplicable, and no control shuffles a user's history. The personal gain could therefore reflect scale use and answer frequencies. Suh et al. compare pooled and few-shot fine-tuned LLMs with GEMS, a graph model that uses no language model, with 40% of a test person's answers visible. On Twin-2K-500, few-shot fine-tuned Mistral-7B reaches 66.36% option accuracy, matrix factorisation 62.77% and GEMS 66.62% (Suh et al. 2026). A model that reads no text thus matches the best fine-tuned LLM. That is the pattern our thesis predicts, on a different metric and without ridge or the item mean as rivals. With small, biased training samples, fine-tuned LLMs often beat CatBoost, but with representative samples they are only comparable (Holtdirk et al. 2025) [CHECK: abstract only]. We take the pooled fine-tuned reader evaluated in that study, add a permuted-history twin of it, and ask whether the pooled reader beats ridge at sizes from 2B to 27B (H11, H14). The personal LoRA is set against the pooled step, ridge and a within-key permutation. The small-cohort regime is the subject of H16, although our subsamples are random rather than biased.</p>
+<p><strong>In-context imputation and embedding-based item prediction.</strong> Holtdirk et al. compare 84 in-context configurations of six open models with MICE, MICE Forest, TabPFN and the mode on opinion surveys. The best configuration is at best competitive, has lower coverage and costs two to three orders of magnitude more compute (Holtdirk et al. 2026). Abdurahman et al. fit, for each person, a model (nearest neighbours, ridge or support vectors) from sentence embeddings of items to that person's answers. They report mean within-person correlations of 0.45 (NEO-PI-R) and 0.37 (IPIP) for unseen items (Abdurahman et al. 2024), without an item-mean rival. In exploration on open data, our reimplementation reproduces their regime (r = 0.376 against 0.37), but the normative profile of item means reaches 0.477 on the same metric (exploratory, IPIP-4; Section 4). Text-based models with a cohort can, however, beat classical cohort methods. Kim and Lee, using question and respondent embeddings, report slightly higher AUC than matrix factorisation in imputation (0.868 against 0.856) and higher AUC than both matrix factorisation and MICE in retrodiction (Kim &amp; Lee 2026). We run Holtdirk's design on our input with 50 cohort rows (R5-icl, H12), add the pairing control it lacks, and use Abdurahman's model as the strongest rival that needs no cohort (H9).</p>
+<p><strong>Psychometrics: nuances, response style and types.</strong> Item-specific variance beyond facets is stable and consensually valid (Mõttus et al. 2017), and statistical learning on item-level responses justifies ridge as the baseline (Elleman et al. 2020). A scale-use model fitted to the same public IPIP archive predicts a withheld domain better than model-free frequencies (Grimmond et al. 2025). Classes of extreme and moderate responders recur across domains (Austin et al. 2006) [CHECK: abstract only]. Four personality types found with Gaussian mixtures (Gerlach et al. 2018) have been disputed as neither robust nor exhaustive (Freudenstein et al. 2019; Gerlach et al. 2019). Such mixtures also find "meaningful" components in skewed unimodal data (Katahira et al. 2020). From this literature we take the target of the pairing contrast and its main rival explanation, response style. The contrast is named <em>item pairing</em> rather than <em>nuance</em>, because our calibration attributes the ridge's contrast to heterogeneous loadings. Its permutation preserves each person's answer histogram. We also take a simple response-style rival and a mixture model that tests whether types add anything beyond ridge (H13).</p>
+<p><strong>Representation convergence and the world-model critique.</strong> PRH argues that representations of different models and modalities converge with scale toward a shared statistical model of reality, measured by kernel alignment over mutual nearest neighbours (Huh et al. 2024). We adopt that metric and fix "reality" as the kernel of human answers. Predicting item correlations from item text has psychometric precedents. A weaker one searches for semantic overlap between scales with latent semantic analysis, without response data (Rosenbusch et al. 2020). Embeddings of IPIP items from a fine-tuned encoder predict unsigned empirical item correlations out of sample (r ≈ .64 for items, .63 for scales) (Wulff &amp; Mata 2025). The direct precedent is SurveyBot3000: a sentence encoder fine-tuned on empirical item correlations recovers item–item correlations of new items at .59–.71 and scale correlations at .84–.89, against .19–.33 for untuned SBERT (Hommel &amp; Arslan 2025). Recovering the item kernel from text is therefore not new. What we add is a zero-people baseline from the published scoring key, which already fixes much of this kernel, and explicit judgments of large untuned hosted models, set against the key and against hidden states. Their metric, the correlation between predicted and observed correlations, differs from ours, so the numbers are not directly comparable. We then convert the alignment into the number of people that gives the same alignment, N_eq. Whether PRH ties alignment to task performance is unclear to us [CHECK: verify in the PRH paper whether kernel alignment is linked to downstream performance], so we test that link directly. The counter-position holds that text gives only part of the world and favours predictive architectures that learn in representation space (LeCun 2022; Dawid &amp; LeCun 2024). In its conditional form, representations converge only when models are trained on good views (Balestriero &amp; LeCun 2026). I-JEPA is a language-free vision model of this kind (Assran et al. 2023). We test implications of the two positions on behavioural data from real respondents, in two ways: through the separate scaling slopes of structure and level (H17), and through text, vision–language and vision-only readers of the same answer profile (H18). Both are descriptive. With four sizes per series the slopes cannot separate the positions, and the cross-modal comparison is made within one model, whereas PRH concerns independently trained models.</p>
+<p>None of these lines combines identical input, a style-preserving pairing control and a level decomposition. That combination is a measurement device, not a finding. It supports the sealed test and the exchange rates it measures.</p>
+<h2>3 Design</h2>
+<p>Everything in this section was fixed before any IPIP-5 target answer was read. The plan consists of a base version (v3) and twenty amendments (v3.1 to v3.19, plus v3.5.1), each kept as a separate file. Section 3.8 lists all of them in a table, with the date, what each changed and what had been seen when it was written. Four of them (v3.10, v3.14, v3.17 and v3.19) were written after exploration on open data, and two more (v3.4 and v3.5.1) were written after specific open-data values had been seen. Full protocols are given in Section 7.</p>
+<h3>3.1 Data and the sealed confirmation sample</h3>
+<p>All data come from the IPIP-FFM raw-data archive of the Open-Source Psychometrics Project (release of 8 November 2018; 1,015,341 records). Respondents rated the 50 IPIP Big-Five markers (Goldberg 1992) on a 1–5 scale. A fixed lottery (<code>random.Random(28477)</code> &lt; 0.025) drew 25,218 rows. Of these, 14,893 had IPC = 1, the archive's flag for a single submission from one network address, and complete answers. The eligible rows were put in one fixed random order. Four consecutive blocks of 3,600 rows in that order, IPIP-1 to IPIP-4, are open development data, each with 2,000 training and 1,600 test respondents. The 2,000 IPIP-4 training respondents are the cohort for every approach: every rival is fitted on them, every adapter is fine-tuned on them, and every in-context example is drawn from them.</p>
+<p>The confirmation sample, IPIP-5, comes from a second lottery over the rows the first lottery passed over. <code>random.Random(50505)</code> was called once, in archive order and before filtering, for every such row, and selected it if the value was &lt; 0.01. Of the 9,920 rows selected, 5,917 passed the filters. After a fixed permutation, the first 1,600 are the test people. The other 4,317 rows are a reserve, which a future plan version may use only if it is written before the rows are read. A blind manifest records only aggregates: archive and index digests, a SHA-256 commitment to the 1,600 × 10 target matrix, and counts of exact answer matches with earlier blocks. These counts found three test people whose 50-answer vectors match someone in IPIP-1 to IPIP-4, although their archive rows differ. Amendment v3.1 then fixed the rule, before any prediction. The primary analysis keeps all 1,600 people, because a coincident pattern in a fresh draw is a property of the population rather than a leak. Sensitivity analyses exclude matches by hash, without anyone inspecting them (one person under S-dup(a), three under S-dup(b)). An outcome that changes under either is labelled "not robust to duplicates".</p>
+<p>Access to IPIP-5 is split in code. Predictions are made through a loader that returns only the 40 history columns. The loader for the targets raises an error until a predictions manifest has been committed. That manifest lists every approach in the plan, each either with the SHA-256 digest of its predictions or as "not tested", with a dated reason. The seal is procedural: the archive is public, and hosted models may have seen it in pre-training, which affects all five blocks alike.</p>
+<h3>3.2 Task and units</h3>
+<p>Each person contributes two problems with the same target, their ten Conscientiousness answers. In one, the history is their 20 Extraversion and Agreeableness answers; in the other, their 20 Emotional Stability and Openness answers. Every approach receives exactly these 20 answers, plus the item texts where it can read them, and the same cohort. Results are averaged over the two histories. The person is the unit for accuracy. The matched pair of people is the unit for the pairing contrast (Section 3.5).</p>
+<h3>3.3 Cohort rivals</h3>
+<p>The rivals (Table 1) run from no information to flexible non-linear learners. Ridge on item-level answers is the natural linear baseline for item-level personality prediction (Elleman et al. 2020). P4, a ridge with α = 30, is the benchmark for every verdict. Its penalty was frozen without tuning, whereas P5, P6 and H9-b are tuned by cross-validation on the cohort. The order of the rivals therefore holds only at the given settings. Exploration later showed that α = 30 is under-regularised: CV selects α = 300. The benchmark was not replaced after this was seen. Instead, P4-CV is reported as a qualifier, and since v3.19 its Δ stands next to the Δ to P4 in every table. Where it changes a verdict, both verdicts are stated, but the consequences of a refutation against P4 still apply. The word "parity" is used only with its reference named: parity with P4 is not parity with P4-CV.</p>
+<p>H9-a and H9-b read item text without using the cohort. H9-b reimplements a per-person nearest-neighbour regression on item embeddings (Abdurahman et al. 2024) from the source's description. The V-M1 mixtures ask whether non-linear response-style structure, which ridge cannot represent, beats ridge. With one component, the mixture of regressions is exactly P4. PS is a simple response-style rival; it does not reproduce the scale-use model of Grimmond et al. (Grimmond et al. 2025). Amendment v3.19 added multiple imputation by chained equations (P8, MICE) as a descriptive rival without a verdict. Other strong rivals were not run: TabPFN, an ordinal item-response (MIRT, graded-response) model and a graph model of the GEMS type (Suh et al. 2026). Section 6.4 lists them as a limitation.</p>
+<div class="tblock"><p class="caption"><strong>Table 1.</strong> Rivals on the same input: 20 history answers, with the 2,000 IPIP-4 training respondents as the cohort.</p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Model</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0 / P1</td>
+<td>Scale midpoint / cohort mean of each item</td>
+</tr>
+<tr>
+<td>PS</td>
+<td>Response style (answer histograms within domain × key) → ridge</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>Keyed domain scores of the history → ridge</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>Five-factor model, conditional expectation</td>
+</tr>
+<tr>
+<td><strong>P4</strong></td>
+<td><strong>Ridge on 20 standardised answers, α = 30 (benchmark)</strong></td>
+</tr>
+<tr>
+<td>P4-CV</td>
+<td>Same ridge, α by 5-fold CV (qualifier)</td>
+</tr>
+<tr>
+<td>P5 / P6 / P7</td>
+<td>kNN / soft-impute (Mazumder et al. 2010) / gradient-boosted trees, tuned by CV</td>
+</tr>
+<tr>
+<td>P8</td>
+<td>MICE: iterative imputation with Bayesian ridge, trained on all 50 items of the cohort (v3.19; descriptive)</td>
+</tr>
+<tr>
+<td>T0</td>
+<td>Item-text embeddings → ridge</td>
+</tr>
+<tr>
+<td>H9-a / H9-b</td>
+<td>Text-similarity rule / per-person kNN on item embeddings (no cohort)</td>
+</tr>
+<tr>
+<td>V-M1</td>
+<td>Gaussian mixture or mixture of ridge regressions, K by CV</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3.4 Language-model approaches</h3>
+<p>The language-model approaches (Table 2) differ in how much of the cohort they can use.</p>
+<div class="tblock"><p class="caption"><strong>Table 2.</strong> Language-model approaches.</p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Base model(s)</th>
+<th>Cohort access</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td>Qwen3-0.6B, personal LoRA on a shared adapter</td>
+<td>item marginals</td>
+<td>confirmatory</td>
+</tr>
+<tr>
+<td>T2 (R3)</td>
+<td>Qwen3-4B-Base, pooled LoRA reader</td>
+<td>full</td>
+<td>confirmatory if it passes the gate</td>
+</tr>
+<tr>
+<td>T5</td>
+<td>Qwen3.5-9B, same reader</td>
+<td>full</td>
+<td>confirmatory (H11)</td>
+</tr>
+<tr>
+<td>T5 series</td>
+<td>Qwen3.5-2B/4B, Qwen3.6-27B</td>
+<td>full</td>
+<td>descriptive; 4B is the fallback for H11</td>
+</tr>
+<tr>
+<td>T5-perm / T5-rep</td>
+<td>as T5, histories permuted within key / repeat run</td>
+<td>full</td>
+<td>controls</td>
+</tr>
+<tr>
+<td>T5-2B-relabel</td>
+<td>Qwen3.5-2B, item texts consistently permuted across items in training and scoring (v3.19 §7)</td>
+<td>full</td>
+<td>control, descriptive</td>
+</tr>
+<tr>
+<td>v3.5 / v3.5.1</td>
+<td>platform-chosen and stronger recipes; Gemma-3-4B, gpt-oss-20b; batch size 8</td>
+<td>full</td>
+<td>secondary / exploratory</td>
+</tr>
+<tr>
+<td>R5</td>
+<td>qwen3.5-397b, deepseek-v4-flash, glm-5.2, gemma-4-31b-it</td>
+<td>none</td>
+<td>confirmatory</td>
+</tr>
+<tr>
+<td>R5-icl</td>
+<td>the same four, with 50 respondents in the prompt</td>
+<td>sample</td>
+<td>co-primary (H12)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The pooled readers were fine-tuned on the Adaption platform on 40,000 rows: one row per training person, history and target item. Each prompt lists the 20 history statements with the person's answers, then the target statement, and the completion is one digit. A single LoRA recipe (rank 16, two epochs, learning rate 10⁻⁴, one platform iteration) was fixed in advance for every base. T5-perm keeps the targets but permutes the histories within domain and key, so comparing it with T5 shows whether the adapter's pairing needs the link between histories and targets. The checkpoints revealed that the platform packs sequences at maximal batch size, which leaves only 184 optimiser steps. Amendment v3.5 had already registered recipe and model-family variants. v3.5.1 added small-batch runs after the T5-2B result on IPIP-4 had been seen, so those runs are exploratory.</p>
+<p>The platform does not serve fine-tuned models, so the adapters are scored on a rented GPU with vLLM. The prediction is the expectation over the probabilities of the digits 1–5. The fine-tuning template is undocumented, and a first raw reading of T2 put almost no probability on digits. The reading format is therefore chosen by the lowest negative log-likelihood on 200 training people. A technical gate then requires more than 0.9 of the probability mass on the digits and at least 95% valid predictions.</p>
+<p>R5 asks each hosted model for a JSON probability distribution over 1–5 for each target item, under fixed decoding: temperature 0, no reasoning, at most 1,500 tokens. Each person is scored with the real history, four within-key permutations of it, and no history. A model qualifies if, on training people, at least 95% of its responses are valid and its signal SD exceeds 0.05. The signal SD is the between-person SD left after subtracting repeat-call noise. Three derived predictors are fitted on training people only. R5-mc substitutes the cohort item means, R5-cal recalibrates each item, and R5-stack adds a cross-fitted β_j(R5 − P4) to P4. R5-icl prepends 50 randomly drawn training respondents, each with their history and target answers. This is the in-context imputation design of Holtdirk et al. (Holtdirk et al. 2026) on our equal input. Under a platform limit of about 25 requests per minute per account, call volumes were fixed in advance (v3.3, v3.7). If R5 has not covered all 1,600 IPIP-5 people by the registered cutoff, it is confirmed on the first 800.</p>
+<h3>3.5 Metrics</h3>
+<p>For each approach, accuracy is the MSE over the ten target items. Δ = MSE(X) − MSE(P4), with 95% intervals from a paired bootstrap over people (10,000 draws). The same Δ against P4-CV is reported next to it.</p>
+<p>An approach can lose to ridge because it has the wrong item means even while ordering people correctly. X-mc replaces X's item means, estimated on training people, with the cohort means. Level is L = MSE(X) − MSE(X-mc), and deviations are D = MSE(X-mc) − MSE(P1). By construction, L + D = MSE(X) − MSE(P1). In the language of person-perception accuracy, L, the error in item means, is closest to normative accuracy (Cronbach's elevation plus stereotype accuracy), and D to the remaining, distinctive part. The pairing contrast below, with response style held fixed, is closest to Cronbach's differential accuracy, or distinctive accuracy in Biesanz's terms (Cronbach 1955; Furr 2008; Biesanz 2010).</p>
+<p>The pairing contrast C asks whether a prediction uses the link between a specific answer and a specific item. Test people in one random half are matched to people in the other half on the histogram of their history answers. For each pair, the difference between the two person-centred prediction profiles is multiplied by the difference between their person-centred answer profiles. C is this score on real histories minus its mean over four within-key permutations. Permuting within key keeps response style and domain level but breaks which answer belongs to which item. We call the result item pairing rather than nuance (Mõttus et al. 2017), because calibration (Section 3.6) attributes the ridge's C to heterogeneous factor loadings. Since one random pairing adds noise of its own, C̄ averages C over 50 pairings, with an interval from a bootstrap over people's influence values. LLM predictions can be compressed or exaggerated. C̃ = k·C rescales them to the amplitude of the ridge, with k = SD(P4)/SD(X) between people on training data. The equivalence bands for R5 are ±0.25·C̄(P4).</p>
+<p>Two caveats limit what C and C̃ mean. First, under heterogeneous loadings the ridge's C is fully explained by those loadings, so "pairing" here means knowledge of the loading pattern, which the factor model P3 also has. A share of ridge's pairing is therefore a share of that pattern. Second, C̃ normalises by the total between-person SD. A noisy copy of P4 therefore gets a lower C̃ than P4, so a low ratio mixes noise with missing pairing. For adapters, k comes from their own training people, and it errs upward: for T5-9B it is 1.297 on training people against 1.230 on test people, so C̃ is about 5% higher than a test-based k would give.</p>
+<p>S1p asks whether an approach's pairing signal lies outside what ridge already extracts. It is the partial correlation between the approach's real-minus-permuted prediction and the answer, controlling for real and permuted ridge predictions along the regularisation path α ∈ {3, 30, 300, 3,000}. A positive S1p means information beyond ridge's regularisation path on the same cohort. It means neither information beyond the cohort nor higher accuracy. Its interval also includes the variance from refitting the path on bootstrapped training sets.</p>
+<p>Finally, N* is the smallest cohort size, from 1 to 2,000, at which the better of P1 and P4, trained on 200 random subsamples of that size, matches X's MSE. Amendment v3.19 separates two kinds. N*₀ is the exchange rate of an approach that uses no cohort answers (R5, the text methods without a cohort). N*_trained is the rate of an approach trained on the 2,000 cohort people (T5, T1, R3). It is bounded above by that cohort and is better read as cohort efficiency than as the worth of a prior. N* is reported on the grid and, descriptively, by log-linear interpolation between grid points. A sensitivity analysis widens the envelope to the best of P1, P2, P3, P4 and P4-CV at each N (same subsamples). N_eq (Section 4.5) is a different unit: it measures how close an item kernel lies to the human one, not how well a person is predicted.</p>
+<h3>3.6 Calibration and controls</h3>
+<p>Every instrument was first tested on synthetic data with a known truth (E1). A five-factor model fitted to the IPIP-4 training respondents generated 200 data sets per condition, rounded to 1–5. Under the exact null, loadings and thresholds are equal within each domain × key group, so the true C is zero. The interval for C(P4) excluded zero from above in 1.0% of sets, below the 7.5% threshold. Empirical loadings with no item-specific signal already give C(P4) = 0.100, against 0.090 observed on IPIP-4. As a result, the registered power criterion was met trivially.</p>
+<p>The same exercise exposed instrument defects, which amendment v3.4 fixed before IPIP-5 was opened. The registered subset statistic was biased downward (−0.077 under the null), which made "subset" nearly automatic. It was replaced by the path-controlled S1p. On synthetic nulls S1p gave false refutations in 0–7.5% of sets at a nominal 5%, and it had 100% power against non-linear signal outside the path. The registered negative control was underpowered: under the null it passed for P4 only 48% of the time. It became a criterion over 100 permutations of the target among test people. At least 78 of the 100 90% intervals must cover zero, and the mean C̃ must be equivalent to zero within ±0.25·C̄(P4). The under-regularised benchmark gained the P4-CV qualifier. A missing check for leakage into training was added: targets are permuted among training respondents before refitting, 100 times. For learners that use only the cohort, the 99% interval of the mean C̃ must contain zero. On IPIP-4 this check detects leakage of 5% of test people at z ≈ 9–11, but it cannot detect memorisation during pre-training. On IPIP-5, two placebo gates guard H3: if a ridge with α = 100 or α = 1,000 is "refuted" by S1p, H3 becomes exploratory.</p>
+<p>The permuted-history twin shows whether an adapter's pairing needs the link between histories and targets. It cannot show whether the model's prior knowledge of the item texts contributes. Amendment v3.19 therefore added an item-text relabelling control (T5-2B-relabel, Table 2). Its design and reading rule are given with the results (Sections 4.2 and 6.1).</p>
+<h3>3.7 Hypotheses and decision rules</h3>
+<p>Each hypothesis ends as confirmed, refuted, insufficient precision, or not tested with a stated reason. "For every X" requires each X to pass on its own. Refutations "for some X" use one-sided bootstrap p-values with Holm correction (Holm 1979). Since v3.14, "refuted" requires both the interval bound and the Holm p; "confirmed" requires only the interval bound.</p>
+<div class="tblock"><p class="caption"><strong>Table 3.</strong> Confirmatory rules. L and U are the bounds of the 95% interval.</p>
+<table>
+<thead>
+<tr>
+<th>H</th>
+<th>Quantity</th>
+<th>Confirmed</th>
+<th>Refuted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H1 / H1+</td>
+<td>Δ (T1, T2, R5)</td>
+<td>L &gt; −0.02 / L &gt; +0.10, every X</td>
+<td>U &lt; −0.02 / U &lt; +0.10, some X</td>
+</tr>
+<tr>
+<td>H2a</td>
+<td>C̃̄(P4) − C̃̄(X) (T1, T2, T5)</td>
+<td>L &gt; 0</td>
+<td>not specified</td>
+</tr>
+<tr>
+<td>H2b</td>
+<td>C̃̄(X)</td>
+<td>T1, T2, T5: L &gt; 0. R5: 90% CI within ±0.25·C̄(P4)</td>
+<td>U &lt; 0. R5: L &gt; 0 or U &lt; 0</td>
+</tr>
+<tr>
+<td>H3</td>
+<td>S1p(X), if L of C̃̄ &gt; 0</td>
+<td>U &lt; 0.02 and L ≤ 0</td>
+<td>Holm p &lt; 0.05 (takes precedence)</td>
+</tr>
+<tr>
+<td>H4</td>
+<td>N*₀ (R5)</td>
+<td>≤ 50</td>
+<td>&gt; 200</td>
+</tr>
+<tr>
+<td>H9</td>
+<td>MSE(R5) − best no-cohort rival</td>
+<td>U &lt; 0</td>
+<td>L &gt; 0</td>
+</tr>
+<tr>
+<td>H10a / H10b</td>
+<td>R5-mc − P1 / R5-stack − P4</td>
+<td>L &gt; −0.02 / L &gt; −0.005</td>
+<td>U &lt; −0.02 / U &lt; −0.005</td>
+</tr>
+<tr>
+<td>H11a / H11b</td>
+<td>T5 − P4 / T5-stack − P4</td>
+<td>L &gt; −0.02 / L &gt; −0.005</td>
+<td>U &lt; −0.02 / U &lt; −0.005</td>
+</tr>
+<tr>
+<td>H11c</td>
+<td>C̃̄(T5) − C̃̄(T5-perm)</td>
+<td>L &gt; 0</td>
+<td>—</td>
+</tr>
+<tr>
+<td>H12a–c</td>
+<td>R5-icl, rules of H11a, H10b, H2b</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>H13</td>
+<td>V-M1 − P4</td>
+<td>gain: U &lt; −0.01</td>
+<td>failure (predicted): L &gt; −0.01 or K = 1</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Stacking sensitivity (S-stack, v3.19 §1).</strong> In the registered stack, X-stack = P4 + β_j(X − P4), with β_j fitted by OLS on IPIP-4 training people 0–399. For the adapters these are people they were trained on. Their in-sample predictions are too good, so β_j is too large, the stack over-weights the reader on new people, and the verdict leans towards "the language model adds nothing". The registered rule does not change. A sensitivity analysis fits β_j instead on open IPIP-4 test people, whom no adapter saw: all 1,600 (800 for T5-27B; the first 200 for R5), with P4 as the usual cohort prediction. These β_j are then applied to IPIP-5 unchanged, and H10b, H11b and H12b are read again with the same thresholds, in a separate row labelled "S-stack". If the two readings differ, we report that the hypothesis "depends on the stacking fit" and give both numbers. On IPIP-4 itself the S-stack is in-sample, because β is fitted and evaluated on the same people (Section 4.2).</p>
+<p>Scenario rules were fixed with the hypotheses. If H10a is confirmed, the thesis becomes "no individual information beyond the cohort mean". If H10b or H11b is refuted, the paper turns to where language models add to the cohort, and that result must be replicated on external retest corpora before submission. If T5-9B is not scored, H11 is tested on T5-4B and reported as a claim about that class.</p>
+<h3>3.8 Registration timeline and disclosures</h3>
+<p>v2 was frozen on 4 December 2026, after pre-tests on IPIP-4. Table 3a lists v3 and every amendment. IPIP-4 was open development data throughout, and no IPIP-5 target was read before any version. Times are those of the first commit of each file (Moscow time). The column "Seen when written" states which open results existed. Rows marked <strong>after exploration</strong> were written after IPIP-4 results bearing on them had been seen.</p>
+<div class="tblock long"><p class="caption"><strong>Table 3a.</strong> Plan versions and amendments.</p>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Date, time</th>
+<th>What it changed</th>
+<th>Seen when written</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v3</td>
+<td>4 Dec, 19:20</td>
+<td>Null calibration, L/D, C̃, three-outcome rules (after three reviews of v2)</td>
+<td>IPIP-4 pre-tests of the cohort rivals</td>
+<td>base plan</td>
+</tr>
+<tr>
+<td>v3.1</td>
+<td>4 Dec, 19:36</td>
+<td>Duplicate handling, reserve, split access to IPIP-5</td>
+<td>Blind IPIP-5 manifest (aggregates only)</td>
+<td>before prediction</td>
+</tr>
+<tr>
+<td>v3.2</td>
+<td>4 Dec, 19:40</td>
+<td>R5-icl, T5 size series, robustness, method V</td>
+<td>R5 pilot on 20 training people; no test predictions of new variants</td>
+<td>before prediction</td>
+</tr>
+<tr>
+<td>v3.3</td>
+<td>4 Dec, 19:51</td>
+<td>Call volumes under the API limit</td>
+<td>No new results</td>
+<td>before prediction</td>
+</tr>
+<tr>
+<td>v3.5</td>
+<td>4 Dec, 21:53</td>
+<td>Recipe and model-family variants of T5</td>
+<td>No T5 predictions yet</td>
+<td>before prediction</td>
+</tr>
+<tr>
+<td>v3.4</td>
+<td>4 Dec, 22:28</td>
+<td>S1p replaces the subset statistic; C̄ over 50 pairings; new negative-control criterion; P4-CV qualifier; leakage control</td>
+<td>Synthetic calibration; values of S1p and the negative control on open IPIP-4 and IPIP-1</td>
+<td><strong>after specific values</strong></td>
+</tr>
+<tr>
+<td>v3.5.1</td>
+<td>4 Dec, 22:52</td>
+<td>Small-batch T5 variants (exploratory)</td>
+<td>T5-2B-real on IPIP-4 (Δ +0.283, L 0.204; later void, Section 4.2)</td>
+<td><strong>after specific values</strong></td>
+</tr>
+<tr>
+<td>v3.6</td>
+<td>5 Dec, 00:06</td>
+<td>Cohort curve for H4; cross-fitted T1 training predictions; closed list of predictions</td>
+<td>No new IPIP-4 numbers viewed for these decisions</td>
+<td>before prediction</td>
+</tr>
+<tr>
+<td>v3.7</td>
+<td>5 Dec, 01:23</td>
+<td>R5 call volumes fitted to the preprint deadline</td>
+<td>No R5 results viewed</td>
+<td>before prediction</td>
+</tr>
+<tr>
+<td>v3.8</td>
+<td>5 Dec, 01:36</td>
+<td>E11 item kernel</td>
+<td>Before any E11 computation</td>
+<td>before computation</td>
+</tr>
+<tr>
+<td>v3.9</td>
+<td>5 Dec, 01:48</td>
+<td>E11e cross-modal kernel; V-M2-lite</td>
+<td>Before computation</td>
+<td>before computation</td>
+</tr>
+<tr>
+<td>v3.10</td>
+<td>5 Dec, 01:50</td>
+<td>H14–H16 and the exchange-rate framing; forecasts N* ≤ 50 and no significant rise with size</td>
+<td>Cohort rivals, T1, R3, and the void T5-2B numbers; written before the merge error was found (02:50) and before any valid T5 result</td>
+<td><strong>after exploration</strong></td>
+</tr>
+<tr>
+<td>v3.11</td>
+<td>5 Dec, 01:52</td>
+<td>Cutoff moved to 6 Dec 15:00; unsealing only by the user's decision; hypotheses may still change by a new version before unsealing</td>
+<td>As for v3.10</td>
+<td>procedural</td>
+</tr>
+<tr>
+<td>v3.12</td>
+<td>5 Dec, 02:00</td>
+<td>H17 (structure against level with scale)</td>
+<td>Kernels of two embedding models only</td>
+<td>before computation</td>
+</tr>
+<tr>
+<td>v3.13</td>
+<td>5 Dec, 02:02</td>
+<td>I-JEPA as third reader; H18</td>
+<td>Before E11e computation</td>
+<td>before computation</td>
+</tr>
+<tr>
+<td>v3.14</td>
+<td>5 Dec, 02:29</td>
+<td>H16 slope shrinkage, candidate list, grid and median; "refuted" needs both bound and Holm p</td>
+<td>Dry run on IPIP-4 (T1 and the void T5-2B) showed unstable H16 calibration</td>
+<td><strong>after exploration</strong></td>
+</tr>
+<tr>
+<td>v3.15</td>
+<td>5 Dec, 06:45</td>
+<td>E11f (Plato's key)</td>
+<td>Before E11f computation; valid T5-9B result on IPIP-4 already seen</td>
+<td>before computation</td>
+</tr>
+<tr>
+<td>v3.16</td>
+<td>5 Dec, 06:48</td>
+<td 10_ 20 3_ 5_>H17 wording after Balestriero &amp; LeCun; E11 reported at k ∈</td>
+<td>Before hidden-state kernels</td>
+<td>wording only</td>
+</tr>
+<tr>
+<td>v3.17</td>
+<td>5 Dec, 09:30</td>
+<td>Platform-recipe 9B scored on all 1,600</td>
+<td>Its result on the first 400 IPIP-4 people (Δ −0.003)</td>
+<td><strong>after exploration</strong></td>
+</tr>
+<tr>
+<td>v3.18</td>
+<td>5 Dec, 18:33</td>
+<td>Classical glyphs in E11e and V-M2-lite</td>
+<td>Before E11e and V-M2-lite; T5 size series on IPIP-4 seen</td>
+<td>before computation</td>
+</tr>
+<tr>
+<td>v3.19</td>
+<td>6 Dec, 07:55</td>
+<td>S-stack; N*₀ and N*_trained; wider envelope and interpolation; P4-CV next to P4; MICE; scoring-key kernel; raw-answer reader for E11f; item-text relabelling control</td>
+<td>All of Section 4 and two reviews</td>
+<td><strong>after exploration</strong>; adds sensitivities and descriptive blocks only</td>
+</tr>
+</tbody>
+</table></div>
+<p>Three disclosures follow. First, S1p and the new negative-control criterion were chosen after their values had been seen on the open IPIP-4 and IPIP-1. Their confirmatory force therefore rests entirely on IPIP-5 having remained closed, and the originally registered versions are reported alongside. The H3 refutation on IPIP-4 (Section 4.3) shows that this change did not favour our thesis. Second, the amendments marked "after exploration" were not blind to IPIP-4. v3.10 introduced the exchange-rate framing and our forecasts after the void T5 numbers had been seen. v3.14 made "refuted" require both the bound and the Holm p. This makes refutation harder for every hypothesis, including those whose refutation would go against our thesis (H10b, H11b); by its own record, the change was not tried against outcomes on IPIP-4. v3.17 added a variant that had looked favourable on 400 people. v3.19 adds only sensitivities and descriptive blocks and leaves every registered rule unchanged. Third, some operational choices were made outside the amendments and are logged with the analyses: for H17, the significance method, the primary kernel metric and the reading of two structure measures (D1–D5); for E11f, PCA to k = 199 components, pooled-ratio group shares and the rule that a share is undefined when the receiving reader's gain includes zero; for v3.19, the implementation details of P8 and of the S-stack. IPIP-4 has been analysed repeatedly, so Section 4 is exploration, not confirmation.</p>
+<h2>4 Exploratory results on open IPIP-4</h2>
+<p>Every number in this section comes from the open IPIP-4 test block of 1,600 people; only the reference kernel in Section 4.5 uses IPIP-1. These people were used in pre-tests, in the v3.4 repairs and in choosing which adapter variants to score, so nothing here has confirmatory force. Where we read a number against a registered rule, the reading comes from a dry run of the confirmatory code (version with the v3.19 blocks) and is labelled "as if IPIP-4 were confirmatory". The dry run passed all 52 of its self-checks. Every Δ to P4 is given with the Δ to P4-CV, and "parity" always names its reference. Table 4 summarises the section.</p>
+<div class="tblock"><p class="caption"><strong>Table 4.</strong> Questions, experiments and answers on open IPIP-4 (exploratory).</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Experiment</th>
+<th>Answer on IPIP-4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Which cohort rival is strongest on the shared input?</td>
+<td>Ladder P0–P8, PS, five rotated targets (4.1)</td>
+<td>P4; the tuned P4-CV gains a further 0.004; MICE loses 0.030 to P4; level L ≈ 0 for every cohort rival</td>
+</tr>
+<tr>
+<td>Do item-text methods compete?</td>
+<td>T0, H9-a, H9-b (4.1)</td>
+<td>No; they lose 0.07–0.30, mostly through level</td>
+</tr>
+<tr>
+<td>Do response-style types beat ridge?</td>
+<td>V-M1 mixtures, H13 (4.1)</td>
+<td>No; CV selects K = 1, and the best K ≥ 2 mixture ties P4-CV</td>
+</tr>
+<tr>
+<td>Does a fine-tuned reader beat ridge, and does size help?</td>
+<td>T5, 2B→27B, real / perm / rep, five variants (4.2)</td>
+<td>No reader beats P4. The best reach parity with P4, not with P4-CV (27B +0.0098 [−0.0017, +0.0210]; platform 9B +0.0131 [+0.0043, +0.0219]). Pairing disappears when histories and targets are decoupled</td>
+</tr>
+<tr>
+<td>Does the reader take pairing from the item texts?</td>
+<td>Item-text relabelling, T5-2B-relabel (4.2; v3.19 §7)</td>
+<td>Partly: with the texts permuted, a 2B reader keeps about half of its pairing (R = 0.55 [0.34, 0.78]); the registered rule reads "not distinguished"</td>
+</tr>
+<tr>
+<td>How many people is a reader worth?</td>
+<td>N*₀, N*_trained, H14 (4.3)</td>
+<td>Text methods N*₀ ≈ 10. Fine-tuned readers N*_trained ≈ 1,000–2,000 on the grid, bounded by their own cohort, and about half that against a wider envelope. The rise with size rests on the 27B point</td>
+</tr>
+<tr>
+<td>Is the loss level or structure?</td>
+<td>Level share and C̃̄ ratio, H15 (4.3)</td>
+<td>Structure for pooled Qwen readers; level for text methods and gpt-oss-20B</td>
+</tr>
+<tr>
+<td>Does a language-model prior help a small cohort?</td>
+<td>X-cal_N against the cohort envelope, H16 (4.3)</td>
+<td>Not for the personal LoRA; hosted models pending</td>
+</tr>
+<tr>
+<td>Does a model's item kernel approach the human kernel?</td>
+<td>E11 with a scoring-key baseline (4.5)</td>
+<td>The published key alone matches about 107 people (kNN5). Hidden states and embedders fall below the key. Judgments of all four hosted models lie above the key (ΔCKA +0.096 to +0.115)</td>
+</tr>
+<tr>
+<td>What does scale buy, structure or level?</td>
+<td>H17, descriptive (4.5)</td>
+<td>Four points per series; the sign of the kernel trend depends on the metric; no reading is possible</td>
+</tr>
+<tr>
+<td>Do pictures or a shared rotation carry the same structure?</td>
+<td>E11e (H18, v3.18 renders), E11f, V-M2-lite (Appendix B)</td>
+<td>Within Qwen3.5-9B, text and picture representations agree with each other and with the visible history. Against the unseen C answers they reach 0.33–0.81 of a low ceiling. No hidden-state reader reaches the raw-answer reader at n = 200. For Qwen3.5-397B, picture predictions are worse than text; Gemma's picture score mostly reflects replaced answers</td>
+</tr>
+<tr>
+<td>Do hosted models beat ridge by prompt or in context?</td>
+<td>R5, R5-icl (4.7)</td>
+<td>Pending</td>
+</tr>
+</tbody>
+</table></div>
+<h3>4.1 What a 2,000-person ridge already captures</h3>
+<p>On the Conscientiousness target, P4 has MSE 1.3155, against 1.4016 for the item mean P1 and 1.6719 for the midpoint P0 (Table 5). No other rival on the ladder is more accurate. The nearest is soft-impute P6, Δ = +0.0125 [+0.0047, +0.0201], then the factor model P3 (+0.0200) and kNN P5 (+0.0223). Choosing the penalty by cross-validation (P4-CV, α = 300) gains −0.0040 [−0.0061, −0.0018], less than the gap to any other rival. When the target rotates through the other four domains, P4-CV gains between −0.0024 and +0.0003, and the order is nearly the same on every target: P4 &lt; {P3, P6} &lt; {P5, P7} &lt; {T0, PS, P2, P1} ≪ {H9-a, H9-b, P0}. These are 5 × 13 uncorrected comparisons, so we read only the order. Multiple imputation by chained equations (P8, added descriptively in v3.19) is no closer: Δ = +0.0295 [+0.0164, +0.0427] to P4 and +0.0334 [+0.0221, +0.0449] to P4-CV, with C̃̄ = 0.0596.</p>
+<p>For every cohort rival the level term is zero (|L| ≤ 0.0001). A learner fitted on the cohort inherits its item means, so all of its gain over P1 lies in the deviations (D = −0.0861 for P4). Pairing separates the rivals further: C̃̄(P4) = 0.0936 [0.0756, 0.1118], the factor model reaches 0.0981, and the more flexible P5 and P7 retain less (0.0601, 0.0789). PS and P2 have C = 0 by construction, because a within-key permutation does not change their input.</p>
+<p>Response style adds nothing beyond ridge. PS loses +0.0423, and adding its features to P4 changes MSE by −0.0002 [−0.0049, +0.0045]. Mixtures do no better (V-M1, H13). Cross-validated MSE rises with every added component, in both variants and both histories, so K = 1 is selected. A one-component Gaussian mixture is a ridge with α = n/12 on raw answers, which shrinks more than P4. V-M1 therefore beats P4 (−0.0017 [−0.0026, −0.0009]) but loses to P4-CV (+0.0022 [+0.0009, +0.0035]). The best mixture with K ≥ 2 (tied covariance, K = 3) ties with P4-CV: +0.0004 [−0.0010, +0.0017]. Its apparent gain over P4 is regularisation. As if IPIP-4 were confirmatory, H13 reads "failure (K = 1)", as we had forecast.</p>
+<p>The text methods lose by level. Without a cohort, the text-similarity rule H9-a loses +0.2713 and our reimplementation of Abdurahman et al. (H9-b) +0.3025, mostly through level: L = 0.164 and 0.175, against D = +0.021 and +0.042. T0 borrows the cohort's moments, so its level is zero, but its deviations recover little (D = −0.0129) and its pairing is slightly negative (C̃̄ = −0.0022): signed text similarity does not tell apart items within one domain and key. Only H9-b keeps a small positive pairing, 0.0187 [0.0131, 0.0244].</p>
+<p>H9-b passes a positive control. In the source's regime (all 50 items, 10-fold cross-validation over items, nearest neighbours with K = 5 on SBERT) it gives a mean within-person correlation of 0.376 on IPIP-4 training people, against 0.37 reported for IPIP (Abdurahman et al. 2024). The normative profile of item means reaches 0.477 on the same metric. On our task, in that metric, H9-b reaches 0.223, against 0.408 for P1 and 0.442 for P4. Much of the method's apparent accuracy needs no information about the person.</p>
+<div class="tblock long"><p class="caption"><strong>Table 5.</strong> Cohort ladder and cohort-free text methods (target C, mean of two histories, 1,600 test people). Δ is MSE(X) − MSE(P4) or MSE(X) − MSE(P4-CV), with a 95% paired bootstrap interval over people; Δ &gt; 0 means worse than the reference. C̃̄ is averaged over 50 pairings, with a 95% influence interval.</p>
+<table>
+<thead>
+<tr>
+<th>X</th>
+<th>MSE</th>
+<th>Δ to P4 [95% CI]</th>
+<th>Δ to P4-CV [95% CI]</th>
+<th>L / D</th>
+<th>C̃̄ [95% CI]</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0 midpoint</td>
+<td>1.6719</td>
+<td>+0.3564 [+0.3273, +0.3847]</td>
+<td>+0.3604 [+0.3322, +0.3875]</td>
+<td>+0.2703 / 0.0000</td>
+<td>0</td>
+</tr>
+<tr>
+<td>P1 item mean</td>
+<td>1.4016</td>
+<td>+0.0861 [+0.0673, +0.1047]</td>
+<td>+0.0900 [+0.0731, +0.1070]</td>
+<td>0.0000 / 0.0000</td>
+<td>0</td>
+</tr>
+<tr>
+<td>PS response style</td>
+<td>1.3578</td>
+<td>+0.0423 [+0.0290, +0.0558]</td>
+<td>+0.0462 [+0.0346, +0.0581]</td>
+<td>+0.0001 / −0.0439</td>
+<td>0</td>
+</tr>
+<tr>
+<td>P2 domain ridge</td>
+<td>1.3690</td>
+<td>+0.0534 [+0.0395, +0.0674]</td>
+<td>+0.0574 [+0.0455, +0.0694]</td>
+<td>0.0000 / −0.0326</td>
+<td>0</td>
+</tr>
+<tr>
+<td>P3 factor model</td>
+<td>1.3355</td>
+<td>+0.0200 [+0.0122, +0.0278]</td>
+<td>+0.0239 [+0.0160, +0.0318]</td>
+<td>0.0000 / −0.0661</td>
+<td>0.0981 [0.0775, 0.1192]</td>
+</tr>
+<tr>
+<td><strong>P4 ridge, α = 30</strong></td>
+<td><strong>1.3155</strong></td>
+<td><strong>0</strong></td>
+<td><strong>+0.0040 [+0.0018, +0.0061]</strong></td>
+<td><strong>0.0000 / −0.0861</strong></td>
+<td><strong>0.0936 [0.0756, 0.1118]</strong></td>
+</tr>
+<tr>
+<td>P4-CV, α = 300</td>
+<td>1.3116</td>
+<td>−0.0040 [−0.0061, −0.0018]</td>
+<td>0</td>
+<td>0.0000 / −0.0900</td>
+<td>0.0921 [0.0746, 0.1102]</td>
+</tr>
+<tr>
+<td>P5 kNN</td>
+<td>1.3379</td>
+<td>+0.0223 [+0.0115, +0.0332]</td>
+<td>+0.0263 [+0.0173, +0.0353]</td>
+<td>0.0000 / −0.0638</td>
+<td>0.0601 [0.0465, 0.0741]</td>
+</tr>
+<tr>
+<td>P6 soft-impute</td>
+<td>1.3281</td>
+<td>+0.0125 [+0.0047, +0.0201]</td>
+<td>+0.0165 [+0.0100, +0.0228]</td>
+<td>0.0000 / −0.0736</td>
+<td>0.0826 [0.0640, 0.1022]</td>
+</tr>
+<tr>
+<td>P7 boosted trees</td>
+<td>1.3543</td>
+<td>+0.0387 [+0.0290, +0.0484]</td>
+<td>+0.0427 [+0.0337, +0.0517]</td>
+<td>0.0000 / −0.0473</td>
+<td>0.0789 [0.0624, 0.0957]</td>
+</tr>
+<tr>
+<td>P8 MICE (v3.19, descriptive)</td>
+<td>1.3450</td>
+<td>+0.0295 [+0.0164, +0.0427]</td>
+<td>+0.0334 [+0.0221, +0.0449]</td>
+<td>0.0000 / −0.0566</td>
+<td>0.0596 [0.0490, 0.0706]</td>
+</tr>
+<tr>
+<td>V-M1 (K = 1)</td>
+<td>1.3138</td>
+<td>−0.0017 [−0.0026, −0.0009]</td>
+<td>+0.0022 [+0.0009, +0.0035]</td>
+<td>0.0000 / −0.0878</td>
+<td>0.0916 [0.0741, 0.1093]</td>
+</tr>
+<tr>
+<td>PS + P4</td>
+<td>1.3153</td>
+<td>−0.0002 [−0.0049, +0.0045]</td>
+<td>+0.0037 [−0.0014, +0.0089]</td>
+<td>+0.0001 / −0.0864</td>
+<td>0.0861 [0.0696, 0.1029]</td>
+</tr>
+<tr>
+<td>T0 text → ridge</td>
+<td>1.3887</td>
+<td>+0.0732 [+0.0572, +0.0893]</td>
+<td>+0.0771 [+0.0629, +0.0915]</td>
+<td>0.0000 / −0.0129</td>
+<td>−0.0022 [−0.0042, −0.0001]</td>
+</tr>
+<tr>
+<td>H9-a text rule</td>
+<td>1.5869</td>
+<td>+0.2713 [+0.2484, +0.2936]</td>
+<td>+0.2753 [+0.2535, +0.2965]</td>
+<td>+0.1640 / +0.0213</td>
+<td>−0.0020 [−0.0034, −0.0005]</td>
+</tr>
+<tr>
+<td>H9-b Abdurahman</td>
+<td>1.6180</td>
+<td>+0.3025 [+0.2807, +0.3247]</td>
+<td>+0.3064 [+0.2854, +0.3278]</td>
+<td>+0.1747 / +0.0417</td>
+<td>0.0187 [0.0131, 0.0244]</td>
+</tr>
+<tr>
+<td>H9-b, K = 5 (source setting)</td>
+<td>1.9189</td>
+<td>+0.6033 [+0.5735, +0.6335]</td>
+<td>+0.6073 [+0.5781, +0.6370]</td>
+<td>+0.2378 / +0.2795</td>
+<td>0.0046 [−0.0010, 0.0104]</td>
+</tr>
+</tbody>
+</table></div>
+<h3>4.2 Fine-tuned readers (T5)</h3>
+<p>A scoring error comes first. The Qwen3.5/3.6 adapters were trained on the platform's multimodal wrapper, but our merge step loaded each base as a text-only model. The keys did not match, the LoRA update stayed at zero, and the first round of "adapter" predictions came from the base models. The error surfaced when T5-2B real and permuted predictions agreed bit for bit. All T5 numbers from that round are void, including an earlier reading that T5-2B failed by level (Δ = +0.283, L = 0.204), which had partly motivated amendment v3.5.1. The merge now selects the model class from the adapter keys and asserts a non-zero update. Gemma-3-4B had the opposite mismatch and was fixed by a deterministic renaming of keys. R3 was valid from the start.</p>
+<p><strong>Size.</strong> With the fixed recipe (rank 16, two epochs, learning rate 10⁻⁴, 184 steps), none of the readers beats P4 (Table 6, Figure 1). Δ is +0.0235 [+0.0136, +0.0335] for 2B, +0.0256 [+0.0148, +0.0366] for 4B and +0.0215 [+0.0119, +0.0311] for 9B. On the ladder, the 27B reader, scored on the first 800 people against P4 on the same people, comes closest: +0.0057 [−0.0076, +0.0188] to P4, but +0.0098 [−0.0017, +0.0210] to P4-CV. Against P4-CV the 2B, 4B and 9B readers lose +0.0274, +0.0296 and +0.0254, each with an interval above zero. Level is near zero throughout (−0.0006 to +0.0019); the readers' item means correlate 0.995–1.000 with those of P1. They lose in deviations. Pairing goes from C̃̄ = 0.0553 (2B) and 0.0460 (4B) to 0.0638 (9B) and 0.0800 (27B), against 0.0936 for P4 (0.0919 on the first 800).</p>
+<p><strong>Real against permuted histories.</strong> The permuted twins see the same targets, with training histories shuffled within domain and key. They lose more (Δ = +0.0525, +0.0533, +0.0489, +0.0397 from 2B to 27B), and their pairing collapses (C̃̄ = 0.0034, −0.0001, 0.0012, 0.0167). Real minus permuted C̃̄ is 0.0519, 0.0461, 0.0626 and 0.0633 from 2B to 27B. For the 9B reader, the registered H11c code gives 0.0626 [0.0498, 0.0756]; for the other sizes, intervals from the decomposition bootstrap (<code>adapter-identity-t5-ipip4.md</code>) also exclude zero. The permuted readers still improve on P1 (MSE 1.3644–1.3688 against 1.4016), because the permutation keeps response style and domain level. The pairing disappears when histories and targets are decoupled. This shows that the readers need the cohort's link between histories and targets. It does not show that the model's prior knowledge of the item texts plays no part: a reader could need the cohort to unlock that prior, and the twin would look the same. Why the 27B permuted reader keeps some pairing is not yet analysed [TODO].</p>
+<p><strong>Item-text relabelling control (v3.19 §7).</strong> To separate the cohort from the item texts, amendment v3.19 added one more 2B reader. The 50 item texts are permuted once by a fixed derangement (<code>numpy.random.default_rng(9393)</code>, no item keeps its own text). Item j is always shown with the text of item π(j), in training and in scoring alike. Answers, order, template and recipe are those of T5-2B-real. The cohort statistics are thus intact, but the texts no longer match the items. The comparison is T5-2B-real (and T5-2B-perm) on the same people. The reading rule was written before training. Let R = C̃̄(relabel)/C̃̄(real), with a person bootstrap. If R ≥ 0.7 and its lower bound is ≥ 0.5, pairing comes mainly from the cohort data. If the upper bound of R is ≤ 0.5, a substantial part of the pairing relies on the meaning of the item texts. Otherwise the two are not distinguished. Our forecast was R ≈ 0.8–1.0. The relabelled reader was trained for 182 steps (the real one for 184), chose the same chat format (NLL 1.410 against 1.398) and returned valid distributions for all 400 people. On the first 400 IPIP-4 test people, its pairing was C̃̄ = 0.030 [0.019, 0.040], against 0.054 [0.036, 0.072] for T5-2B-real and 0.003 [−0.003, 0.009] for T5-2B-perm on the same people. R = 0.545 [0.337, 0.779], and the paired difference was −0.025 [−0.037, −0.012]. Accuracy hardly moved: Δ to P4 +0.030 [−0.001, +0.061] against +0.021 [+0.000, +0.042] for the real reader, a paired MSE difference of +0.009 [−0.010, +0.029]. By the registered rule the result is "not distinguished", and our forecast was too high. With every text pointing to the wrong item, the reader still learned about half of its pairing from the cohort; the other half needs the texts to match the items. This is one 2B model, one permutation and 400 people; whether larger readers lean more or less on the texts is untested.</p>
+<p><strong>Replicates.</strong> A second 9B run differs by −0.0063 [−0.0102, −0.0025] in MSE and 0.0025 [0.0000, 0.0049] in C̃̄, as large as the differences between 2B, 4B and 9B.</p>
+<p><strong>Recipe and family variants</strong> were scored on the first 400 test people (P4: MSE 1.3298), with actual recipes read from the trainer logs before any prediction.</p>
+<ul>
+<li><em>Platform-chosen recipe, 9B</em> (three epochs, rank 32, 276 steps). On 400 people it reached parity with P4: Δ = −0.0028 [−0.0230, +0.0165] (to P4-CV +0.0013 [−0.0190, +0.0203]), C̃̄ = 0.0952. After seeing this we scored all 1,600 (v3.17, disclosed), where it loses narrowly to P4, +0.0092 [+0.0002, +0.0180], and clearly to P4-CV, +0.0131 [+0.0043, +0.0219]; C̃̄ = 0.0872. The first 400 favoured it. It is the most accurate pooled reader and still does not pass P4.</li>
+<li><em>Stronger recipe, 9B</em> (four epochs, learning rate 2 × 10⁻⁴, rank 64, 368 steps). Δ = +0.0732 [+0.0405, +0.1051]. Its MSE on its own training people is 1.1622, against 1.3540 for cross-fitted P4: it overfits. Its pairing is high (C̃̄ = 0.0960), but its predictions spread too widely (k = 0.706).</li>
+<li><em>Small batch, 9B and 4B.</em> The platform ignored the requested batch size of 8 and ran 184 steps again, so these are replicates, not tests of more steps: +0.0129 [−0.0074, +0.0333] and +0.0258 [+0.0028, +0.0485].</li>
+<li><em>Gemma-3-4B</em> (188 steps). Δ = +0.0521 [+0.0261, +0.0779], L = 0.0166, C̃̄ = 0.0440: a second family repeats the Qwen-4B pattern with slightly more level error.</li>
+<li><em>gpt-oss-20B</em> (216 steps). Δ = +0.1428 [+0.1041, +0.1807], L = 0.0911. Its item means have SD 0.217 (P1: 0.489) and correlate 0.886 with P1's. We keep this as a negative result of the reading format on a mixture-of-experts chat model.</li>
+</ul>
+<p><strong>What the extra pairing is worth.</strong> For the real readers, S1p lies a little outside ridge's regularisation path: +0.0254 [+0.0091, +0.0418] for 2B, +0.0206 [+0.0027, +0.0386] for 9B, +0.0358 [+0.0109, +0.0608] for 27B. The permuted readers sit at zero. Boosted trees on the same cohort are also outside the path (+0.0152 [+0.0012, +0.0293]). This points to non-linear structure in the cohort, not to knowledge from outside it (Section 3.5). Under the registered stack, it does not buy accuracy: stacking the 9B reader onto P4 changes MSE by −0.0001 [−0.0051, +0.0049] (to P4-CV +0.0038 [+0.0001, +0.0075]). The registered stack fits β_j on training people 0–399, on whom the reader was trained. The S-stack of v3.19 refits β_j on the 1,600 test people instead. Its mean β falls from 0.507 to 0.309, and the stack then gains −0.0066 [−0.0097, −0.0035] over P4 and −0.0026 [−0.0052, −0.0003] over P4-CV (Holm p = 0.157; "insufficient precision", like the registered reading). <strong>These S-stack numbers are in-sample</strong>: β was fitted and evaluated on the same people, so they overstate the gain. The direction of the gap agrees with the concern behind v3.19: β fitted on the reader's own training people is too large and over-weights the reader. Only IPIP-5, where the S-stack β is applied unchanged, can show which reading holds.</p>
+<div class="fblock"><p><img alt="Figure 1" src="file:///Users/fufig/Documents/Codex/2026-12-01/b/adaption-handoff/outputs/topic-search/fresh-fields-and-personality/article-study/figures/t5-size-ladder-ipip4.png" /></p><p class="caption"><strong>Figure 1.</strong> T5 size ladder on open IPIP-4. Left: MSE (95% person bootstrap) of real, permuted and replicate readers, with P4, P4-CV and P1. Right: C̃̄ (95% CI). Open markers: first 800 test people.</p></div>
+<div class="tblock long"><p class="caption"><strong>Table 6.</strong> Language-model approaches on open IPIP-4 (exploratory). n is the number of test people. P4 and P4-CV are recomputed on the same people; Δ &gt; 0 means worse than the reference. L is the level term (literal R7 variant). C̃̄ intervals are influence intervals, as in Table 5. Every N* here is N*_trained: each reader was trained on the 2,000-person cohort, so N* is bounded by that cohort and the grid ends at 2,000. The N* cell gives the grid median over cohort subsamples (grid 1, 2, 5, …, 1,000, 2,000) with its person-bootstrap 95% interval / the log-linear interpolation between grid points / the interpolation against the wider envelope of P1, P2, P3, P4 and P4-CV (v3.19 §2; descriptive). ᵃ First 400 test people only (v3.19 §7); its C̃̄ interval is the decomposition interval; on the same 400 people T5-2B-real has Δ to P4 +0.0210 [+0.0000, +0.0420] and C̃̄ 0.0541 [0.0358, 0.0724] (t5-relabel-control.md).</p>
+<table>
+<thead>
+<tr>
+<th>X</th>
+<th>n</th>
+<th>Steps</th>
+<th>Δ to P4 [95% CI]</th>
+<th>Δ to P4-CV [95% CI]</th>
+<th>L</th>
+<th>C̃̄ [95% CI]</th>
+<th>C̃̄ / C̃̄(P4)</th>
+<th>N*_trained: grid [95% CI] / interp. / wide env.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1 personal LoRA</td>
+<td>1,600</td>
+<td>— [TODO]</td>
+<td>+0.5673 [+0.5320, +0.6032]</td>
+<td>+0.5713 [+0.5362, +0.6071]</td>
+<td>+0.1205</td>
+<td>0.0141 [0.0058, 0.0225]</td>
+<td>0.15</td>
+<td>5 [5, 5] / 3 / 3</td>
+</tr>
+<tr>
+<td>R3, Qwen3-4B-Base</td>
+<td>1,600</td>
+<td>92</td>
+<td>+0.0571 [+0.0429, +0.0710]</td>
+<td>+0.0610 [+0.0487, +0.0735]</td>
+<td>+0.0034</td>
+<td>0.0222 [0.0166, 0.0280]</td>
+<td>0.24</td>
+<td>500 [500, 500] / 342 / 122</td>
+</tr>
+<tr>
+<td>T5-2B real</td>
+<td>1,600</td>
+<td>184</td>
+<td>+0.0235 [+0.0136, +0.0335]</td>
+<td>+0.0274 [+0.0189, +0.0360]</td>
+<td>−0.0006</td>
+<td>0.0553 [0.0441, 0.0671]</td>
+<td>0.59</td>
+<td>1,000 [1,000, 1,000] / 743 / 366</td>
+</tr>
+<tr>
+<td>T5-2B perm</td>
+<td>1,600</td>
+<td>184</td>
+<td>+0.0525 [+0.0380, +0.0671]</td>
+<td>+0.0565 [+0.0437, +0.0693]</td>
+<td>+0.0040</td>
+<td>0.0034 [0.0003, 0.0066]</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>T5-4B real</td>
+<td>1,600</td>
+<td>184</td>
+<td>+0.0256 [+0.0148, +0.0366]</td>
+<td>+0.0296 [+0.0202, +0.0389]</td>
+<td>−0.0001</td>
+<td>0.0460 [0.0366, 0.0556]</td>
+<td>0.49</td>
+<td>1,000 [500, 1,000] / 697 / 338</td>
+</tr>
+<tr>
+<td>T5-4B perm</td>
+<td>1,600</td>
+<td>184</td>
+<td>+0.0533 [+0.0390, +0.0677]</td>
+<td>+0.0572 [+0.0446, +0.0699]</td>
+<td>+0.0023</td>
+<td>−0.0001 [−0.0041, 0.0040]</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>T5-9B real</td>
+<td>1,600</td>
+<td>184</td>
+<td>+0.0215 [+0.0119, +0.0311]</td>
+<td>+0.0254 [+0.0172, +0.0335]</td>
+<td>+0.0019</td>
+<td>0.0638 [0.0506, 0.0770]</td>
+<td>0.68</td>
+<td>1,000 [1,000, 2,000] / 790 / 394</td>
+</tr>
+<tr>
+<td>T5-9B perm</td>
+<td>1,600</td>
+<td>184</td>
+<td>+0.0489 [+0.0341, +0.0637]</td>
+<td>+0.0529 [+0.0399, +0.0659]</td>
+<td>+0.0009</td>
+<td>0.0012 [−0.0032, 0.0055]</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>T5-9B rep</td>
+<td>1,600</td>
+<td>184</td>
+<td>+0.0278 [+0.0181, +0.0375]</td>
+<td>+0.0317 [+0.0231, +0.0402]</td>
+<td>+0.0044</td>
+<td>0.0613 [0.0480, 0.0746]</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>T5-27B real</td>
+<td>800</td>
+<td>184</td>
+<td>+0.0057 [−0.0076, +0.0188]</td>
+<td>+0.0098 [−0.0017, +0.0210]</td>
+<td>+0.0010</td>
+<td>0.0800 [0.0578, 0.1032]</td>
+<td>0.87</td>
+<td>2,000 [1,000, &gt;2,000] / 1,491 / 878</td>
+</tr>
+<tr>
+<td>T5-27B perm</td>
+<td>800</td>
+<td>184</td>
+<td>+0.0397 [+0.0199, +0.0595]</td>
+<td>+0.0438 [+0.0265, +0.0613]</td>
+<td>−0.0007</td>
+<td>0.0167 [0.0097, 0.0239]</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>T5-2B relabel (v3.19 §7)ᵃ</td>
+<td>400</td>
+<td>182</td>
+<td>+0.0304 [−0.0010, +0.0610]</td>
+<td>+0.0346 [+0.0063, +0.0615]</td>
+<td>—</td>
+<td>0.0295 [0.0187, 0.0402]</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Platform recipe 9B</td>
+<td>1,600</td>
+<td>276</td>
+<td>+0.0092 [+0.0002, +0.0180]</td>
+<td>+0.0131 [+0.0043, +0.0219]</td>
+<td>−0.0015</td>
+<td>0.0872 [0.0684, 0.1061]</td>
+<td>0.93</td>
+<td>2,000 [1,000, 2,000] / 1,251 / 709</td>
+</tr>
+<tr>
+<td>Platform recipe 9B</td>
+<td>400</td>
+<td>276</td>
+<td>−0.0028 [−0.0230, +0.0165]</td>
+<td>+0.0013 [−0.0190, +0.0203]</td>
+<td>−0.0043</td>
+<td>0.0952 [0.0557, 0.1365]</td>
+<td>0.98</td>
+<td>&gt;2,000 [1,000, &gt;2,000] / &gt;2,000 / 1,779</td>
+</tr>
+<tr>
+<td>Stronger recipe 9B</td>
+<td>400</td>
+<td>368</td>
+<td>+0.0732 [+0.0405, +0.1051]</td>
+<td>+0.0774 [+0.0428, +0.1110]</td>
+<td>+0.0037</td>
+<td>0.0960 [0.0531, 0.1412]</td>
+<td>0.99</td>
+<td>500 [50, 500] / 252 / 81</td>
+</tr>
+<tr>
+<td>Small batch 9B</td>
+<td>400</td>
+<td>184</td>
+<td>+0.0129 [−0.0074, +0.0333]</td>
+<td>+0.0170 [−0.0022, +0.0356]</td>
+<td>+0.0022</td>
+<td>0.0720 [0.0447, 0.1000]</td>
+<td>0.74</td>
+<td>2,000 [1,000, &gt;2,000] / 1,044 / 602</td>
+</tr>
+<tr>
+<td>Small batch 4B</td>
+<td>400</td>
+<td>184</td>
+<td>+0.0258 [+0.0028, +0.0485]</td>
+<td>+0.0299 [+0.0088, +0.0502]</td>
+<td>−0.0014</td>
+<td>0.0490 [0.0271, 0.0716]</td>
+<td>0.51</td>
+<td>1,000 [500, 2,000] / 701 / 349</td>
+</tr>
+<tr>
+<td>Gemma-3-4B</td>
+<td>400</td>
+<td>188</td>
+<td>+0.0521 [+0.0261, +0.0779]</td>
+<td>+0.0562 [+0.0329, +0.0791]</td>
+<td>+0.0166</td>
+<td>0.0440 [0.0265, 0.0619]</td>
+<td>0.46</td>
+<td>500 [500, 1,000] / 377 / 145</td>
+</tr>
+<tr>
+<td>gpt-oss-20B</td>
+<td>400</td>
+<td>216</td>
+<td>+0.1428 [+0.1041, +0.1807]</td>
+<td>+0.1469 [+0.1112, +0.1820]</td>
+<td>+0.0911</td>
+<td>0.0260 [0.0116, 0.0408]</td>
+<td>0.27</td>
+<td>20 [20, 50] / 19 / 19</td>
+</tr>
+</tbody>
+</table></div>
+<h3>4.3 Exchange rate, level against structure, and the hybrid (dry run)</h3>
+<p><strong>Exchange rate (H14).</strong> The cohort pays off slowly. The median error of the better of P1 and P4, trained on N random IPIP-4 respondents, is 1.4534 at N = 20, 1.4244 at N = 50 and 1.4014 at N = 200, still the error of the item mean trained on all 2,000 (1.4016). Ridge pulls ahead only with several hundred people.</p>
+<p>Two kinds of exchange rate must be kept apart (v3.19 §2). Approaches that use no cohort answers have an N*₀, the worth of their prior. Both text methods without a cohort are worth N*₀ = 10 on the grid (interpolated 7 for H9-a and 6 for H9-b). Readers fine-tuned on the 2,000-person cohort have an N*_trained. It is bounded above by that cohort, so it measures how efficiently a reader uses the cohort, not what it knows without it. On this curve the personal LoRA is worth N*_trained = 5 and gpt-oss-20B 20 [20, 50]. R3, Gemma-3-4B and the stronger 9B recipe are worth 500 on the grid. The main T5 ladder is worth 1,000 at 2B, 4B and 9B and 2,000 [1,000, &gt;2,000] at 27B; the platform-chosen 9B is also worth 2,000 (Table 6).</p>
+<p>These grid values are coarse, and they depend on the rival. Between 200 and 2,000 the grid has only two points, 500 and 1,000, so a small MSE difference moves N* by a whole grid step. Interpolated between grid points, the T5 ladder is worth 743, 697, 790 and 1,491 people. Against the wider envelope (the best of P1, P2, P3, P4 and P4-CV at each N), these values roughly halve: 366, 338, 394 and 878. N* is therefore relative to the cohort learners we chose, not a fixed property of a model. The text methods do not move under the wider envelope (N*₀ ≈ 6–7).</p>
+<p>Across the T5 ladder, Spearman's ρ between log parameters and N* is 0.77 [0.63, 0.89] on the grid and 0.80 interpolated. The trend rests on the 27B point. Without 27B, the grid values tie and ρ is undefined; interpolated, ρ falls to 0.5. Dropping 9B instead gives the same 0.5. The 27B point comes from 800 people, and its Δ interval includes zero. The interval for ρ is a person bootstrap with the four models held fixed; it measures the precision of the points, not the sampling of models. Our forecast in v3.10 (N* ≤ 50 for every X) does not hold for the pooled readers. The hypothesis itself (H4) concerns only the hosted models' N*₀.</p>
+<p>These rates must be read with the permutation control of Section 4.2. A reader fine-tuned on the 2,000-person cohort is worth between about 340 and 1,500 of those same people, depending on size, envelope and interpolation, and its pairing disappears when histories and targets are decoupled. A model that reads only the item texts is worth about ten.</p>
+<p><strong>Level against structure (H15).</strong> On the main T5 ladder, level explains almost none of the loss to P4: shares of −0.02, −0.00, 0.09 and 0.17 from 2B to 27B (the last a fraction of a small loss, 0.0057, and unstable). The ladder reproduces 0.59, 0.49, 0.68 and 0.87 of P4's pairing. Under heterogeneous loadings this means a share of the loading pattern that ridge exploits, and a lower ratio also reflects noise in the reader's predictions (Section 3.5). The pooled Qwen readers thus lose through structure. Level dominates for gpt-oss-20B (share 0.64) and for the text methods (Section 4.1). The personal LoRA loses on both counts (level share 0.21; pairing 0.15 of P4).</p>
+<p><strong>Hybrid (H16).</strong> H16 asks whether a language-model prior recalibrated on N people beats the cohort envelope trained on the same N. Under v3.14 the candidates are the hosted models and the personal LoRA; without hosted-model test data, the personal LoRA is the only one. It is worse than the envelope at every N up to 50: ΔN = +0.508 [+0.394, +0.611] at N = 2, +0.112 [+0.089, +0.136] at N = 20, +0.029 [+0.013, +0.045] at N = 50, and indistinguishable at N = 100 (−0.003 [−0.015, +0.009]). As if IPIP-4 were confirmatory, H16 reads "refuted". The T5 rows are negative at every N (9B at N = 20: −0.046 [−0.064, −0.030]), but the rule excludes them: each reader was trained on the full cohort, calibration people included, so they are not small-cohort hybrids.</p>
+<p><strong>Other dry-run readings and controls.</strong> As if IPIP-4 were confirmatory: H1 is confirmed for T1 and R3 (neither beats P4 by 0.02). H1+ is confirmed for T1, which trails P4 by more than 0.10, and refuted for R3. H2a and H2b are confirmed. H3 is refuted by T5-9B (S1p = +0.0206 [+0.0027, +0.0386], Holm p = 0.037), with neither placebo gate firing (ridge α = 100: +0.0079 [−0.0155, +0.0313]; α = 1,000: −0.0045 [−0.0287, +0.0197]). H11a and H11c are confirmed: T5-9B is not more accurate than P4 by 0.02 (to P4-CV it loses +0.0254 [+0.0172, +0.0335]), and its pairing exceeds its permuted twin's (0.0626 [0.0498, 0.0756]). H11b has insufficient precision (−0.0001 [−0.0051, +0.0049]) and is the only reading that changes under the duplicate exclusions (to "confirmed"), so it is "not robust to duplicates". Its margin of −0.005 is about the half-width of its interval. The S-stack sensitivity also reads "insufficient precision" on IPIP-4, where it is in-sample (Section 4.2). The negative-control target passes for every X under the v3.4 criterion; under the original single-seed criterion several X fail, P4 among them, as calibration predicted (Section 3.6). The leakage control passes for every mandatory cohort learner, and every adapter passes the technical gate with 100% valid predictions.</p>
+<h3>4.4 Personal LoRA (T1) and the pooled 4B base (R3)</h3>
+<p>The personal LoRA is the least accurate language-model approach: MSE 1.8829, Δ = +0.5673 [+0.5320, +0.6032] to P4 and +0.5713 [+0.5362, +0.6071] to P4-CV, worse than the item mean. Level accounts for L = 0.1205; the larger part is D = +0.3607, so its personal deviations add error. Its predictions are exaggerated (k = 0.483). Yet its pairing is positive, C̃̄ = 0.0141 [0.0058, 0.0225], with S1p's interval including zero (+0.0071 [−0.0069, +0.0210]). This repeats an earlier pre-registered study on IPIP-50, where the personal adapter's centred assignment gain was positive (+0.0407 [+0.0214, +0.0599]) while its MSE of 1.937 stood far above ridge's 1.321. A personal adapter learns something about which answer belongs to which item and pays for it with badly scaled predictions.</p>
+<p>R3, the pooled reader on Qwen3-4B-Base (92 optimiser steps), loses +0.0571 [+0.0429, +0.0710] to P4 and +0.0610 [+0.0487, +0.0735] to P4-CV, with little level error (L = 0.0034; item means correlate 0.989 with P1's). It keeps a quarter of P4's pairing (C̃̄ = 0.0222 [0.0166, 0.0280]) and is worth N*_trained = 500 on the grid (342 interpolated; 122 against the wider envelope). On the same recipe, the newer Qwen3.5-4B base (T5-4B) loses less than half as much and doubles the pairing (Table 6).</p>
+<h3>4.5 The item kernel (E11) and what scale buys (H17, descriptive)</h3>
+<p><strong>Design.</strong> Following the Platonic Representation Hypothesis (Huh et al. 2024), we compare kernels over the 50 items. The human reference K_ref is the item correlation matrix of the 1,600 IPIP-1 test people. A model's kernel is the cosine similarity of its representations of the item texts; for language models, the mean hidden state over the item's tokens in the last and middle layers. Similarity is measured by mutual nearest neighbours (k = 5; null q95 = 0.140), RSA and CKA. The kernel of 2,000 IPIP-4 people sets the ceiling, 0.896. N_eq is the smallest number of IPIP-4 people whose kernel matches the model's similarity (Figure 2).</p>
+<p><strong>Prior work.</strong> Item correlations have been recovered from item text before. Hommel and Arslan fine-tune a sentence encoder on empirical item correlations and reach .59–.71 for item–item correlations and .84–.89 for scales, against .19–.33 for untuned SBERT (Hommel &amp; Arslan 2025); Wulff and Mata predict unsigned item correlations at r ≈ .64 (Wulff &amp; Mata 2025). What is new here is the scoring-key baseline and explicit judgments of large untuned hosted models, compared with the key and with hidden states. Their metric is the correlation between predicted and observed correlations over all pairs, ours is kernel alignment within one instrument with strong domain structure, so the numbers are not directly comparable.</p>
+<p><strong>Hidden states are weak and flat with size.</strong> Two sentence-embedding models reach 0.468 (nli-roberta-large) and 0.456 (Qwen3-Embedding-0.6B), worth about 20 people. Hidden states of base and adapted language models from 2B to 27B reach only 0.19–0.26 in the last layer and 0.26–0.38 in the middle layer, worth at most 5 to 20 people. Across the Qwen ladder, similarity does not grow with size (ρ = −0.80, n = 4). Fine-tuning does not move the kernel: at no size is the shift towards K_ref after real histories larger than after permuted ones (9B: −0.004 [−0.020, +0.016]). Over 14 approaches, similarity is related to behaviour only loosely: the rank correlation is 0.37 with Δ and −0.54 with C̃. The second is moderate and in the unexpected direction: kernels closer to the human one go with less behavioural pairing.</p>
+<p><strong>The scoring key as a baseline (v3.19 §5).</strong> The IPIP-50 markers come with a published key: each item belongs to one domain and is keyed + or −. A kernel built from the key alone uses no respondents. It is +1 for two items of the same domain and key sign, −1 for the same domain and opposite signs, and 0 across domains. Against K_ref this key kernel reaches mutual-kNN 0.724 [0.700, 0.740], RSA 0.661 and CKA 0.813. That is worth about 107 people by mutual-kNN and about 38–39 by RSA and CKA (interpolated N_eq; grid values 200, 50 and 50). Every hidden-state and embedding kernel falls below the key on all three metrics. One likely reason is noted by Hommel and Arslan: untuned sentence encoders produce few negative cosines (Hommel &amp; Arslan 2025), whereas K_ref and the key kernel are signed. For example, the best embedding model, nli-roberta-large, trails the key by −0.256 [−0.292, −0.232] on mutual-kNN and −0.142 [−0.156, −0.125] on CKA.</p>
+<p><strong>Explicit judgments lie above the key.</strong> Asked to estimate the correlation of each of the 1,225 item pairs, all four hosted models produce kernels close to the human one and to each other: by mutual-kNN (k = 5) 0.784 [0.748, 0.796] for Qwen3.5-397B, 0.788 [0.744, 0.792] for DeepSeek-V4-Flash, 0.784 [0.752, 0.796] for Gemma-4-31B and 0.788 [0.748, 0.804] for GLM-5.2; by RSA 0.803–0.855 and by CKA 0.909–0.928. Their interpolated N_eq lies between about 94 and 187 people, depending on model and metric (Qwen3.5-397B: 180, 141 and 129); on the grid, almost every value is 200. Much of this is the scoring key. All four models, however, exceed the key, with intervals above zero: by +0.096 to +0.115 in CKA, +0.142 to +0.194 in RSA and +0.060 to +0.064 in mutual-kNN. Holding the key fixed, the partial RSA between each judged kernel and K_ref is 0.65–0.74. Under the reading rule of v3.19 §5 this is knowledge beyond the key. A large model's explicit statements thus carry the published structure of the items and somewhat more; hidden states of the open models carry less than the key. Across the four hosted sizes (31B to 753B parameters) the judged kernel does not grow on mutual-kNN (ρ = 0.45 [−0.80, 0.95], n = 4), although CKA gives ρ = 0.80 (Table 7). Our forecast that the best N_eq is at most 50 does not hold. The archive and its key are public, so we cannot tell how much of this picture was learned from the data themselves (Section 3.1).</p>
+<div class="fblock"><p><img alt="Figure 2" src="file:///Users/fufig/Documents/Codex/2026-12-01/b/adaption-handoff/outputs/topic-search/fresh-fields-and-personality/article-study/figures/e11-alignment.png" /></p><p class="caption"><strong>Figure 2.</strong> Item kernels against K_ref (signed family); columns: mutual-kNN (k = 5), RSA (Spearman), linear CKA. Top: similarity of K_N built from N IPIP-4 people (median and 95% band over 200 subsamples; N = 2,000 is the ceiling), with horizontal lines for the scoring-key kernel K_key (dashed), the best base-model hidden state (Qwen3.5-9B base, middle layer, chosen on mutual-kNN and drawn at the same kernel in all three columns), the two sentence-embedding models, and the judged kernels of the four hosted models (Qwen3.5-397B, DeepSeek-V4-Flash, Gemma-4-31B, GLM-5.2; on mutual-kNN their lines nearly coincide at 0.784–0.788). Bottom: last-layer hidden-state similarity of the Qwen3.5/3.6 ladder (2B, 4B, 9B, 27B) for the base models and for the same bases with T5-real and T5-perm adapters (adapters drawn at their base's size, slightly offset), with the K_key line for reference.</p></div>
+<p><strong>Structure against level (H17, descriptive).</strong> Amendment v3.12 asked whether scale improves the structure of predictions, their level, or both. PRH would predict both; the counter-position, in the form of Balestriero and LeCun (Balestriero &amp; LeCun 2026; LeCun 2022), that structure may improve while level will not. The registered rule calls a slope significant at 5%. With four points per series a permutation p cannot fall below 0.083, so the rule cannot be met, and the person bootstrap measures the precision of each point, not the sampling of models. We therefore report H17 only as a description, across all metrics (Table 7), and draw no reading from it.</p>
+<div class="tblock"><p class="caption"><strong>Table 7.</strong> Spearman ρ between log parameters and each measure (open IPIP-4 behaviour; IPIP-1 K_ref). Person-bootstrap 95% intervals hold the models fixed; the item bootstrap resamples the 50 items. Kernel measures for the T5 ladder use the base models; C̃̄ and L use the T5-real adapters. Hosted sizes are total parameters of mixture-of-experts models. Last layer, signed family unless stated.</p>
+<table>
+<thead>
+<tr>
+<th>Series (points)</th>
+<th>Measure</th>
+<th>ρ</th>
+<th>Person bootstrap</th>
+<th>Item bootstrap</th>
+<th>Permutation p</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T5 ladder (4)</td>
+<td>C̃̄ / C̃̄(P4)</td>
+<td>0.80</td>
+<td>[0.00, 0.80]</td>
+<td>—</td>
+<td>0.333</td>
+</tr>
+<tr>
+<td>T5 ladder (4)</td>
+<td>L</td>
+<td>0.80</td>
+<td>[−0.40, 1.00]</td>
+<td>—</td>
+<td>0.333</td>
+</tr>
+<tr>
+<td>T5 ladder (4)</td>
+<td>Kernel, mutual-kNN k = 5</td>
+<td>−0.80</td>
+<td>[−0.80, −0.40]</td>
+<td>[−1.00, 0.80]</td>
+<td>0.333</td>
+</tr>
+<tr>
+<td>T5 ladder (4)</td>
+<td>Kernel, mutual-kNN k = 3</td>
+<td>−0.80</td>
+<td>[−0.95, −0.40]</td>
+<td>[−1.00, 0.80]</td>
+<td>0.333</td>
+</tr>
+<tr>
+<td>T5 ladder (4)</td>
+<td>Kernel, mutual-kNN k = 10</td>
+<td>−0.40</td>
+<td>[−0.80, 0.00]</td>
+<td>[−1.00, 0.80]</td>
+<td>0.750</td>
+</tr>
+<tr>
+<td>T5 ladder (4)</td>
+<td>Kernel, RSA</td>
+<td>0.80</td>
+<td>[0.80, 1.00]</td>
+<td>[−0.80, 1.00]</td>
+<td>0.333</td>
+</tr>
+<tr>
+<td>T5 ladder (4)</td>
+<td>Kernel, CKA</td>
+<td>−0.80</td>
+<td>[−0.80, −0.80]</td>
+<td>[−1.00, −0.20]</td>
+<td>0.333</td>
+</tr>
+<tr>
+<td>T5 ladder (4)</td>
+<td>Kernel, middle layer, mutual-kNN k = 5</td>
+<td>−0.40</td>
+<td>[−0.95, −0.20]</td>
+<td>[−1.00, 0.80]</td>
+<td>0.750</td>
+</tr>
+<tr>
+<td>Hosted, judged (4; 31B–753B)</td>
+<td>Kernel, mutual-kNN k = 5</td>
+<td>0.45</td>
+<td>[−0.80, 0.95]</td>
+<td>[−1.00, 1.00]</td>
+<td>0.667</td>
+</tr>
+<tr>
+<td>Hosted, judged (4)</td>
+<td>Kernel, RSA</td>
+<td>−0.20</td>
+<td>[−0.20, −0.20]</td>
+<td>[−0.40, 0.40]</td>
+<td>0.917</td>
+</tr>
+<tr>
+<td>Hosted, judged (4)</td>
+<td>Kernel, CKA</td>
+<td>0.80</td>
+<td>[0.40, 0.80]</td>
+<td>[0.20, 1.00]</td>
+<td>0.333</td>
+</tr>
+<tr>
+<td>T5 + hosted, pooled (8)</td>
+<td>Kernel, mutual-kNN k = 5</td>
+<td>0.72</td>
+<td>[0.59, 0.81]</td>
+<td>[0.56, 0.91]</td>
+<td>0.051</td>
+</tr>
+</tbody>
+</table></div>
+<p>The table shows three things. First, the behavioural pairing of the fine-tuned readers rises in point estimate (C̃̄/C̃̄(P4): 0.591, 0.492, 0.681, 0.871), and level stays near zero. Second, the sign of the kernel trend on the T5 ladder depends on the metric: mutual-kNN and CKA fall with size, RSA rises. Third, the pooled eight-point series rises, but it mixes families, base models with prompted judgments, and hidden states with explicit statements; its rise reflects the gap between the two kinds of kernel rather than scale. The behavioural and kernel measures also come from different models (adapters and bases). Hosted-model behaviour exists only on IPIP-5. A version that could discriminate the positions would need many more sizes within one family and effect sizes rather than rank correlations.</p>
+<div class="fblock"><p><img alt="Figure 3" src="file:///Users/fufig/Documents/Codex/2026-12-01/b/adaption-handoff/outputs/topic-search/fresh-fields-and-personality/article-study/figures/h17-structure-vs-level.png" /></p><p class="caption"><strong>Figure 3.</strong> Structure and level against model size (descriptive; no outcome is read from it). Left: structure as a share of the human reference against total parameters (log scale). Filled circles: behavioural pairing of the T5-real readers on open IPIP-4, C̃̄/C̃̄(P4) on the same people (2B–27B). Open markers: kernel similarity to K_ref (mutual-kNN, k = 5, signed) as a share of the ceiling 0.896 — last-layer hidden-state kernels of the T5 base models (open circles, dashed line) and judged kernels of the four hosted models (Gemma-4-31B, DeepSeek-V4-Flash, Qwen3.5-397B, GLM-5.2; 31B–753B, total parameters of mixture-of-experts models), one marker shape and colour per family. No intervals are shown on the left. Right: level error L of the T5-real readers with 95% person-bootstrap intervals (×10⁻³; 27B on 800 people, the others on 1,600).</p></div>
+<h3>4.6 Images and Plato's key (Appendix B)</h3>
+<p>The picture and cross-modal experiments (E11e/H18, the v3.18 renders, E11f "Plato's key" and V-M2-lite) are reported in full in Appendix B. In short, within Qwen3.5-9B, representations of the same history in text and in pictures agree with each other and with the visible answers; in Gemma-3-4B they do not. This is agreement within one model, not convergence of independently trained models. Against the unseen target answers, their kernels reach 0.33–0.81 of a low ceiling: the history answers themselves reach only CKA 0.039 and 0.064. No linear reader on hidden states beats item means by much. A reference reader on the 20 raw answers, fitted on the same 200 people, gains 0.053 [0.027, 0.080] over item means, and the best hidden-state reader reaches 0.26 of that gain. Part of the null is therefore expected at n = 200. For Qwen3.5-397B, predictions from a picture are worse than from the same history as text, and all fall far behind the cohort ridge; Gemma-4-31B's picture score mostly reflects replaced invalid answers. None of this changes the main account, so it is kept out of the main line.</p>
+<h3>4.7 Hosted models by prompt (R5) and in context (R5-icl)</h3>
+<p>So far the hosted models have been checked only on training answers. On 400 training people, all four primary models returned 100% valid distributions, with signal SDs, net of repeat-call noise, of 0.264 (qwen3.5-397b), 0.107 (deepseek-v4-flash), 0.177 (glm-5.2) and 0.237 (gemma-4-31b-it), all above the 0.05 threshold. With 50 cohort rows in the prompt (R5-icl, 100 training people), between-person SDs were 0.376, 0.280, 0.377 and 0.245; repeat-call noise was not estimated. Test-block collection is still running. At the dry run, complete blocks covered 200 people for all four models. The registered rule needs a common block of at least 800, so H4, H9, H10 and H12 were left untested on IPIP-4.</p>
+<p>[PENDING: R5 and R5-icl on the IPIP-4 test block — Δ, L/D, C̃̄, S1p, N*, H16 candidates]</p>
+<h3>4.8 From exploration to confirmation</h3>
+<p>On open IPIP-4, no language-model approach scored so far was reliably more accurate than a ridge fitted on the same 2,000 people. The best pooled readers reached parity with P4 but trailed P4-CV (27B +0.0098 [−0.0017, +0.0210]; platform-recipe 9B +0.0131 [+0.0043, +0.0219]). They lost through structure rather than level, and their pairing disappeared when histories and targets were decoupled. The relabelling control splits the source: with the texts permuted, about half of the pairing remains (R = 0.55 [0.34, 0.78], "not distinguished" by the registered rule), so the readers combine cohort statistics with the meaning of the item texts. The exchange rates and kernels above are exploratory, and the dry run's readings carry no confirmatory weight. Section 5 reports the sealed confirmation on IPIP-5, where the same frozen code is applied once to 1,600 people whose targets were not read while any of this section was produced.</p>
+<h2>5 Confirmatory results on IPIP-5</h2>
+<p><em>[pending the user's decision to unseal after the 2026-12-06 15:00 cutoff]</em></p>
+<h2>6 Discussion and limitations</h2>
+<h3>6.1 What a language model is worth against a cohort</h3>
+<p>On open IPIP-4, no language-model approach was reliably more accurate than a ridge regression fitted on the same 2,000 people and the same 20 answers (Section 4). [IF CONFIRMED: The sealed IPIP-5 block repeats this result (H1, H11a, H12a; Section 5).] [IF NOT: On IPIP-5, [S5: X] beats P4 beyond the registered margin, and the exchange rates below understate it.] [IF INSUFFICIENT PRECISION: On IPIP-5, [S5: hypotheses] end with insufficient precision. The data then neither show that language models add to the cohort nor exclude a gain of the size of the margin, −0.005 for H10b, H11b and H12b, which is about the half-width of their intervals. For H4, a hosted-model N*₀ between 51 and 200 is "not distinguished".] [S5: H11b under the registered stack and under the S-stack; if they differ, "H11b depends on the stacking fit", with both numbers.]</p>
+<p>The exchange rate differs by class, and the classes lose for different reasons. Fine-tuned pooled readers come closest. The 27B reader trails P4 by +0.0057 [−0.0076, +0.0188] on 800 people and P4-CV by +0.0098 [−0.0017, +0.0210]. The platform-recipe 9B trails P4 by +0.0092 [+0.0002, +0.0180] and P4-CV by +0.0131 [+0.0043, +0.0219] on 1,600. They reach parity with P4, not with the tuned P4-CV. Their level error is near zero; they lose in the deviations and reproduce 0.49–0.87 of ridge's pairing, that is, of the loading pattern ridge exploits. The permuted-history twins lose that pairing: real minus permuted C̃̄ is 0.046–0.063 at every size. Pairing therefore disappears when histories and targets are decoupled. That shows the readers need the cohort's histories. It does not yet show that the model's prior knowledge of the items plays no part.</p>
+<p><strong>Item-text relabelling control (v3.19 §7).</strong> One more 2B reader was trained on the same cohort with the 50 item texts consistently permuted across items, in training and in scoring alike. It keeps the cohort statistics and removes the match between texts and items. The registered reading compares its pairing with that of the matched real reader, R = C̃̄(relabel)/C̃̄(real). R ≥ 0.7 with a lower bound ≥ 0.5 would mean the pairing comes mainly from the cohort data. An upper bound ≤ 0.5 would mean a substantial part relies on the meaning of the item texts. Anything else is "not distinguished". On open IPIP-4, R = 0.545 [0.337, 0.779]: "not distinguished". The relabelled reader kept about half of the real reader's pairing (C̃̄ 0.030 against 0.054 on the same 400 people) and was about as accurate. So the pairing of a fine-tuned reader is neither purely a product of the cohort nor purely of the item texts: the cohort teaches about half of it even when every text is wrong, and matching texts roughly double it. This qualifies the earlier statement that pairing "comes from the data": it disappears when histories and targets are decoupled, but part of it is unlocked knowledge about what the items mean.</p>
+<p>Fine-tuned readers are worth N*_trained ≈ 1,000–2,000 people on the grid, but this number is bounded by the 2,000 people they were trained on, and it is soft. Interpolated between grid points, the T5 ladder is worth 697–1,491 people. Against a wider envelope that also includes P2, P3 and P4-CV, these values roughly halve, to 338–878. A reader fine-tuned on 2,000 people is thus worth somewhere between a sixth and three quarters of them. It reaches parity with a ridge on those people, but it does not pass it.</p>
+<p>Prompted hosted models lose by level. On the first 200 IPIP-4 test people, Qwen3.5-397B and Gemma-4-31B read the same history as text and trailed P4 by +0.280 [+0.193, +0.370] and +0.298 [+0.231, +0.370]. Both were also worse than the plain item mean P1, by +0.184 and +0.202. Most of that gap was level: L = 0.124 [0.059, 0.189] and 0.211 [0.163, 0.259]. These models place the item means wrongly before pairing even comes into play. [S5: N*₀, L/D and C̃̄ of all four hosted models on IPIP-5, with Δ to P4 and P4-CV; H4, H10a, H15.] The item-text methods behave alike. They lose mainly by level (L = 0.164 and 0.175 for H9-a and H9-b) and are worth N*₀ ≈ 10 people (6–7 interpolated). The personal LoRA is worth five. It loses on both counts: level is 0.21 of its loss, and it keeps 0.15 of ridge's pairing. A classical imputer is no shortcut either: MICE trails P4 by +0.0295 [+0.0164, +0.0427].</p>
+<p>The cohort curve gives these rates a scale. The better of item mean and ridge, trained on 20 people, has MSE 1.4534. At 200 people it only matches the item mean of all 2,000 (1.4014 against 1.4016). Ten people therefore already beat the text methods, and the fine-tuned readers sit where ridge itself starts to pay off. Our forecast N* ≤ 50 (v3.10) failed for the pooled readers because they use the cohort, not because they add to it. N* rises with size on the T5 ladder (ρ = 0.77 on the grid, 0.80 interpolated), but the trend rests on the 27B point: without it, ρ is undefined on the grid and 0.5 interpolated. [S5: H4 and the hosted-model N*₀.]</p>
+<p>A language-model prior recalibrated on a small cohort did not help in the one case we could test. The personal LoRA was worse than the cohort envelope at every N up to 50 (H16). [S5: N_x for the hosted models.]</p>
+<h3>6.2 Where the knowledge lives</h3>
+<p>The representation results separate two kinds of knowledge. The first is knowledge of the items: how they hang together in the population. Much of it is in the published scoring key, which needs no respondents. A kernel built from the key alone matches the human item kernel at mutual-kNN 0.724, worth about 107 people by that metric and about 38–39 by RSA and CKA. Hidden states of open 2B–27B models and two sentence-embedding models fall below the key on every metric. They do not improve with size, and fine-tuning on real rather than permuted histories does not move them (9B: −0.004 [−0.020, +0.016]). The explicit judgments of four hosted models about 1,225 item-pair correlations do better. All four exceed the key, by +0.096 to +0.115 in CKA and +0.142 to +0.194 in RSA, and their partial RSA with the human kernel, holding the key fixed, is 0.65–0.74. They know the published structure of these items and somewhat more. On mutual-kNN this extra is small (+0.060 to +0.064), and it does not grow from 31B to 753B parameters (ρ = 0.45 [−0.80, 0.95], four points). Recovering item correlations from text is not new: a fine-tuned encoder does so for new items (Hommel &amp; Arslan 2025), and item embeddings predict unsigned item correlations (Wulff &amp; Mata 2025). Our addition is the scoring-key baseline and the comparison of explicit judgments of untuned hosted models with the key and with hidden states. The metrics differ, so their accuracies and our alignments are not directly comparable. Their observation that untuned encoders give few negative cosines may explain why our embedders fall below the key on the signed kernel.</p>
+<p>The second kind is knowledge of the person: where a given respondent sits. Here we find little outside the cohort, but the checks are weak. Kernels over people built from text and picture representations lie near the visible history. Against the unseen Conscientiousness answers they reach CKA 0.013–0.046. The ceiling is low, however: the history answers themselves reach only 0.039 and 0.064, and the representations reach 0.33–0.81 of that ceiling in the last layer. A linear reader on untrained hidden states gains at most 0.014 MSE over item means. A reader on the 20 raw answers, fitted on the same 200 people, gains 0.053 [0.027, 0.080], and the best hidden-state reader reaches 0.26 of that. The null is therefore partly expected at n = 200. What we can say is that a linear reader trained on 200 people finds less in the hidden states than in the answers themselves. A model can know how the items hang together without our being able to read from it where a given person sits.</p>
+<p>We test implications of PRH on behavioural data from real respondents, and the results fit it in one respect only (Huh et al. 2024). Within Qwen3.5-9B, text and picture kernels over the same people reach CKA 0.683 and 0.765, more than either reaches with the answers; in Gemma-3-4B they do not (0.131). This is agreement within one model, whereas PRH concerns independently trained models. The representations do not come close to people's unseen answers, within the limits of the low ceiling. Treating these answers as "reality" is our operationalisation, not PRH's own claim.</p>
+<p>The behavioural pairing of the fine-tuned readers rises in point estimate with size, from 0.59 to 0.87 of ridge's, while level stays near zero (H17). Whether their base kernel rises depends on the metric: mutual-kNN and CKA fall with size, RSA rises. With four points per series, a permutation p cannot fall below 0.083. The registered rule cannot be met, so we describe H17 and do not read it. The behavioural and kernel series also come from different models (adapters and bases).</p>
+<p>The world-model critique holds that text gives only part of the world and that predictive, language-free learning can recover more (LeCun 2022; Balestriero &amp; LeCun 2026). On our data we find no sign that pictures supply what text lacks, but the picture experiments are weak tests. I-JEPA on the bar chart came no closer to the unseen answers than text did, and every picture feature was a mean over image-token positions, which discards where each bar sits. Qwen3.5-397B predicted far worse from the chart than from text (+2.562 against +0.280 to P4), although a one-image probe suggests it read the bars correctly. Gemma-4-31B's picture score mostly reflects answers replaced by a fallback, so this comparison rests on Qwen alone. Where glyphs beat text on the visible history, the gain traces to compression into six numbers. Answers to unseen items do not seem to be in the history beyond what regression on the cohort extracts.</p>
+<p>Plato's Key carries a reader from one model to another by one rotation (Cheng et al. 2026) (a blog post, not a peer-reviewed paper). That presupposes a reader with something to carry. For the unseen answers, own readers barely beat item means, so transfer shares are ratios of noise and undefined in substance. On the visible history the transfer works (shares 0.60 between sizes, 0.49 text to picture, 0.28 to I-JEPA). Rotation transfers what a representation holds; at n = 200 we cannot tell how much knowledge of the person it holds.</p>
+<p>All of this is exploratory. Each scaling series has four points, and the person bootstrap measures the precision of each point, not the sampling of models. The hosted series mixes families. Mutual-kNN over 50 items captures coarse structure only (Koepke et al. 2026). [S5: behavioural points of the hosted models for H17, available only from IPIP-5.]</p>
+<h3>6.3 Practical implications</h3>
+<p>For personality science and survey imputation, four practices follow.</p>
+<p>First, compare a language-model method with the item mean and a ridge on the same input, with the ridge's penalty tuned. Our untuned benchmark made two readers look level with ridge; against the tuned ridge they were not. Without these rivals, a gain over the scale midpoint or over other model variants says little. Our reimplementation of an embedding method reproduced its published accuracy (r = 0.376 against 0.37), yet the profile of item means reached 0.477 on the same metric (Abdurahman et al. 2024).</p>
+<p>Second, split the error into level and deviations. A model can order people reasonably and still lose by level. Level can be repaired by substituting cohort means, but that requires a cohort.</p>
+<p>Third, report a calibrated pairing contrast with a permuted-history twin. The twin shows whether pairing needs the link between training histories and targets. To ask whether the item texts contribute, a relabelling control is also needed (Section 6.1). Calibration matters: under the original single-seed negative control, ridge itself failed.</p>
+<p>Fourth, state the result in people, and say which kind of number it is. For a model that uses no cohort, N*₀ tells a reader whether 20, 200 or 2,000 respondents would serve better. For a model trained on a cohort, N* is bounded by that cohort and depends on the rival envelope.</p>
+<p>Where might language-model priors still help? Without any cohort, text methods beat the scale midpoint (MSE 1.587 and 1.618 against 1.672), but ten respondents do better. For new items with no response data, judged kernels could serve as a prior for item covariance. Most of their agreement with people is, however, already in the published scoring key, which alone matches about 107 people by mutual-kNN; the judgments add a modest amount beyond it. We did not test that use, and pre-training exposure may inflate it (Section 6.4). [S5: whether a hosted-model hybrid helps below N_x (H16).]</p>
+<h3>6.4 Limitations</h3>
+<p><em>Public archive.</em> The IPIP-FFM archive and its scoring key are public. Hosted models may have seen them, or work derived from them, in pre-training. This affects all blocks alike, and our leakage control cannot detect it. We cannot tell how much of the judged kernel was learned from the data themselves.</p>
+<p><em>One instrument and one target.</em> All results concern the IPIP-50 markers, Conscientiousness as target and a 20-answer history. On IPIP-4 the cohort ladder kept nearly the same order across rotated targets, but no language-model approach was scored on them.</p>
+<p><em>Rivals not run.</em> MICE was added as a descriptive rival. TabPFN, an ordinal item-response (MIRT, graded-response) model and a graph model of the GEMS type (Suh et al. 2026) were not run. Any of them could be stronger than P4 on this input, which would lower every exchange rate further.</p>
+<p><em>Prompt sensitivity.</em> Answers of prompted models shift with prompt wording, option order and the configuration of the simulation (Bisbee et al. 2024; Dominguez-Olmedo et al. 2024; Boelaert et al. 2025; Cummins 2026). Our R5 results hold for the prompts used here; other configurations could score better or worse.</p>
+<p><em>Platform and models.</em> All adapters come from one platform with one recipe. The platform ignored the requested batch size, so the small-batch runs are replicates, and the number of optimiser steps never varied on its own. The variants were scored on 400 people. Hosted models are closed and versioned; their weights and training data cannot be inspected, and later versions may differ.</p>
+<p><em>What the pairing contrast measures.</em> Under heterogeneous loadings, ridge's pairing is knowledge of the loading pattern, which the factor model also has. C̃ normalises by the total between-person SD, so a lower C̃ mixes noise with missing pairing. For adapters, the scale k comes from their own training people and is larger than a test-based k (9B: 1.297 against 1.230).</p>
+<p><em>Exchange rates are not one unit.</em> N*₀, N*_trained and N_eq measure different things. N*_trained is bounded by the training cohort, depends on the rival envelope (it roughly halves under a wider one) and is coarse on the grid. Its rise with size rests on one point. N_eq measures closeness of an item kernel, not prediction of a person.</p>
+<p><em>Decisions after seeing open data.</em> IPIP-4 was analysed repeatedly. S1p, the new negative-control criterion and the P4-CV qualifier were chosen after their values on open data were seen. The reading of H3 changed: the claim that model pairing lies inside ridge's path does not hold on IPIP-4 (T5-9B S1p +0.0206 [+0.0027, +0.0386]), although stacking adds nothing under the registered fit (−0.0001). The full scoring of the platform-recipe 9B and the small-batch runs were decided after earlier results. Table 3a (Section 3.8) lists every amendment with what had been seen when it was written; v3.10, v3.14, v3.17 and v3.19 were written after exploration, and v3.4 and v3.5.1 after specific open-data values.</p>
+<p><em>Technical deviations.</em> A merge error left the first round of Qwen3.5/3.6 adapters with zero LoRA updates; those numbers are void. Gemma-3-4B needed a key remapping. E11f ran after an items-hash constant was updated to an extended package with identical texts. Each is logged with its fix and disclosed.</p>
+<p><em>Few size points.</em> Four points per series support descriptions, not slope estimates. H17 cannot meet its own significance rule.</p>
+<p><em>Weak person-level checks.</em> The ceiling for kernels over people against the target answers is low (CKA 0.039 and 0.064), and E11f readers were fitted on 200 people, where even a reader on the raw answers gains only 0.053 over item means.</p>
+<p><em>Images.</em> The renders carry different amounts of information: the bar chart all 20 answers, the glyphs six numbers. Picture features are means over image-token positions, which discard the position of each bar. Renders were 256 px, while the readers resize their input (I-JEPA at 224 px), and legibility after that preprocessing was not checked. Gemma-4-31B returned 2,020 invalid picture answers, replaced by a fallback [TODO: denominator]. Claims about hosted models reading pictures therefore rest on Qwen3.5-397B.</p>
+<p><em>Cutoff.</em> R5 on the IPIP-4 test block covers only 200 people, so H4, H9, H10 and H12 were untested in exploration, and the hosted points of H17's behavioural series exist only on IPIP-5. R5-icl on IPIP-5 covers 400 of the 800 people the fallback rule names [S5: final coverage]. T5-27B was scored on 800 people. The relabelling control was trained under the same deadline [S5: whether it was scored on IPIP-5].</p>
+<h3>6.5 What would change the conclusions</h3>
+<p>[IF CONFIRMED: The sealed results support the main claim; its generality rests on the replications below.] [IF NOT: If H10b, H11b or H12b is refuted on IPIP-5, the registered scenario rule turns the paper to where language models add to the cohort. That result must then be replicated on external retest data before submission. If the refutation holds against P4 but not against P4-CV, the registered consequences still apply and both verdicts are reported. If it holds under one stacking fit only, we write that it depends on the stacking fit.] [IF INSUFFICIENT PRECISION: If the key verdicts end with insufficient precision, IPIP-5 neither confirms nor refutes the main claim at the registered margins. The conclusion then rests on the direction of the estimates and on the replications below, and we say so.] Such data are at hand: HEXACO-100 retest data (Henry et al. 2022) and the 100 Nuances pool (Henry &amp; Mõttus 2025; Henry &amp; Mõttus 2021). A different instrument and population would test whether the exchange rate is a property of IPIP-50 or of the task. The 4,317 reserve rows of IPIP-5 allow one more sealed test, under a plan written before they are read. More size points, with hosted-model behaviour on full blocks and fine-tuning recipes that vary the number of steps alone, would turn the four-point series into estimates. A data-efficiency curve, fine-tuning the same reader on N cohort members and comparing it with ridge on the same N, would give fine-tuned readers an exchange rate not bounded by their own training cohort. Until then, the conclusion is narrow. On this task, a language model's explicit knowledge of the items is real and goes somewhat beyond the published scoring key. In predicting a person, item-text methods without a cohort were worth about ten people [S5: N*₀ of the hosted models], and a model fine-tuned on the cohort reached parity with an untuned ridge on that cohort, not with a tuned one. [S5: revisit after unsealing.]</p>
+<h2>References</h2>
+<div class="references">
+<p class="ref" id="ref-abdurahman2024deep">Abdurahman, S., Vu, H., Zou, W., Ungar, L., &amp; Bhatia, S. (2024). A deep learning approach to personality assessment: Generalizing across items and expanding the reach of survey-based research. <i>Journal of Personality and Social Psychology</i>, <i>126</i>(2), 312–331. <a href="https://doi.org/10.1037/pspp0000480">https://doi.org/10.1037/pspp0000480</a></p>
+<p class="ref" id="ref-ahn2026itemmean">Ahn, D., Mao, C., &amp; Lee, D. (2026). <i>Item-Mean Surrogates: Why Richer Personas Fail to Deliver Individual Fidelity in LLMs as Human Surrogates</i>. arXiv:2608.29455. <a href="https://arxiv.org/abs/2608.29455v2">https://arxiv.org/abs/2608.29455v2</a></p>
+<p class="ref" id="ref-argyle2023silicon">Argyle, L. P., Busby, E. C., Fulda, N., Gubler, J. R., Rytting, C., &amp; Wingate, D. (2023). Out of One, Many: Using Language Models to Simulate Human Samples. <i>Political Analysis</i>, <i>31</i>(3), 337–351. <a href="https://doi.org/10.1017/pan.2023.2">https://doi.org/10.1017/pan.2023.2</a></p>
+<p class="ref" id="ref-assran2023ijepa">Assran, M., Duval, Q., &amp; others (2023). Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture. In <i>Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)</i>. <a href="https://doi.org/10.1109/CVPR52729.2023.01499">https://doi.org/10.1109/CVPR52729.2023.01499</a></p>
+<p class="ref" id="ref-austin2006response">Austin, E. J., Deary, I. J., &amp; Egan, V. (2006). Individual differences in response scale use: Mixed Rasch modelling of responses to NEO-FFI items. <i>Personality and Individual Differences</i>, <i>40</i>(6), 1235–1245. <a href="https://doi.org/10.1016/j.paid.2005.10.018">https://doi.org/10.1016/j.paid.2005.10.018</a></p>
+<p class="ref" id="ref-balestriero2026jepaprh">Balestriero, R., &amp; LeCun, Y. (2026). <i>Proving and Improving the Platonic Representation Hypothesis with JEPAs</i>. arXiv:2610.39302. <a href="https://arxiv.org/abs/2610.39302v1">https://arxiv.org/abs/2610.39302v1</a></p>
+<p class="ref" id="ref-biesanz2010social">Biesanz, J. C. (2010). The Social Accuracy Model of Interpersonal Perception: Assessing Individual Differences in Perceptive and Expressive Accuracy. <i>Multivariate Behavioral Research</i>, <i>45</i>(5), 853–885. <a href="https://doi.org/10.1080/00273171.2010.519262">https://doi.org/10.1080/00273171.2010.519262</a></p>
+<p class="ref" id="ref-bisbee2024synthetic">Bisbee, J., Clinton, J. D., Dorff, C., Kenkel, B., &amp; Larson, J. M. (2024). Synthetic Replacements for Human Survey Data? The Perils of Large Language Models. <i>Political Analysis</i>, <i>32</i>(4), 401–416. <a href="https://doi.org/10.1017/pan.2024.5">https://doi.org/10.1017/pan.2024.5</a></p>
+<p class="ref" id="ref-boelaert2025machinebias">Boelaert, J., Coavoux, S., Ollion, É., Petev, I., &amp; Präg, P. (2025). Machine Bias. How Do Generative Language Models Answer Opinion Polls?. <i>Sociological Methods &amp; Research</i>, <i>54</i>(3), 1156–1196. <a href="https://doi.org/10.1177/00491241251330582">https://doi.org/10.1177/00491241251330582</a></p>
+<p class="ref" id="ref-cheng2026platoskey">Cheng, V., Liu, J., Yau, M., &amp; Ré, C. (2026). <i>Plato&#x27;s Key</i>. Hazy Research blog, Stanford University. <a href="https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key">https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key</a></p>
+<p class="ref" id="ref-cronbach1955processes">Cronbach, L. J. (1955). Processes affecting scores on “understanding of others” and “assumed similarity”. <i>Psychological Bulletin</i>, <i>52</i>(3), 177–193. <a href="https://doi.org/10.1037/h0044919">https://doi.org/10.1037/h0044919</a></p>
+<p class="ref" id="ref-cummins2026flexibility">Cummins, J. (2026). The Threat of Analytic Flexibility in Using Large Language Models to Simulate Human Data. <i>Advances in Methods and Practices in Psychological Science</i>, <i>9</i>(3), 25152459261461505. <a href="https://doi.org/10.1177/25152459261461505">https://doi.org/10.1177/25152459261461505</a></p>
+<p class="ref" id="ref-dawid2024lecun">Dawid, A., &amp; LeCun, Y. (2024). Introduction to latent variable energy-based models: a path toward autonomous machine intelligence. <i>Journal of Statistical Mechanics: Theory and Experiment</i>. <a href="https://doi.org/10.1088/1742-5468/ad292b">https://doi.org/10.1088/1742-5468/ad292b</a></p>
+<p class="ref" id="ref-dominguezolmedo2024questioning">Dominguez-Olmedo, R., Hardt, M., &amp; Mendler-Dünner, C. (2024). Questioning the Survey Responses of Large Language Models. In <i>Advances in Neural Information Processing Systems 37</i> (pp. 45850–45878). <a href="https://doi.org/10.52202/079017-1458">https://doi.org/10.52202/079017-1458</a></p>
+<p class="ref" id="ref-elleman2020biscuit">Elleman, L. G., McDougald, S. K., Condon, D. M., &amp; Revelle, W. (2020). That Takes the BISCUIT: Predictive Accuracy and Parsimony of Four Statistical Learning Techniques in Personality Data, With Data Missingness Conditions. <i>European Journal of Psychological Assessment</i>, <i>36</i>(6), 948–958. <a href="https://doi.org/10.1027/1015-5759/a000590">https://doi.org/10.1027/1015-5759/a000590</a></p>
+<p class="ref" id="ref-freudenstein2019four">Freudenstein, J.-P., Strauch, C., Mussel, P., &amp; Ziegler, M. (2019). Four personality types may be neither robust nor exhaustive. <i>Nature Human Behaviour</i>, <i>3</i>(10), 1045–1046. <a href="https://doi.org/10.1038/s41562-019-0721-4">https://doi.org/10.1038/s41562-019-0721-4</a></p>
+<p class="ref" id="ref-furr2008profile">Furr, R. M. (2008). A Framework for Profile Similarity: Integrating Similarity, Normativeness, and Distinctiveness. <i>Journal of Personality</i>, <i>76</i>(5), 1267–1316. <a href="https://doi.org/10.1111/j.1467-6494.2008.00521.x">https://doi.org/10.1111/j.1467-6494.2008.00521.x</a></p>
+<p class="ref" id="ref-gerlach2018robust">Gerlach, M., Farb, B., Revelle, W., &amp; Nunes Amaral, L. A. (2018). A robust data-driven approach identifies four personality types across four large data sets. <i>Nature Human Behaviour</i>, <i>2</i>(10), 735–742. <a href="https://doi.org/10.1038/s41562-018-0419-z">https://doi.org/10.1038/s41562-018-0419-z</a></p>
+<p class="ref" id="ref-gerlach2019reply">Gerlach, M., Revelle, W., &amp; Amaral, L. A. N. (2019). Reply to: Four personality types may be neither robust nor exhaustive. <i>Nature Human Behaviour</i>, <i>3</i>(10), 1047–1048. <a href="https://doi.org/10.1038/s41562-019-0722-3">https://doi.org/10.1038/s41562-019-0722-3</a></p>
+<p class="ref" id="ref-goldberg1992markers">Goldberg, L. R. (1992). The development of markers for the Big-Five factor structure. <i>Psychological Assessment</i>, <i>4</i>(1), 26–42. <a href="https://doi.org/10.1037/1040-3590.4.1.26">https://doi.org/10.1037/1040-3590.4.1.26</a></p>
+<p class="ref" id="ref-grimmond2025response">Grimmond, J., Brown, S. D., &amp; Hawkins, G. E. (2025). A solution to the pervasive problem of response bias in self-reports. <i>Proceedings of the National Academy of Sciences</i>, <i>122</i>(3), e2412807122. <a href="https://doi.org/10.1073/pnas.2412807122">https://doi.org/10.1073/pnas.2412807122</a></p>
+<p class="ref" id="ref-henry2021nuancesdata">Henry, S., &amp; Mõttus, R. (2021). <i>The 100 Nuances of Personality: Development of a Comprehensive, Non-Redundant Personality Item Pool</i>. OSF project (data and materials). <a href="https://doi.org/10.17605/OSF.IO/TCFGZ">https://doi.org/10.17605/OSF.IO/TCFGZ</a></p>
+<p class="ref" id="ref-henry2025nuances">Henry, S., &amp; Mõttus, R. (2025). <i>The 100 Nuances of Personality: Development of a comprehensive, non-redundant personality item pool</i>. PsyArXiv preprint. <a href="https://doi.org/10.31234/osf.io/zgwna_v2">https://doi.org/10.31234/osf.io/zgwna_v2</a></p>
+<p class="ref" id="ref-henry2022hexaco">Henry, S., Thielmann, I., Booth, T., &amp; Mõttus, R. (2022). Test-retest reliability of the HEXACO-100—And the value of multiple measurements for assessing reliability. <i>PLOS ONE</i>, <i>17</i>(1), e0262465. <a href="https://doi.org/10.1371/journal.pone.0262465">https://doi.org/10.1371/journal.pone.0262465</a></p>
+<p class="ref" id="ref-holm1979simple">Holm, S. (1979). A Simple Sequentially Rejective Multiple Test Procedure. <i>Scandinavian Journal of Statistics</i>, <i>6</i>(2), 65–70. <a href="https://www.jstor.org/stable/4615733">https://www.jstor.org/stable/4615733</a></p>
+<p class="ref" id="ref-holtdirk2026imputation">Holtdirk, T., Ahnert, G., Sakshaug, J. W., &amp; Haensch, A.-C. (2026). <i>Imputation of Public Opinion Data with Large Language Models</i>. arXiv:2606.09351. <a href="https://arxiv.org/abs/2606.09351">https://arxiv.org/abs/2606.09351</a></p>
+<p class="ref" id="ref-holtdirk2025convenience">Holtdirk, T., Assenmacher, D., Bleier, A., &amp; Wagner, C. (2025). <i>Learning from Convenience Samples: Fine-Tuning LLMs to Predict Voting Choices from Biased Survey Samples</i>. arXiv:2509.25063. <a href="https://arxiv.org/abs/2509.25063">https://arxiv.org/abs/2509.25063</a></p>
+<p class="ref" id="ref-hommel2025surveybot">Hommel, B. E., &amp; Arslan, R. C. (2025). Language Models Accurately Infer Correlations Between Psychological Items and Scales From Text Alone. <i>Advances in Methods and Practices in Psychological Science</i>, <i>8</i>(4), 25152459251377093. <a href="https://doi.org/10.1177/25152459251377093">https://doi.org/10.1177/25152459251377093</a></p>
+<p class="ref" id="ref-huh2024platonic">Huh, M., Cheung, B., Wang, T., &amp; Isola, P. (2024). Position: The Platonic Representation Hypothesis. In <i>Proceedings of the 41st International Conference on Machine Learning</i> (Vol. 235, pp. 20617–20642). PMLR. <a href="https://proceedings.mlr.press/v235/huh24a.html">https://proceedings.mlr.press/v235/huh24a.html</a></p>
+<p class="ref" id="ref-katahira2020commentary">Katahira, K., Kunisato, Y., Yamashita, Y., &amp; Suzuki, S. (2020). Commentary: A robust data-driven approach identifies four personality types across four large data sets. <i>Frontiers in Big Data</i>, <i>3</i>, 8. <a href="https://doi.org/10.3389/fdata.2020.00008">https://doi.org/10.3389/fdata.2020.00008</a></p>
+<p class="ref" id="ref-kim2026augmented">Kim, J., &amp; Lee, B. (2026). AI-Augmented Surveys: Leveraging Large Language Models and Surveys for Opinion Prediction. <i>Sociological Methodology</i>. <a href="https://doi.org/10.1177/00811750261506352">https://doi.org/10.1177/00811750261506352</a></p>
+<p class="ref" id="ref-koepke2026platocave">Koepke, A. S., Zverev, D., Ginosar, S., &amp; Efros, A. A. (2026). <i>Back into Plato&#x27;s Cave: Examining Cross-modal Representational Convergence at Scale</i>. arXiv:2604.18572. <a href="https://arxiv.org/abs/2604.18572v3">https://arxiv.org/abs/2604.18572v3</a></p>
+<p class="ref" id="ref-lecun2022path">LeCun, Y. (2022). <i>A Path Towards Autonomous Machine Intelligence</i>. Position paper, OpenReview. <a href="https://openreview.net/forum?id=BZ5a1r-kVsf">https://openreview.net/forum?id=BZ5a1r-kVsf</a></p>
+<p class="ref" id="ref-li2026aplaud">Li, X., Jin, R., Zhu, J., Guo, R., &amp; Liu, Z. (2026). <i>Aplaud: Adaptive Personalized Low-Rank Decomposition for User-Specific LLM</i>. arXiv:2609.04738. <a href="https://arxiv.org/abs/2609.04738v1">https://arxiv.org/abs/2609.04738v1</a></p>
+<p class="ref" id="ref-mazumder2010spectral">Mazumder, R., Hastie, T., &amp; Tibshirani, R. (2010). Spectral Regularization Algorithms for Learning Large Incomplete Matrices. <i>Journal of Machine Learning Research</i>, <i>11</i>(80), 2287–2322. <a href="https://jmlr.org/papers/v11/mazumder10a.html">https://jmlr.org/papers/v11/mazumder10a.html</a></p>
+<p class="ref" id="ref-mottus2017nuances">Mõttus, R., Kandler, C., Bleidorn, W., Riemann, R., &amp; McCrae, R. R. (2017). Personality traits below facets: The consensual validity, longitudinal stability, heritability, and utility of personality nuances. <i>Journal of Personality and Social Psychology</i>, <i>112</i>(3), 474–490. <a href="https://doi.org/10.1037/pspp0000100">https://doi.org/10.1037/pspp0000100</a></p>
+<p class="ref" id="ref-park2024generative">Park, J. S., Zou, C. Q., Shaw, A., Hill, B. M., Cai, C., Morris, M. R., Willer, R., Liang, P., &amp; Bernstein, M. S. (2024). <i>Generative Agent Simulations of 1,000 People</i>. arXiv:2411.10109. <a href="https://arxiv.org/abs/2411.10109v1">https://arxiv.org/abs/2411.10109v1</a></p>
+<p class="ref" id="ref-rosenbusch2020semantic">Rosenbusch, H., Wanders, F., &amp; Pit, I. L. (2020). The Semantic Scale Network: An online tool to detect semantic overlap of psychological scales and prevent scale redundancies. <i>Psychological Methods</i>, <i>25</i>(3), 380–392. <a href="https://doi.org/10.1037/met0000244">https://doi.org/10.1037/met0000244</a></p>
+<p class="ref" id="ref-santurkar2023opinions">Santurkar, S., Durmus, E., Ladhak, F., Lee, C., Liang, P., &amp; Hashimoto, T. (2023). Whose Opinions Do Language Models Reflect?. In <i>Proceedings of the 40th International Conference on Machine Learning</i> (Vol. 202, pp. 29971–30004). PMLR. <a href="https://proceedings.mlr.press/v202/santurkar23a.html">https://proceedings.mlr.press/v202/santurkar23a.html</a></p>
+<p class="ref" id="ref-suh2026graph">Suh, J., Moon, S., &amp; Chang, S. (2026). Graph-Based Alternatives to LLMs for Human Simulation. In <i>Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)</i> (pp. 46479–46506). Association for Computational Linguistics. <a href="https://doi.org/10.18653/v1/2026.acl-long.2157">https://doi.org/10.18653/v1/2026.acl-long.2157</a></p>
+<p class="ref" id="ref-tan2024democratizing">Tan, Z., Zeng, Q., Tian, Y., Liu, Z., Yin, B., &amp; Jiang, M. (2024). Democratizing Large Language Models via Personalized Parameter-Efficient Fine-tuning. In <i>Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing</i> (pp. 6476–6491). Association for Computational Linguistics. <a href="https://doi.org/10.18653/v1/2024.emnlp-main.372">https://doi.org/10.18653/v1/2024.emnlp-main.372</a></p>
+<p class="ref" id="ref-toubia2025twin">Toubia, O., Gui, G. Z., Peng, T., Merlau, D. J., Li, A., &amp; Chen, H. (2025). Database Report: Twin-2K-500: A Data Set for Building Digital Twins of over 2,000 People Based on Their Answers to over 500 Questions. <i>Marketing Science</i>, <i>44</i>(6), 1446–1455. <a href="https://doi.org/10.1287/mksc.2025.0262">https://doi.org/10.1287/mksc.2025.0262</a></p>
+<p class="ref" id="ref-wang2025misportray">Wang, A., Morgenstern, J., &amp; Dickerson, J. P. (2025). Large language models that replace human participants can harmfully misportray and flatten identity groups. <i>Nature Machine Intelligence</i>, <i>7</i>(3), 400–411. <a href="https://doi.org/10.1038/s42256-025-00986-z">https://doi.org/10.1038/s42256-025-00986-z</a></p>
+<p class="ref" id="ref-wulff2025incommensurability">Wulff, D. U., &amp; Mata, R. (2025). Semantic embeddings reveal and address taxonomic incommensurability in psychological measurement. <i>Nature Human Behaviour</i>, <i>9</i>(5), 944–954. <a href="https://doi.org/10.1038/s41562-024-02089-y">https://doi.org/10.1038/s41562-024-02089-y</a></p>
+</div>
+
+<h2>Appendix B Images, cross-modal kernels and Plato's key (exploratory, open IPIP-4)</h2>
+<p><strong>Design.</strong> E11e gives both histories of the first 400 IPIP-4 test people to three readers: as text to a language model, as a picture to the same model in its vision–language form (Qwen3.5-9B, Gemma-3-4B), and as a picture to I-JEPA, a vision model trained without language (Assran et al. 2023). The registered picture, L1a, is a labelled bar chart of the 20 answers; amendment v3.18 added five glyphs of a six-number summary of the history: bars of the six numbers (L1a-agg, the same-information control), an Andrews curve (L2b), a colour field (L3), a Chernoff face (L2a) and a three-dimensional figure (L6). Each reader yields a 400 × 400 cosine kernel over people, compared with the kernel of the same people's history answers, which the reader sees, and of their ten Conscientiousness answers, which it does not. Metrics are mutual-kNN (k = 10, chance 0.025), RSA and linear CKA against 1,000 relabellings of people; we quote last-layer CKA (Table B1). A shape glyph was dropped beforehand, because it failed the pre-registered rendering audit in every version tried.</p>
+<p><strong>Caveats that apply to every result below.</strong> First, each picture feature is the mean of the last-layer states over image-token positions. Mean pooling discards spatial position, and the position of each bar is where a bar chart holds its information. Global properties of a glyph, such as colour, area and size, survive pooling. An advantage of a glyph may therefore mean "survives mean pooling" rather than "is better encoded". Second, renders were 256 px, while each reader resizes its input (I-JEPA works at 224 px; the earlier rendering audit used 96 px). We did not check that the bars remain legible after each reader's preprocessing. No linear probe of the 20 values from each feature was run. Third, the cross-modal comparisons are made within one model: the same Qwen3.5-9B or Gemma-3-4B backbone reads the text and the picture. PRH concerns independently trained models, so agreement here is within-model agreement. Fourth, Gemma-4-31B returned 2,020 invalid picture answers in V-M2-lite [TODO: denominator and unit], so statements about hosted models reading pictures rest on Qwen3.5-397B.</p>
+<p><strong>Text first; little room on the target.</strong> For the E+A history, the text kernel lies closest to the history answers: CKA 0.442 in Qwen3.5-9B and 0.388 in Gemma-3-4B. The bar chart in the same models follows at 0.269 and 0.105, and I-JEPA at 0.149. Text beats both picture readers with intervals excluding zero (Qwen: picture − text −0.173 [−0.195, −0.134]). Which picture reader comes second depends on the model, and on the ES+O history I-JEPA (0.357) reaches Qwen's text (0.318) and exceeds Gemma's (0.249; +0.108 [+0.052, +0.149]). Against the unseen Conscientiousness answers, every representation drops to 0.013–0.046 by CKA and 0.021–0.032 by mutual-kNN. Many CKA values clear the permutation null, by at most 0.021, but the headroom is small: the kernel of the history answers themselves reaches only 0.039 (E+A) and 0.064 (ES+O) against the kernel of C. Read as a share of that ceiling (v3.19 §6; mean of both histories, last layer), Qwen's text reaches 0.81, its bar chart 0.76, Gemma's text 0.61, Gemma's bar chart 0.33 and I-JEPA's bar chart 0.35. After correcting both numerator and ceiling for their chance level, the shares are 0.04–0.58. Against such a low ceiling, "nothing reaches the target" would overstate the result; the check simply has little room.</p>
+<p><strong>Reading H18.</strong> Under the rule of amendment v3.13, the L1a result fits neither the pattern that would favour LeCun's position (picture without language at or above picture in language, above text) nor "all low". Within Qwen3.5-9B, text and picture kernels agree: CKA 0.683 (E+A) and 0.765 (ES+O), more than either reaches with the answers; text against I-JEPA reaches 0.533 and 0.481. Gemma's image path does not (text ~ picture 0.131), which we read as a failure of that reader rather than as evidence. This is within-model agreement across modality. It is consistent with PRH (Huh et al. 2024) but is not the convergence of independently trained models that PRH describes, and it does not extend to the person's unseen answers. With the three-dimensional figure L6, the global metrics do show the LeCun ordering on the history answers (I-JEPA 0.751, Qwen picture 0.604, text 0.442). Mutual-kNN does not separate the three, and the gain traces to compression rather than modality.</p>
+<p><strong>Which render (v3.18).</strong> Against our forecast (L1a &gt; L1a-agg ≈ L2b &gt; L3 ≈ L2a; face no better than bars), the glyphs won by global metrics. On the E+A history, L6 (CKA 0.582–0.751 across readers) and the Chernoff face L2a (0.547–0.615) lie closer to the history answers than the 20-answer bars L1a (0.105–0.269) and than text; L2a falls to 0.307–0.342 on ES+O. Both beat the same-information bars L1a-agg in every reader (L6 − L1a-agg over both histories: +0.245 to +0.393, intervals above zero). At equal information, the encoding therefore matters, although with mean pooling this may mean that the glyph's global features survive pooling better than bar positions do. The caveat is information volume: L6 and L2a draw six numbers, whose own kernel already reaches 0.634 (E+A) and 0.513 (ES+O) against the full history answers. The glyphs approach that reference; they do not recover what the 20 answers add. On mutual-kNN the 20-answer bars still rank first among pictures for Qwen and, at k ≤ 5, for I-JEPA. Against C, no render separates from the others.</p>
+<p><strong>Plato's key (E11f).</strong> Following Cheng et al. (Cheng et al. 2026), E11f fits a ridge reader of the ten C answers in one model's representation (people 0–199) and carries it to another model through one orthogonal rotation with a common scale, fitted on the same people without targets; people 200–399 evaluate. The transfer share divides the transferred reader's gain over item means (P1) by the receiving model's own reader's gain. The denominator is the problem. Against P1's MSE of 1.432, own readers gain at most 0.014. Of 19 spaces, only two have intervals excluding zero: Qwen3.5-9B's middle layer on text, 0.010 [0.001, 0.018], and I-JEPA on the bar chart, 0.014 [0.003, 0.025]. Group shares are therefore ratios of noise: fixed-split intervals run from −3.09 to 5.31, and medians over 20 random splits of 0.83–1.15 show only that the rotation does not destroy an already negligible gain. Our four forecasts are formally met and uninformative.</p>
+<p>How much could a linear reader find at this sample size? Amendment v3.19 added a reference reader: the same ridge pipeline, fitted on the same 200 people, but reading the 20 raw history answers. It gains 0.053 [0.027, 0.080] over P1 (MSE 1.379 against 1.432). The best hidden-state reader, I-JEPA on the bar chart, reaches 0.26 [0.07, 0.50] of that gain, and Qwen3.5-9B's middle layer on text 0.18 [0.03, 0.37]. Measured against this reference, group transfer shares fall to 0.11–0.22. The null is thus partly expected at n = 200: the answers themselves give little to a linear reader trained on 200 people. The hidden states give less. The procedure works when there is something to carry. For the visible history answers own readers gain 0.63–1.16 over P1 (MSE 1.386), and last-layer shares fall from 0.60 between sizes to 0.49 between text and picture and 0.28 to I-JEPA. For C the result is negative but weak: a linear reader trained on 200 people finds almost no knowledge of the person's Conscientiousness in untrained hidden states, and only about a quarter of what it finds in the raw answers, so there is little to transfer.</p>
+<p><strong>Hosted models reading pictures (V-M2-lite).</strong> On the first 200 IPIP-4 test people, two hosted models predicted the ten target answers from the bar chart of the history instead of its text (v3.9), and Qwen3.5-397B also from the face rendering (v3.18). No picture channel came close to the cohort. Against P4 (MSE 1.302), Qwen3.5-397B lost +2.562 [2.268, 2.865] from the bars, almost entirely by level (L = 1.478), +0.403 [0.279, 0.528] from the face and +0.280 [0.193, 0.370] from the same history as text; the face beat the bars by 2.159 [1.956, 2.366] but stayed behind the text by 0.123 [0.052, 0.197]. Gemma-4-31B returned no valid distribution for 2,020 of the picture answers [TODO: denominator and unit], which were replaced by the fallback (the training item mean); its bar-chart score (+0.103 [0.044, 0.164] to P4, +0.007 [−0.054, 0.050] to item means) therefore mostly measures the fallback and is not read as picture skill. Neither model showed pairing from the picture (C̃ −0.025 [−0.079, 0.027] for Qwen; 0.000 [−0.036, 0.038] for Gemma). The pre-recorded forecasts — a picture not more accurate than text or P4, and the face not better than the bars — hold for the first and fail for the second. In a one-image reading probe each model returned all 20 bar values exactly, so the loss most likely lies in turning the picture into a prediction rather than in seeing it (one probe per model; not a reading-accuracy estimate). Qwen's level error of 1.478 on the bar chart points to a systematic failure of prompting or reading rather than to less information in the picture. The statement in Table 4 that predictions from pictures are worse than from text therefore holds for Qwen3.5-397B only.</p>
+<p><strong>Synthesis.</strong> With Section 4.5, the account is consistent but weakly tested. Hidden states of text and pictures encode the visible history well enough to agree within a model and across sizes. Against the person's unseen answers they reach part of a very low ceiling, and a linear reader trained on 200 people gets less from them than from the raw answers. Fine-tuned readers acquire pairing only when histories and targets are linked (Section 4.2), and ridge acquires it by regression. The explicit judgments of the hosted models carry the item structure, most of which is in the published scoring key, plus a modest amount beyond it (Section 4.5). But an item kernel describes the population: a large model can know how the items hang together without our being able to read from it where a given person sits.</p>
+<div class="tblock"><p class="caption"><strong>Table B1.</strong> Similarity of person kernels to the kernel of the history answers (linear CKA, last layer; E+A / ES+O history; 400 open IPIP-4 people). Text and pictures in a column were read by the same vision–language model; I-JEPA reads pictures only. Permutation 95th percentiles are at most 0.052 for answer comparisons and 0.062 for mutual ones. Person-bootstrap intervals for single CKA values often lie above the point estimate, so intervals are given in the text only for contrasts.</p>
+<table>
+<thead>
+<tr>
+<th>Representation</th>
+<th>Qwen3.5-9B</th>
+<th>Gemma-3-4B</th>
+<th>I-JEPA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Text of the history</td>
+<td>0.442 / 0.318</td>
+<td>0.388 / 0.249</td>
+<td>—</td>
+</tr>
+<tr>
+<td>L1a: bars of the 20 answers</td>
+<td>0.269 / 0.271</td>
+<td>0.105 / 0.146</td>
+<td>0.149 / 0.357</td>
+</tr>
+<tr>
+<td>L1a-agg: bars of the six numbers</td>
+<td>0.204 / 0.128</td>
+<td>0.290 / 0.270</td>
+<td>0.452 / 0.323</td>
+</tr>
+<tr>
+<td>L2b: Andrews curve</td>
+<td>0.221 / 0.168</td>
+<td>0.126 / 0.140</td>
+<td>0.173 / 0.196</td>
+</tr>
+<tr>
+<td>L3: colour field</td>
+<td>0.459 / 0.525</td>
+<td>0.402 / 0.263</td>
+<td>0.485 / 0.297</td>
+</tr>
+<tr>
+<td>L2a: Chernoff face</td>
+<td>0.547 / 0.342</td>
+<td>0.615 / 0.307</td>
+<td>0.563 / 0.307</td>
+</tr>
+<tr>
+<td>L6: three-dimensional figure</td>
+<td>0.604 / 0.514</td>
+<td>0.582 / 0.468</td>
+<td>0.751 / 0.601</td>
+</tr>
+<tr>
+<td>Reference: the six numbers themselves</td>
+<td>0.634 / 0.513</td>
+<td>0.634 / 0.513</td>
+<td>0.634 / 0.513</td>
+</tr>
+<tr>
+<td>Mutual: text ~ L1a in the same model</td>
+<td>0.683 / 0.765</td>
+<td>0.131 / 0.113</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Mutual: text ~ I-JEPA on L1a</td>
+<td>0.533 / 0.481</td>
+<td>0.522 / 0.428</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Any row above, against the C answers</td>
+<td>0.017–0.046</td>
+<td>0.013–0.036</td>
+<td>0.015–0.036</td>
+</tr>
+</tbody>
+</table></div>
+</body></html>
