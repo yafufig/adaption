@@ -33,6 +33,15 @@ Assumptions (stated; checked in code where possible -> JSON `checks`):
       subsample is set to 0 (counted). Subsamples are drawn without replacement (N = 2 000 is the full cohort).
   A6. Item bootstrap for E11c (1 000, seed 5151, not fixed in v3.8): a resampled item set contains duplicates;
       pairs of copies of the same item are excluded from the kNN search and from RSA, CKA uses the full matrix.
+  A7. v3.19 par. 5 (base "scale key"): K_key = 50 x 50 kernel of the published IPIP-50 key (adapter_identity_ipip.POSITIVE:
+      domain and key sign): +1 same domain and same key sign, -1 same domain and opposite sign, 0 different domains,
+      diagonal 1. K_key has massive ties; mutual-kNN breaks ties by the lower item index (as everywhere in E11), so
+      its kNN values depend on the item order within a key group (stated). In the |r| family |K_key| (same-domain
+      indicator) is used. Gain of a model kernel over the key: (a) metric(model) - metric(K_key) with the E11 people
+      bootstrap of K_ref (1 000, seed 4242, the same K_ref resamples as the E11 people bootstrap: per draw test
+      indices, then training indices, the latter discarded); (b) partial RSA = partial Pearson correlation of the
+      ranks (Spearman) of the model and K_ref upper triangles given the K_key upper triangle (average ranks for ties).
+      Reading (v3.19): "knowledge beyond the key" if the lower 95 % bound of (a) > 0 for CKA and for RSA.
   No distributional assumption is needed: all intervals are percentile intervals.
 
 Seeds: 1111 (item-permutation null), 4242 (people bootstrap), 7171 (E11b subsamples), 5151 (E11c item bootstrap).
@@ -173,6 +182,130 @@ def align(ka, kb, items=None):
 def fam(kernel, family, is_estimate):
     """Kernel as used in a family: |.| only for correlation estimates in the abs family."""
     return np.abs(kernel) if (family == "abs" and is_estimate) else kernel
+
+
+# ---- v3.19 par. 5: the scale-key base ----------------------------------------------------------------------
+
+KS_KEY = (3, 5, 10, 20)
+KEY_METRICS = ("mknn3", "mknn5", "mknn10", "mknn20", "rsa", "cka")
+
+
+def key_kernel():
+    """K_key from the IPIP-50 key (domain, sign) in load_ipip item order. Returns (K, sign)."""
+    from adapter_identity_ipip import POSITIVE
+    assert tuple(POSITIVE) == DOMAINS
+    sign = np.concatenate([np.where(np.isin(np.arange(1, 11), POSITIVE[d]), 1.0, -1.0) for d in DOMAINS])
+    k = np.where(DOMAIN[:, None] == DOMAIN[None, :], np.outer(sign, sign), 0.0)
+    np.fill_diagonal(k, 1.0)
+    return k, sign
+
+
+def _rank_c(v):
+    r = rankdata(v)
+    return r - r.mean()
+
+
+def _corr(a, b):
+    return float((a @ b) / np.sqrt((a @ a) * (b @ b)))
+
+
+def partial_from(r_mr, r_mk, r_rk):
+    return float((r_mr - r_mk * r_rk) / np.sqrt((1 - r_mk ** 2) * (1 - r_rk ** 2)))
+
+
+class _Prep:
+    """Pre-computed pieces of a fixed kernel for fast alignment with many K_ref draws."""
+
+    def __init__(self, k):
+        self.k = np.asarray(k, float)
+        self.masks = {kk: knn_mask(self.k, kk) for kk in KS_KEY}
+        self.rank = _rank_c(self.k[TRI])
+        c = _center(self.k)
+        self.c, self.cn = c, np.sqrt((c * c).sum())
+
+    def align(self, ref):
+        out = {f"mknn{kk}": float((self.masks[kk] & ref.masks[kk]).sum(axis=1).mean() / kk) for kk in KS_KEY}
+        out["rsa"] = _corr(self.rank, ref.rank)
+        out["cka"] = float((self.c * ref.c).sum() / (self.cn * ref.cn))
+        return out
+
+
+def key_analysis(train, test, kr, kernels, curve, boot=None, b=B_PBOOT, seed=SEED_PBOOT):
+    """v3.19 par. 5: K_key vs K_ref (metrics, N_eq) and gain of every model kernel over K_key (difference with the
+    people bootstrap of K_ref; partial RSA given K_key). kernels: name -> (K, is_estimate)."""
+    t0 = time.time()
+    kk, sign = key_kernel()
+    kp = corr_kernel(train)[0]
+    same = (DOMAIN[:, None] == DOMAIN[None, :]) & ~np.eye(50, dtype=bool)
+    checks = {"symmetric": bool(np.array_equal(kk, kk.T)), "diagonal_ones": bool(np.all(np.diag(kk) == 1.0)),
+              "values_in_-1_0_1": bool(np.isin(kk, (-1.0, 0.0, 1.0)).all()),
+              "positive_keyed_items": int((sign > 0).sum()),
+              "sign_agreement_with_K_people_within_domain": float((np.sign(kp[same]) == kk[same]).mean()),
+              "sign_agreement_with_K_ref_within_domain": float((np.sign(kr[same]) == kk[same]).mean())}
+    fams = ("signed", "abs")
+    preps = {f: {n: _Prep(fam(k, f, est)) for n, (k, est) in kernels.items()} for f in fams}
+    for f in fams:
+        preps[f]["K_key"] = _Prep(fam(kk, f, True))
+    names = list(kernels)
+    obs = {}
+    for f, ref in (("signed", kr), ("abs", np.abs(kr))):
+        rp = _Prep(ref)
+        obs[f] = {n: preps[f][n].align(rp) for n in names + ["K_key"]}
+        r_rk = _corr(rp.rank, preps[f]["K_key"].rank)
+        for n in names:
+            pm = preps[f][n]
+            obs[f][n]["partial_rsa_given_key"] = partial_from(_corr(pm.rank, rp.rank), _corr(pm.rank, preps[f]["K_key"].rank), r_rk)
+            obs[f][n]["rsa_with_K_key"] = _corr(pm.rank, preps[f]["K_key"].rank)
+    rng = np.random.default_rng(seed)
+    draws = {f: {n: {m: np.zeros(b) for m in KEY_METRICS + ("partial_rsa_given_key",)} for n in names + ["K_key"]}
+             for f in fams}
+    for i in range(b):
+        krb = corr_kernel(test[rng.integers(0, len(test), len(test))])[0]
+        rng.integers(0, len(train), len(train))             # same stream as people_bootstrap (training draw unused)
+        for f, ref in (("signed", krb), ("abs", np.abs(krb))):
+            rp = _Prep(ref)
+            r_rk = _corr(rp.rank, preps[f]["K_key"].rank)
+            for n in names + ["K_key"]:
+                a = preps[f][n].align(rp)
+                for m in KEY_METRICS:
+                    draws[f][n][m][i] = a[m]
+                if n != "K_key":
+                    pm = preps[f][n]
+                    draws[f][n]["partial_rsa_given_key"][i] = partial_from(
+                        a["rsa"], _corr(pm.rank, preps[f]["K_key"].rank), r_rk)
+    if boot is not None:                                     # same K_ref resamples as the E11 people bootstrap
+        n0 = next((n for n in names if n in boot), None)
+        if n0 is not None:
+            checks["bootstrap_stream_equals_E11_people_bootstrap"] = {
+                "kernel": n0, "max_abs_diff_mknn5_rsa_cka": float(max(np.abs(draws["signed"][n0][m] - boot[n0]["signed"][m]).max()
+                                                                     for m in ("mknn5", "rsa", "cka")))}
+    key = {}
+    for f in fams:
+        key[f] = {m: {"value": obs[f]["K_key"][m], "ci95_people": q(draws[f]["K_key"][m])} for m in KEY_METRICS}
+        for m in METRICS:
+            key[f][m]["N_eq"] = n_eq(obs[f]["K_key"][m], curve[f][m])
+            key[f][m]["N_eq_interp_loglinear"] = n_eq_interp(obs[f]["K_key"][m], curve[f][m])
+    gain = {}
+    for n in names:
+        gain[n] = {}
+        for f in fams:
+            row = {}
+            for m in KEY_METRICS:
+                d = draws[f][n][m] - draws[f]["K_key"][m]
+                row[m] = {"model": obs[f][n][m], "key": obs[f]["K_key"][m], "diff": obs[f][n][m] - obs[f]["K_key"][m],
+                          "diff_ci95_people": q(d)}
+            row["partial_rsa_given_key"] = {"value": obs[f][n]["partial_rsa_given_key"],
+                                            "ci95_people": q(draws[f][n]["partial_rsa_given_key"])}
+            row["rsa_with_K_key"] = obs[f][n]["rsa_with_K_key"]
+            row["beyond_key"] = bool(row["cka"]["diff_ci95_people"][0] > 0 and row["rsa"]["diff_ci95_people"][0] > 0)
+            gain[n][f] = row
+    return {"plan": "input/ideas/text-vs-cohort-plan-v3.19.md §5",
+            "definition": "K_key: +1 один домен и один знак ключа; −1 один домен, разный знак; 0 разные домены; диагональ 1 "
+                          "(ключ IPIP-50 = adapter_identity_ipip.POSITIVE); семейство |r| — |K_key|",
+            "reading": "«знание сверх ключа», если нижняя граница 95 % ИИ разности (модель − K_key) > 0 по CKA и по RSA",
+            "bootstrap": f"люди K_ref, {b}, зерно {seed} (те же пересэмплы, что у бутстрэпа E11)",
+            "ties_note": "у K_key массовые совпадения значений; mutual-kNN разрывает их по меньшему индексу пункта",
+            "checks": checks, "K_key_vs_K_ref": key, "gain_over_key": gain, "seconds": round(time.time() - t0, 1)}
 
 
 def q(v, lo=2.5, hi=97.5):
@@ -627,6 +760,12 @@ def analyze(args):
                 e11c[f"{label}|{lay}|{family}"] = row
         hs_diff = float(np.abs(hs[real]["mean"][-1] - hs[base]["mean"][-1]).max())
         e11c[f"{label}|check_hidden_states_differ"] = hs_diff
+    # v3.19 par. 5: base "scale key" (registered kernels + the two embeddings)
+    key_kernels = dict(registered)
+    for name, e in load_embeddings().items():
+        key_kernels[name] = (cos_kernel(e), False)
+    print("K_key (v3.19 §5) ...", flush=True)
+    key_res = key_analysis(train, test, kr, key_kernels, curve, boot=boot)
     # E11d: T5 (+ R5 when metrics are supplied) together with the r7 points
     pts = list(result["local"]["E11d"]["points"])
     t5fc = t5_forecasts()
@@ -644,6 +783,7 @@ def analyze(args):
                                     for r in hs.values()),
         "r5_caches": {n: {"n_valid": r["n_valid"], "complete": bool(r["complete"])} for n, r in r5.items()},
         "models": models, "N_eq": neq, "N_eq_interp_loglinear": neq_i, "layer_profiles_signed": profiles, "E11a": e11a, "E11c": e11c,
+        "K_key": key_res,
         "E11d": e11d(pts), "seconds": round(time.time() - t0, 1)}
     result["prognoses"] = prognoses(result)
     save_all(result)
@@ -894,6 +1034,43 @@ def render_md(r):
                           f"{e['real_minus_perm_ci95_items'][1]:+.3f}]" if "real_minus_perm" in e else "—")
                     lines.append(f"| {key.split('|')[0]} | {m} | {e['base']:.3f} | {e['delta_real']:+.3f} "
                                  f"[{e['delta_real_ci95_items'][0]:+.3f}, {e['delta_real_ci95_items'][1]:+.3f}] | {dp} | {rp} |")
+    kres = (r.get("hidden_states") or {}).get("K_key")
+    if kres:
+        ch_k = kres["checks"]
+        lines += ["", "## База «ключ шкалы» K_key (v3.19 §5; описательно)", "",
+                  kres["definition"] + ". " + kres["reading"] + f". ИИ — {kres['bootstrap']}. {kres['ties_note']}.", "",
+                  f"Проверки: симметрично {ch_k['symmetric']}, диагональ 1 {ch_k['diagonal_ones']}, значения ∈ {{−1, 0, 1}} "
+                  f"{ch_k['values_in_-1_0_1']}; совпадение знака K_key со знаком r людей внутри доменов: K_people "
+                  f"{ch_k['sign_agreement_with_K_people_within_domain']:.3f}, K_ref {ch_k['sign_agreement_with_K_ref_within_domain']:.3f}"
+                  + (f"; поток бутстрэпа = бутстрэп E11 (макс. |Δ| {ch_k['bootstrap_stream_equals_E11_people_bootstrap']['max_abs_diff_mknn5_rsa_cka']:.1e})"
+                     if "bootstrap_stream_equals_E11_people_bootstrap" in ch_k else "") + ".", "",
+                  "| Семейство | kNN3 | kNN5 | kNN10 | kNN20 | RSA | CKA | N_eq kNN5 / RSA / CKA |", "|---|---|---|---|---|---|---|---|"]
+        for f in ("signed", "abs"):
+            kv = kres["K_key_vs_K_ref"][f]
+
+            def kc(m):
+                return f"{kv[m]['value']:.3f} [{kv[m]['ci95_people'][0]:.3f}, {kv[m]['ci95_people'][1]:.3f}]"
+
+            def ne_k(m):
+                vi = kv[m].get("N_eq_interp_loglinear")
+                return f"{kv[m]['N_eq']}" + ("" if vi is None else f" (≈{vi:.0f})")
+            lines.append(f"| {f} | " + " | ".join(kc(m) for m in ("mknn3", "mknn5", "mknn10", "mknn20", "rsa", "cka")) +
+                         f" | {ne_k('mknn5')} / {ne_k('rsa')} / {ne_k('cka')} |")
+        lines += ["", "Прирост ядер сверх ключа (знаковое семейство; разность модель − K_key [95 % ИИ бутстрэпа людей K_ref]; "
+                  "частичная RSA при фиксированном K_key):", "",
+                  "| Ядро | kNN5: модель − ключ | RSA: модель − ключ | CKA: модель − ключ | частичная RSA | RSA(модель, ключ) | сверх ключа |",
+                  "|---|---|---|---|---|---|---|"]
+        for n, g in kres["gain_over_key"].items():
+            if "|mid" in n:
+                continue
+            sg = g["signed"]
+
+            def dc(m):
+                return f"{sg[m]['diff']:+.3f} [{sg[m]['diff_ci95_people'][0]:+.3f}, {sg[m]['diff_ci95_people'][1]:+.3f}]"
+            pr = sg["partial_rsa_given_key"]
+            lines.append(f"| {n} | {dc('mknn5')} | {dc('rsa')} | {dc('cka')} | {pr['value']:+.3f} [{pr['ci95_people'][0]:+.3f}, "
+                         f"{pr['ci95_people'][1]:+.3f}] | {sg['rsa_with_K_key']:.3f} | {'да' if sg['beyond_key'] else 'нет'} |")
+        lines += ["", "Средний слой, семейство |r| и kNN3/10/20 — в JSON (`hidden_states.K_key.gain_over_key`).", ""]
     lines += ["", "## Прогнозы автора из v3.8", "", "| # | Прогноз | Статус | Основание |", "|---|---|---|---|"]
     for p in r["prognoses"]:
         lines.append(f"| {p['id']} | {p['text']} | {p['status']} | {p['evidence']} |")

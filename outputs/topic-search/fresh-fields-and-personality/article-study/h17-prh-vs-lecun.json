@@ -7,13 +7,13 @@
   "input/ideas/text-vs-cohort-plan-v3.10.md (H14, H15)"
  ],
  "status": "описательно (v3.12); T5 и E11 — открытый IPIP‑4 / IPIP‑1 (разведка); вердиктов нет",
- "generated": "2026-12-06 06:29:55",
+ "generated": "2026-12-06 08:27:51",
  "script_sha256": "cc36c9ce095492497a54e168b809441aa8a2a1e1d8ed50949835e5d4e4c13fcd",
  "inputs_sha256": {
-  "e11_json": "3d8d931df45e65de3fb70e1bf39092eaca695c38edd342c2e5b17ad3167f3afb",
+  "e11_json": "a70d2b3ec7cecedd39b89b1819bc800e696c71ba6a8856c6022f21fdaf0470bf",
   "t5_json": "5c3aa790042d512007b60e6f7184a6ccbb71fe514259fe940622264815230e9b",
   "confirm5_json": null,
-  "confirm5_py": "7834b850e21c9c82229fe39d19aed947f8dd63f84716fd9efe8299ae474be649"
+  "confirm5_py": "d6560faa522c8e595ddafa9e27baa017a5683c81d319b4de1fc66b2eeda172e2"
  },
  "confirm5_file": null,
  "seeds": {
@@ -75,9 +75,33 @@
   "R5_behaviour": "нет данных (нет adapter-identity-confirm5-*.json с R5)",
   "confirm5_files_scanned": [
    {
+    "file": "adapter-identity-confirm5-ipip4-dryrun-0612.json",
+    "corpus": "ipip4",
+    "generated": "2026-12-06 01:42:20 MSK",
+    "R5": []
+   },
+   {
     "file": "adapter-identity-confirm5-ipip4-dryrun-0612b.json",
     "corpus": "ipip4",
     "generated": "2026-12-06 06:29:02 MSK",
+    "R5": []
+   },
+   {
+    "file": "adapter-identity-confirm5-ipip4-dryrun-v314.json",
+    "corpus": "ipip4",
+    "generated": "2026-12-05 02:32:39 MSK",
+    "R5": []
+   },
+   {
+    "file": "adapter-identity-confirm5-ipip4-dryrun-v319.json",
+    "corpus": "ipip4",
+    "generated": "2026-12-06 08:25:42 MSK",
+    "R5": []
+   },
+   {
+    "file": "adapter-identity-confirm5-ipip4-dryrun.json",
+    "corpus": "ipip4",
+    "generated": "2026-12-05 02:27:57 MSK",
     "R5": []
    }
   ]
@@ -4525,5 +4549,5 @@
  "checks_all_ok": true,
  "author_prediction": "(ii): структура растёт, уровень — нет (v3.12)",
  "caveat_small_n": "4 точки в ряду T5 и 4 в R5: вывод описательный; бутстрэп людей отражает точность точек, а не выборку моделей; перестановочный p при n = 4 не опускается ниже 0,083",
- "seconds": 40.7
+ "seconds": 80.0
 }

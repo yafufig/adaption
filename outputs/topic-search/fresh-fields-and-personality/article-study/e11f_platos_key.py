@@ -29,6 +29,11 @@ Procedure (v3.15), per split (fit F / eval E), per history h, per space:
 Splits: fixed (fit 0..199, eval 200..399; primary) + 20 random 200/200 splits, rng default_rng(9191).
 CV folds: permutation of F by default_rng(9191 + 1000 + split_id) cut into 5 blocks (split_id 0 = fixed).
 Bootstrap: eval people, 1 000 draws, default_rng(4343), on the fixed split; all pairs share the same draws.
+Reference reader (plan v3.19 par. 6): the same reader protocol (PCA k = min(256, rank), ridge with alpha by the same
+5-fold CV, fit 0..199, eval 200..399, the same random splits and bootstrap draws) on the 20 RAW history answers of
+history h (load_ipip IPIP-4 test, cols of h). It is the ceiling of what a linear reader can extract at n = 200; gains
+of the hidden-state readers (own and transfer) are also reported as shares of the reference gain over P1. For the
+target "hist" the reference reads the answers it is given (trivial ceiling; reported only for completeness).
 Not registered (labelled "control"/"sensitivity" in the output): key fitted on SHUFFLED fit correspondence
 (default_rng(9191 + 2000)); k = 64 and k = 16; P1 from the 2 000 IPIP-4 training people.
 
@@ -395,6 +400,11 @@ def cmd_analyze(args):
                         "share": "(MSE_P1 - MSE_transfer) / (MSE_P1 - MSE_own(R)); P1 = item means of the fit people"}
     fit, ev = np.arange(N_FIT), np.arange(N_FIT, N_PEOPLE)
     fixed = run_split(spaces, Y, fit, ev, 0, cohort_mean=cohort)
+    # v3.19 par. 6: reference reader on the 20 raw history answers (same protocol, same folds / splits / draws)
+    raw = [dict(model="raw20", channel="answers", layer="-", name="raw20|answers|-", d=20, source="load_ipip test 0..399",
+                X=[people[:, cols].astype(np.float64) for cols, _ in histories])]
+    ref_fixed = run_split(raw, Y, fit, ev, 0)
+    ref_split_gain = {t: [] for t in Y}
     print(f"fixed split done ({time.time() - t0:.0f}s, {nS} spaces)", flush=True)
     W = None if args.quick else boot_weights(len(ev), B_BOOT, SEED_BOOT)
     rng = np.random.default_rng(SEED_SPLIT)
@@ -404,7 +414,9 @@ def cmd_analyze(args):
     for s in range(n_splits):
         perm = rng.permutation(N_PEOPLE)
         o = run_split(spaces, Y, np.sort(perm[:N_FIT]), np.sort(perm[N_FIT:]), s + 1)
+        o_ref = run_split(raw, Y, np.sort(perm[:N_FIT]), np.sort(perm[N_FIT:]), s + 1)
         for t in Y:
+            ref_split_gain[t].append(float(o_ref[t]["se_p1"].mean() - o_ref[t]["se_own"][0].mean()))
             split_sh[t].append(share_point(o[t])[0])
             split_parts[t].append((o[t]["se_p1"].mean(), o[t]["se_own"].mean(1), o[t]["se_tr"].mean(2)))
     print(f"random splits done ({time.time() - t0:.0f}s)", flush=True)
@@ -459,6 +471,41 @@ def cmd_analyze(args):
                 block["matrix"][f"{names[d]} -> {names[r]}"] = cell
         block["groups"] = {lay: {g: summarize_group(p, o, sh, W, split_parts[t]) for g, p in gg.items()}
                            for lay, gg in groups.items()}
+        # v3.19 par. 6: reference reader (20 raw answers) and gains as shares of the reference gain
+        orf = ref_fixed[t]
+        assert np.allclose(orf["se_p1"], o["se_p1"])
+        ref_gain = float(orf["se_p1"].mean() - orf["se_own"][0].mean())
+        ref = {"input": "20 сырых ответов истории h (тот же протокол читателя)", "mse": float(orf["se_own"][0].mean()),
+               "profile_r": float(np.nanmean(orf["r_own"][0])), "gain_vs_P1": ref_gain, "k": int(orf["k"][0]),
+               "alpha_grid_index_h0_h1": orf["alpha_idx"][:, 0].tolist(),
+               "alpha_at_grid_edge": bool(np.isin(orf["alpha_idx"][:, 0], (0, len(ALPHA_EXP) - 1)).any())}
+        if W is not None:
+            ref_b = W @ o["se_p1"] - orf["se_own"][0] @ W.T
+            ref["gain_vs_P1_ci95"] = [float(x) for x in ci(ref_b)]
+        if ref_split_gain[t]:
+            ref["splits_median_gain"] = float(np.median(ref_split_gain[t]))
+        for i, n in enumerate(names):
+            g = block["own"][n]["gain_vs_P1"]
+            block["own"][n]["share_of_reference_gain"] = g / ref_gain if abs(ref_gain) > 1e-12 else None
+            if W is not None:
+                lo, hi = ci((W @ o["se_p1"] - o["se_own"][i] @ W.T) / ref_b)
+                block["own"][n]["share_of_reference_gain_ci95"] = [float(lo), float(hi)]
+        for d in range(nS):
+            for r in range(nS):
+                cell = block["matrix"][f"{names[d]} -> {names[r]}"]
+                cell["transfer_gain_share_of_reference"] = ((float(o["se_p1"].mean()) - cell["mse_transfer"]) / ref_gain
+                                                            if abs(ref_gain) > 1e-12 else None)
+        for lay, gg in groups.items():
+            for g, pairs in gg.items():
+                num = sum(float(o["se_p1"].mean()) - float(mse_tr[a, b_]) for a, b_ in pairs)
+                block["groups"][lay][g]["transfer_gain_share_of_reference"] = (num / (len(pairs) * ref_gain)
+                                                                               if abs(ref_gain) > 1e-12 else None)
+        own_g = {n: block["own"][n]["gain_vs_P1"] for n in names}
+        block["reference_raw20"] = ref
+        block["reference_check"] = {"reference_gain_ge_every_own_gain": bool(all(v <= ref_gain + 1e-12 for v in own_g.values())),
+                                    "max_own_gain": max(own_g.values()) if own_g else None,
+                                    "max_own_space": max(own_g, key=own_g.get) if own_g else None,
+                                    "spaces_above_reference": [n for n, v in own_g.items() if v > ref_gain + 1e-12]}
         block["diagonal_share_check"] = float(np.nanmax(np.abs(np.diag(sh) - 1))) if nS else None
         res["targets"][t] = block
     res["forecasts"] = forecasts(res, groups)
@@ -518,13 +565,33 @@ def write_md(path, res, names):
                 L.append(f"| {g} | {v['pairs']} | {fmt(v['share_fixed'])} | "
                          f"{'—' if c is None else fmt(c[0]) + '; ' + fmt(c[1])} | "
                          f"{'—' if s is None else fmt(s) + ' [' + fmt(v['splits_p10']) + '; ' + fmt(v['splits_p90']) + ']'} |")
-        L.append("\n### Свой читатель против P1 (знаменатель доли)\n\n| Пространство | k | MSE свой | выигрыш к P1 | ИИ 95 % | опр. | r профиля |\n|---|---|---|---|---|---|---|")
+        L.append("\n### Свой читатель против P1 (знаменатель доли) и эталон на сырых ответах (v3.19 §6)\n\n"
+                 "| Пространство | k | MSE свой | выигрыш к P1 | ИИ 95 % | опр. | доля эталона [ИИ] | r профиля |\n|---|---|---|---|---|---|---|---|")
+        rf = B.get("reference_raw20")
+        if rf:
+            c = rf.get("gain_vs_P1_ci95")
+            L.append(f"| **эталон: 20 сырых ответов** | {rf['k']} | {fmt(rf['mse'], 3)} | {fmt(rf['gain_vs_P1'], 3)} | "
+                     f"{'—' if c is None else fmt(c[0], 3) + '; ' + fmt(c[1], 3)} | — | 1 | {fmt(rf['profile_r'])} |")
         for n, v in B["own"].items():
             c = v.get("gain_vs_P1_ci95")
+            sc = v.get("share_of_reference_gain_ci95")
+            sh = v.get("share_of_reference_gain")
             L.append(f"| {n} | {v['k']} | {fmt(v['mse'], 3)} | {fmt(v['gain_vs_P1'], 3)} | "
                      f"{'—' if c is None else fmt(c[0], 3) + '; ' + fmt(c[1], 3)} | "
                      f"{'—' if 'share_defined' not in v else ('да' if v['share_defined'] else 'нет')}"
-                     f"{' (α на краю сетки)' if v['alpha_at_grid_edge'] else ''} | {fmt(v['profile_r'])} |")
+                     f"{' (α на краю сетки)' if v['alpha_at_grid_edge'] else ''} | "
+                     f"{fmt(sh) if sh is not None else '—'}{'' if sc is None else ' [' + fmt(sc[0]) + '; ' + fmt(sc[1]) + ']'} | "
+                     f"{fmt(v['profile_r'])} |")
+        if rf:
+            rc = B["reference_check"]
+            L.append(f"\nЭталон ≥ каждого читателя скрытых состояний (выигрыш к P1): "
+                     f"{'да' if rc['reference_gain_ge_every_own_gain'] else 'НЕТ: ' + ', '.join(rc['spaces_above_reference'])}"
+                     f" (макс. свой {fmt(rc['max_own_gain'], 3)} у {rc['max_own_space']}; эталон {fmt(rf['gain_vs_P1'], 3)}"
+                     + (f"; медиана 20 разбиений {fmt(rf['splits_median_gain'], 3)}" if "splits_median_gain" in rf else "") + ")."
+                     + (" Для цели «история» эталон читает поданные ему ответы — тривиальный потолок." if t == "hist" else ""))
+            L.append("\nПеренос в долях эталона (объединённо по группе): " + "; ".join(
+                f"{lay}/{g}: {fmt(v.get('transfer_gain_share_of_reference'))}" for lay, G in B["groups"].items()
+                for g, v in G.items() if not g.startswith("check")) + ".")
     L.append("\n## Прогнозы автора (цель C; описательно, без вердикта)\n")
     for lay, f in res["forecasts"].items():
         L.append(f"- слой {lay}: " + "; ".join(f"{k}: " + ", ".join(

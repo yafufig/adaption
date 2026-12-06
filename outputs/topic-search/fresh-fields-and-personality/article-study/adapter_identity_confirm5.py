@@ -35,7 +35,8 @@ ASSUMPTIONS (stated before running; checked in code where possible)
      all 1 600, checked against work/t5/inputs.npz), R5 / R5-icl the per-block ones of r5_scheduler (rng 1974 per
      block; blocks read from the scheduler logs and queue). The S1p path controls Q_a use the same permutations.
  A5. k: local cohort rivals SD(P4 cross-fit)/SD(X cross-fit) on 2 000 training people (r7.rival_k); T1 by its
-     cross-fit file (v3.6 par. 2); T2 / T5 on training 0-399 (adapter in-sample; conservative); R5 on training 0-399,
+     cross-fit file (v3.6 par. 2); T2 / T5 on training 0-399 (adapter in-sample; v3.19 par. 1: no direction of
+     the bias of k is claimed -- on IPIP-4 k_train 1.297 > k_test 1.230); R5 on training 0-399,
      R5-icl on training 0-99 (v3.7); constant forecasts: k undefined, C~ = 0.
  A6. R5 forecast = sum_d d p(d) of the parsed distribution; invalid answers (probs null after 3 attempts) are
      replaced by the training item mean P1 and counted. R5-mc = R5 - mean_j(R5 on training 0-399) + P1_j (v3 literal;
@@ -53,11 +54,28 @@ ASSUMPTIONS (stated before running; checked in code where possible)
      median envelope <= MSE(X) on the same people; also with the p10 / p90 envelope. If X beats the full-cohort
      envelope, N* = "> 2000" (censored above).
  A10. Negative control: target permutation j = default_rng(4040 + j).permutation(n), j = 1..100, on X's own people.
+ A11. v3.19 par. 1 (S-stack, sensitivity row of H10b / H11b / H12b; main verdicts unchanged): beta_j = OLS without
+     intercept of (y - P4) on (X - P4) on the OPENED IPIP-4 test people (P4 = ordinary cohort forecast, alpha 30, file
+     work/ipip4/pred-P4_item_ridge.npz): T5 / T2 all their IPIP-4 test people (T5-27B: its 800), R5 the first 200 if
+     that block is complete for the model (else "не проверено"), R5-icl likewise (no IPIP-4 test answers of R5-icl
+     exist -> "не проверено"). beta is applied unchanged to the corpus of the run: X-Sstack = P4 + beta (X - P4).
+     On corpus = ipip4 the fit and the evaluation people overlap: S-stack is in-sample there and informative only on
+     IPIP-5 (stated in the output). Same threshold -0.005, Holm within the S-stack row set.
+ A12. v3.19 par. 2 (H14, descriptive): N*_0 for X without cohort calibration (R5, R5-icl, text rules) and N*_trained
+     for X trained on the 2 000 cohort people (T1, T2/R3, T5; bounded above by their own training cohort; grid top
+     2 000). Envelope sensitivity min(P1_N, P2_N, P3_N, P4_N, P4-CV_N) on the SAME stored v3.6 subsamples (rng 6060,
+     200 per N; idx from curve-N*.npz): P2 = domain ridge (alpha 30), P3 = factor model (FA 5, random_state 0) as in
+     R7 v1.2, P4-CV = standardized ridge with alpha by KFold(5, shuffle, 0) inside the subsample over
+     (1, 3, 10, 30, 100, 300, 1000, 3000). As for P4, the extra rivals are fitted only for N >= 21 (envelope = P1 below).
+     Log-linear interpolation of N* between grid nodes (first crossing of the median envelope; descriptive).
+     Spearman rho(T5) is also reported without 27B and leave-one-out.
+ A13. v3.19 par. 4: P8_mice (pred-P8_mice.npz of adapter_identity_predict5.py stage `mice`) is a local X without verdict.
  No normality assumption except the v3.4 total-variance S1p CIs and the (b) criterion (normal by definition of v3.4).
 
 Seeds: 42 (bootstraps), 1974 (history permutations), 8149..8198 (pairings), 4041..4140 (negative control),
        4040 (registered v3 negative control), 4343 (training bootstrap), 7341 (LOO calibration shuffles),
-       0 (KFold), 6041..6140 (training-target permutations, stored files), 6060 (curve, stored files).
+       0 (KFold), 6041..6140 (training-target permutations, stored files), 6060 (curve, stored files),
+       1919 (v3.19 S-stack synthetic self-check only).
 
 Usage
   OMP_NUM_THREADS=3 .venv/bin/python A/adapter_identity_confirm5.py manifest-draft
@@ -128,7 +146,7 @@ GATE_VALID, GATE_SIGNAL_SD, GATE_MASS = 0.95, 0.05, 0.9
 LOCAL = ("P0_midpoint", "P1_item_mean", "PS_style_ridge", "P2_domain_ridge", "P3_factor_model", "P4_item_ridge",
          "P5_knn", "P6_softimpute", "P7_hgb", "T0_text_ridge", "H9a_text_rule", "H9b_abdurahman", "H9b_abdurahman_K5",
          "P4cv_ridge", "PS_plus_P4", "VM1", "VM1_v11_best_mix", "ridge_a3", "ridge_a100", "ridge_a1000", "ridge_a3000",
-         "T1_personal_lora")
+         "T1_personal_lora", "P8_mice")
 CONSTANT = ("P0_midpoint", "P1_item_mean")
 NO_COHORT_BEST = ("P0_midpoint", "H9a_text_rule", "H9b_abdurahman")    # v3 H9
 TRAINPERM_OBLIGATORY = ("PS_style_ridge", "P2_domain_ridge", "P3_factor_model", "P4_item_ridge", "P5_knn",
@@ -390,10 +408,11 @@ def closed_list_spec():
                   "ridge_a100": "плацебо-ворота H3", "ridge_a1000": "плацебо-ворота H3",
                   "T1_personal_lora": "T1 (H1, H1+, H2a, H2b, H3)", "P0_midpoint": "соперник H9 без когорты",
                   "H9a_text_rule": "соперник H9 без когорты", "H9b_abdurahman": "соперник H9 (Abdurahman 2023)",
-                  "H9b_abdurahman_K5": "описательно (H9-b, K=5)", "P1_item_mean": "эталон L/D, H10a, H4"}
+                  "H9b_abdurahman_K5": "описательно (H9-b, K=5)", "P1_item_mean": "эталон L/D, H10a, H4",
+                  "P8_mice": "описательно, без вердикта (MICE: IterativeImputer + BayesianRidge)"}
     for nm in LOCAL:
         L.append({"id": nm, "family": "local", "role": role_local.get(nm, "соперник P (описательно)"),
-                  "plan": "v2 задача 7; v3 §2; v3.4; v3.6"})
+                  "plan": "v3.19 §4" if nm == "P8_mice" else "v2 задача 7; v3 §2; v3.4; v3.6"})
     L.append({"id": "T1_personal_lora:train_crossfit5", "family": "local-train", "role": "k для C̃ T1 (v3.6 §2)",
               "plan": "v3.6 §2"})
     for nm in TRAINPERM_OBLIGATORY + TRAINPERM_DESCRIPTIVE:
@@ -431,6 +450,13 @@ def closed_list_spec():
     L.append({"id": "E11e", "family": "E11", "role": "кросс-модальное ядро (разведка)", "plan": "v3.9"})
     L.append({"id": "V-M2-lite", "family": "V", "role": "картинка против текста (разведка, тест IPIP-4 0–199)", "plan": "v3.9"})
     L.append({"id": "curve:N400", "family": "curve-extra", "role": "огибающая H16 при N = 400 (v3.10 Q3)", "plan": "v3.10"})
+    # v3.19 par. 1: inputs of the S-stack beta (opened IPIP-4 test people); T5 test4 arrays are inside the probs files
+    L.append({"id": "S-stack-fit:P4_item_ridge@ipip4", "family": "S-stack-fit", "role": "P4 на тестовых IPIP-4 для β S-stack",
+              "plan": "v3.19 §1"})
+    for m in HOSTED:
+        for v in ("R5", "R5-icl"):
+            L.append({"id": f"S-stack-fit:{v}:{m}", "family": "S-stack-fit",
+                      "role": f"ответы {v} на тестовых IPIP-4 0–{SSTACK_R5_PEOPLE - 1} для β S-stack", "plan": "v3.19 §1"})
     return L
 
 
@@ -624,6 +650,27 @@ def cmd_manifest_draft(args):
                 st = {"status": "не проверено", "reason": "протокол OPPU/Aplaud не зарегистрирован, GPU-бюджет занят рядом T5 (v3 §2: вторично)"}
             elif fam == "E11":
                 st = {"status": "не проверено", "reason": f"{e['plan']}: IPIP-5 не используется (разведка на открытых данных)"}
+            elif fam == "S-stack-fit":
+                if x.endswith("@ipip4"):
+                    p = CORPUS_DIR["ipip4"] / "pred-P4_item_ridge.npz"
+                    st = {"status": "есть", "files": [npz_entry(p)]} if p.exists() else \
+                        {"status": "не проверено", "reason": "нет pred-P4_item_ridge.npz IPIP-4"}
+                else:
+                    _, v, m = x.split(":", 2)
+                    variant = "icl" if v == "R5-icl" else "base"
+                    path = cache_file(variant, "test", m)
+                    if not path.exists():
+                        st = {"status": "не проверено", "reason": f"нет ответов {v} на тесте IPIP-4 ({rel(path)}): "
+                                                                  "строка S-stack для этой модели не проверяется"}
+                    else:
+                        cache, bad = read_cache(path)
+                        ok = complete_people(cache_arrays(cache, R5_OFFSET["test"], N_TEST, variant), variant)
+                        ent = {"path": rel(path), "sha256": sha256_file(path), "records": len(cache), "unparsed_lines": bad,
+                               "complete_prefix": prefix_len(ok)}
+                        st = ({"status": "есть", "files": [ent], "n_people": SSTACK_R5_PEOPLE}
+                              if prefix_len(ok) >= SSTACK_R5_PEOPLE else
+                              {"status": "не проверено", "files": [ent],
+                               "reason": f"блок 0–{SSTACK_R5_PEOPLE - 1} не полон (префикс {prefix_len(ok)})"})
             elif fam == "curve-extra":
                 p = d5 / "curve-N0400.npz"
                 st = ({"status": "есть", "files": [npz_entry(p)]} if p.exists() else
@@ -641,7 +688,8 @@ def cmd_manifest_draft(args):
            "registered_manifest_committed": committed,
            "plan_versions": {v: sha256_file(HERE / "input" / "ideas" / f"text-vs-cohort-plan-{v}.md")
                              for v in ("v3", "v3.1", "v3.2", "v3.3", "v3.4", "v3.5", "v3.5.1", "v3.6", "v3.7", "v3.8", "v3.9",
-                                       "v3.10", "v3.11", "v3.12", "v3.13", "v3.14")
+                                       "v3.10", "v3.11", "v3.12", "v3.13", "v3.14", "v3.15", "v3.16", "v3.17", "v3.18",
+                                       "v3.19")
                              if (HERE / "input" / "ideas" / f"text-vs-cohort-plan-{v}.md").exists()},
            "r5_arrays_written": write_arrays,
            "rules_recorded_in_advance": {
@@ -657,6 +705,14 @@ def cmd_manifest_draft(args):
                                    "отсечки; до этого load_ipip5_targets не вызывается никем (v3.11 §2)",
                "H16_v3.14": "наклон X-cal сжат к 1: b = 1 + (b_OLS − 1)·N/(N + 20), N ≤ 2 — сдвиг; кандидаты R5, R5-icl, T1; "
                             "сетка до 200; ΔN — медиана по подвыборкам",
+               "S_stack_v3.19": "чувствительность H10b/H11b/H12b: β_j по OLS без свободного члена на открытых тестовых "
+                                "IPIP-4 (T5 — все его люди теста, 27B — 800; R5 — первые 200 при полном блоке; R5-icl — "
+                                "нет ответов на тесте IPIP-4 → «не проверено»), применяется к IPIP-5 без изменений; "
+                                "порог −0,005; основные вердикты не меняются",
+               "N_star_v3.19": "N*₀ / N*_trained; огибающая-чувствительность min(P1, P2, P3, P4, P4-CV) на тех же "
+                               "подвыборках v3.6 (rng 6060, 200); лог-линейная интерполяция N*; ρ(T5) без 27B",
+               "P8_mice_v3.19": "IterativeImputer(BayesianRidge, max_iter=10, sample_posterior=False, random_state=0) на 2 000 "
+                                "обучающих IPIP-4; описательно, без вердикта",
                "refutation_rule_v3.14": "«опровергнута» = 95 % граница по ту сторону порога И Holm-p < 0,05 внутри гипотезы; "
                                         "H3 — по v3.4",
                "post_opening": "SD бутстрэпа обучающих для S1p (B = 1 000, rng 4343), LOO-калибровка S1c, конверсия кэшей "
@@ -691,6 +747,7 @@ class Data:
         self.y_tr = train[:, TARGET].astype(float)
         self.cohort_mean = self.y_tr.mean(0)
         self.statements = statements
+        self.test4_truth = test4[:, TARGET].astype(float)      # opened IPIP-4 test (v3.19 S-stack fit people)
         self.checks = {}
         if corpus == "ipip4":
             inputs = test4.astype(np.float64)
@@ -1103,6 +1160,173 @@ def derived_forecasts(data, x, ref_train_cf, ref_test_real):
     return out
 
 
+# ---- v3.19 par. 1: S-stack (beta fitted on the opened IPIP-4 test people) -----------------------------------
+
+SSTACK_R5_PEOPLE = 200
+SSTACK_SYNTH_SEED = 1919
+
+
+def s_stack_ipip4_forecasts(data, x):
+    """X's real forecasts on the opened IPIP-4 test people used to fit the S-stack beta (v3.19 par. 1).
+    Returns (people_idx, [x_h0, x_h1], source) or (None, None, reason)."""
+    nm = x.name
+    if x.family in ("T5", "T2"):
+        p = T5_PROBS / f"probs-{nm}.npz"
+        if not p.exists():
+            return None, None, f"нет файла {rel(p)}"
+        with np.load(p) as z:
+            if "test4" not in z.files:
+                return None, None, "в файле нет массива test4"
+            e = (z["test4"].astype(float) * DIGITS).sum(-1)
+        n = e.shape[0]
+        real = [np.where(np.isfinite(e[:, h, 0]), e[:, h, 0], data.cohort_mean) for h in range(2)]
+        return np.arange(n), real, {"probs": rel(p), "sha256": sha256_file(p), "people": f"0–{n - 1} (все его тестовые IPIP-4)"}
+    if x.family in ("R5", "R5-icl", "R5-secondary"):
+        variant = "icl" if x.family == "R5-icl" else "base"
+        model = nm.split(":", 1)[1]
+        path = cache_file(variant, "test", model)
+        if not path.exists():
+            return None, None, (f"нет ответов {x.family} на тесте IPIP-4 ({rel(path)}) — S-stack не проверено")
+        cache, _ = read_cache(path)
+        arr = cache_arrays(cache, R5_OFFSET["test"], N_TEST, variant)
+        ok = complete_people(arr, variant)
+        if prefix_len(ok) < SSTACK_R5_PEOPLE:
+            return None, None, f"блок 0–{SSTACK_R5_PEOPLE - 1} на тесте IPIP-4 не полон (полный префикс {prefix_len(ok)})"
+        e = arr["expect"][:SSTACK_R5_PEOPLE]
+        e = np.where(np.isfinite(e), e, data.cohort_mean)
+        return (np.arange(SSTACK_R5_PEOPLE), [e[:, h, 0] for h in range(2)],
+                {"cache": rel(path), "sha256": sha256_file(path), "people": f"0–{SSTACK_R5_PEOPLE - 1}",
+                 "invalid_replaced_by_P1": int((~np.isfinite(arr["expect"][:SSTACK_R5_PEOPLE, :, 0])).sum())})
+    return None, None, f"семья {x.family}: S-stack не предусмотрен"
+
+
+def s_stack_beta(data, x, p4_ipip4_real):
+    """beta_j per history (OLS without intercept of (y - P4) on (X - P4)) on the opened IPIP-4 test people."""
+    idx, real, src = s_stack_ipip4_forecasts(data, x)
+    if idx is None:
+        return {"status": "не проверено", "reason": src}
+    y = data.test4_truth[idx]
+    beta = [stack_fit(y, p4_ipip4_real[h][idx], real[h]) for h in range(2)]
+    return {"status": "есть", "beta": beta, "n_fit": int(len(idx)), "source": src,
+            "beta_mean": float(np.mean(beta)), "beta_per_history_item": [b.tolist() for b in beta]}
+
+
+def s_stack_selfcheck():
+    """Synthetic: y = base + beta_true (x - base) + noise -> stack_fit recovers beta_true (v3.19 code check)."""
+    rng = np.random.default_rng(SSTACK_SYNTH_SEED)
+    n = 5000
+    base = rng.normal(3.0, 0.6, (n, 10))
+    x = base + rng.normal(0.0, 1.0, (n, 10))
+    beta_true = np.linspace(-0.2, 0.9, 10)
+    y = base + beta_true * (x - base) + rng.normal(0.0, 0.5, (n, 10))
+    b = stack_fit(y, base, x)
+    return float(np.abs(b - beta_true).max())
+
+
+# ---- v3.19 par. 2: N* sensitivity of the envelope ----------------------------------------------------------
+
+SENS_GRID = tuple(n for n in CURVE_GRID if n >= 21)
+P4CV_GRID = (1.0, 3.0, 10.0, 30.0, 100.0, 300.0, 1000.0, 3000.0)        # as adapter_identity_predict5 P4CV_GRID
+
+
+def curve_sensitivity(data, checks=None):
+    """Per N >= 21 of the v3.6 curve (stored subsample idx, rng 6060): person-MSE (S, 1600) of P2 (domain ridge),
+    P3 (factor model), P4-CV (alpha by 5-fold CV inside the subsample) fitted on the subsample, real histories.
+    Cached on `data`. `checks` (list) receives the reproduction checks."""
+    if getattr(data, "_curve_sens", None) is not None:
+        return data._curve_sens
+    import adapter_identity_vm1 as vm1
+    from adapter_identity_audit import predict
+    from sklearn.decomposition import FactorAnalysis
+    t0 = time.time()
+    d = CORPUS_DIR[data.corpus]
+    hist = r7.histories_for("CSN")
+    y_all = data.y_tr
+    out = {"N": {}, "alpha_counts": {}}
+    for n in SENS_GRID:
+        p = d / f"curve-N{n:04d}.npz"
+        if not p.exists():
+            continue
+        with np.load(p) as z:
+            idxs = z["idx"].astype(np.int64)
+            p4_stored = z["P4"] if "P4" in z.files else None
+        M = {k: np.zeros((len(idxs), N_TEST)) for k in ("M2", "M3", "M4cv")}
+        alphas = []
+        for si, ix in enumerate(idxs):
+            fit = data.train[ix]
+            yf = y_all[ix]
+            fa = FactorAnalysis(n_components=5, random_state=0).fit(fit.astype(float))
+            cov = fa.components_.T @ fa.components_ + np.diag(fa.noise_variance_)
+            acc = {k: np.zeros(N_TEST) for k in M}
+            for h, (cols, groups, _) in enumerate(hist):
+                xt = data.test[:, cols]
+                p2 = predict(r7.domain_scores(fit[:, cols], cols), r7.domain_scores(xt, cols), yf)
+                fa_b = cov[np.ix_(TARGET, cols)] @ np.linalg.pinv(cov[np.ix_(cols, cols)])
+                p3 = fa.mean_[TARGET] + (xt - fa.mean_[cols]) @ fa_b.T
+                err, _ = vm1.cv_curve(fit[:, cols], yf, groups, "P4_alpha", P4CV_GRID)
+                a = min(P4CV_GRID, key=lambda a_: err[a_])
+                alphas.append(a)
+                p4cv = vm1.fit_predict("P4_alpha", a, groups, fit[:, cols], yf, [xt])[0][0]
+                for k, pr in (("M2", p2), ("M3", p3), ("M4cv", p4cv)):
+                    acc[k] += np.square(pr - data.truth).mean(1) / 2
+                if checks is not None and n == SENS_GRID[0] and si < 2 and p4_stored is not None:
+                    p4 = predict(fit[:, cols], xt, yf)
+                    checks.append({"check": f"N* чувствительность: P4 пересчитан = curve-N{n:04d} (подвыборка {si}, история {h})",
+                                   "expected": "< 1e-10", "got": f"{np.abs(p4 - p4_stored[si][:, h]).max():.1e}",
+                                   "ok": bool(np.abs(p4 - p4_stored[si][:, h]).max() < 1e-10)})
+                if checks is not None and n == 2000:
+                    for nm, pr in (("P2_domain_ridge", p2), ("P3_factor_model", p3), ("P4cv_ridge", p4cv)):
+                        with np.load(d / f"pred-{nm}.npz") as zz:
+                            dd = float(np.abs(zz["real"][:, h] - pr).max())
+                        checks.append({"check": f"N* чувствительность: {nm} при N = 2 000 = pred-{nm} (история {h})",
+                                       "expected": "< 1e-8", "got": f"{dd:.1e}", "ok": dd < 1e-8})
+            for k in M:
+                M[k][si] = acc[k]
+        out["N"][n] = M
+        out["alpha_counts"][n] = {f"{a:g}": int(np.sum(np.array(alphas) == a)) for a in P4CV_GRID}
+        log("curve sensitivity N", n, f"{time.time() - t0:.0f}s")
+    out["seconds"] = round(time.time() - t0, 1)
+    data._curve_sens = out
+    return out
+
+
+def envelope_medians(curve, idx, sens=None):
+    """Median (over subsamples) of the per-subsample envelope on people idx; main = min(P1, P4); sens adds P2, P3, P4-CV."""
+    med = {}
+    for n in CURVE_GRID:
+        z = curve["N"].get(n)
+        if z is None:
+            continue
+        e = z["M1"][:, idx].mean(1)
+        if z["M4"] is not None:
+            e = np.minimum(e, z["M4"][:, idx].mean(1))
+        if sens is not None and n in sens["N"]:
+            for k in ("M2", "M3", "M4cv"):
+                e = np.minimum(e, sens["N"][n][k][:, idx].mean(1))
+        med[n] = float(np.median(e))
+    return med
+
+
+def n_star_interp(med, mse_x):
+    """Log-linear interpolation of N* between grid nodes at the first crossing of the median envelope (descriptive)."""
+    ns = sorted(med)
+    if not ns:
+        return None, "нет кривой"
+    if med[ns[0]] <= mse_x:
+        return float(ns[0]), f"≤ {ns[0]} (огибающая уже при N = {ns[0]} не хуже X)"
+    for n0, n1 in zip(ns, ns[1:]):
+        if med[n1] <= mse_x:
+            t = (med[n0] - mse_x) / (med[n0] - med[n1])
+            v = float(np.exp(np.log(n0) + t * (np.log(n1) - np.log(n0))))
+            return v, f"{v:.0f} (между {n0} и {n1})"
+    return None, f"> {ns[-1]}"
+
+
+def n_star_from_med(med, mse_x):
+    hit = [n for n in CURVE_GRID if n in med and med[n] <= mse_x]
+    return hit[0] if hit else "> 2000"
+
+
 # ---- hypothesis helpers ------------------------------------------------------------------------------------
 
 def outcome_threshold(est, thr, confirm_side, p_holm):
@@ -1150,6 +1374,7 @@ class Analysis:
     def __init__(self, data, xs, b_train, keep=None, sd_train=None, light=False):
         self.data, self.xs, self.b_train, self.keep, self.light = data, xs, b_train, keep, light
         self.sd_train_given = sd_train
+        self.sens_checks = []
         self.samples = {}
         self.res = {}
         self.arr = {}
@@ -1725,6 +1950,49 @@ def run_analysis(data, xs, b_train, keep=None, sd_train=None, light=False, explo
     V["H10b"] = {"rule": "Δst = MSE(R5-stack) − MSE(P4); подтверждение нижняя > −0,005; опровержение верхняя < −0,005 + Holm; "
                          "P4-CV — квалификатор (v3.4 §6)", "X": rows_b, "verdict": aggregate(rows_b, "нет R5")}
     V["H10c"] = {"rule": "описательно: L/(MSE(R5) − MSE(P1)); Δ(R5-cal − P4) против 0,10", "X": h10c}
+    # v3.19 par. 1: S-stack sensitivity (beta from the opened IPIP-4 test people), separate rows, same threshold
+    with np.load(CORPUS_DIR["ipip4"] / "pred-P4_item_ridge.npz") as z4:
+        p4_ipip4 = [z4["real"][:, h].astype(float) for h in range(2)]
+    if data.corpus == "ipip4":
+        assert all(np.array_equal(a, b) for a, b in zip(p4_ipip4, p4.real))
+
+    def s_stack_block(nms, hyp):
+        rows_in, fits = {}, {}
+        for nm in nms:
+            x = xs[nm]
+            f = s_stack_beta(data, x, p4_ipip4)
+            fits[nm] = {k: v for k, v in f.items() if k != "beta"}
+            if f["status"] != "есть":
+                continue
+            pos = A.arr[nm]["pos"]
+            s_ = A.samples[A.arr[nm]["sample"]]
+            ids = x.idx[pos]
+            p4r = [r[ids] for r in p4.real]
+            pred = [p4r[h] + f["beta"][h] * (x.real[h][pos] - p4r[h]) for h in range(2)]
+            mse = r7.person_mse(pred, s_.truth)
+            d_, dcv = mse - s_.mse_p4, mse - s_.mse_p4cv
+            fits[nm]["eval_people_also_in_fit"] = (int(np.isin(ids, np.arange(f["n_fit"])).sum())
+                                                   if data.corpus == "ipip4" else 0)
+            rows_in[nm] = {"est": summ(d_, s_.boot(d_)), "boot": s_.boot(d_),
+                           "extra": {"P4CV_qualifier": summ(dcv, s_.boot(dcv)), "beta_mean": f["beta_mean"],
+                                     "n_fit": f["n_fit"], "mse": float(mse.mean()),
+                                     "beta_main_mean": derived.get(nm, {}).get("beta_mean")}}
+        rows = threshold_hypothesis(rows_in, -0.005, "gt")
+        return {"rule": f"{hyp} S-stack (v3.19 §1): Δ = MSE(P4 + β_IPIP-4·(X − P4)) − MSE(P4); β_j — OLS без свободного "
+                        "члена на открытых тестовых IPIP-4; подтверждение нижняя > −0,005; опровержение верхняя < −0,005 + "
+                        "Holm (внутри строки S-stack)", "X": rows, "fit": fits,
+                "verdict": aggregate(rows, "нет X с β по тестовым IPIP-4"),
+                "note": ("на IPIP-4 S-stack in-sample (β подогнан на тех же людях), информативен только на IPIP-5"
+                         if data.corpus == "ipip4" else "β по открытым тестовым IPIP-4 применён к IPIP-5 без изменений")}
+
+    class _Probe:                                   # beta availability for every hosted model (readiness for IPIP-5)
+        def __init__(self, name, family):
+            self.name, self.family = name, family
+    V["S_stack"] = {"plan": "v3.19 §1 (чувствительность; основные вердикты H10b/H11b/H12b не меняются)",
+                    "H10b": s_stack_block(r5, "H10b"),
+                    "beta_fit_availability": {f"{fam_}:{m}": {k: v for k, v in s_stack_beta(
+                        data, _Probe(f"{fam_}:{m}", fam_), p4_ipip4).items() if k != "beta"}
+                        for fam_ in ("R5", "R5-icl") for m in HOSTED}}
     # H11
     if t5_main:
         s = A.samples[A.arr[t5_main]["sample"]]
@@ -1742,6 +2010,7 @@ def run_analysis(data, xs, b_train, keep=None, sd_train=None, light=False, explo
                   if a_ == "подтверждена" and b_ == "подтверждена" and s1 == "подтверждена" else
                   "(б) главный результат меняется на «где LLM добавляет к когорте», сценарий D′" if "опровергнута" in (a_, b_)
                   else "ни (а), ни (б) не выполнены полностью")
+        V["S_stack"]["H11b"] = s_stack_block([t5_main], "H11b")
         V["H11"] = {"model": t5_main, "substitution": t5_rule, "H11a": r11a, "H11b": r11b,
                     "H11c": h11c if h11c is not None else "не проверена (нет T5-perm того же размера на тех же людях)",
                     "H3_for_T5": V["H3"]["X"].get(t5_main, "не применима (нижняя граница C̃̄ ≤ 0)"),
@@ -1764,8 +2033,12 @@ def run_analysis(data, xs, b_train, keep=None, sd_train=None, light=False, explo
         V["H12"] = {"H12a": threshold_hypothesis(ra, -0.02, "gt"), "H12b": threshold_hypothesis(rb, -0.005, "gt"),
                     "H12c": threshold_hypothesis(rc, 0.0, "gt"), "N": icl_status}
         V["H12"]["verdict"] = {k: aggregate(V["H12"][k]) for k in ("H12a", "H12b", "H12c")}
+        V["S_stack"]["H12b"] = s_stack_block(icl, "H12b")
     else:
         V["H12"] = {"verdict": {"H12a": "не проверена", "H12b": "не проверена", "H12c": "не проверена"}, "N": icl_status}
+        V["S_stack"]["H12b"] = {"verdict": "не проверена (нет R5-icl в прогоне)", "X": {}}
+    if "H11b" not in V["S_stack"]:
+        V["S_stack"]["H11b"] = {"verdict": "не проверена (нет T5 для H11)", "X": {}}
     # H13 (V-M1)
     if "VM1" in xs:
         import adapter_identity_vm1 as vm1
@@ -1779,6 +2052,7 @@ def run_analysis(data, xs, b_train, keep=None, sd_train=None, light=False, explo
     text_nc = [nm for nm in ("H9a_text_rule", "H9b_abdurahman") if nm in xs]
     h14 = {}
     nboot_cache = {}
+    sens = curve_sensitivity(data, checks=A.sens_checks) if not light else None
     for nm in llm + text_nc:
         x = xs[nm]
         pos = A.arr[nm]["pos"]
@@ -1793,6 +2067,21 @@ def run_analysis(data, xs, b_train, keep=None, sd_train=None, light=False, explo
             row["N_star_boot_q025_q975"] = [float(np.quantile(fin, .025)), float(np.quantile(fin, .975))]
             row["N_star_boot_share_gt2000"] = float(np.isinf(draws).mean())
             nboot_cache[nm] = fin
+        # v3.19 par. 2: N*_0 vs N*_trained; interpolation; envelope sensitivity min(P1, P2, P3, P4, P4-CV)
+        trained = xs[nm].family in ("T1", "T2", "T5")
+        row["N_star_kind"] = "N*_trained" if trained else "N*₀"
+        if trained:
+            row["N_star_note"] = ("ограничен сверху собственной обучающей когортой (2 000 обучающих IPIP-4); верхняя "
+                                  "граница сетки — 2 000")
+        med = envelope_medians(curve, idx)
+        assert n_star_from_med(med, R[nm]["mse"]) == ns["median"]
+        row["N_star_interp"], row["N_star_interp_label"] = n_star_interp(med, R[nm]["mse"])
+        row["envelope_median_main"] = med
+        if sens is not None:
+            med_s = envelope_medians(curve, idx, sens)
+            row["N_star_sens"] = n_star_from_med(med_s, R[nm]["mse"])
+            row["N_star_sens_interp"], row["N_star_sens_interp_label"] = n_star_interp(med_s, R[nm]["mse"])
+            row["envelope_median_sens"] = med_s
         h14[nm] = row
     rho = {}
     from scipy.stats import spearmanr
@@ -1815,8 +2104,40 @@ def run_analysis(data, xs, b_train, keep=None, sd_train=None, light=False, explo
                        "note": None if np.isfinite(r_) else "N* одинаковы у всех моделей — ρ не определён",
                        "rho_boot_ci95_people": br,
                        "excluded_no_size": [n for n in members if n not in mem]}
+        # v3.19 par. 2: interpolated / sensitivity N*, leave-one-out and (T5) without 27B
+        def rho_of(vals, keep=None):
+            kk = [i for i in range(len(mem)) if keep is None or keep(mem[i])]
+            if len(kk) < 3:
+                return None
+            v_ = [vals[i] for i in kk]
+            if len(set(v_)) < 2:
+                return "не определён (все N* равны)"
+            rr = spearmanr(lsz[kk], v_).statistic
+            return float(rr) if np.isfinite(rr) else None
+        ival = lambda v: 4000.0 if v is None else float(v)  # noqa: E731
+        series_vals = {"median": [val(h14[n]["N_star_median"]) for n in mem],
+                       "interp": [ival(h14[n]["N_star_interp"]) for n in mem]}
+        if all("N_star_sens" in h14[n] for n in mem):
+            series_vals["sens"] = [val(h14[n]["N_star_sens"]) for n in mem]
+            series_vals["sens_interp"] = [ival(h14[n]["N_star_sens_interp"]) for n in mem]
+        rho[series]["v3_19"] = {
+            "values": {k: dict(zip(mem, v)) for k, v in series_vals.items()},
+            "rho": {k: rho_of(v) for k, v in series_vals.items()},
+            "leave_one_out": {k: {f"без {m}": rho_of(v, keep=lambda q, m=m: q != m) for m in mem}
+                              for k, v in series_vals.items()},
+            "note": "значения «> 2000» кодируются 4 000; ρ при n = 3 точек — только описательно"}
+        if series == "T5":
+            rho[series]["v3_19"]["without_27b"] = {k: rho_of(v, keep=lambda q: not q.startswith("t5-27b"))
+                                                   for k, v in series_vals.items()}
     V["H14"] = {"rule": "N* (v3 H4 / v3.6) для всех LLM-X и текстовых без когорты; Спирмен ρ(log параметров, N*) по T5 и R5; "
                         "описательно; бутстрэп людей для N* (1 000 выборок)", "X": h14, "spearman": rho,
+                "v3_19": {"kinds": "N*₀ — X без когортной калибровки (R5, R5-icl, текстовые); N*_trained — X, обученные на "
+                                   "2 000 людях когорты (T1, T2/R3, T5): ограничены сверху своей обучающей когортой",
+                          "sensitivity": "огибающая min(P1_N, P2_N, P3_N, P4_N, P4-CV_N) на тех же подвыборках v3.6 "
+                                         "(rng 6060, 200 на N); P2/P3/P4-CV — только при N ≥ 21, как P4",
+                          "interpolation": "лог-линейная между узлами сетки в первом пересечении медианной огибающей",
+                          "sensitivity_seconds": sens["seconds"] if sens else None,
+                          "P4CV_alpha_counts_in_subsamples": sens["alpha_counts"] if sens else None},
                 "author_prediction": "N* ≤ 50 у всех X; рост с размером незначим",
                 "author_prediction_N_star_le_50_all": all(v["N_star_median"] != "> 2000" and v["N_star_median"] <= 50
                                                           for n, v in h14.items() if n in llm) if llm else None,
@@ -1829,6 +2150,7 @@ def run_analysis(data, xs, b_train, keep=None, sd_train=None, light=False, explo
         ld = (R[nm].get("L_D") or {}).get("literal")
         den = R[nm]["delta_P4"]["mean"]
         h15[nm] = {"L_level": ld["L_level"]["mean"] if ld else None, "mse_minus_P4": den,
+                   "mse_minus_P4CV": R[nm]["delta_P4CV"]["mean"],
                    "level_share_of_loss": (ld["L_level"]["mean"] / den) if (ld and den > 0) else None,
                    "C_tilde_bar_ratio_to_P4": R[nm]["C_tilde_bar"]["mean"] / p4c if p4c else None,
                    "C_tilde_ratio_to_P4_single": R[nm]["C_tilde"]["mean"] / s.p4_ref["res"]["C"]["mean"],
@@ -2040,16 +2362,52 @@ def markdown(out):
         L.append(f"| H13 | {V['H13']['verdict']} | K = {V['H13']['K_per_history']} |")
     if "H16" in V:
         L.append(f"| H16 | {V['H16']['verdict']} | лучший X: {V['H16'].get('best_X')} |")
+    for hk, vv in (V.get("S_stack") or {}).items():
+        if hk in ("H10b", "H11b", "H12b"):
+            L.append(f"| {hk} S-stack (v3.19 §1, чувствительность) | {vv.get('verdict')} | {vv.get('note', '')} |")
     L.append("| H14, H15 | описательно | см. ниже |")
     L.append("")
     for h in ("H1", "H1+", "H2a", "H9", "H10a", "H10b"):
         rows = V.get(h, {}).get("X", {})
         if not rows:
             continue
-        L.append(f"### {h}\n\n{V[h]['rule']}\n\n| X | оценка | 95 % ИИ | p (одност.) | p Holm | исход |\n|---|---|---|---|---|---|")
+        L.append(f"### {h}\n\n{V[h]['rule']}\n\n| X | оценка | 95 % ИИ | Δ к P4‑CV [95 %] | p (одност.) | p Holm | исход |"
+                 "\n|---|---|---|---|---|---|---|")
         for nm, r in rows.items():
-            L.append(f"| {nm} | {fmt(r['mean'])} | {fci(r['ci95'])} | {r['p_one_sided_refute']:.4f} | {r['p_holm']:.4f} | {r['outcome']} |")
+            if h in ("H1", "H1+"):
+                dcv = out["X"][nm]["delta_P4CV"]
+            elif h == "H10b":
+                dcv = r.get("P4CV_qualifier")
+            else:
+                dcv = None
+            dcell = f"{fmt(dcv['mean'])} {fci(dcv['ci95'])}" if dcv else "—"
+            L.append(f"| {nm} | {fmt(r['mean'])} | {fci(r['ci95'])} | {dcell} | {r['p_one_sided_refute']:.4f} | "
+                     f"{r['p_holm']:.4f} | {r['outcome']} |")
         L.append("")
+    sst = V.get("S_stack") or {}
+    if sst:
+        L.append("### S-stack (v3.19 §1): β по открытым тестовым IPIP‑4, чувствительность H10b / H11b / H12b\n")
+        L.append("Основные вердикты не меняются; при расхождении в статье — «зависит от подгонки стэкинга» с обоими числами.\n")
+        L.append("| строка | X | β̄ (S-stack) | β̄ (основной) | n подгонки | Δ к P4 [95 %] | Δ к P4‑CV [95 %] | p Holm | исход |\n"
+                 "|---|---|---|---|---|---|---|---|---|")
+        for hk in ("H10b", "H11b", "H12b"):
+            blk = sst.get(hk) or {}
+            for nm, r in (blk.get("X") or {}).items():
+                q = r.get("P4CV_qualifier")
+                L.append(f"| {hk} | {nm} | {fmt(r['beta_mean'], 3)} | {fmt(r.get('beta_main_mean'), 3)} | {r['n_fit']} | "
+                         f"{fmt(r['mean'])} {fci(r['ci95'])} | {fmt(q['mean']) + ' ' + fci(q['ci95']) if q else '—'} | "
+                         f"{r['p_holm']:.4f} | {r['outcome']} |")
+            for nm, f in (blk.get("fit") or {}).items():
+                if f.get("status") != "есть":
+                    L.append(f"| {hk} | {nm} | — | — | — | {f.get('reason')} | | | не проверено |")
+        notes = sorted({blk.get("note") for hk, blk in sst.items() if isinstance(blk, dict) and blk.get("note")})
+        for nt in notes:
+            L.append(f"\n{nt}.")
+        av = sst.get("beta_fit_availability") or {}
+        if av:
+            L.append("\nГотовность β для IPIP‑5: " + "; ".join(
+                f"{k}: {'есть (n = ' + str(v['n_fit']) + ', β̄ = ' + fmt(v['beta_mean'], 3) + ')' if v.get('status') == 'есть' else v.get('reason')}"
+                for k, v in av.items()) + "\n")
     rows = V.get("H2b", {}).get("X", {})
     if rows:
         L.append("### H2b\n\n" + V["H2b"]["rule"] + "\n\n| X | C̃̄ | 95 % ИИ (влияние) | 90 % ИИ | граница | исход |\n|---|---|---|---|---|---|")
@@ -2077,7 +2435,9 @@ def markdown(out):
         L.append(f"### H11 ({h['model']}; {h['substitution']})\n")
         for kk in ("H11a", "H11b"):
             for nm, r in h[kk].items():
-                L.append(f"- {kk}: {fmt(r['mean'])} {fci(r['ci95'])} → {r['outcome']}")
+                q = r.get("P4CV_qualifier") or (out["X"][nm]["delta_P4CV"] if kk == "H11a" else None)
+                L.append(f"- {kk}: {fmt(r['mean'])} {fci(r['ci95'])} → {r['outcome']}"
+                         + (f"; Δ к P4‑CV {fmt(q['mean'])} {fci(q['ci95'])}" if q else ""))
         if isinstance(h["H11c"], dict):
             for nm, r in h["H11c"].items():
                 L.append(f"- H11c: C̃̄(real) − C̃̄(perm) = {fmt(r['mean'])} {fci(r['ci95'])} → {r['outcome']}")
@@ -2088,18 +2448,35 @@ def markdown(out):
         L.append(f"### H13\n\nΔ(V‑M1 − P4) = {fmt(V['H13']['delta']['mean'])} {fci(V['H13']['delta']['ci95'])}; K = {V['H13']['K_per_history']} → {V['H13']['verdict']}\n")
     h14 = V.get("H14", {})
     if h14.get("X"):
-        L.append("### H14 (v3.10 Q1): N* для LLM-X\n\n| X | n | N* медиана (p10/p90 огиб.) | бутстрэп N* 95 % | параметров |\n|---|---|---|---|---|")
+        L.append("### H14 (v3.10 Q1; v3.19 §2): N* для LLM-X\n\n"
+                 "N*₀ — X без когортной калибровки; N*_trained — X, обученные на 2 000 людях когорты (ограничен сверху "
+                 "собственной обучающей когортой; верхняя граница сетки — 2 000). «интерп.» — лог‑линейная интерполяция "
+                 "между узлами; «чувств.» — огибающая min(P1, P2, P3, P4, P4‑CV) на тех же подвыборках (описательно).\n\n"
+                 "| X | тип | n | N* медиана (p10/p90 огиб.) | N* интерп. | N* чувств. (интерп.) | бутстрэп N* 95 % | параметров |\n"
+                 "|---|---|---|---|---|---|---|---|")
         for nm, r in h14["X"].items():
-            L.append(f"| {nm} | {r['n_people']} | {r['N_star_median']} ({r['N_star_p10_env']}/{r['N_star_p90_env']}) | "
+            sens_cell = (f"{r['N_star_sens']} ({r.get('N_star_sens_interp_label')})" if "N_star_sens" in r else "—")
+            L.append(f"| {nm} | {r.get('N_star_kind', '—')} | {r['n_people']} | {r['N_star_median']} ({r['N_star_p10_env']}/{r['N_star_p90_env']}) | "
+                     f"{r.get('N_star_interp_label', '—')} | {sens_cell} | "
                      f"{r.get('N_star_boot_q025_q975')} | {r['size_params'] or 'нет данных'} |")
         for ser, r in h14.get("spearman", {}).items():
             L.append(f"- ρ({ser}): {r.get('rho')} {r.get('rho_boot_ci95_people') or ''} — {r.get('note') or ', '.join(r.get('members', []))}")
+            v19 = r.get("v3_19")
+            if v19:
+                rr = v19["rho"]
+                L.append(f"  - v3.19: ρ по N* медиане {rr.get('median')}, интерп. {rr.get('interp')}, чувств. {rr.get('sens')}, "
+                         f"чувств. интерп. {rr.get('sens_interp')}")
+                if "without_27b" in v19:
+                    w = v19["without_27b"]
+                    L.append(f"  - без 27B: медиана {w.get('median')}, интерп. {w.get('interp')}, чувств. {w.get('sens')}, "
+                             f"чувств. интерп. {w.get('sens_interp')}")
+                L.append("  - leave-one-out (интерп.): " + "; ".join(f"{k}: {v}" for k, v in v19["leave_one_out"]["interp"].items()))
         L.append("")
     h15 = V.get("H15", {})
     if h15.get("X"):
-        L.append("### H15 (v3.10 Q2)\n\n| X | L | MSE − MSE(P4) | доля уровня | C̃̄/C̃̄(P4) | нижняя C̃̄ > 0 |\n|---|---|---|---|---|---|")
+        L.append("### H15 (v3.10 Q2)\n\n| X | L | MSE − MSE(P4) | MSE − MSE(P4‑CV) | доля уровня | C̃̄/C̃̄(P4) | нижняя C̃̄ > 0 |\n|---|---|---|---|---|---|---|")
         for nm, r in h15["X"].items():
-            L.append(f"| {nm} | {fmt(r['L_level'])} | {fmt(r['mse_minus_P4'])} | {fmt(r['level_share_of_loss'], 2)} | "
+            L.append(f"| {nm} | {fmt(r['L_level'])} | {fmt(r['mse_minus_P4'])} | {fmt(r.get('mse_minus_P4CV'))} | {fmt(r['level_share_of_loss'], 2)} | "
                      f"{fmt(r['C_tilde_bar_ratio_to_P4'], 2)} | {'да' if r['C_tilde_bar_lower_gt0'] else 'нет'} |")
         L.append("")
     h16 = V.get("H16", {})
@@ -2267,6 +2644,18 @@ def cmd_run(args):
     if corpus == "ipip4":
         checks = checks_ipip4(A, data) + checks_negctl_ipip4(nc, leak)
     checks += [{"check": k, "expected": "true", "got": str(v), "ok": bool(v)} for k, v in data.checks.items()]
+    # v3.19 code checks: S-stack recovers beta on synthetic data; N* sensitivity reproduces the stored curve / pred files
+    err = s_stack_selfcheck()
+    checks.append({"check": "S-stack (v3.19 §1): на синтетике β̂ ≈ β_истинный (n = 5 000, зерно 1919), max |β̂ − β|",
+                   "expected": "< 0,03", "got": f"{err:.4f}", "ok": err < 0.03})
+    checks += A.sens_checks
+    st = A.V["S_stack"]
+    for hk in ("H10b", "H11b", "H12b"):
+        for nm, r in st.get(hk, {}).get("X", {}).items():
+            if data.corpus == "ipip4" and hk == "H11b":
+                ref = A.derived[nm]["stack"]["mse"]
+                checks.append({"check": f"S-stack {nm}: β по тем же людям IPIP-4 даёт MSE ≤ основного стэкинга (in-sample OLS)",
+                               "expected": f"≤ {ref:.6f}", "got": f"{r['mse']:.6f}", "ok": r["mse"] <= ref + 1e-12})
     # S-dup
     sdup = None
     if not args.skip_sdup:

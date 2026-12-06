@@ -1277,6 +1277,7 @@ def cmd_e11e_analyze(args):
                           "high mutual similarity -> convergence (PRH); all low -> no people structure. Author forecast: "
                           "(1) ~ (2) > (3) for similarity to C answers.")
     res["v318_renders"] = e11e_v318(readers, test, histories, ans, kc, args)
+    res["v319_cka_C_over_ceiling"] = e11e_ceiling(res)
     write_json(Path(args.out) if args.out else E11E_JSON, res)
     brief = {m: {l: {p: r["cosine"]["mean_over_histories"][p]["point"] for p in r["cosine"]["mean_over_histories"]}
                  for l, r in v["layers"].items()} for m, v in res["models"].items()}
@@ -1322,6 +1323,63 @@ def kernel_block(K, pairs, contrasts, with_inference, b_null=B_NULL, b_boot=B_BO
     return out
 
 
+def e11e_ceiling(res):
+    """v3.19 par. 6 (descriptive): CKA of every representation kernel to the C-answer kernel divided by the ceiling of
+    the same history, CKA(answer kernel of the 20 history answers, C-answer kernel) (0.039 h0 / 0.064 h1 on IPIP-4 test
+    0..399). Point values only (the ceiling has its own sampling noise; no interval is formed for the ratio)."""
+    out = {"plan": "input/ideas/text-vs-cohort-plan-v3.19.md §6", "statistic": "CKA(rep, ans_C) / CKA(ans_hist_h, ans_C)",
+           "note": "описательно; потолок — CKA ядра ответов истории к ядру ответов C на тех же людях; "
+                   "over_ceiling_chance_corrected = (CKA − среднее нуля)/(потолок − среднее нуля потолка), где есть нуль",
+           "ceiling": {}, "ceiling_null_mean": {},
+           "models": {}, "H18": {}}
+
+    def norm_block(blk):
+        row = {}
+        for h in ("h0", "h1"):
+            if "ans_hist~ans_C" in blk[h]:          # answers only: the same for every model / layer (checked)
+                c_ = blk[h]["ans_hist~ans_C"]["point"]["cka"]
+                assert out["ceiling"].get(h) is None or abs(out["ceiling"][h] - c_) < 1e-12
+                out["ceiling"][h] = c_
+                if (blk[h]["ans_hist~ans_C"].get("null_mean") or {}).get("cka") is not None:
+                    out["ceiling_null_mean"][h] = blk[h]["ans_hist~ans_C"]["null_mean"]["cka"]
+            ceil = out["ceiling"].get(h)             # H18 blocks have no ans_hist~ans_C pair: ceiling from the models
+            if ceil is None:
+                continue
+            for key, v in blk[h].items():
+                if key.endswith("~ans_C") and not key.startswith("(") and key != "ans_hist~ans_C":
+                    cell = {"cka": v["point"]["cka"], "over_ceiling": v["point"]["cka"] / ceil}
+                    nm_ = (v.get("null_mean") or {}).get("cka")
+                    cn_ = out["ceiling_null_mean"].get(h)
+                    if nm_ is not None and cn_ is not None:      # chance-corrected (people-relabelling null means)
+                        cell["over_ceiling_chance_corrected"] = (v["point"]["cka"] - nm_) / (ceil - cn_)
+                    row.setdefault(key, {})[h] = cell
+        for key, v in row.items():
+            if len(v) == 2:
+                v["mean_over_histories_over_ceiling"] = float(np.mean([v["h0"]["over_ceiling"], v["h1"]["over_ceiling"]]))
+                if all("over_ceiling_chance_corrected" in v[h] for h in ("h0", "h1")):
+                    v["mean_over_histories_chance_corrected"] = float(np.mean([v[h]["over_ceiling_chance_corrected"]
+                                                                               for h in ("h0", "h1")]))
+        return row
+    for name, mres in res.get("models", {}).items():
+        out["models"][name] = {lay: norm_block(l["cosine"]) for lay, l in mres.get("layers", {}).items()
+                               if "h0" in l.get("cosine", {})}
+    for name, blocks in res.get("H18", {}).items():
+        out["H18"][name] = {lab: norm_block(b) for lab, b in blocks.items() if "h0" in b}
+    return out
+
+
+def cmd_e11e_ceiling(args):
+    """Add the v3.19 ceiling-normalised CKA to an existing e11e JSON (no recomputation of kernels)."""
+    path = Path(args.json) if args.json else E11E_JSON
+    res = read_json(path)
+    res["v319_cka_C_over_ceiling"] = e11e_ceiling(res)
+    write_json(path, res)
+    c = res["v319_cka_C_over_ceiling"]
+    print(json.dumps({"ceiling": c["ceiling"], **{m: {lay: {k: round(v.get("mean_over_histories_over_ceiling", float("nan")), 3)
+                                                             for k, v in b.items()} for lay, b in d.items()}
+                                                   for m, d in c["models"].items()}}, indent=1, ensure_ascii=False))
+
+
 def mean_blocks(blocks):
     """Point estimates averaged over the two histories (intervals are per history)."""
     return {key: {"point": {m: float(np.mean([b[key]["point"][m] for b in blocks])) for m in blocks[0][key]["point"]}}
@@ -1360,9 +1418,11 @@ def main():
     p.add_argument("--out", default=None, help="default A/e11e-crossmodal.json")
     p.add_argument("--b-null", type=int, default=B_NULL); p.add_argument("--b-boot", type=int, default=B_BOOT)
     p.add_argument("--only-v318", action="store_true", help="skip the v3.9/v3.13 blocks (models, H18)")
+    p = sub.add_parser("e11e-ceiling", help="v3.19 §6: add CKA(rep, C)/ceiling to an existing e11e JSON")
+    p.add_argument("--json", default=None, help="default A/e11e-crossmodal.json")
     a = ap.parse_args()
     {"render": cmd_render, "check": cmd_check, "probe": cmd_probe, "analyze": cmd_analyze,
-     "e11e-pack": cmd_e11e_pack, "e11e-analyze": cmd_e11e_analyze}[a.cmd](a)
+     "e11e-pack": cmd_e11e_pack, "e11e-analyze": cmd_e11e_analyze, "e11e-ceiling": cmd_e11e_ceiling}[a.cmd](a)
 
 
 if __name__ == "__main__":

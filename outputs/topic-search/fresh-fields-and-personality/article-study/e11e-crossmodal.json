@@ -24570,5 +24570,522 @@
     }
    }
   }
+ },
+ "v319_cka_C_over_ceiling": {
+  "plan": "input/ideas/text-vs-cohort-plan-v3.19.md §6",
+  "statistic": "CKA(rep, ans_C) / CKA(ans_hist_h, ans_C)",
+  "note": "описательно; потолок — CKA ядра ответов истории к ядру ответов C на тех же людях; over_ceiling_chance_corrected = (CKA − среднее нуля)/(потолок − среднее нуля потолка), где есть нуль",
+  "ceiling": {
+   "h0": 0.03875741499026991,
+   "h1": 0.06419573594088493
+  },
+  "ceiling_null_mean": {
+   "h0": 0.015808635230187,
+   "h1": 0.018629986192352697
+  },
+  "models": {
+   "Qwen3.5-9B": {
+    "last (hidden_states[32])": {
+     "text~ans_C": {
+      "h0": {
+       "cka": 0.03572539081717683,
+       "over_ceiling": 0.921769184713318,
+       "over_ceiling_chance_corrected": 0.4662651201581944
+      },
+      "h1": {
+       "cka": 0.045234365974778756,
+       "over_ceiling": 0.7046319402963637,
+       "over_ceiling_chance_corrected": 0.4302422580576328
+      },
+      "mean_over_histories_over_ceiling": 0.8132005625048409,
+      "mean_over_histories_chance_corrected": 0.4482536891079136
+     },
+     "l1a~ans_C": {
+      "h0": {
+       "cka": 0.03198562124437033,
+       "over_ceiling": 0.82527746632226,
+       "over_ceiling_chance_corrected": 0.09269789349453258
+      },
+      "h1": {
+       "cka": 0.04482457816033798,
+       "over_ceiling": 0.6982485285567096,
+       "over_ceiling_chance_corrected": 0.3665632929427121
+      },
+      "mean_over_histories_over_ceiling": 0.7617629974394848,
+      "mean_over_histories_chance_corrected": 0.22963059321862234
+     },
+     "l6~ans_C": {
+      "h0": {
+       "cka": 0.025086141213690915,
+       "over_ceiling": 0.6472604331323133,
+       "over_ceiling_chance_corrected": 0.6175062913028734
+      },
+      "h1": {
+       "cka": 0.04000341736490941,
+       "over_ceiling": 0.6231475779286465,
+       "over_ceiling_chance_corrected": 0.46724947779782733
+      },
+      "mean_over_histories_over_ceiling": 0.63520400553048,
+      "mean_over_histories_chance_corrected": 0.5423778845503504
+     }
+    },
+    "mid (hidden_states[16])": {
+     "text~ans_C": {
+      "h0": {
+       "cka": 0.03262626725241099,
+       "over_ceiling": 0.8418071035078538,
+       "over_ceiling_chance_corrected": 0.5737553283287964
+      },
+      "h1": {
+       "cka": 0.04083920439011569,
+       "over_ceiling": 0.6361669321420778,
+       "over_ceiling_chance_corrected": 0.367080292413069
+      },
+      "mean_over_histories_over_ceiling": 0.7389870178249658,
+      "mean_over_histories_chance_corrected": 0.47041781037093267
+     },
+     "l1a~ans_C": {
+      "h0": {
+       "cka": 0.03623336661922204,
+       "over_ceiling": 0.934875729671818,
+       "over_ceiling_chance_corrected": 0.46840509882427617
+      },
+      "h1": {
+       "cka": 0.040407370981828276,
+       "over_ceiling": 0.6294401082812988,
+       "over_ceiling_chance_corrected": 0.3366395636857508
+      },
+      "mean_over_histories_over_ceiling": 0.7821579189765584,
+      "mean_over_histories_chance_corrected": 0.40252233125501347
+     },
+     "l6~ans_C": {
+      "h0": {
+       "cka": 0.021340106388641877,
+       "over_ceiling": 0.5506070617454578,
+       "over_ceiling_chance_corrected": 0.5931397730226106
+      },
+      "h1": {
+       "cka": 0.025849338441824958,
+       "over_ceiling": 0.4026644147459964,
+       "over_ceiling_chance_corrected": 0.31321256165973405
+      },
+      "mean_over_histories_over_ceiling": 0.47663573824572714,
+      "mean_over_histories_chance_corrected": 0.4531761673411723
+     }
+    }
+   },
+   "gemma-3-4b-pt": {
+    "last (hidden_states[34])": {
+     "text~ans_C": {
+      "h0": {
+       "cka": 0.02540710506763825,
+       "over_ceiling": 0.6555417866237139,
+       "over_ceiling_chance_corrected": 0.35488523404888167
+      },
+      "h1": {
+       "cka": 0.035933046739218856,
+       "over_ceiling": 0.5597419550156422,
+       "over_ceiling_chance_corrected": 0.42382651174470887
+      },
+      "mean_over_histories_over_ceiling": 0.607641870819678,
+      "mean_over_histories_chance_corrected": 0.3893558728967953
+     },
+     "l1a~ans_C": {
+      "h0": {
+       "cka": 0.012886582718838078,
+       "over_ceiling": 0.33249334926163854,
+       "over_ceiling_chance_corrected": -0.016886762217907376
+      },
+      "h1": {
+       "cka": 0.02111813591008564,
+       "over_ceiling": 0.32896477625137616,
+       "over_ceiling_chance_corrected": 0.09160925668751177
+      },
+      "mean_over_histories_over_ceiling": 0.3307290627565074,
+      "mean_over_histories_chance_corrected": 0.0373612472348022
+     },
+     "l6~ans_C": {
+      "h0": {
+       "cka": 0.028629201273735937,
+       "over_ceiling": 0.7386767482022041,
+       "over_ceiling_chance_corrected": 0.5637869645465602
+      },
+      "h1": {
+       "cka": 0.03636814497665354,
+       "over_ceiling": 0.5665196362908494,
+       "over_ceiling_chance_corrected": 0.4022567411069582
+      },
+      "mean_over_histories_over_ceiling": 0.6525981922465267,
+      "mean_over_histories_chance_corrected": 0.4830218528267592
+     }
+    },
+    "mid (hidden_states[17])": {
+     "text~ans_C": {
+      "h0": {
+       "cka": 0.03046241651193123,
+       "over_ceiling": 0.7859764775225295,
+       "over_ceiling_chance_corrected": 0.44258949244793366
+      },
+      "h1": {
+       "cka": 0.03856427039139285,
+       "over_ceiling": 0.600729469429325,
+       "over_ceiling_chance_corrected": 0.36556202600298254
+      },
+      "mean_over_histories_over_ceiling": 0.6933529734759273,
+      "mean_over_histories_chance_corrected": 0.40407575922545813
+     },
+     "l1a~ans_C": {
+      "h0": {
+       "cka": 0.009056414446257132,
+       "over_ceiling": 0.23366920751889037,
+       "over_ceiling_chance_corrected": 0.015522151232252484
+      },
+      "h1": {
+       "cka": 0.015580595433836627,
+       "over_ceiling": 0.24270452243407759,
+       "over_ceiling_chance_corrected": 0.06256661786672152
+      },
+      "mean_over_histories_over_ceiling": 0.23818686497648398,
+      "mean_over_histories_chance_corrected": 0.039044384549487
+     },
+     "l6~ans_C": {
+      "h0": {
+       "cka": 0.025117420722561404,
+       "over_ceiling": 0.6480674918300706,
+       "over_ceiling_chance_corrected": 0.4443226126585238
+      },
+      "h1": {
+       "cka": 0.031087899020271422,
+       "over_ceiling": 0.4842673514779692,
+       "over_ceiling_chance_corrected": 0.36736823715131156
+      },
+      "mean_over_histories_over_ceiling": 0.5661674216540199,
+      "mean_over_histories_chance_corrected": 0.4058454249049177
+     }
+    }
+   }
+  },
+  "H18": {
+   "Qwen3.5-9B": {
+    "last (hidden_states[32]) / picture l1a": {
+     "R1_text_llm~ans_C": {
+      "h0": {
+       "cka": 0.03572539081717683,
+       "over_ceiling": 0.921769184713318,
+       "over_ceiling_chance_corrected": 0.4662651201581944
+      },
+      "h1": {
+       "cka": 0.045234365974778756,
+       "over_ceiling": 0.7046319402963637,
+       "over_ceiling_chance_corrected": 0.4302422580576328
+      },
+      "mean_over_histories_over_ceiling": 0.8132005625048409,
+      "mean_over_histories_chance_corrected": 0.4482536891079136
+     },
+     "R2_pic_mllm~ans_C": {
+      "h0": {
+       "cka": 0.03198562124437033,
+       "over_ceiling": 0.82527746632226,
+       "over_ceiling_chance_corrected": 0.09269789349453258
+      },
+      "h1": {
+       "cka": 0.04482457816033798,
+       "over_ceiling": 0.6982485285567096,
+       "over_ceiling_chance_corrected": 0.3665632929427121
+      },
+      "mean_over_histories_over_ceiling": 0.7617629974394848,
+      "mean_over_histories_chance_corrected": 0.22963059321862234
+     },
+     "R3_pic_ijepa~ans_C": {
+      "h0": {
+       "cka": 0.015035306566765888,
+       "over_ceiling": 0.3879336785113382,
+       "over_ceiling_chance_corrected": 0.12838206937604552
+      },
+      "h1": {
+       "cka": 0.020187368094717478,
+       "over_ceiling": 0.3144658722085085,
+       "over_ceiling_chance_corrected": 0.19926732753140552
+      },
+      "mean_over_histories_over_ceiling": 0.35119977535992336,
+      "mean_over_histories_chance_corrected": 0.16382469845372552
+     }
+    },
+    "last (hidden_states[32]) / picture l6": {
+     "R1_text_llm~ans_C": {
+      "h0": {
+       "cka": 0.03572539081717683,
+       "over_ceiling": 0.921769184713318,
+       "over_ceiling_chance_corrected": 0.4662651201581944
+      },
+      "h1": {
+       "cka": 0.045234365974778756,
+       "over_ceiling": 0.7046319402963637,
+       "over_ceiling_chance_corrected": 0.4302422580576328
+      },
+      "mean_over_histories_over_ceiling": 0.8132005625048409,
+      "mean_over_histories_chance_corrected": 0.4482536891079136
+     },
+     "R2_pic_mllm~ans_C": {
+      "h0": {
+       "cka": 0.025086141213690915,
+       "over_ceiling": 0.6472604331323133,
+       "over_ceiling_chance_corrected": 0.6175062913028734
+      },
+      "h1": {
+       "cka": 0.04000341736490941,
+       "over_ceiling": 0.6231475779286465,
+       "over_ceiling_chance_corrected": 0.46724947779782733
+      },
+      "mean_over_histories_over_ceiling": 0.63520400553048,
+      "mean_over_histories_chance_corrected": 0.5423778845503504
+     },
+     "R3_pic_ijepa~ans_C": {
+      "h0": {
+       "cka": 0.0253633139572898,
+       "over_ceiling": 0.6544119096605717,
+       "over_ceiling_chance_corrected": 0.6292447947049413
+      },
+      "h1": {
+       "cka": 0.03594177069491182,
+       "over_ceiling": 0.5598778512019714,
+       "over_ceiling_chance_corrected": 0.5341385237304331
+      },
+      "mean_over_histories_over_ceiling": 0.6071448804312716,
+      "mean_over_histories_chance_corrected": 0.5816916592176873
+     }
+    },
+    "mid (hidden_states[16]) / picture l1a": {
+     "R1_text_llm~ans_C": {
+      "h0": {
+       "cka": 0.03262626725241099,
+       "over_ceiling": 0.8418071035078538
+      },
+      "h1": {
+       "cka": 0.04083920439011569,
+       "over_ceiling": 0.6361669321420778
+      },
+      "mean_over_histories_over_ceiling": 0.7389870178249658
+     },
+     "R2_pic_mllm~ans_C": {
+      "h0": {
+       "cka": 0.03623336661922204,
+       "over_ceiling": 0.934875729671818
+      },
+      "h1": {
+       "cka": 0.040407370981828276,
+       "over_ceiling": 0.6294401082812988
+      },
+      "mean_over_histories_over_ceiling": 0.7821579189765584
+     },
+     "R3_pic_ijepa~ans_C": {
+      "h0": {
+       "cka": 0.015035306566765888,
+       "over_ceiling": 0.3879336785113382
+      },
+      "h1": {
+       "cka": 0.020187368094717478,
+       "over_ceiling": 0.3144658722085085
+      },
+      "mean_over_histories_over_ceiling": 0.35119977535992336
+     }
+    },
+    "mid (hidden_states[16]) / picture l6": {
+     "R1_text_llm~ans_C": {
+      "h0": {
+       "cka": 0.03262626725241099,
+       "over_ceiling": 0.8418071035078538
+      },
+      "h1": {
+       "cka": 0.04083920439011569,
+       "over_ceiling": 0.6361669321420778
+      },
+      "mean_over_histories_over_ceiling": 0.7389870178249658
+     },
+     "R2_pic_mllm~ans_C": {
+      "h0": {
+       "cka": 0.021340106388641877,
+       "over_ceiling": 0.5506070617454578
+      },
+      "h1": {
+       "cka": 0.025849338441824958,
+       "over_ceiling": 0.4026644147459964
+      },
+      "mean_over_histories_over_ceiling": 0.47663573824572714
+     },
+     "R3_pic_ijepa~ans_C": {
+      "h0": {
+       "cka": 0.0253633139572898,
+       "over_ceiling": 0.6544119096605717
+      },
+      "h1": {
+       "cka": 0.03594177069491182,
+       "over_ceiling": 0.5598778512019714
+      },
+      "mean_over_histories_over_ceiling": 0.6071448804312716
+     }
+    }
+   },
+   "gemma-3-4b-pt": {
+    "last (hidden_states[34]) / picture l1a": {
+     "R1_text_llm~ans_C": {
+      "h0": {
+       "cka": 0.02540710506763825,
+       "over_ceiling": 0.6555417866237139,
+       "over_ceiling_chance_corrected": 0.35488523404888167
+      },
+      "h1": {
+       "cka": 0.035933046739218856,
+       "over_ceiling": 0.5597419550156422,
+       "over_ceiling_chance_corrected": 0.42382651174470887
+      },
+      "mean_over_histories_over_ceiling": 0.607641870819678,
+      "mean_over_histories_chance_corrected": 0.3893558728967953
+     },
+     "R2_pic_mllm~ans_C": {
+      "h0": {
+       "cka": 0.012886582718838078,
+       "over_ceiling": 0.33249334926163854,
+       "over_ceiling_chance_corrected": -0.016886762217907376
+      },
+      "h1": {
+       "cka": 0.02111813591008564,
+       "over_ceiling": 0.32896477625137616,
+       "over_ceiling_chance_corrected": 0.09160925668751177
+      },
+      "mean_over_histories_over_ceiling": 0.3307290627565074,
+      "mean_over_histories_chance_corrected": 0.0373612472348022
+     },
+     "R3_pic_ijepa~ans_C": {
+      "h0": {
+       "cka": 0.015035306566765888,
+       "over_ceiling": 0.3879336785113382,
+       "over_ceiling_chance_corrected": 0.12838206937604552
+      },
+      "h1": {
+       "cka": 0.020187368094717478,
+       "over_ceiling": 0.3144658722085085,
+       "over_ceiling_chance_corrected": 0.19926732753140552
+      },
+      "mean_over_histories_over_ceiling": 0.35119977535992336,
+      "mean_over_histories_chance_corrected": 0.16382469845372552
+     }
+    },
+    "last (hidden_states[34]) / picture l6": {
+     "R1_text_llm~ans_C": {
+      "h0": {
+       "cka": 0.02540710506763825,
+       "over_ceiling": 0.6555417866237139,
+       "over_ceiling_chance_corrected": 0.35488523404888167
+      },
+      "h1": {
+       "cka": 0.035933046739218856,
+       "over_ceiling": 0.5597419550156422,
+       "over_ceiling_chance_corrected": 0.42382651174470887
+      },
+      "mean_over_histories_over_ceiling": 0.607641870819678,
+      "mean_over_histories_chance_corrected": 0.3893558728967953
+     },
+     "R2_pic_mllm~ans_C": {
+      "h0": {
+       "cka": 0.028629201273735937,
+       "over_ceiling": 0.7386767482022041,
+       "over_ceiling_chance_corrected": 0.5637869645465602
+      },
+      "h1": {
+       "cka": 0.03636814497665354,
+       "over_ceiling": 0.5665196362908494,
+       "over_ceiling_chance_corrected": 0.4022567411069582
+      },
+      "mean_over_histories_over_ceiling": 0.6525981922465267,
+      "mean_over_histories_chance_corrected": 0.4830218528267592
+     },
+     "R3_pic_ijepa~ans_C": {
+      "h0": {
+       "cka": 0.0253633139572898,
+       "over_ceiling": 0.6544119096605717,
+       "over_ceiling_chance_corrected": 0.6292447947049413
+      },
+      "h1": {
+       "cka": 0.03594177069491182,
+       "over_ceiling": 0.5598778512019714,
+       "over_ceiling_chance_corrected": 0.5341385237304331
+      },
+      "mean_over_histories_over_ceiling": 0.6071448804312716,
+      "mean_over_histories_chance_corrected": 0.5816916592176873
+     }
+    },
+    "mid (hidden_states[17]) / picture l1a": {
+     "R1_text_llm~ans_C": {
+      "h0": {
+       "cka": 0.03046241651193123,
+       "over_ceiling": 0.7859764775225295
+      },
+      "h1": {
+       "cka": 0.03856427039139285,
+       "over_ceiling": 0.600729469429325
+      },
+      "mean_over_histories_over_ceiling": 0.6933529734759273
+     },
+     "R2_pic_mllm~ans_C": {
+      "h0": {
+       "cka": 0.009056414446257132,
+       "over_ceiling": 0.23366920751889037
+      },
+      "h1": {
+       "cka": 0.015580595433836627,
+       "over_ceiling": 0.24270452243407759
+      },
+      "mean_over_histories_over_ceiling": 0.23818686497648398
+     },
+     "R3_pic_ijepa~ans_C": {
+      "h0": {
+       "cka": 0.015035306566765888,
+       "over_ceiling": 0.3879336785113382
+      },
+      "h1": {
+       "cka": 0.020187368094717478,
+       "over_ceiling": 0.3144658722085085
+      },
+      "mean_over_histories_over_ceiling": 0.35119977535992336
+     }
+    },
+    "mid (hidden_states[17]) / picture l6": {
+     "R1_text_llm~ans_C": {
+      "h0": {
+       "cka": 0.03046241651193123,
+       "over_ceiling": 0.7859764775225295
+      },
+      "h1": {
+       "cka": 0.03856427039139285,
+       "over_ceiling": 0.600729469429325
+      },
+      "mean_over_histories_over_ceiling": 0.6933529734759273
+     },
+     "R2_pic_mllm~ans_C": {
+      "h0": {
+       "cka": 0.025117420722561404,
+       "over_ceiling": 0.6480674918300706
+      },
+      "h1": {
+       "cka": 0.031087899020271422,
+       "over_ceiling": 0.4842673514779692
+      },
+      "mean_over_histories_over_ceiling": 0.5661674216540199
+     },
+     "R3_pic_ijepa~ans_C": {
+      "h0": {
+       "cka": 0.0253633139572898,
+       "over_ceiling": 0.6544119096605717
+      },
+      "h1": {
+       "cka": 0.03594177069491182,
+       "over_ceiling": 0.5598778512019714
+      },
+      "mean_over_histories_over_ceiling": 0.6071448804312716
+     }
+    }
+   }
+  }
  }
 }

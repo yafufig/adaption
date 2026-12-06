@@ -64,6 +64,13 @@ Stages added after the task-7 review (plan v3.6; existing pred-*.npz are never r
             P4 (alpha 30, adapter_identity_audit.predict) for N >= 21: real forecasts (S, 1600, 2, 10).
   t1cv      train-T1_personal_lora_crossfit5.npz: T1 training forecasts by 5-fold cross-fit (v3.6 par. 2): global LoRA
             on the marginals of the 4/5 fit folds, personal adapters unchanged; the direct file stays as it is.
+  mice      pred-P8_mice.npz (plan v3.19 par. 4; descriptive, no verdict): sklearn IterativeImputer(BayesianRidge(),
+            max_iter=10, sample_posterior=False, random_state=0) fitted on the 2 000 IPIP-4 training people (all 50
+            items); a test person's row = the 20 history answers, the other 30 items missing; forecast = imputed CSN
+            columns. Real and the 4 shared permutations; train = KFold(5, shuffle, 0) cross-fit (imputer refitted on
+            4/5, held-out rows given their history only). Fitted on complete rows the imputer stops after one round
+            (no change of observed values -> early-stopping criterion), so n_iter_ = 1 is recorded in meta: the
+            forecast is one chained pass over the missing items from the training means (as sklearn does it).
   checks    assertions without targets (both corpora): ridge path files equal a direct sklearn fit for real, every
             single permutation and the cross-fit; P4 / P4-CV / P1 per single permutation; regenerated permutations are
             within-key. IPIP-4 only: trainperm reproduces work/v34/part-trainperm2.json (P3, P4, P5, phi = 0) and the
@@ -148,7 +155,10 @@ ROLES = {"P4_item_ridge": "primary reference (alpha 30)", "P4cv_ridge": "v3.4 qu
          "ridge_a3000": "descriptive (S1p (path) ridge-path control)",
          "ridge_a100": "H3 placebo gate (v3.4 par. 2.3; v3.6 par. 3)", "ridge_a1000": "H3 placebo gate (v3.4 par. 2.3; v3.6 par. 3)",
          "T1_personal_lora": "T1 (personal LoRA Qwen3-0.6B, R2/R4 recipe)",
-         "H9b_abdurahman_K5": "descriptive (H9-b source setting K = 5)"}
+         "H9b_abdurahman_K5": "descriptive (H9-b source setting K = 5)",
+         "P8_mice": "descriptive (v3.19 par. 4: MICE, IterativeImputer + BayesianRidge; no verdict)"}
+MICE_SPEC = {"estimator": "BayesianRidge()", "max_iter": 10, "sample_posterior": False, "random_state": 0,
+             "fit": "2 000 IPIP-4 training people, all 50 items (complete)", "input": "20 history answers, 30 items NaN"}
 # the forbidden target loader of ipip5_access; spelled in two parts so that a source scan finds no reference
 _FORBIDDEN = "load_ipip5_" + "targets"
 
@@ -362,6 +372,60 @@ def local_rivals(train, test_inputs, emb, qemb, sel_r7, sel_vm1):
         out[name] = {"real": np.stack(d["real"], 1), "perm": np.stack(d["perm"], 1), "train": np.stack(d["train"], 1),
                      "train_kind": d["train_kind"], "hyper": d["hyper"]}
     return out
+
+
+# ---- P8: MICE (plan v3.19 par. 4) -----------------------------------------------------------------------------
+
+def mice_model(fit):
+    from sklearn.experimental import enable_iterative_imputer  # noqa: F401
+    from sklearn.impute import IterativeImputer
+    from sklearn.linear_model import BayesianRidge
+    return IterativeImputer(estimator=BayesianRidge(), max_iter=MICE_SPEC["max_iter"],
+                            sample_posterior=MICE_SPEC["sample_posterior"],
+                            random_state=MICE_SPEC["random_state"]).fit(np.asarray(fit, dtype=float))
+
+
+def mice_predict(m, cols, known):
+    x = np.full((len(known), 50), np.nan)
+    x[:, cols] = known
+    return m.transform(x)[:, TARGET]
+
+
+def mice_forecasts(train, test_inputs):
+    """{"P8_mice": {"real": (n,2,10), "perm": (n,2,4,10), "train": (2000,2,10) cross-fit}}; never reads test CSN."""
+    hist = r7.histories_for("CSN")
+    perms_all = shared_perms(test_inputs)
+    m = mice_model(train)
+    real, perm, cf, hyper = [], [], [], []
+    for (cols, _, label), (known, perms) in zip(hist, perms_all):
+        r_ = mice_predict(m, cols, known)
+        # row independence (A2): a person's forecast does not depend on the batch
+        assert np.allclose(mice_predict(m, cols, known[:7]), r_[:7], atol=1e-12, rtol=0)
+        real.append(r_)
+        perm.append(np.stack([mice_predict(m, cols, p) for p in perms], 1))
+        oof = np.zeros((len(train), len(TARGET)))
+        n_iter_folds = []
+        for tr, va in r7.folds(len(train)):
+            mf = mice_model(train[tr])
+            n_iter_folds.append(int(mf.n_iter_))
+            oof[va] = mice_predict(mf, cols, train[va][:, cols])
+        cf.append(oof)
+        hyper.append({"history": label, **{k: v for k, v in MICE_SPEC.items()}, "n_iter_full_fit": int(m.n_iter_),
+                      "n_iter_crossfit_folds": n_iter_folds})
+    return {"P8_mice": {"real": np.stack(real, 1), "perm": np.stack(perm, 1), "train": np.stack(cf, 1),
+                        "train_kind": "crossfit5", "hyper": hyper}}
+
+
+def run_mice(corpus, train, test_inputs, extra_meta):
+    t0 = time.time()
+    d = mice_forecasts(train, test_inputs)
+    again = mice_forecasts(train, test_inputs)["P8_mice"]           # determinism (random_state 0)
+    worst = max(float(np.abs(again[k] - d["P8_mice"][k]).max()) for k in ("real", "perm", "train"))
+    assert worst == 0.0, worst
+    paths = [save(corpus, nm, x, extra_meta) for nm, x in d.items()]
+    return {"mice": {"files": [p.name for p in paths], "seconds": round(time.time() - t0, 1),
+                     "rerun_maxabs": worst, "spec": MICE_SPEC, "plan": "v3.19 par. 4",
+                     "n_iter": [h["n_iter_full_fit"] for h in d["P8_mice"]["hyper"]]}}
 
 
 # ---- T1: personal LoRA (frozen recipe of adapter_identity_lora.evaluate, as run by adapter_identity_r2) ---------
@@ -928,7 +992,7 @@ def run_t1(corpus, train, test_inputs, prompts, extra_meta):
     return {"T1": {"files": [p.name for p in paths], "seconds": round(time.time() - t0, 1), **extra_meta}}
 
 
-STAGES = ("rivals", "t1", "placebo", "trainperm", "curve", "t1cv", "checks")
+STAGES = ("rivals", "t1", "placebo", "trainperm", "curve", "t1cv", "mice", "checks")
 
 
 def parts(arg):
@@ -961,6 +1025,8 @@ def run_stages(corpus, train, test_inputs, prompts, meta, todo, test4=None):
         stages.update(run_curve(corpus, train, test_inputs, meta))
     if "t1cv" in todo:
         stages.update(run_t1cv(corpus, train, prompts, meta))
+    if "mice" in todo:
+        stages.update(run_mice(corpus, train, test_inputs, meta))
     if "checks" in todo:
         t0 = time.time()
         chk = {"no_target": checks_no_target(corpus, train, test_inputs, prompts)}
