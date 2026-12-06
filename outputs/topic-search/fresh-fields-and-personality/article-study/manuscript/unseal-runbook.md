@@ -12,7 +12,7 @@ plan: v3.11 (отсечка), v3.19
 ## 0. Отсечка 15:00 (без решения пользователя — только это)
 1. Остановить планировщики R5: `pkill -f r5_scheduler` (по PID, не трогая свою ssh/shell‑сессию).
 2. Если идёт оценка T5‑2b‑relabel — дождаться; если не успела к 15:00 на IPIP‑5 — статус «не проверено (срок)» записывается в журнал до манифеста.
-3. Скопировать прогнозы relabel в общий каталог T5: `cp work/t5/probs-local/probs-t5-2b-relabel.npz* work/t5/probs/` (описательный X, v3.19 §7).
+3. Прогнозы relabel уже в work/t5/probs/ (полный протокол, GPU; описательный X, v3.19 §7).
 4. `.venv/bin/python $A/adapter_identity_confirm5.py manifest-draft` → проверить `work/ipip5/predictions-manifest-draft.json`: у каждого X статус «есть» или «не проверено: причина»; нет статуса «ожидается».
 5. Запись в журнал: время отсечки, покрытие R5 (N = 1 600 / правило 800), R5‑icl N, T5‑2b‑relabel статус.
 
@@ -25,7 +25,7 @@ plan: v3.11 (отсечка), v3.19
 11. Коммит агрегатов (json/md), без индивидуальных данных.
 
 ## 2. Рукопись
-12. S5 (подтверждение): таблица вердиктов, сценарий по правилам v3 §8 (G/H/D′), S‑stack рядом, P4‑CV рядом.
+12. S5: `cd $A && OMP_NUM_THREADS=2 ../../../../.venv/bin/python manuscript/make_s5.py --json adapter-identity-confirm5-ipip5.json --ipip4-json adapter-identity-confirm5-ipip4-dryrun-v319.json` → manuscript/preprint-v3-S5-confirmatory.md + abstract-numbers.json; проверить stderr на UNTRANSLATED; решить места [SCENARIO: decide] (неоднозначности плана: D′ при H12b; только S‑stack; E; несколько сценариев сразу) и записать решение в журнал; добавить S5 в build_preprint.py.
 13. Снять метки [IF CONFIRMED]/[IF NOT]/[S5] в S6; аннотация; сводная таблица «вопрос → эксперимент → ответ» обновлена.
 14. Вторая рецензия (быстрый проход) и сборка PDF.
 
