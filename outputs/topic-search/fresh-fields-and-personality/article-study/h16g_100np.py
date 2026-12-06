@@ -231,7 +231,8 @@ def wide_losses_at_100(data, curve):
     domain_sizes = ([data.info["items_by_domain"][d] for d in "EA"],
                     [data.info["items_by_domain"][d] for d in "NO"])
     for si, ix in enumerate(idxs):
-        fit = data.train[ix]
+        fit = data.train[ix].copy()
+        fit[:, data.target] = data.y_tr[ix]
         yf = data.y_tr[ix]
         fa = FactorAnalysis(n_components=5, random_state=0).fit(fit.astype(float))
         cov = fa.components_.T @ fa.components_ + np.diag(fa.noise_variance_)
