@@ -7,10 +7,10 @@
   "input/ideas/text-vs-cohort-plan-v3.10.md (H14, H15)"
  ],
  "status": "описательно (v3.12); T5 и E11 — открытый IPIP‑4 / IPIP‑1 (разведка); вердиктов нет",
- "generated": "2026-12-06 01:36:40",
+ "generated": "2026-12-06 06:25:20",
  "script_sha256": "cc36c9ce095492497a54e168b809441aa8a2a1e1d8ed50949835e5d4e4c13fcd",
  "inputs_sha256": {
-  "e11_json": "3371c0e66a4ae55868128f2c32286d2bb55ecb53bda5cf56f2b0c6756afc172e",
+  "e11_json": "3d8d931df45e65de3fb70e1bf39092eaca695c38edd342c2e5b17ad3167f3afb",
   "t5_json": "5c3aa790042d512007b60e6f7184a6ccbb71fe514259fe940622264815230e9b",
   "confirm5_json": null,
   "confirm5_py": "7834b850e21c9c82229fe39d19aed947f8dd63f84716fd9efe8299ae474be649"
@@ -61,10 +61,10 @@
   "kernels_hidden_states": "есть",
   "kernels_bootstrap": "есть",
   "kernels_R5": {
-   "gemma-4-31b-it": "нет данных",
-   "deepseek-v4-flash": "кэш пар неполный: 608 из 1 225",
+   "gemma-4-31b-it": "work/e11/r5-pairs-gemma-4-31b-it.jsonl",
+   "deepseek-v4-flash": "work/e11/r5-pairs-deepseek-v4-flash.jsonl",
    "qwen3.5-397b": "work/e11/r5-pairs-qwen3.5-397b.jsonl",
-   "glm-5.2": "нет данных"
+   "glm-5.2": "work/e11/r5-pairs-glm-5.2.jsonl"
   },
   "T5_behaviour": {
    "t5-2b-real": "есть, с бутстрэпом людей",
@@ -74,6 +74,12 @@
   },
   "R5_behaviour": "нет данных (нет adapter-identity-confirm5-*.json с R5)",
   "confirm5_files_scanned": [
+   {
+    "file": "adapter-identity-confirm5-ipip4-dryrun-0612.json",
+    "corpus": "ipip4",
+    "generated": "2026-12-06 01:42:20 MSK",
+    "R5": []
+   },
    {
     "file": "adapter-identity-confirm5-ipip4-dryrun-v314.json",
     "corpus": "ipip4",
@@ -465,14 +471,39 @@
    "size_source": "google/gemma-4-31B-it",
    "kernel": "R5:gemma-4-31b-it",
    "behaviour": null,
-   "kernel_values": {},
-   "kernel_source": null,
+   "kernel_values": {
+    "kernel:last|signed|mknn3": 0.7400000000000001,
+    "kernel:last|signed|mknn5": 0.784,
+    "kernel:last|signed|mknn10": 0.752,
+    "kernel:last|signed|rsa": 0.8551961590475262,
+    "kernel:last|signed|cka": 0.9085097428753194,
+    "kernel:last|abs|mknn3": 0.6266666666666666,
+    "kernel:last|abs|mknn5": 0.708,
+    "kernel:last|abs|mknn10": 0.85,
+    "kernel:last|abs|rsa": 0.7173326426018377,
+    "kernel:last|abs|cka": 0.9152039795751792,
+    "kernel:mid|signed|mknn3": 0.7400000000000001,
+    "kernel:mid|signed|mknn5": 0.784,
+    "kernel:mid|signed|mknn10": 0.752,
+    "kernel:mid|signed|rsa": 0.8551961590475262,
+    "kernel:mid|signed|cka": 0.9085097428753194,
+    "kernel:mid|abs|mknn3": 0.6266666666666666,
+    "kernel:mid|abs|mknn5": 0.708,
+    "kernel:mid|abs|mknn10": 0.85,
+    "kernel:mid|abs|rsa": 0.7173326426018377,
+    "kernel:mid|abs|cka": 0.9152039795751792,
+    "kernel:last|signed|mknn20": 0.768,
+    "kernel:last|abs|mknn20": 0.756,
+    "kernel:mid|signed|mknn20": 0.768,
+    "kernel:mid|abs|mknn20": 0.756
+   },
+   "kernel_source": "work/e11/r5-pairs-gemma-4-31b-it.jsonl",
    "behaviour_values": null,
    "ci95_stored": null,
    "n_people": null,
    "gate_passed": null,
    "C_tilde_bar_ratio_to_P4": null,
-   "kernel_mknn5_share_of_ceiling": null
+   "kernel_mknn5_share_of_ceiling": 0.8749999999999999
   },
   {
    "id": "deepseek-v4-flash",
@@ -482,14 +513,39 @@
    "size_source": "deepseek-ai/DeepSeek-V4-Flash",
    "kernel": "R5:deepseek-v4-flash",
    "behaviour": null,
-   "kernel_values": {},
-   "kernel_source": "кэш пар неполный: 608 из 1 225",
+   "kernel_values": {
+    "kernel:last|signed|mknn3": 0.7599999999999999,
+    "kernel:last|signed|mknn5": 0.788,
+    "kernel:last|signed|mknn10": 0.73,
+    "kernel:last|signed|rsa": 0.8031145349456644,
+    "kernel:last|signed|cka": 0.9167917779182756,
+    "kernel:last|abs|mknn3": 0.5933333333333334,
+    "kernel:last|abs|mknn5": 0.6799999999999999,
+    "kernel:last|abs|mknn10": 0.8400000000000001,
+    "kernel:last|abs|rsa": 0.6651109010545248,
+    "kernel:last|abs|cka": 0.9192319032521765,
+    "kernel:mid|signed|mknn3": 0.7599999999999999,
+    "kernel:mid|signed|mknn5": 0.788,
+    "kernel:mid|signed|mknn10": 0.73,
+    "kernel:mid|signed|rsa": 0.8031145349456644,
+    "kernel:mid|signed|cka": 0.9167917779182756,
+    "kernel:mid|abs|mknn3": 0.5933333333333334,
+    "kernel:mid|abs|mknn5": 0.6799999999999999,
+    "kernel:mid|abs|mknn10": 0.8400000000000001,
+    "kernel:mid|abs|rsa": 0.6651109010545248,
+    "kernel:mid|abs|cka": 0.9192319032521765,
+    "kernel:last|signed|mknn20": 0.746,
+    "kernel:last|abs|mknn20": 0.697,
+    "kernel:mid|signed|mknn20": 0.746,
+    "kernel:mid|abs|mknn20": 0.697
+   },
+   "kernel_source": "work/e11/r5-pairs-deepseek-v4-flash.jsonl",
    "behaviour_values": null,
    "ci95_stored": null,
    "n_people": null,
    "gate_passed": null,
    "C_tilde_bar_ratio_to_P4": null,
-   "kernel_mknn5_share_of_ceiling": null
+   "kernel_mknn5_share_of_ceiling": 0.8794642857142856
   },
   {
    "id": "qwen3.5-397b",
@@ -541,14 +597,39 @@
    "size_source": "zai-org/GLM-5.2",
    "kernel": "R5:glm-5.2",
    "behaviour": null,
-   "kernel_values": {},
-   "kernel_source": null,
+   "kernel_values": {
+    "kernel:last|signed|mknn3": 0.7466666666666667,
+    "kernel:last|signed|mknn5": 0.788,
+    "kernel:last|signed|mknn10": 0.724,
+    "kernel:last|signed|rsa": 0.8426175718717485,
+    "kernel:last|signed|cka": 0.9203107833864835,
+    "kernel:last|abs|mknn3": 0.64,
+    "kernel:last|abs|mknn5": 0.696,
+    "kernel:last|abs|mknn10": 0.8539999999999999,
+    "kernel:last|abs|rsa": 0.6891648959326518,
+    "kernel:last|abs|cka": 0.911904394163675,
+    "kernel:mid|signed|mknn3": 0.7466666666666667,
+    "kernel:mid|signed|mknn5": 0.788,
+    "kernel:mid|signed|mknn10": 0.724,
+    "kernel:mid|signed|rsa": 0.8426175718717485,
+    "kernel:mid|signed|cka": 0.9203107833864835,
+    "kernel:mid|abs|mknn3": 0.64,
+    "kernel:mid|abs|mknn5": 0.696,
+    "kernel:mid|abs|mknn10": 0.8539999999999999,
+    "kernel:mid|abs|rsa": 0.6891648959326518,
+    "kernel:mid|abs|cka": 0.911904394163675,
+    "kernel:last|signed|mknn20": 0.762,
+    "kernel:last|abs|mknn20": 0.734,
+    "kernel:mid|signed|mknn20": 0.762,
+    "kernel:mid|abs|mknn20": 0.734
+   },
+   "kernel_source": "work/e11/r5-pairs-glm-5.2.jsonl",
    "behaviour_values": null,
    "ci95_stored": null,
    "n_people": null,
    "gate_passed": null,
    "C_tilde_bar_ratio_to_P4": null,
-   "kernel_mknn5_share_of_ceiling": null
+   "kernel_mknn5_share_of_ceiling": 0.8794642857142856
   }
  ],
  "series": {
@@ -2780,554 +2861,990 @@
     "kernel:last|signed|mknn3": {
      "measure": "kernel:last|signed|mknn3",
      "members": [
-      "qwen3.5-397b"
-     ],
-     "n": 1,
-     "log_params": [
-      26.723189328452353
-     ],
-     "values": [
-      0.7133333333333334
-     ],
-     "missing": [
       "gemma-4-31b-it",
       "deepseek-v4-flash",
+      "qwen3.5-397b",
       "glm-5.2"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      24.16602378434994,
+      26.39639876436183,
+      26.723189328452353,
+      27.34776913674688
+     ],
+     "values": [
+      0.7400000000000001,
+      0.7599999999999999,
+      0.7133333333333334,
+      0.7466666666666667
+     ],
+     "missing": [],
+     "rho": 0.0,
+     "perm_p_two_sided": 1.0,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -0.8,
+      0.4
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.474,
+     "boot_share_rho_lt0": 0.366,
+     "significant": false,
+     "direction": "0",
+     "S1_item_boot_ci95": [
+      -0.9499662155992509,
+      0.9499662155992498
+     ],
+     "S1_item_boot_excludes_0": false
     },
     "kernel:last|signed|mknn5": {
      "measure": "kernel:last|signed|mknn5",
      "members": [
-      "qwen3.5-397b"
-     ],
-     "n": 1,
-     "log_params": [
-      26.723189328452353
-     ],
-     "values": [
-      0.784
-     ],
-     "missing": [
       "gemma-4-31b-it",
       "deepseek-v4-flash",
+      "qwen3.5-397b",
       "glm-5.2"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      24.16602378434994,
+      26.39639876436183,
+      26.723189328452353,
+      27.34776913674688
+     ],
+     "values": [
+      0.784,
+      0.788,
+      0.784,
+      0.788
+     ],
+     "missing": [],
+     "rho": 0.4472135954999579,
+     "perm_p_two_sided": 0.6666666666666666,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -0.8,
+      0.9486832980505138
+     ],
+     "boot_valid_draws": 994,
+     "boot_undefined_draws": 6,
+     "boot_share_rho_gt0": 0.6167002012072434,
+     "boot_share_rho_lt0": 0.3420523138832998,
+     "significant": false,
+     "direction": "0",
+     "S1_item_boot_ci95": [
+      -1.0,
+      1.0
+     ],
+     "S1_item_boot_excludes_0": false
     },
     "kernel:last|signed|mknn10": {
      "measure": "kernel:last|signed|mknn10",
      "members": [
-      "qwen3.5-397b"
-     ],
-     "n": 1,
-     "log_params": [
-      26.723189328452353
-     ],
-     "values": [
-      0.738
-     ],
-     "missing": [
       "gemma-4-31b-it",
       "deepseek-v4-flash",
+      "qwen3.5-397b",
       "glm-5.2"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      24.16602378434994,
+      26.39639876436183,
+      26.723189328452353,
+      27.34776913674688
+     ],
+     "values": [
+      0.752,
+      0.73,
+      0.738,
+      0.724
+     ],
+     "missing": [],
+     "rho": -0.7999999999999999,
+     "perm_p_two_sided": 0.3333333333333333,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -1.0,
+      0.10540925533894598
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.026,
+     "boot_share_rho_lt0": 0.933,
+     "significant": false,
+     "direction": "0",
+     "S1_item_boot_ci95": [
+      -1.0,
+      0.8
+     ],
+     "S1_item_boot_excludes_0": false
     },
     "kernel:last|signed|mknn20": {
      "measure": "kernel:last|signed|mknn20",
      "members": [
-      "qwen3.5-397b"
-     ],
-     "n": 1,
-     "log_params": [
-      26.723189328452353
-     ],
-     "values": [
-      0.743
-     ],
-     "missing": [
       "gemma-4-31b-it",
       "deepseek-v4-flash",
+      "qwen3.5-397b",
       "glm-5.2"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      24.16602378434994,
+      26.39639876436183,
+      26.723189328452353,
+      27.34776913674688
+     ],
+     "values": [
+      0.768,
+      0.746,
+      0.743,
+      0.762
+     ],
+     "missing": [],
+     "rho": -0.39999999999999997,
+     "perm_p_two_sided": 0.75,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -0.8,
+      0.4
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.175,
+     "boot_share_rho_lt0": 0.816,
+     "significant": false,
+     "direction": "0"
     },
     "kernel:last|signed|rsa": {
      "measure": "kernel:last|signed|rsa",
      "members": [
-      "qwen3.5-397b"
-     ],
-     "n": 1,
-     "log_params": [
-      26.723189328452353
-     ],
-     "values": [
-      0.8312880764850482
-     ],
-     "missing": [
       "gemma-4-31b-it",
       "deepseek-v4-flash",
+      "qwen3.5-397b",
       "glm-5.2"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      24.16602378434994,
+      26.39639876436183,
+      26.723189328452353,
+      27.34776913674688
+     ],
+     "values": [
+      0.8551961590475262,
+      0.8031145349456644,
+      0.8312880764850482,
+      0.8426175718717485
+     ],
+     "missing": [],
+     "rho": -0.19999999999999998,
+     "perm_p_two_sided": 0.9166666666666666,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -0.2,
+      -0.2
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.005,
+     "boot_share_rho_lt0": 0.995,
+     "significant": true,
+     "direction": "-",
+     "S1_item_boot_ci95": [
+      -0.4,
+      0.4
+     ],
+     "S1_item_boot_excludes_0": false
     },
     "kernel:last|signed|cka": {
      "measure": "kernel:last|signed|cka",
      "members": [
-      "qwen3.5-397b"
-     ],
-     "n": 1,
-     "log_params": [
-      26.723189328452353
-     ],
-     "values": [
-      0.928244997223931
-     ],
-     "missing": [
       "gemma-4-31b-it",
       "deepseek-v4-flash",
+      "qwen3.5-397b",
       "glm-5.2"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      24.16602378434994,
+      26.39639876436183,
+      26.723189328452353,
+      27.34776913674688
+     ],
+     "values": [
+      0.9085097428753194,
+      0.9167917779182756,
+      0.928244997223931,
+      0.9203107833864835
+     ],
+     "missing": [],
+     "rho": 0.7999999999999999,
+     "perm_p_two_sided": 0.3333333333333333,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      0.4,
+      0.8
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 1.0,
+     "boot_share_rho_lt0": 0.0,
+     "significant": true,
+     "direction": "+",
+     "S1_item_boot_ci95": [
+      0.2,
+      1.0
+     ],
+     "S1_item_boot_excludes_0": true
     },
     "kernel:last|abs|mknn3": {
      "measure": "kernel:last|abs|mknn3",
      "members": [
-      "qwen3.5-397b"
-     ],
-     "n": 1,
-     "log_params": [
-      26.723189328452353
-     ],
-     "values": [
-      0.5466666666666666
-     ],
-     "missing": [
       "gemma-4-31b-it",
       "deepseek-v4-flash",
+      "qwen3.5-397b",
       "glm-5.2"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      24.16602378434994,
+      26.39639876436183,
+      26.723189328452353,
+      27.34776913674688
+     ],
+     "values": [
+      0.6266666666666666,
+      0.5933333333333334,
+      0.5466666666666666,
+      0.64
+     ],
+     "missing": [],
+     "rho": 0.19999999999999998,
+     "perm_p_two_sided": 0.9166666666666666,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -0.6324555320336759,
+      0.4
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.706,
+     "boot_share_rho_lt0": 0.291,
+     "significant": false,
+     "direction": "0",
+     "S1_item_boot_ci95": [
+      -1.0,
+      0.9486832980505138
+     ],
+     "S1_item_boot_excludes_0": false
     },
     "kernel:last|abs|mknn5": {
      "measure": "kernel:last|abs|mknn5",
      "members": [
-      "qwen3.5-397b"
-     ],
-     "n": 1,
-     "log_params": [
-      26.723189328452353
-     ],
-     "values": [
-      0.692
-     ],
-     "missing": [
       "gemma-4-31b-it",
       "deepseek-v4-flash",
+      "qwen3.5-397b",
       "glm-5.2"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      24.16602378434994,
+      26.39639876436183,
+      26.723189328452353,
+      27.34776913674688
+     ],
+     "values": [
+      0.708,
+      0.6799999999999999,
+      0.692,
+      0.696
+     ],
+     "missing": [],
+     "rho": -0.19999999999999998,
+     "perm_p_two_sided": 0.9166666666666666,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -0.6324555320336759,
+      0.8
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.535,
+     "boot_share_rho_lt0": 0.425,
+     "significant": false,
+     "direction": "0",
+     "S1_item_boot_ci95": [
+      -1.0,
+      1.0
+     ],
+     "S1_item_boot_excludes_0": false
     },
     "kernel:last|abs|mknn10": {
      "measure": "kernel:last|abs|mknn10",
      "members": [
-      "qwen3.5-397b"
-     ],
-     "n": 1,
-     "log_params": [
-      26.723189328452353
-     ],
-     "values": [
-      0.85
-     ],
-     "missing": [
       "gemma-4-31b-it",
       "deepseek-v4-flash",
+      "qwen3.5-397b",
       "glm-5.2"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      24.16602378434994,
+      26.39639876436183,
+      26.723189328452353,
+      27.34776913674688
+     ],
+     "values": [
+      0.85,
+      0.8400000000000001,
+      0.85,
+      0.8539999999999999
+     ],
+     "missing": [],
+     "rho": 0.632455532033676,
+     "perm_p_two_sided": 0.5,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      0.2,
+      1.0
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.994,
+     "boot_share_rho_lt0": 0.005,
+     "significant": true,
+     "direction": "+",
+     "S1_item_boot_ci95": [
+      -0.9486832980505138,
+      1.0
+     ],
+     "S1_item_boot_excludes_0": false
     },
     "kernel:last|abs|mknn20": {
      "measure": "kernel:last|abs|mknn20",
      "members": [
-      "qwen3.5-397b"
-     ],
-     "n": 1,
-     "log_params": [
-      26.723189328452353
-     ],
-     "values": [
-      0.727
-     ],
-     "missing": [
       "gemma-4-31b-it",
       "deepseek-v4-flash",
+      "qwen3.5-397b",
       "glm-5.2"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      24.16602378434994,
+      26.39639876436183,
+      26.723189328452353,
+      27.34776913674688
+     ],
+     "values": [
+      0.756,
+      0.697,
+      0.727,
+      0.734
+     ],
+     "missing": [],
+     "rho": -0.19999999999999998,
+     "perm_p_two_sided": 0.9166666666666666,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -0.4,
+      -0.2
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.019,
+     "boot_share_rho_lt0": 0.981,
+     "significant": true,
+     "direction": "-"
     },
     "kernel:last|abs|rsa": {
      "measure": "kernel:last|abs|rsa",
      "members": [
-      "qwen3.5-397b"
-     ],
-     "n": 1,
-     "log_params": [
-      26.723189328452353
-     ],
-     "values": [
-      0.7002214130476778
-     ],
-     "missing": [
       "gemma-4-31b-it",
       "deepseek-v4-flash",
+      "qwen3.5-397b",
       "glm-5.2"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      24.16602378434994,
+      26.39639876436183,
+      26.723189328452353,
+      27.34776913674688
+     ],
+     "values": [
+      0.7173326426018377,
+      0.6651109010545248,
+      0.7002214130476778,
+      0.6891648959326518
+     ],
+     "missing": [],
+     "rho": -0.39999999999999997,
+     "perm_p_two_sided": 0.75,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -0.8,
+      0.0
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.003,
+     "boot_share_rho_lt0": 0.956,
+     "significant": false,
+     "direction": "0",
+     "S1_item_boot_ci95": [
+      -1.0,
+      0.6049999999999954
+     ],
+     "S1_item_boot_excludes_0": false
     },
     "kernel:last|abs|cka": {
      "measure": "kernel:last|abs|cka",
      "members": [
-      "qwen3.5-397b"
-     ],
-     "n": 1,
-     "log_params": [
-      26.723189328452353
-     ],
-     "values": [
-      0.9177983638694908
-     ],
-     "missing": [
       "gemma-4-31b-it",
       "deepseek-v4-flash",
+      "qwen3.5-397b",
       "glm-5.2"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      24.16602378434994,
+      26.39639876436183,
+      26.723189328452353,
+      27.34776913674688
+     ],
+     "values": [
+      0.9152039795751792,
+      0.9192319032521765,
+      0.9177983638694908,
+      0.911904394163675
+     ],
+     "missing": [],
+     "rho": -0.39999999999999997,
+     "perm_p_two_sided": 0.75,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -0.4,
+      0.2
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.047,
+     "boot_share_rho_lt0": 0.953,
+     "significant": false,
+     "direction": "0",
+     "S1_item_boot_ci95": [
+      -0.8,
+      0.4
+     ],
+     "S1_item_boot_excludes_0": false
     },
     "kernel:mid|signed|mknn3": {
      "measure": "kernel:mid|signed|mknn3",
      "members": [
-      "qwen3.5-397b"
-     ],
-     "n": 1,
-     "log_params": [
-      26.723189328452353
-     ],
-     "values": [
-      0.7133333333333334
-     ],
-     "missing": [
       "gemma-4-31b-it",
       "deepseek-v4-flash",
+      "qwen3.5-397b",
       "glm-5.2"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      24.16602378434994,
+      26.39639876436183,
+      26.723189328452353,
+      27.34776913674688
+     ],
+     "values": [
+      0.7400000000000001,
+      0.7599999999999999,
+      0.7133333333333334,
+      0.7466666666666667
+     ],
+     "missing": [],
+     "rho": 0.0,
+     "perm_p_two_sided": 1.0,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -0.8,
+      0.4
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.474,
+     "boot_share_rho_lt0": 0.366,
+     "significant": false,
+     "direction": "0",
+     "S1_item_boot_ci95": [
+      -0.9499662155992509,
+      0.9499662155992498
+     ],
+     "S1_item_boot_excludes_0": false
     },
     "kernel:mid|signed|mknn5": {
      "measure": "kernel:mid|signed|mknn5",
      "members": [
-      "qwen3.5-397b"
-     ],
-     "n": 1,
-     "log_params": [
-      26.723189328452353
-     ],
-     "values": [
-      0.784
-     ],
-     "missing": [
       "gemma-4-31b-it",
       "deepseek-v4-flash",
+      "qwen3.5-397b",
       "glm-5.2"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      24.16602378434994,
+      26.39639876436183,
+      26.723189328452353,
+      27.34776913674688
+     ],
+     "values": [
+      0.784,
+      0.788,
+      0.784,
+      0.788
+     ],
+     "missing": [],
+     "rho": 0.4472135954999579,
+     "perm_p_two_sided": 0.6666666666666666,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -0.8,
+      0.9486832980505138
+     ],
+     "boot_valid_draws": 994,
+     "boot_undefined_draws": 6,
+     "boot_share_rho_gt0": 0.6167002012072434,
+     "boot_share_rho_lt0": 0.3420523138832998,
+     "significant": false,
+     "direction": "0",
+     "S1_item_boot_ci95": [
+      -1.0,
+      1.0
+     ],
+     "S1_item_boot_excludes_0": false
     },
     "kernel:mid|signed|mknn10": {
      "measure": "kernel:mid|signed|mknn10",
      "members": [
-      "qwen3.5-397b"
-     ],
-     "n": 1,
-     "log_params": [
-      26.723189328452353
-     ],
-     "values": [
-      0.738
-     ],
-     "missing": [
       "gemma-4-31b-it",
       "deepseek-v4-flash",
+      "qwen3.5-397b",
       "glm-5.2"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      24.16602378434994,
+      26.39639876436183,
+      26.723189328452353,
+      27.34776913674688
+     ],
+     "values": [
+      0.752,
+      0.73,
+      0.738,
+      0.724
+     ],
+     "missing": [],
+     "rho": -0.7999999999999999,
+     "perm_p_two_sided": 0.3333333333333333,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -1.0,
+      0.10540925533894598
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.026,
+     "boot_share_rho_lt0": 0.933,
+     "significant": false,
+     "direction": "0",
+     "S1_item_boot_ci95": [
+      -1.0,
+      0.8
+     ],
+     "S1_item_boot_excludes_0": false
     },
     "kernel:mid|signed|mknn20": {
      "measure": "kernel:mid|signed|mknn20",
      "members": [
-      "qwen3.5-397b"
-     ],
-     "n": 1,
-     "log_params": [
-      26.723189328452353
-     ],
-     "values": [
-      0.743
-     ],
-     "missing": [
       "gemma-4-31b-it",
       "deepseek-v4-flash",
+      "qwen3.5-397b",
       "glm-5.2"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      24.16602378434994,
+      26.39639876436183,
+      26.723189328452353,
+      27.34776913674688
+     ],
+     "values": [
+      0.768,
+      0.746,
+      0.743,
+      0.762
+     ],
+     "missing": [],
+     "rho": -0.39999999999999997,
+     "perm_p_two_sided": 0.75,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -0.8,
+      0.4
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.175,
+     "boot_share_rho_lt0": 0.816,
+     "significant": false,
+     "direction": "0"
     },
     "kernel:mid|signed|rsa": {
      "measure": "kernel:mid|signed|rsa",
      "members": [
-      "qwen3.5-397b"
-     ],
-     "n": 1,
-     "log_params": [
-      26.723189328452353
-     ],
-     "values": [
-      0.8312880764850482
-     ],
-     "missing": [
       "gemma-4-31b-it",
       "deepseek-v4-flash",
+      "qwen3.5-397b",
       "glm-5.2"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      24.16602378434994,
+      26.39639876436183,
+      26.723189328452353,
+      27.34776913674688
+     ],
+     "values": [
+      0.8551961590475262,
+      0.8031145349456644,
+      0.8312880764850482,
+      0.8426175718717485
+     ],
+     "missing": [],
+     "rho": -0.19999999999999998,
+     "perm_p_two_sided": 0.9166666666666666,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -0.2,
+      -0.2
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.005,
+     "boot_share_rho_lt0": 0.995,
+     "significant": true,
+     "direction": "-",
+     "S1_item_boot_ci95": [
+      -0.4,
+      0.4
+     ],
+     "S1_item_boot_excludes_0": false
     },
     "kernel:mid|signed|cka": {
      "measure": "kernel:mid|signed|cka",
      "members": [
-      "qwen3.5-397b"
-     ],
-     "n": 1,
-     "log_params": [
-      26.723189328452353
-     ],
-     "values": [
-      0.928244997223931
-     ],
-     "missing": [
       "gemma-4-31b-it",
       "deepseek-v4-flash",
+      "qwen3.5-397b",
       "glm-5.2"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      24.16602378434994,
+      26.39639876436183,
+      26.723189328452353,
+      27.34776913674688
+     ],
+     "values": [
+      0.9085097428753194,
+      0.9167917779182756,
+      0.928244997223931,
+      0.9203107833864835
+     ],
+     "missing": [],
+     "rho": 0.7999999999999999,
+     "perm_p_two_sided": 0.3333333333333333,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      0.4,
+      0.8
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 1.0,
+     "boot_share_rho_lt0": 0.0,
+     "significant": true,
+     "direction": "+",
+     "S1_item_boot_ci95": [
+      0.2,
+      1.0
+     ],
+     "S1_item_boot_excludes_0": true
     },
     "kernel:mid|abs|mknn3": {
      "measure": "kernel:mid|abs|mknn3",
      "members": [
-      "qwen3.5-397b"
-     ],
-     "n": 1,
-     "log_params": [
-      26.723189328452353
-     ],
-     "values": [
-      0.5466666666666666
-     ],
-     "missing": [
       "gemma-4-31b-it",
       "deepseek-v4-flash",
+      "qwen3.5-397b",
       "glm-5.2"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      24.16602378434994,
+      26.39639876436183,
+      26.723189328452353,
+      27.34776913674688
+     ],
+     "values": [
+      0.6266666666666666,
+      0.5933333333333334,
+      0.5466666666666666,
+      0.64
+     ],
+     "missing": [],
+     "rho": 0.19999999999999998,
+     "perm_p_two_sided": 0.9166666666666666,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -0.6324555320336759,
+      0.4
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.706,
+     "boot_share_rho_lt0": 0.291,
+     "significant": false,
+     "direction": "0",
+     "S1_item_boot_ci95": [
+      -1.0,
+      0.9486832980505138
+     ],
+     "S1_item_boot_excludes_0": false
     },
     "kernel:mid|abs|mknn5": {
      "measure": "kernel:mid|abs|mknn5",
      "members": [
-      "qwen3.5-397b"
-     ],
-     "n": 1,
-     "log_params": [
-      26.723189328452353
-     ],
-     "values": [
-      0.692
-     ],
-     "missing": [
       "gemma-4-31b-it",
       "deepseek-v4-flash",
+      "qwen3.5-397b",
       "glm-5.2"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      24.16602378434994,
+      26.39639876436183,
+      26.723189328452353,
+      27.34776913674688
+     ],
+     "values": [
+      0.708,
+      0.6799999999999999,
+      0.692,
+      0.696
+     ],
+     "missing": [],
+     "rho": -0.19999999999999998,
+     "perm_p_two_sided": 0.9166666666666666,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -0.6324555320336759,
+      0.8
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.535,
+     "boot_share_rho_lt0": 0.425,
+     "significant": false,
+     "direction": "0",
+     "S1_item_boot_ci95": [
+      -1.0,
+      1.0
+     ],
+     "S1_item_boot_excludes_0": false
     },
     "kernel:mid|abs|mknn10": {
      "measure": "kernel:mid|abs|mknn10",
      "members": [
-      "qwen3.5-397b"
-     ],
-     "n": 1,
-     "log_params": [
-      26.723189328452353
-     ],
-     "values": [
-      0.85
-     ],
-     "missing": [
       "gemma-4-31b-it",
       "deepseek-v4-flash",
+      "qwen3.5-397b",
       "glm-5.2"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      24.16602378434994,
+      26.39639876436183,
+      26.723189328452353,
+      27.34776913674688
+     ],
+     "values": [
+      0.85,
+      0.8400000000000001,
+      0.85,
+      0.8539999999999999
+     ],
+     "missing": [],
+     "rho": 0.632455532033676,
+     "perm_p_two_sided": 0.5,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      0.2,
+      1.0
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.994,
+     "boot_share_rho_lt0": 0.005,
+     "significant": true,
+     "direction": "+",
+     "S1_item_boot_ci95": [
+      -0.9486832980505138,
+      1.0
+     ],
+     "S1_item_boot_excludes_0": false
     },
     "kernel:mid|abs|mknn20": {
      "measure": "kernel:mid|abs|mknn20",
      "members": [
-      "qwen3.5-397b"
-     ],
-     "n": 1,
-     "log_params": [
-      26.723189328452353
-     ],
-     "values": [
-      0.727
-     ],
-     "missing": [
       "gemma-4-31b-it",
       "deepseek-v4-flash",
+      "qwen3.5-397b",
       "glm-5.2"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      24.16602378434994,
+      26.39639876436183,
+      26.723189328452353,
+      27.34776913674688
+     ],
+     "values": [
+      0.756,
+      0.697,
+      0.727,
+      0.734
+     ],
+     "missing": [],
+     "rho": -0.19999999999999998,
+     "perm_p_two_sided": 0.9166666666666666,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -0.4,
+      -0.2
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.019,
+     "boot_share_rho_lt0": 0.981,
+     "significant": true,
+     "direction": "-"
     },
     "kernel:mid|abs|rsa": {
      "measure": "kernel:mid|abs|rsa",
      "members": [
-      "qwen3.5-397b"
-     ],
-     "n": 1,
-     "log_params": [
-      26.723189328452353
-     ],
-     "values": [
-      0.7002214130476778
-     ],
-     "missing": [
       "gemma-4-31b-it",
       "deepseek-v4-flash",
+      "qwen3.5-397b",
       "glm-5.2"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      24.16602378434994,
+      26.39639876436183,
+      26.723189328452353,
+      27.34776913674688
+     ],
+     "values": [
+      0.7173326426018377,
+      0.6651109010545248,
+      0.7002214130476778,
+      0.6891648959326518
+     ],
+     "missing": [],
+     "rho": -0.39999999999999997,
+     "perm_p_two_sided": 0.75,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -0.8,
+      0.0
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.003,
+     "boot_share_rho_lt0": 0.956,
+     "significant": false,
+     "direction": "0",
+     "S1_item_boot_ci95": [
+      -1.0,
+      0.6049999999999954
+     ],
+     "S1_item_boot_excludes_0": false
     },
     "kernel:mid|abs|cka": {
      "measure": "kernel:mid|abs|cka",
      "members": [
-      "qwen3.5-397b"
-     ],
-     "n": 1,
-     "log_params": [
-      26.723189328452353
-     ],
-     "values": [
-      0.9177983638694908
-     ],
-     "missing": [
       "gemma-4-31b-it",
       "deepseek-v4-flash",
+      "qwen3.5-397b",
       "glm-5.2"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      24.16602378434994,
+      26.39639876436183,
+      26.723189328452353,
+      27.34776913674688
+     ],
+     "values": [
+      0.9152039795751792,
+      0.9192319032521765,
+      0.9177983638694908,
+      0.911904394163675
+     ],
+     "missing": [],
+     "rho": -0.39999999999999997,
+     "perm_p_two_sided": 0.75,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
+     "boot_ci95": [
+      -0.4,
+      0.2
+     ],
+     "boot_valid_draws": 1000,
+     "boot_undefined_draws": 0,
+     "boot_share_rho_gt0": 0.047,
+     "boot_share_rho_lt0": 0.953,
+     "significant": false,
+     "direction": "0",
+     "S1_item_boot_ci95": [
+      -0.8,
+      0.4
+     ],
+     "S1_item_boot_excludes_0": false
     },
     "L": {
      "measure": "L",
@@ -3414,35 +3931,40 @@
       "t5-4b",
       "t5-9b",
       "t5-27b",
-      "qwen3.5-397b"
+      "gemma-4-31b-it",
+      "deepseek-v4-flash",
+      "qwen3.5-397b",
+      "glm-5.2"
      ],
-     "n": 5,
+     "n": 8,
      "log_params": [
       21.544836937168352,
       22.262252333591913,
       22.990545396729992,
       24.04763357511139,
-      26.723189328452353
+      24.16602378434994,
+      26.39639876436183,
+      26.723189328452353,
+      27.34776913674688
      ],
      "values": [
       0.256,
       0.22799999999999998,
       0.24,
       0.22000000000000003,
-      0.784
+      0.784,
+      0.788,
+      0.784,
+      0.788
      ],
-     "missing": [
-      "gemma-4-31b-it",
-      "deepseek-v4-flash",
-      "glm-5.2"
-     ],
-     "rho": 0.09999999999999999,
-     "perm_p_two_sided": 0.95,
-     "perm_p_min_attainable": 0.016666666666666666,
+     "missing": [],
+     "rho": 0.7229440390678199,
+     "perm_p_two_sided": 0.05119047619047619,
+     "perm_p_min_attainable": 4.96031746031746e-05,
      "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
      "boot_ci95": [
-      0.1,
-      0.3
+      0.5868368683374969,
+      0.8095238095238095
      ],
      "boot_valid_draws": 1000,
      "boot_undefined_draws": 0,
@@ -3451,10 +3973,10 @@
      "significant": true,
      "direction": "+",
      "S1_item_boot_ci95": [
-      0.0,
-      0.9
+      0.5628843430992317,
+      0.9047619047619048
      ],
-     "S1_item_boot_excludes_0": false
+     "S1_item_boot_excludes_0": true
     },
     "L": {
      "measure": "L",
@@ -3846,6 +4368,46 @@
   "A1_kernel_base-Qwen3-4B-Base|kernel:mid|abs|mknn10_matches_e11_json": true,
   "A1_kernel_base-Qwen3-4B-Base|kernel:mid|abs|rsa_matches_e11_json": true,
   "A1_kernel_base-Qwen3-4B-Base|kernel:mid|abs|cka_matches_e11_json": true,
+  "A1_kernel_R5:gemma-4-31b-it|kernel:last|signed|mknn3_matches_e11_json": true,
+  "A1_kernel_R5:gemma-4-31b-it|kernel:last|signed|mknn5_matches_e11_json": true,
+  "A1_kernel_R5:gemma-4-31b-it|kernel:last|signed|mknn10_matches_e11_json": true,
+  "A1_kernel_R5:gemma-4-31b-it|kernel:last|signed|rsa_matches_e11_json": true,
+  "A1_kernel_R5:gemma-4-31b-it|kernel:last|signed|cka_matches_e11_json": true,
+  "A1_kernel_R5:gemma-4-31b-it|kernel:last|abs|mknn3_matches_e11_json": true,
+  "A1_kernel_R5:gemma-4-31b-it|kernel:last|abs|mknn5_matches_e11_json": true,
+  "A1_kernel_R5:gemma-4-31b-it|kernel:last|abs|mknn10_matches_e11_json": true,
+  "A1_kernel_R5:gemma-4-31b-it|kernel:last|abs|rsa_matches_e11_json": true,
+  "A1_kernel_R5:gemma-4-31b-it|kernel:last|abs|cka_matches_e11_json": true,
+  "A1_kernel_R5:gemma-4-31b-it|kernel:mid|signed|mknn3_matches_e11_json": true,
+  "A1_kernel_R5:gemma-4-31b-it|kernel:mid|signed|mknn5_matches_e11_json": true,
+  "A1_kernel_R5:gemma-4-31b-it|kernel:mid|signed|mknn10_matches_e11_json": true,
+  "A1_kernel_R5:gemma-4-31b-it|kernel:mid|signed|rsa_matches_e11_json": true,
+  "A1_kernel_R5:gemma-4-31b-it|kernel:mid|signed|cka_matches_e11_json": true,
+  "A1_kernel_R5:gemma-4-31b-it|kernel:mid|abs|mknn3_matches_e11_json": true,
+  "A1_kernel_R5:gemma-4-31b-it|kernel:mid|abs|mknn5_matches_e11_json": true,
+  "A1_kernel_R5:gemma-4-31b-it|kernel:mid|abs|mknn10_matches_e11_json": true,
+  "A1_kernel_R5:gemma-4-31b-it|kernel:mid|abs|rsa_matches_e11_json": true,
+  "A1_kernel_R5:gemma-4-31b-it|kernel:mid|abs|cka_matches_e11_json": true,
+  "A1_kernel_R5:deepseek-v4-flash|kernel:last|signed|mknn3_matches_e11_json": true,
+  "A1_kernel_R5:deepseek-v4-flash|kernel:last|signed|mknn5_matches_e11_json": true,
+  "A1_kernel_R5:deepseek-v4-flash|kernel:last|signed|mknn10_matches_e11_json": true,
+  "A1_kernel_R5:deepseek-v4-flash|kernel:last|signed|rsa_matches_e11_json": true,
+  "A1_kernel_R5:deepseek-v4-flash|kernel:last|signed|cka_matches_e11_json": true,
+  "A1_kernel_R5:deepseek-v4-flash|kernel:last|abs|mknn3_matches_e11_json": true,
+  "A1_kernel_R5:deepseek-v4-flash|kernel:last|abs|mknn5_matches_e11_json": true,
+  "A1_kernel_R5:deepseek-v4-flash|kernel:last|abs|mknn10_matches_e11_json": true,
+  "A1_kernel_R5:deepseek-v4-flash|kernel:last|abs|rsa_matches_e11_json": true,
+  "A1_kernel_R5:deepseek-v4-flash|kernel:last|abs|cka_matches_e11_json": true,
+  "A1_kernel_R5:deepseek-v4-flash|kernel:mid|signed|mknn3_matches_e11_json": true,
+  "A1_kernel_R5:deepseek-v4-flash|kernel:mid|signed|mknn5_matches_e11_json": true,
+  "A1_kernel_R5:deepseek-v4-flash|kernel:mid|signed|mknn10_matches_e11_json": true,
+  "A1_kernel_R5:deepseek-v4-flash|kernel:mid|signed|rsa_matches_e11_json": true,
+  "A1_kernel_R5:deepseek-v4-flash|kernel:mid|signed|cka_matches_e11_json": true,
+  "A1_kernel_R5:deepseek-v4-flash|kernel:mid|abs|mknn3_matches_e11_json": true,
+  "A1_kernel_R5:deepseek-v4-flash|kernel:mid|abs|mknn5_matches_e11_json": true,
+  "A1_kernel_R5:deepseek-v4-flash|kernel:mid|abs|mknn10_matches_e11_json": true,
+  "A1_kernel_R5:deepseek-v4-flash|kernel:mid|abs|rsa_matches_e11_json": true,
+  "A1_kernel_R5:deepseek-v4-flash|kernel:mid|abs|cka_matches_e11_json": true,
   "A1_kernel_R5:qwen3.5-397b|kernel:last|signed|mknn3_matches_e11_json": true,
   "A1_kernel_R5:qwen3.5-397b|kernel:last|signed|mknn5_matches_e11_json": true,
   "A1_kernel_R5:qwen3.5-397b|kernel:last|signed|mknn10_matches_e11_json": true,
@@ -3866,6 +4428,26 @@
   "A1_kernel_R5:qwen3.5-397b|kernel:mid|abs|mknn10_matches_e11_json": true,
   "A1_kernel_R5:qwen3.5-397b|kernel:mid|abs|rsa_matches_e11_json": true,
   "A1_kernel_R5:qwen3.5-397b|kernel:mid|abs|cka_matches_e11_json": true,
+  "A1_kernel_R5:glm-5.2|kernel:last|signed|mknn3_matches_e11_json": true,
+  "A1_kernel_R5:glm-5.2|kernel:last|signed|mknn5_matches_e11_json": true,
+  "A1_kernel_R5:glm-5.2|kernel:last|signed|mknn10_matches_e11_json": true,
+  "A1_kernel_R5:glm-5.2|kernel:last|signed|rsa_matches_e11_json": true,
+  "A1_kernel_R5:glm-5.2|kernel:last|signed|cka_matches_e11_json": true,
+  "A1_kernel_R5:glm-5.2|kernel:last|abs|mknn3_matches_e11_json": true,
+  "A1_kernel_R5:glm-5.2|kernel:last|abs|mknn5_matches_e11_json": true,
+  "A1_kernel_R5:glm-5.2|kernel:last|abs|mknn10_matches_e11_json": true,
+  "A1_kernel_R5:glm-5.2|kernel:last|abs|rsa_matches_e11_json": true,
+  "A1_kernel_R5:glm-5.2|kernel:last|abs|cka_matches_e11_json": true,
+  "A1_kernel_R5:glm-5.2|kernel:mid|signed|mknn3_matches_e11_json": true,
+  "A1_kernel_R5:glm-5.2|kernel:mid|signed|mknn5_matches_e11_json": true,
+  "A1_kernel_R5:glm-5.2|kernel:mid|signed|mknn10_matches_e11_json": true,
+  "A1_kernel_R5:glm-5.2|kernel:mid|signed|rsa_matches_e11_json": true,
+  "A1_kernel_R5:glm-5.2|kernel:mid|signed|cka_matches_e11_json": true,
+  "A1_kernel_R5:glm-5.2|kernel:mid|abs|mknn3_matches_e11_json": true,
+  "A1_kernel_R5:glm-5.2|kernel:mid|abs|mknn5_matches_e11_json": true,
+  "A1_kernel_R5:glm-5.2|kernel:mid|abs|mknn10_matches_e11_json": true,
+  "A1_kernel_R5:glm-5.2|kernel:mid|abs|rsa_matches_e11_json": true,
+  "A1_kernel_R5:glm-5.2|kernel:mid|abs|cka_matches_e11_json": true,
   "A1_kernel_base-Qwen3.5-2B|last|signed|mknn5_ci_matches_e11": true,
   "A1_kernel_base-Qwen3.5-2B|last|abs|mknn5_ci_matches_e11": true,
   "A1_kernel_base-Qwen3.5-2B|mid|signed|mknn5_ci_matches_e11": true,
@@ -3906,10 +4488,22 @@
   "A1_kernel_base-Qwen3-4B-Base|last|abs|mknn5_ci_matches_e11": true,
   "A1_kernel_base-Qwen3-4B-Base|mid|signed|mknn5_ci_matches_e11": true,
   "A1_kernel_base-Qwen3-4B-Base|mid|abs|mknn5_ci_matches_e11": true,
+  "A1_kernel_R5:gemma-4-31b-it|last|signed|mknn5_ci_matches_e11": true,
+  "A1_kernel_R5:gemma-4-31b-it|last|abs|mknn5_ci_matches_e11": true,
+  "A1_kernel_R5:gemma-4-31b-it|mid|signed|mknn5_ci_matches_e11": true,
+  "A1_kernel_R5:gemma-4-31b-it|mid|abs|mknn5_ci_matches_e11": true,
+  "A1_kernel_R5:deepseek-v4-flash|last|signed|mknn5_ci_matches_e11": true,
+  "A1_kernel_R5:deepseek-v4-flash|last|abs|mknn5_ci_matches_e11": true,
+  "A1_kernel_R5:deepseek-v4-flash|mid|signed|mknn5_ci_matches_e11": true,
+  "A1_kernel_R5:deepseek-v4-flash|mid|abs|mknn5_ci_matches_e11": true,
   "A1_kernel_R5:qwen3.5-397b|last|signed|mknn5_ci_matches_e11": true,
   "A1_kernel_R5:qwen3.5-397b|last|abs|mknn5_ci_matches_e11": true,
   "A1_kernel_R5:qwen3.5-397b|mid|signed|mknn5_ci_matches_e11": true,
   "A1_kernel_R5:qwen3.5-397b|mid|abs|mknn5_ci_matches_e11": true,
+  "A1_kernel_R5:glm-5.2|last|signed|mknn5_ci_matches_e11": true,
+  "A1_kernel_R5:glm-5.2|last|abs|mknn5_ci_matches_e11": true,
+  "A1_kernel_R5:glm-5.2|mid|signed|mknn5_ci_matches_e11": true,
+  "A1_kernel_R5:glm-5.2|mid|abs|mknn5_ci_matches_e11": true,
   "A1_t5-2b-real_n_people": true,
   "A1_t5-2b-real_C_tilde_bar_equals_k_mean_psi": true,
   "A1_t5-2b-real_L_same_mean": true,
@@ -3943,5 +4537,5 @@
  "checks_all_ok": true,
  "author_prediction": "(ii): структура растёт, уровень — нет (v3.12)",
  "caveat_small_n": "4 точки в ряду T5 и 4 в R5: вывод описательный; бутстрэп людей отражает точность точек, а не выборку моделей; перестановочный p при n = 4 не опускается ниже 0,083",
- "seconds": 30.4
+ "seconds": 40.7
 }
