@@ -181,7 +181,12 @@ def predictions_committed(manifest=PREDICTIONS_MANIFEST):
     root = git("rev-parse", "--show-toplevel")
     if root.returncode != 0:
         return False
-    rel = manifest.relative_to(Path(root.stdout.strip()).resolve()).as_posix()
+    top = Path(root.stdout.strip()).resolve()
+    rel = manifest.relative_to(top).as_posix()
+
+    def git(*args):  # noqa: F811 -- run from the repository root so the root-relative path resolves (fix 2026-12-06)
+        return subprocess.run(["git", *args], cwd=top, capture_output=True, text=True)
+
     return (git("ls-files", "--error-unmatch", "--", rel).returncode == 0
             and git("cat-file", "-e", f"HEAD:{rel}").returncode == 0
             and git("diff", "--quiet", "HEAD", "--", rel).returncode == 0
