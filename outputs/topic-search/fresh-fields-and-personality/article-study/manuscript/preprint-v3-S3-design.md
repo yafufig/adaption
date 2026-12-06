@@ -1,6 +1,6 @@
 ## 3 Design
 
-Everything in this section was fixed before any IPIP-5 target answer was read. The plan consists of a base version (v3) and twenty-one amendments (v3.1 to v3.20, plus v3.5.1), each kept as a separate file. Section 3.8 lists all of them in a table, with the date, what each changed and what had been seen when it was written. Four of them (v3.10, v3.14, v3.17 and v3.19) were written after exploration on open data, and two more (v3.4 and v3.5.1) were written after specific open-data values had been seen. Full protocols are given in Section 7.
+Everything in this section was fixed before any IPIP-5 target answer was read. The plan consists of a base version (v3) and twenty-one amendments (v3.1 to v3.20, plus v3.5.1), each kept as a separate file. Section 3.8 lists all of them in a table, with the date, what each changed and what had been seen when it was written. Four of them (v3.10, v3.14, v3.17 and v3.19) were written after exploration on open data, and two more (v3.4 and v3.5.1) were written after specific open-data values had been seen. Full protocols are given in Section 7. One later amendment, v3.21, was written after unsealing for a single test on reserve rows; it is reported with its result (Section 5.9).
 
 ### 3.1 Data and the sealed confirmation sample
 
