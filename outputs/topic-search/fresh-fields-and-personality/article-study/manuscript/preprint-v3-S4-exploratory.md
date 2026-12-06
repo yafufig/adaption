@@ -27,7 +27,7 @@ Open spots:
 - 4.6: person-bootstrap CIs of single CKA values lie above the point estimate in many cells (e11e-crossmodal.json); only contrast CIs are quoted
 - T5-2b-relabel filled from t5-relabel-control.json/.md (v3.19 §7; first 400 IPIP-4 test people)
 - [PENDING] R5 and R5-icl on the IPIP-4 test block in 4.7 (and the R5 rows of Table 4, H14, H16, H17)
-- [TODO] number of optimiser steps for T1 is not in the sources (Table 6 shows "—"); R3 = 92 (log 2026-12-04, task 4′)
+- T1 steps: 35 personal steps per person after a 60-step global LoRA (adapter_identity_predict5.py t1_rival recipe); R3 = 92 (log 2026-12-04, task 4′)
 - [TODO] reason why T5-27B-perm keeps C̃̄ = 0.0167 is not analysed in the sources (4.2)
 - Figures carry Russian labels; they need English versions before submission.
 - The outline's §4 plan ("2B adapter fails by level at 184 steps") rests on the invalid-LoRA run; corrected here (4.2).
@@ -118,11 +118,11 @@ A scoring error comes first. The Qwen3.5/3.6 adapters were trained on the platfo
 
 **Figure 1.** T5 size ladder on open IPIP-4. Left: MSE (95% person bootstrap) of real, permuted and replicate readers, with P4, P4-CV and P1. Right: C̃̄ (95% CI). Open markers: first 800 test people.
 
-**Table 6.** Language-model approaches on open IPIP-4 (exploratory). n is the number of test people. P4 and P4-CV are recomputed on the same people; Δ > 0 means worse than the reference. L is the level term (literal R7 variant). C̃̄ intervals are influence intervals, as in Table 5. Every N\* here is N\*_trained: each reader was trained on the 2,000-person cohort, so N\* is bounded by that cohort and the grid ends at 2,000. The N\* cell gives the grid median over cohort subsamples (grid 1, 2, 5, …, 1,000, 2,000) with its person-bootstrap 95% interval / the log-linear interpolation between grid points / the interpolation against the wider envelope of P1, P2, P3, P4 and P4-CV (v3.19 §2; descriptive). ᵃ First 400 test people only (v3.19 §7); its C̃̄ interval is the decomposition interval; on the same 400 people T5-2B-real has Δ to P4 +0.0210 [+0.0000, +0.0420] and C̃̄ 0.0541 [0.0358, 0.0724] (t5-relabel-control.md).
+**Table 6.** Language-model approaches on open IPIP-4 (exploratory). n is the number of test people. P4 and P4-CV are recomputed on the same people; Δ > 0 means worse than the reference. L is the level term (literal R7 variant). C̃̄ intervals are influence intervals, as in Table 5. Every N\* here is N\*_trained: each reader was trained on the 2,000-person cohort, so N\* is bounded by that cohort and the grid ends at 2,000. The N\* cell gives the grid median over cohort subsamples (grid 1, 2, 5, …, 1,000, 2,000) with its person-bootstrap 95% interval / the log-linear interpolation between grid points / the interpolation against the wider envelope of P1, P2, P3, P4 and P4-CV (v3.19 §2; descriptive). ᵇ T1: a global LoRA of 60 steps on the cohort's answer marginals, then 35 personal steps per person (rank 4). ᵃ First 400 test people only (v3.19 §7); its C̃̄ interval is the decomposition interval; on the same 400 people T5-2B-real has Δ to P4 +0.0210 [+0.0000, +0.0420] and C̃̄ 0.0541 [0.0358, 0.0724] (t5-relabel-control.md).
 
 | X | n | Steps | Δ to P4 [95% CI] | Δ to P4-CV [95% CI] | L | C̃̄ [95% CI] | C̃̄ / C̃̄(P4) | N\*_trained: grid [95% CI] / interp. / wide env. |
 |---|---|---|---|---|---|---|---|---|
-| T1 personal LoRA | 1,600 | — [TODO] | +0.5673 [+0.5320, +0.6032] | +0.5713 [+0.5362, +0.6071] | +0.1205 | 0.0141 [0.0058, 0.0225] | 0.15 | 5 [5, 5] / 3 / 3 |
+| T1 personal LoRA | 1,600 | 60 + 35ᵇ | +0.5673 [+0.5320, +0.6032] | +0.5713 [+0.5362, +0.6071] | +0.1205 | 0.0141 [0.0058, 0.0225] | 0.15 | 5 [5, 5] / 3 / 3 |
 | R3, Qwen3-4B-Base | 1,600 | 92 | +0.0571 [+0.0429, +0.0710] | +0.0610 [+0.0487, +0.0735] | +0.0034 | 0.0222 [0.0166, 0.0280] | 0.24 | 500 [500, 500] / 342 / 122 |
 | T5-2B real | 1,600 | 184 | +0.0235 [+0.0136, +0.0335] | +0.0274 [+0.0189, +0.0360] | −0.0006 | 0.0553 [0.0441, 0.0671] | 0.59 | 1,000 [1,000, 1,000] / 743 / 366 |
 | T5-2B perm | 1,600 | 184 | +0.0525 [+0.0380, +0.0671] | +0.0565 [+0.0437, +0.0693] | +0.0040 | 0.0034 [0.0003, 0.0066] | — | — |
