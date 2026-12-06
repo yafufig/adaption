@@ -18,7 +18,7 @@ plan: v3.11 (отсечка), v3.19
 
 ## 1. Решение пользователя «вскрывай»
 6. Записать решение в журнал дословно с временем.
-7. `cp work/ipip5/predictions-manifest-draft.json $A/ipip5-predictions-manifest.json`, поменять поле status на «REGISTERED», `git add` + commit + push. **Только после коммита** загрузчик целей откроется.
+7. `cp work/ipip5/predictions-manifest-draft.json $A/ipip5-predictions-manifest.json`, поменять поле status на «REGISTERED», добавить v3.20 в plan_versions, `git add` + commit + push. **Только после коммита** загрузчик целей откроется.
 8. `cd $A && ../../../../.venv/bin/python adapter_identity_confirm5.py run --corpus ipip5 --out-prefix adapter-identity-confirm5-ipip5` (одна замороженная команда; вердикты H1–H16 + S‑stack + S‑dup).
 9. H17 с поведенческой частью R5: `.venv/bin/python $A/h17_prh_vs_lecun.py run --confirm5 $A/adapter-identity-confirm5-ipip5.json`.
 10. T5‑2b‑relabel: отношение R = C̃̄(relabel)/C̃̄(t5‑2b‑real) на общих людях с бутстрэпом людей — на IPIP‑4 (400) и IPIP‑5 (400) — правило чтения v3.19 §7.
