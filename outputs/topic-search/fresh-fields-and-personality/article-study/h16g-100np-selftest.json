@@ -1,0 +1,12 @@
+{
+ "status": "synthetic/mechanics only; no 100NP Gemma result",
+ "wide_reduces_to_h16_delta_maxabs": 0.0,
+ "calibration_item_shift_invariance_maxabs": 4.440892098500626e-16,
+ "cohort_curve_direct_maxabs": 0.0,
+ "synthetic_full_pipeline_passed": true,
+ "domain_groups_checked": [
+  4,
+  4
+ ],
+ "passed": true
+}
