@@ -85,6 +85,8 @@ def load_spaces(e11e_dir, e11f_dir):
     """-> list of dicts {name, model, channel, layer, source, d, X: [X_h0, X_h1]} and file notes."""
     spaces, files = [], []
     for f in sorted(Path(e11e_dir).glob("e11e-*.npz")) if Path(e11e_dir).exists() else []:
+        if f.stem.endswith("-v318"):
+            continue   # v3.18 picture parts (L2a/L2b/L3/L1a-agg) have no text_mean; E11f (v3.15) uses the v3.9 parts only
         z, meta, order = load_npz(f)
         files.append({"file": str(f), "name": meta["name"], "n_items": meta.get("n_items")})
         layers = [int(x) for x in z["layers"]]
