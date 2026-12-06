@@ -7,7 +7,7 @@
   "input/ideas/text-vs-cohort-plan-v3.10.md (H14, H15)"
  ],
  "status": "описательно (v3.12); T5 и E11 — открытый IPIP‑4 / IPIP‑1 (разведка); вердиктов нет",
- "generated": "2026-12-06 06:25:20",
+ "generated": "2026-12-06 06:29:55",
  "script_sha256": "cc36c9ce095492497a54e168b809441aa8a2a1e1d8ed50949835e5d4e4c13fcd",
  "inputs_sha256": {
   "e11_json": "3d8d931df45e65de3fb70e1bf39092eaca695c38edd342c2e5b17ad3167f3afb",
@@ -75,21 +75,9 @@
   "R5_behaviour": "нет данных (нет adapter-identity-confirm5-*.json с R5)",
   "confirm5_files_scanned": [
    {
-    "file": "adapter-identity-confirm5-ipip4-dryrun-0612.json",
+    "file": "adapter-identity-confirm5-ipip4-dryrun-0612b.json",
     "corpus": "ipip4",
-    "generated": "2026-12-06 01:42:20 MSK",
-    "R5": []
-   },
-   {
-    "file": "adapter-identity-confirm5-ipip4-dryrun-v314.json",
-    "corpus": "ipip4",
-    "generated": "2026-12-05 02:32:39 MSK",
-    "R5": []
-   },
-   {
-    "file": "adapter-identity-confirm5-ipip4-dryrun.json",
-    "corpus": "ipip4",
-    "generated": "2026-12-05 02:27:57 MSK",
+    "generated": "2026-12-06 06:29:02 MSK",
     "R5": []
    }
   ]
