@@ -33,7 +33,7 @@
 | R6 — лестница и кривая когорты | `adapter-identity-r6-protocol.md` | `adapter_identity_r6.py` | `adapter-identity-r6-*.json` |
 | Подтверждение IPIP‑5, H1–H17 | поправки v3–v3.20 | `adapter_identity_confirm5.py`, `manuscript/make_s5.py` | `adapter-identity-confirm5-ipip5.{json,md}` |
 | H16‑G на резерве IPIP‑5 | `input/ideas/text-vs-cohort-plan-v3.21.md` | `h16g_reserve.py` | `h16g-reserve.{json,md}` |
-| Внешний H16‑G на 100NP | `input/ideas/text-vs-cohort-plan-v3.22.md` | `h16g_100np.py`, `r5_scheduler.py` | `h16g-100np-selftest.json`; итог после манифеста |
+| Внешний H16‑G на 100NP | `input/ideas/text-vs-cohort-plan-v3.22.md` | `h16g_100np.py`, `r5_scheduler.py` | `h16g-100np.{json,md}`, `h16g-100np-data-audit.json`, `h16g-100np-selftest.json` |
 | Картинки | `input/ideas/psychotype-images-design.md` | `prototypes/` | `prototypes/*.json`, `pretests/vlm-summary.json` |
 
 `data-expansion/prepare.py` уровнем выше тоже закреплён в манифесте и не удаляется.
