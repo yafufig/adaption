@@ -1,0 +1,69 @@
+{
+ "block": "100NP external H16-G predictions",
+ "plan": "outputs/topic-search/fresh-fields-and-personality/article-study/input/ideas/text-vs-cohort-plan-v3.22.md",
+ "plan_version": "v3.22",
+ "plan_sha256": "26b4990a119302b018d2bb3f748db71bb04b2d78376c6c4d0da26564796c993a",
+ "archive_sha256": "c52a8b3e8c190dd1aafb79b32e919e348315f60aeba790d16e0d1b42da22786e",
+ "model": "gemma-4-31b-it",
+ "targets_previously_open": true,
+ "new_gemma_results_analysed": false,
+ "train": {
+  "path": "work/100np/100np-train-gemma-4-31b-it.jsonl",
+  "sha256": "d6b20ec434892c61cc97694af85fd10809dede078003347cdefee4294f329b53",
+  "records": 376,
+  "expected_records": 376,
+  "unparsed_lines": 0,
+  "missing_keys": 0,
+  "unexpected_keys": 0,
+  "complete_people": 188,
+  "required_people": 188,
+  "calls_present": 376,
+  "calls_valid": 376,
+  "valid_share_present": 1.0
+ },
+ "test": {
+  "path": "work/100np/100np-test-gemma-4-31b-it.jsonl",
+  "sha256": "73cf6985729b3b7a41117c1f8409516a329425e5bddcff021778a0f0fece97cb",
+  "records": 2695,
+  "expected_records": 2695,
+  "unparsed_lines": 0,
+  "missing_keys": 0,
+  "unexpected_keys": 0,
+  "complete_people": 245,
+  "required_people": 245,
+  "calls_present": 2695,
+  "calls_valid": 2695,
+  "valid_share_present": 1.0
+ },
+ "arrays": {
+  "train": {
+   "path": "work/100np/r5arr-100np-train-gemma-4-31b-it.npz",
+   "sha256": "eebbbc4309bd9ae28fee5310cbb2e77e18b1ce98ad87f3126565f0158f802344",
+   "sha256_expect": "f35fa50a95254a63a3f2b7427b501c08664375edd6a733f12fa28382eba6b6d6"
+  },
+  "test": {
+   "path": "work/100np/r5arr-100np-test-gemma-4-31b-it.npz",
+   "sha256": "ce6418e411075755b82d428585ed240f7bfe4effe34258fd76c2c6ea41934d4a",
+   "sha256_expect": "06a399671bc36dd1fcdb25f66854a547e118b8fb4251cbfb3061b75d9d013809",
+   "sha256_none_expect": "34d0bf3de723b9d3bbd7ff958b9decf7339c0090c57a6c3bb0e13823f637b8a5"
+  }
+ },
+ "technical_gate": {
+  "valid_share_at_least": 0.95,
+  "complete_train": 188,
+  "complete_test": 245,
+  "passed": true
+ },
+ "code_sha256": {
+  "h16g_100np.py": "581df2ac3f88aa1b1cbe86f79c230d45ecd36b1be1f144b4af9b25836b08e096",
+  "adapter_identity_100np.py": "ed60ccb73d2931fd084dd714e6412a30bd63487084c55e2d3fd56226a8e5d1e0",
+  "adapter_identity_confirm5.py": "d6560faa522c8e595ddafa9e27baa017a5683c81d319b4de1fc66b2eeda172e2",
+  "adapter_identity_r5.py": "f409eb5a08938b99d2025e6efa978a15848aaeb8e589b67187d22cbb1d017278",
+  "r5_scheduler.py": "192d018a20f0ecd61046dc3cbd75b01f6e22743cdf6cc0c061dbcc791f5a2ff3",
+  "adapter_identity_r7.py": "c1b50e7032e356f594552c05cb3da2bae3c55698437c59cdcb3453a0c3a2dd6b",
+  "adapter_identity_vm1.py": "62dd1293f4b75c2f093cf623a6cb69e991be478dd778fae7eba7122de1534bf6",
+  "adapter_identity_audit.py": "5b0954ef7842cf6b2b53af31cf1409bf3160d31fe5e1f1e824c330234fdd62d1",
+  "ipip5_access.py": "5bc2550ff52732f8a932e9887b603df9b25701847b6004f87ffdc6faab35d6d1"
+ },
+ "written": "2026-12-06 18:09:03"
+}
