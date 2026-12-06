@@ -493,29 +493,29 @@ def figure(result):
                 ax.plot([], [], markers[var], color=colors[var], label=f"T5-{var}")
         if metric == "mse":
             lines = (("P4 (α=30)", ref["P4_item_ridge"]["mse"], "-"), ("P4-CV (α=300)", ref["P4CV_ridge"]["mse"], "--"),
-                     ("P1 (средние)", ref["P1_item_mean"]["mse"], ":"))
-            ax.set_ylabel("MSE, тестовые IPIP-4 (цель C)")
-            ax.set_title("MSE по размеру (95 % ИИ бутстрэпа людей)", fontsize=10, color=ink)
+                     ("P1 (item means)", ref["P1_item_mean"]["mse"], ":"))
+            ax.set_ylabel("MSE, IPIP-4 test (Conscientiousness)")
+            ax.set_title("MSE by model size (95% person-bootstrap CI)", fontsize=10, color=ink)
         else:
             lines = ((r"P4 (α=30): $\bar{C}$", ref["P4_item_ridge"]["C_tilde_bar"]["mean"], "-"),
-                     (r"P4-CV (α=300): $\bar{\tilde{C}}$", ref["P4CV_ridge"]["C_tilde_bar"]["mean"], "--"), ("ноль", 0.0, ":"))
-            ax.set_ylabel(r"$\bar{\tilde{C}} = k\cdot\bar{C}$ (50 разбиений)")
-            ax.set_title(r"$\bar{\tilde{C}}$ по размеру (95 % ИИ, разложение v3.4)", fontsize=10, color=ink)
+                     (r"P4-CV (α=300): $\bar{\tilde{C}}$", ref["P4CV_ridge"]["C_tilde_bar"]["mean"], "--"), ("Zero", 0.0, ":"))
+            ax.set_ylabel(r"$\bar{\tilde{C}} = k\cdot\bar{C}$ (50 pairings)")
+            ax.set_title(r"$\bar{\tilde{C}}$ by model size (95% CI, v3.4 decomposition)", fontsize=10, color=ink)
         for lab, val, ls in lines:
             ax.axhline(val, color=ink2, ls=ls, lw=1, zorder=1, label=lab)
         ax.set_xscale("log")
         ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
         ax.set_xticks([2, 4, 9, 27]); ax.set_xticklabels(["2B", "4B", "9B", "27B"])
         ax.set_xlim(1.6, 34)
-        ax.set_xlabel("размер базовой модели (Qwen3.5 / 3.6)")
+        ax.set_xlabel("Base model size (Qwen3.5 / 3.6)")
         for s in ("top", "right"):
             ax.spines[s].set_visible(False)
         ax.grid(axis="y", color="#e6e6e6", lw=.6)
         ax.tick_params(colors=ink2, labelsize=8)
     for ax in axes:
         ax.legend(frameon=False, fontsize=7.5, loc="center right")
-    fig.suptitle("Ряд T5 по размеру — РАЗВЕДКА на открытом тесте IPIP-4 (вердикты H11 только на IPIP-5)", fontsize=10)
-    fig.text(0.01, 0.01, "Пустой маркер — модель оценена на первых 800 тестовых людях (эталонные линии — на 1 600).",
+    fig.suptitle("T5 size ladder — EXPLORATORY, open IPIP-4 test (H11 verdicts on IPIP-5 only)", fontsize=10)
+    fig.text(0.01, 0.01, "Open markers: first 800 test people (reference lines: all 1,600).",
              fontsize=7, color=ink2)
     fig.tight_layout(rect=(0, 0.03, 0.95, 0.95))
     FIG.parent.mkdir(parents=True, exist_ok=True)

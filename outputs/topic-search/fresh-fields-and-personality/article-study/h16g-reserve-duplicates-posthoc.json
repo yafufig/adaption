@@ -1,0 +1,10 @@
+{
+  "analysis": "post-hoc duplicate count after the single primary H16-G run; primary result unchanged",
+  "date": "2026-12-06",
+  "reserve_people": 800,
+  "reference": "IPIP-4 training for S-dup(a); all IPIP-1...4 people for S-dup(b)",
+  "definitions": "S-dup(a): full 50-answer vector or either history/target block; S-dup(b): full 50-answer vector",
+  "S_dup_a_excluded": 0,
+  "S_dup_b_excluded": 0,
+  "implementation": "h16g_reserve.CorpusData('reserve'), adapter_identity_r7.OFFSETS, ipip5_manifest_addendum.people_with_match/CEO/EAC"
+}

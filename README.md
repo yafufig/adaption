@@ -1,11 +1,12 @@
 # Adaption research handoff
 
-Пакет передачи исследования персональных LoRA для прогнозирования анкетных ответов. Эксперименты сравнивают исходные ответы с перестановками внутри шкал, оценивают перенос на повторный опрос и сопоставляют качество прогнозов с ridge и ответами, переданными в промпте.
+Пакет исследования «Текст против когорты»: сколько реальных ответивших людей стоит знание языковой модели при прогнозировании анкетных ответов. Эксперименты сравнивают prompted и дообученные LLM с регрессией на том же входе, раскладывают ошибку на уровень и привязку, проверяют гибрид LLM‑приора с калибровкой на малой когорте.
 
 - [Начать отсюда · HANDOFF.md](HANDOFF.md)
 - [Агенту · AGENTS.md](AGENTS.md)
-- [Результаты, данные и команды воспроизведения](outputs/topic-search/fresh-fields-and-personality/article-study/adapter-identity-evidence.md)
-- [Черновик аннотации](outputs/topic-search/fresh-fields-and-personality/article-study/adapter-identity-abstract.md) · [График](outputs/topic-search/fresh-fields-and-personality/article-study/adapter-identity-results.png)
+- [Актуальный препринт · PDF](outputs/topic-search/fresh-fields-and-personality/article-study/manuscript/build/preprint-v3-draft.pdf)
+- [Карта статьи и экспериментов](outputs/topic-search/fresh-fields-and-personality/article-study/README.md)
+- [Ранняя линия персональных LoRA: результаты и команды](outputs/topic-search/fresh-fields-and-personality/article-study/adapter-identity-evidence.md)
 - [Четыре исследовательских скилла](.agents/skills)
 
 Быстрая проверка чистого клона использует стандартную библиотеку Python и сохранённые агрегаты.

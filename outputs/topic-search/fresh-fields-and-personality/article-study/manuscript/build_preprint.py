@@ -28,7 +28,7 @@ CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
 TITLE = ("How many people is a language model worth? Exchange rates between "
          "pretrained knowledge and survey data, their scaling, and the crossover point")
-STATUS = "Preprint draft v1 — 2026-12-06"
+STATUS = "Preprint v1.2 — 2026-12-06"
 
 # Ordered parts: ("file", path) or ("md", literal markdown)
 PARTS = [
@@ -449,7 +449,7 @@ def build(make_pdf: bool = True) -> dict:
     head = (f'<div class="titleblock"><h1>{html.escape(TITLE)}</h1>'
             f'<p class="status">{html.escape(STATUS)}</p></div>')
     doc = ("<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">"
-           f"<title>Preprint draft v1</title><style>{CSS}</style></head>"
+           f"<title>{html.escape(TITLE)}</title><style>{CSS}</style></head>"
            f"<body>{head}\n{body_html}\n</body></html>\n")
 
     BUILD.mkdir(exist_ok=True)

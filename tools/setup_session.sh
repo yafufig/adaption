@@ -22,5 +22,5 @@ for arg in "$@"; do
   esac
 done
 
-python3 tools/verify_handoff.py
+.venv/bin/python tools/verify_handoff.py
 echo "Session ready. Keys: put ADAPTION_API_KEY_1..3 into .env (never commit), then: set -a && . ./.env && set +a"
