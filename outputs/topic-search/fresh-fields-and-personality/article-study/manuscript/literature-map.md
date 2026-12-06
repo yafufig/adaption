@@ -1,7 +1,7 @@
 ---
 title: "Карта литературы препринта: что цитируем и как задействуем"
 type: reference-map
-updated: 2026-12-05
+updated: 2026-12-06
 bib: "manuscript/references-preprint-v3.bib (24 сверенные записи) + 2 новые ниже; аудит — references-preprint-v3-audit.md"
 scope: "Матрица «эксперимент × статья» по плану v3–v3.13, протоколам и рецензиям 2026‑12‑04; без утверждений о статьях из памяти"
 ---
@@ -20,7 +20,7 @@ scope: "Матрица «эксперимент × статья» по план�
 **Типы связи.** **мотивация** — их результат объясняет, зачем эксперимент; **бенчмарк** — повторяем их опубликованный результат; **соперник** — реализуем их метод как соперника; **метод** — берём их процедуру или код; **метрика** — берём их показатель; **контрпозиция** — их утверждение, которое эксперимент может опровергнуть; **данные** — их корпус или инструмент; **ограничение** — их результат сужает наш вывод или переносимость.
 
 **Источники утверждений о статьях** (в скобках в строках):
-[NR] `manuscript/novelty-review.md` (включая поправку после повторной сверки); [GAP] `manuscript/reviews/2026-12-04-gap.md`; [PM] `…-premortem.md`; [RG] `…-rigor.md`; [CL] `…-clustering-search.md`; [PA] `prior-art-audit.md` — **аудит другого (удалённого) эксперимента о выборе текста; его выводы на статью не переносятся, оттуда берутся только описания работ**; [RV] `references-verified.md`; [AU] `references-preprint-v3-audit.md` (только метаданные, не содержание); [v3 §…], [v3.x] — план и поправки `input/ideas/text-vs-cohort-plan-v3*.md`; [EX] `input/ideas/text-vs-cohort-experiments.md`; [PR‑пилот], [PR‑R3], [PR‑R7], [PR‑T5], [PR‑VM1] — протоколы `adapter-identity-*-protocol.md`; [E11] `e11-platonic-kernel.md` (наш разведочный результат).
+[NR] `manuscript/novelty-review.md` (включая поправку после повторной сверки); [GAP] `manuscript/reviews/2026-12-04-gap.md`; [PM] `…-premortem.md`; [RG] `…-rigor.md`; [CL] `…-clustering-search.md`; [PA] `prior-art-audit.md` — **аудит другого (удалённого) эксперимента о выборе текста; его выводы на статью не переносятся, оттуда берутся только описания работ**; [RV] `references-verified.md`; [v319] `manuscript/references-v319-additions.md`; [AU] `references-preprint-v3-audit.md` (только метаданные, не содержание); [v3 §…], [v3.x] — план и поправки `input/ideas/text-vs-cohort-plan-v3*.md`; [EX] `input/ideas/text-vs-cohort-experiments.md`; [PR‑пилот], [PR‑R3], [PR‑R7], [PR‑T5], [PR‑VM1] — протоколы `adapter-identity-*-protocol.md`; [E11] `e11-platonic-kernel.md` (наш разведочный результат).
 
 **Две известные развилки в фактах об Ahn et al. (IMS)** — действуют везде ниже:
 1. Ridge по записям персоны «15,35 % против 5,28 % де‑центрированного R² на Twin (9,00 % против 4,44 % на Megastudy)»: [GAP] находит это в v2 (Results §2, SI 1.1.7); поправка [NR] после повторной сверки 15,35 % не нашла (найдено только 5,28 % у LLM). **(сверить)** перед цитированием числа; направление «ridge сильнее LLM» в [GAP] и [PM] записано как установленное.
@@ -63,9 +63,24 @@ scope: "Матрица «эксперимент × статья» по план�
 | Balestriero & LeCun 2026, *Proving and Improving the PRH with JEPAs*, arXiv 2610.39302v1 ✔ | balestriero2026jepaprh | Теорема: JEPA сходятся с точностью до поворота при «хороших видах»; next‑token — «плохие виды» | H17, H18/E11e, E11f (LLM↔I‑JEPA); §2.23а |
 | Koepke, Zverev, Ginosar, Efros 2026, *Back into Plato's Cave*, arXiv 2604.18572v3 ✔ | koepke2026platocave | Критика PRH: mutual‑kNN на 1 024 парах ловит лишь грубую структуру | E11a, E11b, E11e/H18, E11d, H17; §2.23а |
 | Doshi et al. 2026, *A theory of platonic representations in language models*, arXiv 2610.07168v1 ✔ | doshi2026platonictheory | Теория: сходство (геометрия соседств) ≠ выравнивание (общие координаты) | E11f (смысл «поворота»), E11a/E11b (выбор слоя), H17; §2.23а |
-| LeCun 2022, *A Path Towards Autonomous Machine Intelligence* ◐ (Semantic Scholar: название, автор, год; id OpenReview не подтверждён; текст не открывался) | lecun2022path | Позиция JEPA / «мир не только в тексте» | H17 (формулировка v3.12 — сверить по тексту) |
+| LeCun 2022, *A Path Towards Autonomous Machine Intelligence*, v0.9.2 ✔ текст (копия OpenReview в Wayback; §8.2.2 с. 45, §8.3.1 с. 46) [v319] | lecun2022path | Позиция JEPA: здравый смысл не представлен в тексте; отдельно — масштабирования недостаточно (причины другие) | H17; §1 (две раздельные фразы), §2, §4.5, §6.2 |
+| Cronbach 1955, Psych. Bull. 52(3) ✔ мета, ◐ содержание [v319] | cronbach1955processes | Компоненты точности: elevation, differential elevation, stereotype, differential accuracy | L/D, контраст C; §3 (L ≈ нормативная точность, C ≈ differential accuracy) |
+| Cronbach 1953, Psych. Bull. 50(6) ✔ мета, ◐ содержание [v319] | cronbach1953profiles | Сходство профилей (в .bib, в тексте пока не цитируется) | L/D (резерв) |
+| Furr 2008, J. Pers. 76(5) ✔ мета, ✔ аннот. [v319] | furr2008profile | Нормативность и отличительность профилей | L/D, C; §3 |
+| Biesanz 2010, MBR 45(5) ✔ мета, ✔ аннот. [v319] | biesanz2010social | SAM: нормативная и отличительная точность | L/D, C (distinctive accuracy); §3 |
+| Argyle et al. 2023, Pol. Anal. 31(3) ✔ мета, ✔ аннот. [v319] | argyle2023silicon | «Silicon samples», algorithmic fidelity (позитивная позиция) | R5; §1 |
+| Bisbee et al. 2024, Pol. Anal. 32(4) ✔ мета, ✔ аннот. [v319] | bisbee2024synthetic | Критика: средние близки, разброс ниже, зависимость от промпта | R5, L/D; §1, §2, §6.4 (Prompt sensitivity) |
+| Santurkar et al. 2023, ICML (PMLR 202) ✔ мета, ✔ аннот. [v319] | santurkar2023opinions | Критика: мнения LM расходятся с 60 группами США | R5; §1, §2 |
+| Dominguez-Olmedo et al. 2024, NeurIPS 37 ✔ мета, ✔ аннот. [v319] | dominguezolmedo2024questioning | Критика: смещения порядка и меток вариантов | R5; §1, §2, §6.4 |
+| Wang, Morgenstern, Dickerson 2025, NMI 7(3) ✔ мета, ✔ аннот. [v319] | wang2025misportray | Критика: LLM искажают и уплощают группы | R5; §1, §2 |
+| Boelaert et al. 2025, SMR 54(3) ✔ мета, ✔ аннот. [v319] | boelaert2025machinebias | Критика: «machine bias», низкая дисперсия | R5; §2, §6.4 |
+| Cummins 2026, AMPPS 9(3) ✔ мета, ✔ аннот. [v319] | cummins2026flexibility | Критика: аналитическая гибкость silicon samples | R5; §2, §6.4 |
+| Kim & Lee 2026, Sociological Methodology (online first; arXiv 2305.09620v4) ✔ мета, ✔ текст [v319] | kim2026augmented | Эмбеддинги вопросов и респондентов против MF/MICE (импутация: AUC чуть выше MF) | P6, H9, R5‑icl; §2 |
+| Rosenbusch et al. 2020, Psych. Methods 25(3) ✔ мета, ✔ аннот. [v319] | rosenbusch2020semantic | Семантическое перекрытие шкал через LSA (слабый прецедент) | E11a; §2 |
+| Wulff & Mata 2025, NHB 9(5) ✔ мета, ✔ текст [v319] | wulff2025incommensurability | Эмбеддинги пунктов IPIP предсказывают корреляции без знака (r ≈ .64/.63) | E11a; §2, §4.5, §6.2 |
+| Hommel & Arslan 2025, SurveyBot3000, AMPPS 8(4) ✔ мета, ✔ аннот., ✔ текст препринта [v319] | hommel2025surveybot | Прямой прецедент E11: корреляции пунктов из текста (.59–.71; шкалы .84–.89; SBERT .19–.33); мало отрицательных косинусов у SBERT | E11a, E11 (ключ), E11 (суждения); §2, §4.5, §6.2 |
 
-**Новые записи для .bib** (добавлены): dawid2024lecun, assran2023ijepa; 2026‑12‑05 — cheng2026platoskey, murphy2026jacobian, balestriero2026jepaprh, koepke2026platocave, doshi2026platonictheory, lecun2022path (◐, только метаданные).
+**Новые записи для .bib** (добавлены): dawid2024lecun, assran2023ijepa; 2026‑12‑05 — cheng2026platoskey, murphy2026jacobian, balestriero2026jepaprh, koepke2026platocave, doshi2026platonictheory, lecun2022path (◐, только метаданные); 2026‑12‑06 [v319] — 16 записей выше с пометкой [v319] (источник — `references-v319-additions.md`); lecun2022path сверен по тексту.
 
 ### 1б. Работы вне .bib, которые уже задействованы в экспериментах
 
@@ -83,14 +98,14 @@ scope: "Матрица «эксперимент × статья» по план�
 | Lee & Ashton 2018, HEXACO‑100 | ✔ [RV] | — | E8 (HEXACO) |
 | Schafer & Graham 2002, Psych Methods | ✔ [RV] | только строка [RV] | P4 (рамка импутации), R5‑icl |
 | Stekhoven & Bühlmann 2012, MissForest | ✔ [RV] | только строка [RV] | P7 (интерпр.), пробел |
-| Argyle et al. 2023, Political Analysis | ✔ [RV] | только строка [RV] | R5 |
-| Bisbee et al. 2024, Political Analysis | ✔ [RV] | только строка [RV] | R5 (устойчивость), L/D, R5‑cal, C̃, H15 (интерпр.) |
+| Argyle et al. 2023, Political Analysis | ✔ [RV] → в .bib как argyle2023silicon (§1а) | только строка [RV] | R5 |
+| Bisbee et al. 2024, Political Analysis | ✔ [RV] → в .bib как bisbee2024synthetic (§1а) | только строка [RV] | R5 (устойчивость), L/D, R5‑cal, C̃, H15 (интерпр.) |
 | Binz et al. 2025 (Centaur), Nature | ✔ [RV] | только аннотация, отброшен как аналог [NR] | T2/T5 (класс амортизированных моделей) |
 | Serapio‑García et al. 2025, Nat Mach Intell | ✔ [RV] | только строка [RV] | R5 (граница области) |
 | Abdurahman et al. 2024, PNAS Nexus (риски LLM‑респондентов) | ✔ [RV]; при цитировании вместе с JPSP — метки 2024a/b [AU] | только строка [RV] | R5 |
 | Sui, Malla, Choi, Choi 2026 (LINEUP), arXiv 2610.02353v1 | ○ | HTML, §3.3, прил. B [NR, GAP] | C, E1, T1, T5‑perm, отриц. контроль, E11c, B6 |
 | Xu et al. 2026 (VISTA), arXiv 2610.23702v1 | ○ | HTML, табл. 4–5, RQ3 [NR, GAP] | C, T1, T5, H16, N\*, B7 |
-| Kim & Lee, *AI‑Augmented Surveys*, arXiv 2305.09620v4 | ○ | [GAP] | P6, T0, H9, R5‑icl, T5, S1p, H16, E11a |
+| Kim & Lee, *AI‑Augmented Surveys*, arXiv 2305.09620v4 | ○ → в .bib как kim2026augmented (§1а) | [GAP] | P6, T0, H9, R5‑icl, T5, S1p, H16, E11a |
 | Di Cursi et al., arXiv 2611.16586v1 (отброшен) | ○ | [GAP] | P0, R5/H2b |
 | Lehtonen & Buder‑Gröndahl, arXiv 2610.29645 (отброшен) | ○ | [GAP] | H9‑a |
 | Vu, Abdurahman, Bhatia, Ungar 2020, Findings EMNLP (отброшен) | ○ | полный текст [NR] | T0, H9 (граница) |
