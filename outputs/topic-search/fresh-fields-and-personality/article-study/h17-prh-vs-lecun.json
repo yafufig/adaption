@@ -7,15 +7,15 @@
   "input/ideas/text-vs-cohort-plan-v3.10.md (H14, H15)"
  ],
  "status": "описательно (v3.12); T5 и E11 — открытый IPIP‑4 / IPIP‑1 (разведка); вердиктов нет",
- "generated": "2026-12-06 08:27:51",
+ "generated": "2026-12-06 12:55:07",
  "script_sha256": "cc36c9ce095492497a54e168b809441aa8a2a1e1d8ed50949835e5d4e4c13fcd",
  "inputs_sha256": {
   "e11_json": "a70d2b3ec7cecedd39b89b1819bc800e696c71ba6a8856c6022f21fdaf0470bf",
   "t5_json": "5c3aa790042d512007b60e6f7184a6ccbb71fe514259fe940622264815230e9b",
-  "confirm5_json": null,
+  "confirm5_json": "30339d258cbca313afb14399af3e384414204699f0a439bf5f70c6a1a18d723a",
   "confirm5_py": "d6560faa522c8e595ddafa9e27baa017a5683c81d319b4de1fc66b2eeda172e2"
  },
- "confirm5_file": null,
+ "confirm5_file": "adapter-identity-confirm5-ipip5.json",
  "seeds": {
   "K_ref_people_bootstrap": 4242,
   "T5_people_bootstrap": 42,
@@ -72,37 +72,18 @@
    "t5-9b-real": "есть, с бутстрэпом людей",
    "t5-27b-real": "есть, с бутстрэпом людей"
   },
-  "R5_behaviour": "нет данных (нет adapter-identity-confirm5-*.json с R5)",
+  "R5_behaviour": "adapter-identity-confirm5-ipip5.json: R5:gemma-4-31b-it, R5:deepseek-v4-flash, R5:qwen3.5-397b, R5:glm-5.2",
   "confirm5_files_scanned": [
    {
-    "file": "adapter-identity-confirm5-ipip4-dryrun-0612.json",
-    "corpus": "ipip4",
-    "generated": "2026-12-06 01:42:20 MSK",
-    "R5": []
-   },
-   {
-    "file": "adapter-identity-confirm5-ipip4-dryrun-0612b.json",
-    "corpus": "ipip4",
-    "generated": "2026-12-06 06:29:02 MSK",
-    "R5": []
-   },
-   {
-    "file": "adapter-identity-confirm5-ipip4-dryrun-v314.json",
-    "corpus": "ipip4",
-    "generated": "2026-12-05 02:32:39 MSK",
-    "R5": []
-   },
-   {
-    "file": "adapter-identity-confirm5-ipip4-dryrun-v319.json",
-    "corpus": "ipip4",
-    "generated": "2026-12-06 08:25:42 MSK",
-    "R5": []
-   },
-   {
-    "file": "adapter-identity-confirm5-ipip4-dryrun.json",
-    "corpus": "ipip4",
-    "generated": "2026-12-05 02:27:57 MSK",
-    "R5": []
+    "file": "adapter-identity-confirm5-ipip5.json",
+    "corpus": "ipip5",
+    "generated": "2026-12-06 12:52:57 MSK",
+    "R5": [
+     "R5:qwen3.5-397b",
+     "R5:deepseek-v4-flash",
+     "R5:glm-5.2",
+     "R5:gemma-4-31b-it"
+    ]
    }
   ]
  },
@@ -482,7 +463,7 @@
    "size_params": 31273088876,
    "size_source": "google/gemma-4-31B-it",
    "kernel": "R5:gemma-4-31b-it",
-   "behaviour": null,
+   "behaviour": "R5:gemma-4-31b-it",
    "kernel_values": {
     "kernel:last|signed|mknn3": 0.7400000000000001,
     "kernel:last|signed|mknn5": 0.784,
@@ -510,11 +491,26 @@
     "kernel:mid|abs|mknn20": 0.756
    },
    "kernel_source": "work/e11/r5-pairs-gemma-4-31b-it.jsonl",
-   "behaviour_values": null,
-   "ci95_stored": null,
-   "n_people": null,
-   "gate_passed": null,
-   "C_tilde_bar_ratio_to_P4": null,
+   "behaviour_values": {
+    "C_tilde_bar": 0.014367512485501086,
+    "C_tilde_single": 0.014091885626477209,
+    "L": 0.2179550947845393,
+    "L_literal": 0.2179550947845393,
+    "L_same_people": 0.21720111344436524
+   },
+   "ci95_stored": {
+    "C_tilde_bar": [
+     0.0045191592975538306,
+     0.02451615901260856
+    ],
+    "L": [
+     0.2020329129502887,
+     0.23383274875547547
+    ]
+   },
+   "n_people": 1600,
+   "gate_passed": true,
+   "C_tilde_bar_ratio_to_P4": 0.16879428028503882,
    "kernel_mknn5_share_of_ceiling": 0.8749999999999999
   },
   {
@@ -524,7 +520,7 @@
    "size_params": 290944616402,
    "size_source": "deepseek-ai/DeepSeek-V4-Flash",
    "kernel": "R5:deepseek-v4-flash",
-   "behaviour": null,
+   "behaviour": "R5:deepseek-v4-flash",
    "kernel_values": {
     "kernel:last|signed|mknn3": 0.7599999999999999,
     "kernel:last|signed|mknn5": 0.788,
@@ -552,11 +548,26 @@
     "kernel:mid|abs|mknn20": 0.697
    },
    "kernel_source": "work/e11/r5-pairs-deepseek-v4-flash.jsonl",
-   "behaviour_values": null,
-   "ci95_stored": null,
-   "n_people": null,
-   "gate_passed": null,
-   "C_tilde_bar_ratio_to_P4": null,
+   "behaviour_values": {
+    "C_tilde_bar": 0.004061363902798747,
+    "C_tilde_single": 0.0033821854357441845,
+    "L": 0.19778601159464665,
+    "L_literal": 0.19778601159464665,
+    "L_same_people": 0.1973250634691447
+   },
+   "ci95_stored": {
+    "C_tilde_bar": [
+     -0.013818632939900129,
+     0.02252865882776582
+    ],
+    "L": [
+     0.18327180406558974,
+     0.21226475426070623
+    ]
+   },
+   "n_people": 1600,
+   "gate_passed": true,
+   "C_tilde_bar_ratio_to_P4": 0.04771424403774527,
    "kernel_mknn5_share_of_ceiling": 0.8794642857142856
   },
   {
@@ -566,7 +577,7 @@
    "size_params": 403397928944,
    "size_source": "Qwen/Qwen3.5-397B-A17B",
    "kernel": "R5:qwen3.5-397b",
-   "behaviour": null,
+   "behaviour": "R5:qwen3.5-397b",
    "kernel_values": {
     "kernel:last|signed|mknn3": 0.7133333333333334,
     "kernel:last|signed|mknn5": 0.784,
@@ -594,11 +605,26 @@
     "kernel:mid|abs|mknn20": 0.727
    },
    "kernel_source": "work/e11/r5-pairs-qwen3.5-397b.jsonl",
-   "behaviour_values": null,
-   "ci95_stored": null,
-   "n_people": null,
-   "gate_passed": null,
-   "C_tilde_bar_ratio_to_P4": null,
+   "behaviour_values": {
+    "C_tilde_bar": 0.007821899532143111,
+    "C_tilde_single": 0.010223212941611864,
+    "L": 0.14382216775794915,
+    "L_literal": 0.14382216775794915,
+    "L_same_people": 0.14331731153413874
+   },
+   "ci95_stored": {
+    "C_tilde_bar": [
+     -0.008433788705218487,
+     0.024282328808221003
+    ],
+    "L": [
+     0.12148389142193476,
+     0.16680304978513522
+    ]
+   },
+   "n_people": 1600,
+   "gate_passed": true,
+   "C_tilde_bar_ratio_to_P4": 0.09189425819691094,
    "kernel_mknn5_share_of_ceiling": 0.8749999999999999
   },
   {
@@ -608,7 +634,7 @@
    "size_params": 753329940480,
    "size_source": "zai-org/GLM-5.2",
    "kernel": "R5:glm-5.2",
-   "behaviour": null,
+   "behaviour": "R5:glm-5.2",
    "kernel_values": {
     "kernel:last|signed|mknn3": 0.7466666666666667,
     "kernel:last|signed|mknn5": 0.788,
@@ -636,11 +662,26 @@
     "kernel:mid|abs|mknn20": 0.734
    },
    "kernel_source": "work/e11/r5-pairs-glm-5.2.jsonl",
-   "behaviour_values": null,
-   "ci95_stored": null,
-   "n_people": null,
-   "gate_passed": null,
-   "C_tilde_bar_ratio_to_P4": null,
+   "behaviour_values": {
+    "C_tilde_bar": 0.00878270542654206,
+    "C_tilde_single": 0.006451170939384263,
+    "L": 0.07067910237317708,
+    "L_literal": 0.07067910237317708,
+    "L_same_people": 0.07029893143327794
+   },
+   "ci95_stored": {
+    "C_tilde_bar": [
+     -0.006528938570408961,
+     0.02400817995874787
+    ],
+    "L": [
+     0.06082507939585913,
+     0.08053071146456924
+    ]
+   },
+   "n_people": 1600,
+   "gate_passed": true,
+   "C_tilde_bar_ratio_to_P4": 0.10318212306581954,
    "kernel_mknn5_share_of_ceiling": 0.8794642857142856
   }
  ],
@@ -2836,39 +2877,63 @@
    "tests": {
     "C_tilde_bar": {
      "measure": "C_tilde_bar",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
-     "missing": [
+     "members": [
       "gemma-4-31b-it",
       "deepseek-v4-flash",
       "qwen3.5-397b",
       "glm-5.2"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      24.16602378434994,
+      26.39639876436183,
+      26.723189328452353,
+      27.34776913674688
+     ],
+     "values": [
+      0.014367512485501086,
+      0.004061363902798747,
+      0.007821899532143111,
+      0.00878270542654206
+     ],
+     "missing": [],
+     "rho": -0.19999999999999998,
+     "perm_p_two_sided": 0.9166666666666666,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "точная перестановка по точкам (значим при p < 0,05)",
+     "significant": false,
+     "note": "при n = 4 наименьший достижимый p = 0,083 ≥ 0,05: перестановочный тест не может дать значимость",
+     "direction": "0"
     },
     "C_tilde_single": {
      "measure": "C_tilde_single",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
-     "missing": [
+     "members": [
       "gemma-4-31b-it",
       "deepseek-v4-flash",
       "qwen3.5-397b",
       "glm-5.2"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      24.16602378434994,
+      26.39639876436183,
+      26.723189328452353,
+      27.34776913674688
+     ],
+     "values": [
+      0.014091885626477209,
+      0.0033821854357441845,
+      0.010223212941611864,
+      0.006451170939384263
+     ],
+     "missing": [],
+     "rho": -0.39999999999999997,
+     "perm_p_two_sided": 0.75,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "точная перестановка по точкам (значим при p < 0,05)",
+     "significant": false,
+     "note": "при n = 4 наименьший достижимый p = 0,083 ≥ 0,05: перестановочный тест не может дать значимость",
+     "direction": "0"
     },
     "kernel:last|signed|mknn3": {
      "measure": "kernel:last|signed|mknn3",
@@ -3860,36 +3925,49 @@
     },
     "L": {
      "measure": "L",
-     "members": [],
-     "n": 0,
-     "log_params": [],
-     "values": [],
-     "missing": [
+     "members": [
       "gemma-4-31b-it",
       "deepseek-v4-flash",
       "qwen3.5-397b",
       "glm-5.2"
      ],
-     "rho": null,
-     "significant": null,
-     "direction": null,
-     "method": null,
-     "note": "меньше 3 точек с данными — ρ не считается"
+     "n": 4,
+     "log_params": [
+      24.16602378434994,
+      26.39639876436183,
+      26.723189328452353,
+      27.34776913674688
+     ],
+     "values": [
+      0.2179550947845393,
+      0.19778601159464665,
+      0.14382216775794915,
+      0.07067910237317708
+     ],
+     "missing": [],
+     "rho": -1.0,
+     "perm_p_two_sided": 0.08333333333333333,
+     "perm_p_min_attainable": 0.08333333333333333,
+     "method": "точная перестановка по точкам (значим при p < 0,05)",
+     "significant": false,
+     "note": "при n = 4 наименьший достижимый p = 0,083 ≥ 0,05: перестановочный тест не может дать значимость",
+     "direction": "0"
     }
    },
    "readings": {
     "C_tilde_bar × L": {
-     "outcome": "na",
-     "text": "нет данных"
+     "outcome": "iii",
+     "text": "(iii) ни структура, ни уровень не отличимы от 0 → потолок знания о людях в этой области"
     },
     "kernel:last|signed|mknn5 × L": {
-     "outcome": "na",
-     "text": "нет данных"
+     "outcome": "iii",
+     "text": "(iii) ни структура, ни уровень не отличимы от 0 → потолок знания о людях в этой области"
     }
    },
    "overall": {
-    "outcome": "na",
-    "text": "нет данных"
+    "outcome": "iii",
+    "text": "(iii) ни структура, ни уровень не отличимы от 0 → потолок знания о людях в этой области",
+    "note": "обе меры структуры согласны"
    }
   },
   "pooled": {
@@ -3900,39 +3978,38 @@
       "t5-2b",
       "t5-4b",
       "t5-9b",
-      "t5-27b"
-     ],
-     "n": 4,
-     "log_params": [
-      21.544836937168352,
-      22.262252333591913,
-      22.990545396729992,
-      24.04763357511139
-     ],
-     "values": [
-      0.055349856241134476,
-      0.04601589488515397,
-      0.06375544617986785,
-      0.08004551477592049
-     ],
-     "missing": [
+      "t5-27b",
       "gemma-4-31b-it",
       "deepseek-v4-flash",
       "qwen3.5-397b",
       "glm-5.2"
      ],
-     "rho": 0.7999999999999999,
-     "perm_p_two_sided": 0.3333333333333333,
-     "perm_p_min_attainable": 0.08333333333333333,
-     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
-     "boot_ci95": [
-      0.0,
-      0.8
+     "n": 8,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139,
+      24.16602378434994,
+      26.39639876436183,
+      26.723189328452353,
+      27.34776913674688
      ],
-     "boot_valid_draws": 10000,
-     "boot_undefined_draws": 0,
-     "boot_share_rho_gt0": 0.9724,
-     "boot_share_rho_lt0": 0.0035,
+     "values": [
+      0.055349856241134476,
+      0.04601589488515397,
+      0.06375544617986785,
+      0.08004551477592049,
+      0.014367512485501086,
+      0.004061363902798747,
+      0.007821899532143111,
+      0.00878270542654206
+     ],
+     "missing": [],
+     "rho": -0.6904761904761906,
+     "perm_p_two_sided": 0.06939484126984127,
+     "perm_p_min_attainable": 4.96031746031746e-05,
+     "method": "точная перестановка по точкам (значим при p < 0,05)",
      "significant": false,
      "direction": "0"
     },
@@ -3996,47 +4073,46 @@
       "t5-2b",
       "t5-4b",
       "t5-9b",
-      "t5-27b"
-     ],
-     "n": 4,
-     "log_params": [
-      21.544836937168352,
-      22.262252333591913,
-      22.990545396729992,
-      24.04763357511139
-     ],
-     "values": [
-      -0.0005542168432911333,
-      -9.928281024110738e-05,
-      0.0018511945976847366,
-      0.0009748588913474866
-     ],
-     "missing": [
+      "t5-27b",
       "gemma-4-31b-it",
       "deepseek-v4-flash",
       "qwen3.5-397b",
       "glm-5.2"
      ],
-     "rho": 0.7999999999999999,
-     "perm_p_two_sided": 0.3333333333333333,
-     "perm_p_min_attainable": 0.08333333333333333,
-     "method": "бутстрэп людей (значим, если 95 % ИИ ρ не содержит 0)",
-     "boot_ci95": [
-      -0.2,
-      1.0
+     "n": 8,
+     "log_params": [
+      21.544836937168352,
+      22.262252333591913,
+      22.990545396729992,
+      24.04763357511139,
+      24.16602378434994,
+      26.39639876436183,
+      26.723189328452353,
+      27.34776913674688
      ],
-     "boot_valid_draws": 10000,
-     "boot_undefined_draws": 0,
-     "boot_share_rho_gt0": 0.9184,
-     "boot_share_rho_lt0": 0.0662,
-     "significant": false,
-     "direction": "0"
+     "values": [
+      -0.0005542168432911333,
+      -9.928281024110738e-05,
+      0.0018511945976847366,
+      0.0009748588913474866,
+      0.2179550947845393,
+      0.19778601159464665,
+      0.14382216775794915,
+      0.07067910237317708
+     ],
+     "missing": [],
+     "rho": 0.7380952380952381,
+     "perm_p_two_sided": 0.04583333333333333,
+     "perm_p_min_attainable": 4.96031746031746e-05,
+     "method": "точная перестановка по точкам (значим при p < 0,05)",
+     "significant": true,
+     "direction": "+"
     }
    },
    "readings": {
     "C_tilde_bar × L": {
-     "outcome": "iii",
-     "text": "(iii) ни структура, ни уровень не отличимы от 0 → потолок знания о людях в этой области"
+     "outcome": "out",
+     "text": "вне правила v3.12 (комбинация, которой нет среди трёх исходов)"
     },
     "kernel:last|signed|mknn5 × L": {
      "outcome": "ii",
@@ -4045,9 +4121,9 @@
    },
    "overall": {
     "outcome": "split",
-    "text": "структура расходится: C_tilde_bar × L: (iii) ни структура, ни уровень не отличимы от 0 → потолок знания о людях в этой области; kernel:last|signed|mknn5 × L: (ii) структура растёт, уровень — нет → форма без калибровки («плохие виды»; Balestriero & LeCun 2026; Dawid & LeCun 2024)"
+    "text": "структура расходится: C_tilde_bar × L: вне правила v3.12 (комбинация, которой нет среди трёх исходов); kernel:last|signed|mknn5 × L: (ii) структура растёт, уровень — нет → форма без калибровки («плохие виды»; Balestriero & LeCun 2026; Dawid & LeCun 2024)"
    },
-   "note": "описательно: смешаны семейства и режимы (адаптер на людях против промпта); L — R7‑буквальный; R5 нет — ряд совпадает с T5 (кроме L: R7‑буквальный вместо same‑people)"
+   "note": "описательно: смешаны семейства и режимы (адаптер на людях против промпта); L — R7‑буквальный"
   }
  },
  "embeddings_without_size_ladder": {
@@ -4549,5 +4625,5 @@
  "checks_all_ok": true,
  "author_prediction": "(ii): структура растёт, уровень — нет (v3.12)",
  "caveat_small_n": "4 точки в ряду T5 и 4 в R5: вывод описательный; бутстрэп людей отражает точность точек, а не выборку моделей; перестановочный p при n = 4 не опускается ниже 0,083",
- "seconds": 80.0
+ "seconds": 80.3
 }
