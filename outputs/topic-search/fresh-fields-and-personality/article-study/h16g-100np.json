@@ -1,0 +1,226 @@
+{
+ "status": "external test on an already-open corpus; pre-registered before Gemma calls",
+ "corpus": "100NP T1 histories -> T2 Conscientiousness",
+ "plan_version": "v3.22",
+ "plan_sha256": "26b4990a119302b018d2bb3f748db71bb04b2d78376c6c4d0da26564796c993a",
+ "archive_sha256": "c52a8b3e8c190dd1aafb79b32e919e348315f60aeba790d16e0d1b42da22786e",
+ "manifest_sha256": "8df22c275d3fb9cf2636a0831ead68ec2a788c610b2e17edc1bef40f77419428",
+ "n_train": 188,
+ "n_test": 245,
+ "unit": "person; two histories and ten items averaged within person",
+ "cohort": {
+  "excluded_hexaco": 416,
+  "linked_ratings": [
+   2496,
+   2496
+  ],
+  "complete_train": 188,
+  "complete_test": 245,
+  "source_items": [
+   25,
+   15
+  ],
+  "target_items": 10,
+  "items_by_domain": {
+   "E": 12,
+   "A": 13,
+   "N": 12,
+   "O": 3,
+   "C": 10
+  }
+ },
+ "author_prediction": "Delta_100 < 0, possibly attenuated relative to IPIP-5",
+ "code_sha256": {
+  "h16g_100np.py": "581df2ac3f88aa1b1cbe86f79c230d45ecd36b1be1f144b4af9b25836b08e096",
+  "adapter_identity_100np.py": "ed60ccb73d2931fd084dd714e6412a30bd63487084c55e2d3fd56226a8e5d1e0",
+  "adapter_identity_confirm5.py": "d6560faa522c8e595ddafa9e27baa017a5683c81d319b4de1fc66b2eeda172e2",
+  "adapter_identity_r5.py": "f409eb5a08938b99d2025e6efa978a15848aaeb8e589b67187d22cbb1d017278",
+  "r5_scheduler.py": "192d018a20f0ecd61046dc3cbd75b01f6e22743cdf6cc0c061dbcc791f5a2ff3",
+  "adapter_identity_r7.py": "c1b50e7032e356f594552c05cb3da2bae3c55698437c59cdcb3453a0c3a2dd6b",
+  "adapter_identity_vm1.py": "62dd1293f4b75c2f093cf623a6cb69e991be478dd778fae7eba7122de1534bf6",
+  "adapter_identity_audit.py": "5b0954ef7842cf6b2b53af31cf1409bf3160d31fe5e1f1e824c330234fdd62d1",
+  "ipip5_access.py": "5bc2550ff52732f8a932e9887b603df9b25701847b6004f87ffdc6faab35d6d1"
+ },
+ "environment": {
+  "python": "3.13.13",
+  "numpy": "2.5.1",
+  "scipy": "1.18.1",
+  "sklearn": "1.9.1",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "git_head": "9aa96325bf2d44627b459bd0aac8152197db3307",
+  "git_dirty_article_study": [
+   "M outputs/topic-search/fresh-fields-and-personality/article-study/knowledge/_meta/log.md",
+   " M outputs/topic-search/fresh-fields-and-personality/article-study/t5x-runs-s2.json",
+   " M outputs/topic-search/fresh-fields-and-personality/article-study/t5x-runs-s3.json",
+   " M outputs/topic-search/fresh-fields-and-personality/article-study/t5x-runs.json"
+  ],
+  "OMP_NUM_THREADS": "3"
+ },
+ "H16G_100NP": {
+  "primary_N": 100,
+  "delta_100": -0.03381814876926725,
+  "ci95_100": [
+   -0.04874991068953789,
+   -0.01002714051832936
+  ],
+  "verdict": "confirmed",
+  "curve": {
+   "2": {
+    "delta": -0.04979969889417046,
+    "ci95": [
+     -0.13075802496266142,
+     0.02361434681219494
+    ],
+    "statistic": "median over subsamples (v3.14)",
+    "delta_mean": -0.05859312841291997,
+    "ci95_mean": [
+     -0.12578197457985044,
+     0.01070503794805396
+    ],
+    "median_mse_xcal": 1.356371729677259,
+    "median_mse_envelope": 1.4061714285714295,
+    "mean_mse_xcal": 1.4167541368932024,
+    "mean_mse_envelope": 1.4753472653061224
+   },
+   "5": {
+    "delta": 0.0019858384097048987,
+    "ci95": [
+     -0.04308514014250505,
+     0.050724012646190364
+    ],
+    "statistic": "median over subsamples (v3.14)",
+    "delta_mean": -0.006153386691356344,
+    "ci95_mean": [
+     -0.05270337118903254,
+     0.04252739396587371
+    ],
+    "median_mse_xcal": 1.1426486955525614,
+    "median_mse_envelope": 1.1406628571428565,
+    "mean_mse_xcal": 1.1663258296351742,
+    "mean_mse_envelope": 1.1724792163265305
+   },
+   "10": {
+    "delta": -0.022494338460182783,
+    "ci95": [
+     -0.0573499684021137,
+     0.01816431783924915
+    ],
+    "statistic": "median over subsamples (v3.14)",
+    "delta_mean": -0.024698411504944673,
+    "ci95_mean": [
+     -0.05874757757657889,
+     0.016226489128995422
+    ],
+    "median_mse_xcal": 1.0399579064377764,
+    "median_mse_envelope": 1.0624522448979592,
+    "mean_mse_xcal": 1.0500652129848513,
+    "mean_mse_envelope": 1.074763624489796
+   },
+   "20": {
+    "delta": -0.038484738191653545,
+    "ci95": [
+     -0.07019267476566277,
+     -0.0037110864303512964
+    ],
+    "statistic": "median over subsamples (v3.14)",
+    "delta_mean": -0.04090150622067301,
+    "ci95_mean": [
+     -0.0711593633343111,
+     -0.007783707705967369
+    ],
+    "median_mse_xcal": 0.9802319965022239,
+    "median_mse_envelope": 1.0187167346938775,
+    "mean_mse_xcal": 0.9858078162283066,
+    "mean_mse_envelope": 1.0267093224489796
+   },
+   "50": {
+    "delta": -0.04428933825489034,
+    "ci95": [
+     -0.06320616810985616,
+     -0.015026121495532369
+    ],
+    "statistic": "median over subsamples (v3.14)",
+    "delta_mean": -0.043384402156804946,
+    "ci95_mean": [
+     -0.06123121696245611,
+     -0.014657772554623654
+    ],
+    "median_mse_xcal": 0.948791086234906,
+    "median_mse_envelope": 0.9930804244897964,
+    "mean_mse_xcal": 0.9505744018107627,
+    "mean_mse_envelope": 0.9939588039675676
+   },
+   "100": {
+    "delta": -0.03381814876926725,
+    "ci95": [
+     -0.04874991068953789,
+     -0.01002714051832936
+    ],
+    "statistic": "median over subsamples (v3.14)",
+    "delta_mean": -0.032533178928094486,
+    "ci95_mean": [
+     -0.04670155592988607,
+     -0.009976782752018533
+    ],
+    "median_mse_xcal": 0.9360227577776346,
+    "median_mse_envelope": 0.9698409065469018,
+    "mean_mse_xcal": 0.9370946421369911,
+    "mean_mse_envelope": 0.9696278210650856
+   }
+  }
+ },
+ "S_wide_100": {
+  "delta": 0.01469531717112571,
+  "ci95": [
+   -0.0002568481284668771,
+   0.030941136665885518
+  ],
+  "delta_mean": 0.015842289203595095,
+  "ci95_mean": [
+   0.00051071940515047,
+   0.03149428127618183
+  ],
+  "median_mse_xcal": 0.9360227577776346,
+  "median_mse_envelope": 0.9213274406065088,
+  "models": [
+   "P1",
+   "P2",
+   "P3",
+   "P4",
+   "P4-CV"
+  ],
+  "alpha_counts": {
+   "1": 0,
+   "3": 0,
+   "10": 0,
+   "30": 0,
+   "100": 205,
+   "300": 193,
+   "1000": 2,
+   "3000": 0
+  },
+  "reading": "gain not established against the tuned/wide envelope"
+ },
+ "secondary": {
+  "mse_gemma": 1.205086354552856,
+  "mse_P1_full188": 0.9824731331011354,
+  "mse_P4_full188": 0.9252770449504913,
+  "delta_P1": {
+   "mean": 0.22261322145172094,
+   "ci95": [
+    0.1669497578588917,
+    0.28049330529602096
+   ]
+  },
+  "delta_P4": {
+   "mean": 0.27980930960236494,
+   "ci95": [
+    0.23445058754650883,
+    0.32730890104832117
+   ]
+  },
+  "invalid_train_real_replaced": 0,
+  "invalid_test_real_replaced": 0
+ },
+ "seconds": 17.6
+}
