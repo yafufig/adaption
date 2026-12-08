@@ -1,0 +1,141 @@
+{
+ "plan": "v3.24",
+ "status": "exploratory, open IPIP-4 test 0-199",
+ "n_people": 200,
+ "mse_P4": 1.3020768788762007,
+ "mse_P1": 1.3984273000000003,
+ "models": {
+  "gemma-4-31b-it": {
+   "reading_read": {
+    "charts_valid": 400,
+    "charts_missing_or_invalid": 0,
+    "ratings_exact_share_of_valid": 0.998375,
+    "ratings_exact_share_of_all": 0.998375,
+    "mae": 0.003625,
+    "charts_without_error_share": 0.9725
+   },
+   "reading_rtp": {
+    "charts_valid": 400,
+    "charts_missing_or_invalid": 0,
+    "ratings_exact_share_of_valid": 0.997375,
+    "ratings_exact_share_of_all": 0.997375,
+    "mae": 0.00475,
+    "charts_without_error_share": 0.9525
+   },
+   "invalid_of_400": {
+    "read_then_predict": 1,
+    "one_step_picture": 389,
+    "text": 0
+   },
+   "mse": {
+    "read_then_predict": 1.777869270936635,
+    "one_step_picture": 1.40506523425,
+    "text": 1.6002796064049591
+   },
+   "read_then_predict_minus": {
+    "text": {
+     "mean": 0.17758966453167627,
+     "ci95": [
+      0.04426060072843432,
+      0.3198991881732824
+     ]
+    },
+    "one_step_picture": {
+     "mean": 0.37280403668663503,
+     "ci95": [
+      0.2371153197399503,
+      0.5222145648145794
+     ]
+    },
+    "P1": {
+     "mean": 0.37944197093663506,
+     "ci95": [
+      0.23232655405279715,
+      0.5365816067784448
+     ]
+    },
+    "P4": {
+     "mean": 0.47579239206043433,
+     "ci95": [
+      0.3273802808999378,
+      0.6399422513232083
+     ]
+    }
+   },
+   "mean_distribution_read_then_predict": [
+    0.1967744863411701,
+    0.16701949108360334,
+    0.19731992889492297,
+    0.22094120011808951,
+    0.21794489356223068
+   ],
+   "reading_rule": "not distinguished"
+  },
+  "qwen3.5-397b": {
+   "reading_read": {
+    "charts_valid": 400,
+    "charts_missing_or_invalid": 0,
+    "ratings_exact_share_of_valid": 1.0,
+    "ratings_exact_share_of_all": 1.0,
+    "mae": 0.0,
+    "charts_without_error_share": 1.0
+   },
+   "reading_rtp": {
+    "charts_valid": 400,
+    "charts_missing_or_invalid": 0,
+    "ratings_exact_share_of_valid": 1.0,
+    "ratings_exact_share_of_all": 1.0,
+    "mae": 0.0,
+    "charts_without_error_share": 1.0
+   },
+   "invalid_of_400": {
+    "read_then_predict": 0,
+    "one_step_picture": 0,
+    "text": 0
+   },
+   "mse": {
+    "read_then_predict": 1.607252175,
+    "one_step_picture": 3.8640125,
+    "text": 1.5820914499999998
+   },
+   "read_then_predict_minus": {
+    "text": {
+     "mean": 0.025160724999999936,
+     "ci95": [
+      -0.029491626250000038,
+      0.08370849812499988
+     ]
+    },
+    "one_step_picture": {
+     "mean": -2.256760325,
+     "ci95": [
+      -2.488007211875,
+      -2.0319034687500004
+     ]
+    },
+    "P1": {
+     "mean": 0.20882487499999988,
+     "ci95": [
+      0.12116701874999992,
+      0.29894805937499974
+     ]
+    },
+    "P4": {
+     "mean": 0.3051752961237992,
+     "ci95": [
+      0.20211716539942376,
+      0.4149983727920237
+     ]
+    }
+   },
+   "mean_distribution_read_then_predict": [
+    0.16578750000000064,
+    0.20080000000000292,
+    0.22055000000000902,
+    0.24066750000000064,
+    0.1721949999999994
+   ],
+   "reading_rule": "not distinguished"
+  }
+ }
+}
