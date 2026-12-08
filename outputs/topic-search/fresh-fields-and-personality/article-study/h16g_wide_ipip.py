@@ -1,6 +1,5 @@
 """v3.23: S-wide sensitivity of H16-G (post hoc) on the IPIP-5 reserve (800) and on IPIP-5 (1,600). No model calls."""
 import json
-import time
 
 import numpy as np
 
@@ -67,13 +66,15 @@ def corpus(name):
 
 
 if __name__ == "__main__":
-    t0 = time.time()
-    out = {"plan": "v3.23", "status": "post-hoc sensitivity; rule fixed before computation; H16-G verdict unchanged"}
-    for name in ("reserve", "ipip5-all"):
-        out[name] = corpus(name)
-    lo, hi = out["reserve"]["N"][100]["wide"]["ci95"]
-    out["reading"] = ("gain holds against the tuned envelope" if hi < 0 else "tuned cohort beats the hybrid" if lo > 0
-                      else "gain against the tuned envelope not established")
-    out["seconds"] = round(time.time() - t0, 1)
-    (hg.HERE / "h16g-wide-ipip.json").write_text(json.dumps(c5.jsonable(out), indent=1, ensure_ascii=False) + "\n")
-    print(out["reading"], out["seconds"])
+    # one corpus per process: h16g_reserve closes the other corpus' targets in each mode
+    import sys
+    name, path = sys.argv[1], hg.HERE / "h16g-wide-ipip.json"
+    out = json.loads(path.read_text()) if path.exists() else {
+        "plan": "v3.23", "status": "post-hoc sensitivity; rule fixed before computation; H16-G verdict unchanged"}
+    out[name] = corpus(name)
+    if name == "reserve":
+        lo, hi = out[name]["N"][100]["wide"]["ci95"]
+        out["reading"] = ("gain holds against the tuned envelope" if hi < 0 else "tuned cohort beats the hybrid" if lo > 0
+                          else "gain against the tuned envelope not established")
+        print(out["reading"])
+    path.write_text(json.dumps(c5.jsonable(out), indent=1, ensure_ascii=False) + "\n")
