@@ -10,7 +10,7 @@ r = v.r
 
 W = v.W.parent / "v329"; W.mkdir(parents=True, exist_ok=True); NA = 1000
 HOSTED = ("gemma-4-31b-it", "qwen3.5-397b"); HENC = ("bars", "digits", "igtd", "star"); NH = 200
-TEXTLM = {"qwen3.5-0.8b": "Qwen/Qwen3.5-0.8B", "qwen3.5-2b": "Qwen/Qwen3.5-2B", "qwen3.5-4b": "Qwen/Qwen3.5-4B"}
+TEXTLM = {"qwen3.5-0.8b": "Qwen/Qwen3.5-0.8B", "qwen3.5-2b": "Qwen/Qwen3.5-2B"}
 
 
 def boot(d, n):
@@ -202,7 +202,7 @@ def analyse():
         for t in TEXTLM:
             for m in ("dinov2-s", "dinov2-l", "clip-l", "mae-h", "random-b"): o["pairs"][f"{m}|{e}~txt:{t}"] = pair(f"{m}|{e}", f"txt:{t}"); print(m, e, t, o["pairs"][f"{m}|{e}~txt:{t}"], flush=True)
         for a, b in (("dinov2-s", "dinov2-l"), ("dinov2-l", "clip-l"), ("dinov2-l", "mae-h"), ("dinov2-l", "random-b")): o["pairs"][f"{a}~{b}|{e}"] = pair(f"{a}|{e}", f"{b}|{e}")
-    for a, b in (("qwen3.5-0.8b", "qwen3.5-2b"), ("qwen3.5-2b", "qwen3.5-4b"), ("qwen3.5-0.8b", "qwen3.5-4b")): o["pairs"][f"txt:{a}~txt:{b}"] = pair(f"txt:{a}", f"txt:{b}")
+    for a, b in (("qwen3.5-0.8b", "qwen3.5-2b"),): o["pairs"][f"txt:{a}~txt:{b}"] = pair(f"txt:{a}", f"txt:{b}")
     (r.HERE / "v329-layers.json").write_text(json.dumps(o, indent=1) + "\n")
 
 
