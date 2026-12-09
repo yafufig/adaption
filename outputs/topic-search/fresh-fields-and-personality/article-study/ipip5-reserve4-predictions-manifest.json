@@ -1,0 +1,64 @@
+{
+ "block": "IPIP-5 reserve rows 2400-3199",
+ "plan": "input/ideas/text-vs-cohort-plan-v3.28.md",
+ "targets_seen": false,
+ "index_sha256": "55c959d684d2166322f437477f8a40af14326b338b87d8ed6fd239df349b3a10",
+ "gate": {
+  "AGR|qwen3.5-397b": {
+   "calls": 800,
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "AGR|deepseek-v4-flash": {
+   "calls": 800,
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "AGR|glm-5.2": {
+   "calls": 800,
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "AGR|gemma-4-31b-it": {
+   "calls": 800,
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "EST|qwen3.5-397b": {
+   "calls": 800,
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "EST|deepseek-v4-flash": {
+   "calls": 800,
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "EST|glm-5.2": {
+   "calls": 800,
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "EST|gemma-4-31b-it": {
+   "calls": 800,
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  }
+ },
+ "arrays_sha256": "cef394d2290c428b4a630e19f2048eac9b80be8f2f2655dde258d17cbf804286",
+ "code_sha256": {
+  "reserve4.py": "dd1458aca560c4a70d2ef512f7dbe5332d0256826bc92789d99c41859532d46d",
+  "reserve2.py": "e1d34720781ccfe0fd43a0a6db6c1a40f3c90bbbcf359cffcb5909758049f242",
+  "adapter_identity_r5.py": "f409eb5a08938b99d2025e6efa978a15848aaeb8e589b67187d22cbb1d017278",
+  "ipip5_access.py": "5bc2550ff52732f8a932e9887b603df9b25701847b6004f87ffdc6faab35d6d1"
+ },
+ "written": "2026-12-09 16:25:08"
+}
