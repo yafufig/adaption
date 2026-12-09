@@ -1,0 +1,58 @@
+{
+ "block": "IPIP-5 reserve rows 1600-2399",
+ "plan": "input/ideas/text-vs-cohort-plan-v3.26.md",
+ "targets_seen": false,
+ "index_sha256": "ffa9df78e29ffdd15ab163c93f731f1c0bfd32cee7b5eba03375c3596d250a9a",
+ "gate": {
+  "A|qwen3.5-397b": {
+   "calls": 1600,
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "A|deepseek-v4-flash": {
+   "calls": 1600,
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "A|glm-5.2": {
+   "calls": 1600,
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "A|gemma-4-31b-it": {
+   "calls": 1600,
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "R|qwen3.5-397b": {
+   "calls": 800,
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "R|glm-5.2": {
+   "calls": 800,
+   "missing": 0,
+   "invalid": 31,
+   "passed": true
+  },
+  "R|gemma-4-31b-it": {
+   "calls": 800,
+   "missing": 0,
+   "invalid": 1,
+   "passed": true
+  }
+ },
+ "arrays_sha256": "eb83ca69db13c5b783f4ecb4d11dceba7114b1d168d3da9fcfdda7da3dc9c0b3",
+ "code_sha256": {
+  "reserve3.py": "cd0a5bb31653618501c2efeaaa7e79ccebdda8158e13730bca55513b2ed0769b",
+  "reserve2.py": "e1d34720781ccfe0fd43a0a6db6c1a40f3c90bbbcf359cffcb5909758049f242",
+  "adapter_identity_r5.py": "f409eb5a08938b99d2025e6efa978a15848aaeb8e589b67187d22cbb1d017278",
+  "ipip5_access.py": "5bc2550ff52732f8a932e9887b603df9b25701847b6004f87ffdc6faab35d6d1"
+ },
+ "written": "2026-12-09 17:08:52"
+}
