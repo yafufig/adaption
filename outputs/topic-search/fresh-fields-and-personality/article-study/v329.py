@@ -52,14 +52,16 @@ def cnn():
     def conv():
         L, c0 = [], 3
         for c1 in (32, 64, 128, 128): L += [nn.Conv2d(c0, c1, 3, padding=1), nn.BatchNorm2d(c1), nn.ReLU(), nn.MaxPool2d(2)]; c0 = c1
-        return nn.Sequential(*L, nn.AdaptiveAvgPool2d(1), nn.Flatten(), nn.Linear(128, 10))
+        class GAP(nn.Module):
+            def forward(self, x): return x.mean((2, 3))
+        return nn.Sequential(*L, GAP(), nn.Linear(128, 10))
     mlp = lambda: nn.Sequential(nn.Linear(20, 128), nn.ReLU(), nn.Linear(128, 128), nn.ReLU(), nn.Linear(128, 10))
     P, ep = {}, {}
     for h, c in enumerate(H):
         Xa = (A[:, c] - train[:, c].mean(0)) / train[:, c].std(0); runs = [fit(mlp, Xa[:n], (Y - ym) / ys, Xa[n:], s) for s in range(3)]
         P.setdefault("mlp-answers", []).append(np.mean([q for q, _ in runs], 0) * ys + ym); ep.setdefault("mlp-answers", []).append([e for _, e in runs]); print("mlp", h, flush=True)
         for e in v.ENC:
-            X = images(e, h, train, A, c).astype(np.float32) / 255; X = (X - .5) / .5; X = X.transpose(0, 3, 1, 2)
+            X = images(e, h, train, A, c).astype(np.float32) / 255; X = (X - .5) / .5; X = np.ascontiguousarray(X.transpose(0, 3, 1, 2))
             runs = [fit(conv, X[:n], (Y - ym) / ys, X[n:], s) for s in range(3)]
             P.setdefault(f"cnn-{e}", []).append(np.mean([q for q, _ in runs], 0) * ys + ym); ep.setdefault(f"cnn-{e}", []).append([e2 for _, e2 in runs]); print("cnn", e, h, [e2 for _, e2 in runs], flush=True)
     fold = np.random.default_rng(0).permutation(n) % 5; pm = lambda Q: np.mean([np.square(q - y).mean(1) for q in Q], 0)
