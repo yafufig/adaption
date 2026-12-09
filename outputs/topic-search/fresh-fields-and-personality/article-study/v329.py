@@ -164,8 +164,8 @@ def textlayers(name):
         out = W / f"T-{name}-h{h}.npy"
         if out.exists(): continue
         L = []
-        for i in range(0, NA, 25):
-            txt = ["This person's ratings of personality statements (1 = disagree, 5 = agree):\n" + "\n".join(f"- {r5.clean(st[j])} → {int(a[j])}" for j in c) for a in test[i:i + 25]]
+        for i in range(0, NA, 5):
+            txt = ["This person's ratings of personality statements (1 = disagree, 5 = agree):\n" + "\n".join(f"- {r5.clean(st[j])} → {int(a[j])}" for j in c) for a in test[i:i + 5]]
             b = tok(txt, padding=True, return_tensors="pt").to("mps")
             with torch.no_grad(): hs = m(**b, output_hidden_states=True).hidden_states
             w = b["attention_mask"][..., None].float(); L.append(np.stack([((s.float() * w).sum(1) / w.sum(1)).cpu().numpy() for s in hs], 1))
