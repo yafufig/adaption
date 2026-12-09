@@ -1,0 +1,300 @@
+{
+ "status": "exploratory, open IPIP-4",
+ "N": {
+  "10": {
+   "deepseek-v4-flash": {
+    "median_mse": 1.504221559284097,
+    "minus_P4CV_median": -0.029208080594051666,
+    "share_of_subsamples_better_than_P4CV": 0.805,
+    "median_kappa": 0.25
+   },
+   "gemma-4-31b-it": {
+    "median_mse": 1.4984432527583729,
+    "minus_P4CV_median": -0.03893128484577568,
+    "share_of_subsamples_better_than_P4CV": 0.89,
+    "median_kappa": 0.25
+   },
+   "glm-5.2": {
+    "median_mse": 1.4897029117158769,
+    "minus_P4CV_median": -0.044499439861619305,
+    "share_of_subsamples_better_than_P4CV": 0.89,
+    "median_kappa": 0.25
+   },
+   "qwen3.5-397b": {
+    "median_mse": 1.4961419517338306,
+    "minus_P4CV_median": -0.039676080863907504,
+    "share_of_subsamples_better_than_P4CV": 0.89,
+    "median_kappa": 0.25
+   },
+   "llm-mean": {
+    "median_mse": 1.487810969425845,
+    "minus_P4CV_median": -0.04464952882207085,
+    "share_of_subsamples_better_than_P4CV": 0.895,
+    "median_kappa": 0.25
+   },
+   "key": {
+    "median_mse": 1.5181499999999999,
+    "minus_P4CV_median": -0.0034740049786430305,
+    "share_of_subsamples_better_than_P4CV": 0.57,
+    "median_kappa": 0.25
+   },
+   "identity": {
+    "median_mse": 1.5181499999999999,
+    "minus_P4CV_median": -0.0034740049786430305,
+    "share_of_subsamples_better_than_P4CV": 0.57,
+    "median_kappa": 0.25
+   },
+   "llm-mean-k0.5": {
+    "median_mse": 1.48004938144609,
+    "minus_P4CV_median": -0.05193176321320103,
+    "share_of_subsamples_better_than_P4CV": 0.94
+   },
+   "P1": {
+    "median_mse": 1.5181499999999999,
+    "minus_P4CV_median": -0.0034740049786430305,
+    "share_of_subsamples_better_than_P4CV": 0.57
+   },
+   "P4-CV": {
+    "median_mse": 1.5544366098231452,
+    "minus_P4CV_median": 0.0,
+    "share_of_subsamples_better_than_P4CV": 0.0
+   }
+  },
+  "20": {
+   "deepseek-v4-flash": {
+    "median_mse": 1.4429713190416582,
+    "minus_P4CV_median": -0.021545826982878546,
+    "share_of_subsamples_better_than_P4CV": 0.84,
+    "median_kappa": 0.25
+   },
+   "gemma-4-31b-it": {
+    "median_mse": 1.4341717671963892,
+    "minus_P4CV_median": -0.034408456980431934,
+    "share_of_subsamples_better_than_P4CV": 0.935,
+    "median_kappa": 0.25
+   },
+   "glm-5.2": {
+    "median_mse": 1.4280359578183957,
+    "minus_P4CV_median": -0.03695767527230365,
+    "share_of_subsamples_better_than_P4CV": 0.93,
+    "median_kappa": 0.25
+   },
+   "qwen3.5-397b": {
+    "median_mse": 1.4358040418324376,
+    "minus_P4CV_median": -0.03199678425795993,
+    "share_of_subsamples_better_than_P4CV": 0.925,
+    "median_kappa": 0.25
+   },
+   "llm-mean": {
+    "median_mse": 1.4251200865203146,
+    "minus_P4CV_median": -0.03824880562445032,
+    "share_of_subsamples_better_than_P4CV": 0.965,
+    "median_kappa": 0.5
+   },
+   "key": {
+    "median_mse": 1.463771875,
+    "minus_P4CV_median": 0.002727714131037562,
+    "share_of_subsamples_better_than_P4CV": 0.35,
+    "median_kappa": 0.25
+   },
+   "identity": {
+    "median_mse": 1.463771875,
+    "minus_P4CV_median": 0.002727714131037562,
+    "share_of_subsamples_better_than_P4CV": 0.35,
+    "median_kappa": 0.25
+   },
+   "llm-mean-k0.5": {
+    "median_mse": 1.4169506244310623,
+    "minus_P4CV_median": -0.04321828751531753,
+    "share_of_subsamples_better_than_P4CV": 0.985
+   },
+   "P1": {
+    "median_mse": 1.463771875,
+    "minus_P4CV_median": 0.002727714131037562,
+    "share_of_subsamples_better_than_P4CV": 0.35
+   },
+   "P4-CV": {
+    "median_mse": 1.4630343117088318,
+    "minus_P4CV_median": 0.0,
+    "share_of_subsamples_better_than_P4CV": 0.0
+   }
+  },
+  "50": {
+   "deepseek-v4-flash": {
+    "median_mse": 1.3992146322195271,
+    "minus_P4CV_median": -0.0057255487735097255,
+    "share_of_subsamples_better_than_P4CV": 0.71,
+    "median_kappa": 0.25
+   },
+   "gemma-4-31b-it": {
+    "median_mse": 1.3880738900556544,
+    "minus_P4CV_median": -0.01772151321568749,
+    "share_of_subsamples_better_than_P4CV": 0.915,
+    "median_kappa": 0.25
+   },
+   "glm-5.2": {
+    "median_mse": 1.3843753826943974,
+    "minus_P4CV_median": -0.020555375465488912,
+    "share_of_subsamples_better_than_P4CV": 0.96,
+    "median_kappa": 0.25
+   },
+   "qwen3.5-397b": {
+    "median_mse": 1.3904197748640659,
+    "minus_P4CV_median": -0.01611827584239045,
+    "share_of_subsamples_better_than_P4CV": 0.86,
+    "median_kappa": 0.5
+   },
+   "llm-mean": {
+    "median_mse": 1.3815931936977228,
+    "minus_P4CV_median": -0.022416585945779444,
+    "share_of_subsamples_better_than_P4CV": 0.98,
+    "median_kappa": 0.5
+   },
+   "key": {
+    "median_mse": 1.42599875,
+    "minus_P4CV_median": 0.021495950127879526,
+    "share_of_subsamples_better_than_P4CV": 0.09,
+    "median_kappa": 0.25
+   },
+   "identity": {
+    "median_mse": 1.42599875,
+    "minus_P4CV_median": 0.021495950127879526,
+    "share_of_subsamples_better_than_P4CV": 0.09,
+    "median_kappa": 0.25
+   },
+   "llm-mean-k0.5": {
+    "median_mse": 1.378134554896655,
+    "minus_P4CV_median": -0.027040240985233388,
+    "share_of_subsamples_better_than_P4CV": 1.0
+   },
+   "P1": {
+    "median_mse": 1.42599875,
+    "minus_P4CV_median": 0.021495950127879526,
+    "share_of_subsamples_better_than_P4CV": 0.09
+   },
+   "P4-CV": {
+    "median_mse": 1.4052085707539113,
+    "minus_P4CV_median": 0.0,
+    "share_of_subsamples_better_than_P4CV": 0.0
+   }
+  },
+  "100": {
+   "deepseek-v4-flash": {
+    "median_mse": 1.3870190913079243,
+    "minus_P4CV_median": 0.007989441016733156,
+    "share_of_subsamples_better_than_P4CV": 0.23,
+    "median_kappa": 0.25
+   },
+   "gemma-4-31b-it": {
+    "median_mse": 1.3739556425454995,
+    "minus_P4CV_median": -0.00467518183841531,
+    "share_of_subsamples_better_than_P4CV": 0.705,
+    "median_kappa": 0.25
+   },
+   "glm-5.2": {
+    "median_mse": 1.3713204630582152,
+    "minus_P4CV_median": -0.007637712079949677,
+    "share_of_subsamples_better_than_P4CV": 0.81,
+    "median_kappa": 0.25
+   },
+   "qwen3.5-397b": {
+    "median_mse": 1.3758095743006389,
+    "minus_P4CV_median": -0.0031226090003002582,
+    "share_of_subsamples_better_than_P4CV": 0.585,
+    "median_kappa": 0.25
+   },
+   "llm-mean": {
+    "median_mse": 1.3668703280537398,
+    "minus_P4CV_median": -0.012254968173061043,
+    "share_of_subsamples_better_than_P4CV": 0.955,
+    "median_kappa": 0.5
+   },
+   "key": {
+    "median_mse": 1.4124375000000002,
+    "minus_P4CV_median": 0.03437632332812568,
+    "share_of_subsamples_better_than_P4CV": 0.01,
+    "median_kappa": 0.25
+   },
+   "identity": {
+    "median_mse": 1.4124375000000002,
+    "minus_P4CV_median": 0.03437632332812568,
+    "share_of_subsamples_better_than_P4CV": 0.01,
+    "median_kappa": 0.25
+   },
+   "llm-mean-k0.5": {
+    "median_mse": 1.364267445589599,
+    "minus_P4CV_median": -0.013304596440878558,
+    "share_of_subsamples_better_than_P4CV": 0.98
+   },
+   "P1": {
+    "median_mse": 1.4124375,
+    "minus_P4CV_median": 0.03437632332812568,
+    "share_of_subsamples_better_than_P4CV": 0.01
+   },
+   "P4-CV": {
+    "median_mse": 1.379466420846078,
+    "minus_P4CV_median": 0.0,
+    "share_of_subsamples_better_than_P4CV": 0.0
+   }
+  },
+  "200": {
+   "deepseek-v4-flash": {
+    "median_mse": 1.3803032104462827,
+    "minus_P4CV_median": 0.024616194797477453,
+    "share_of_subsamples_better_than_P4CV": 0.0,
+    "median_kappa": 0.25
+   },
+   "gemma-4-31b-it": {
+    "median_mse": 1.3672655614236888,
+    "minus_P4CV_median": 0.01253572810024095,
+    "share_of_subsamples_better_than_P4CV": 0.035,
+    "median_kappa": 0.25
+   },
+   "glm-5.2": {
+    "median_mse": 1.3652443957482379,
+    "minus_P4CV_median": 0.00976625070006254,
+    "share_of_subsamples_better_than_P4CV": 0.08,
+    "median_kappa": 0.25
+   },
+   "qwen3.5-397b": {
+    "median_mse": 1.3688631105944657,
+    "minus_P4CV_median": 0.01360303583059086,
+    "share_of_subsamples_better_than_P4CV": 0.03,
+    "median_kappa": 0.5
+   },
+   "llm-mean": {
+    "median_mse": 1.360053576719814,
+    "minus_P4CV_median": 0.005126152671452222,
+    "share_of_subsamples_better_than_P4CV": 0.195,
+    "median_kappa": 0.5
+   },
+   "key": {
+    "median_mse": 1.4064453124999998,
+    "minus_P4CV_median": 0.0515809298597677,
+    "share_of_subsamples_better_than_P4CV": 0.0,
+    "median_kappa": 0.25
+   },
+   "identity": {
+    "median_mse": 1.4064453124999998,
+    "minus_P4CV_median": 0.0515809298597677,
+    "share_of_subsamples_better_than_P4CV": 0.0,
+    "median_kappa": 0.25
+   },
+   "llm-mean-k0.5": {
+    "median_mse": 1.3586707979693844,
+    "minus_P4CV_median": 0.0034902311143165665,
+    "share_of_subsamples_better_than_P4CV": 0.27
+   },
+   "P1": {
+    "median_mse": 1.4064453125000003,
+    "minus_P4CV_median": 0.0515809298597677,
+    "share_of_subsamples_better_than_P4CV": 0.0
+   },
+   "P4-CV": {
+    "median_mse": 1.3562739020806414,
+    "minus_P4CV_median": 0.0,
+    "share_of_subsamples_better_than_P4CV": 0.0
+   }
+  }
+ }
+}
