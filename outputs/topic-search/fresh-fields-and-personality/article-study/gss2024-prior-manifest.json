@@ -1,0 +1,26 @@
+{
+ "block": "GSS 2024 target items confed..conarmy (sealed)",
+ "plan": "input/ideas/text-vs-cohort-plan-v3.34.md",
+ "targets_seen": false,
+ "valid_pairs": {
+  "qwen3.5-397b": 120,
+  "deepseek-v4-flash": 120,
+  "glm-5.2": 120,
+  "gemma-4-31b-it": 120
+ },
+ "sha256": "fe8ee80f5964dc98563d350e8a375f1cfc8e6e1eb33373d65ff82f229c482d4f",
+ "n_cohort": 4312,
+ "n_test": 1788,
+ "forecasts_sha256": {
+  "forecasts-100.npz": "65906b41d8f8060f0a445e65b67d88f88f7402ac571cdb0391e7f472da6eb585",
+  "forecasts-20.npz": "5ce4350e1ec1a997732e9cfe027bcc7bd0bc4938eedeb1317e25964ac7a3ab92",
+  "forecasts-50.npz": "6e4e76295ec6a0893a695f4d345bdd9283ff01c8a3de28b83fb60f5c5b100bea"
+ },
+ "code_sha256": {
+  "gss_prior.py": "92e366a23e1883138eacc20c31948c98b24c474ac66e952397379396d02099f0",
+  "llm_prior_explore.py": "ba42addb4378bcb1a96a0e0d6be65d64906a50bbf2cdb8df93873d6780eae336",
+  "reserve2.py": "e1d34720781ccfe0fd43a0a6db6c1a40f3c90bbbcf359cffcb5909758049f242",
+  "ipip5_access.py": "5bc2550ff52732f8a932e9887b603df9b25701847b6004f87ffdc6faab35d6d1"
+ },
+ "written": "2026-12-10 09:22:43"
+}
