@@ -265,3 +265,8 @@ type: meta
 
 ## 2026-12-10 — disk cleanup (data volume 99 % full, 5.4 GB free)
 - Deleted after recording provenance in knowledge/_meta/deleted-local-provenance.json (commit 67d6fb1: HF repo, revision, per-file sha256, restore commands): 9 HF vision/embedding models (12.4 GB; results already in v327-*.json, v329-layers.json), work/models/Qwen3.5-2B (duplicate of the kept HF blob, same sha256), work/t5/merged-chk-2b-real and merged-t5-2b-relabel (rebuildable from kept adapters; t5_local_eval re-merges), pip cache. Free space now 32 GB. No sealed data, cache of answers, or manifest-referenced array touched.
+
+## 2026-12-10 — v3.29 part 3: Qwen3.5-4B text-size point (exploratory, deviation)
+- Deviation: the 4B run on 1,000 people did not finish under memory pressure; all three sizes compared on the first 300 IPIP-4 test people (v329_textscale.py; same text and pooling as v329.textlayers). Single analysis run -> v329-textscale.json.
+- Best-layer CKA minus null with the history kernel: 0.8B 0.368, 2B 0.347, 4B 0.582 (last layer 0.299, 0.305, 0.482). With the C kernel: 0.019, 0.020, 0.022. Vision-text (best pair minus matched null): DINOv2-L 0.634, 0.605, 0.628; MAE-H 0.620, 0.602, 0.620.
+- Manuscript B.0b: replaced the incorrect "not fully cached, not downloaded" sentence; three-point series reported, no intervals.
