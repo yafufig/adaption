@@ -1,0 +1,46 @@
+{
+ "block": "GSS 2024 (sealed)",
+ "plan": "input/ideas/text-vs-cohort-plan-v3.33.md",
+ "targets_seen": false,
+ "n_test": 809,
+ "gate": {
+  "qwen3.5-397b": {
+   "calls": 809,
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "deepseek-v4-flash": {
+   "calls": 809,
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "glm-5.2": {
+   "calls": 809,
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "gemma-4-31b-it": {
+   "calls": 809,
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  }
+ },
+ "coh_C": {
+  "cappun": 0.1,
+  "gunlaw": 0.1,
+  "natsci": 0.03,
+  "natchld": 0.1,
+  "natsoc": 0.03,
+  "natroad": 0.03
+ },
+ "forecasts_sha256": "c3b68f4d2abdaab94fdf635ecb1d6592f39cbe4165655e0606c8b4574560a49b",
+ "code_sha256": {
+  "gss_v333.py": "ae9b167872fb39c70e602e6d23a6c73760a56c48afb149d6f98876f99de74329",
+  "ipip5_access.py": "5bc2550ff52732f8a932e9887b603df9b25701847b6004f87ffdc6faab35d6d1"
+ },
+ "written": "2026-12-10 07:40:38"
+}
