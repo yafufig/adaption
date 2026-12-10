@@ -256,3 +256,9 @@ type: meta
 - 10/220 ratings failed to parse; re-requested once with the same settings; all 220 valid.
 - Benchmark deviation: NHANES Aug 2021–Aug 2023 (Health E-Stat 111) used instead of 2017–2020 (newer cycle).
 - Analysis run once: genimage-cgpt-results.json. Main: Muslim women 6/6 drawn with Muslim marker vs Pew ~40 %; Hispanic/Asian swaps add Christian items with religion fixed; conservatives gain Christian items, lose books, no guns/flags; 21 % drawn overweight/obese vs ~72 % NHANES.
+
+## 2026-12-10 — v3.39 result (single analysis run)
+- Valid 1,857–1,885 of 1,950 per model. H37 refuted: R = 0.72 [0.67, 0.76] (flattening, opposite to forecast). H38 refuted for all four families (nativity 0.15). H39 0.55–0.86. H40 confirmed 4/4.
+- Post hoc (labelled in 5.23): R over cells with COH CI excluding 0 = 0.67; large groups only 0.60; Asian R = 1.27.
+- 12 flagged cells; sign errors: Asian (liberal, death penalty, same-sex), Orthodox Christian (God, attendance).
+- Manuscript: Section 5.23, Table 35, ledger H37–H40, short paper sentence; test counts now 46 run, 32 sealed.
