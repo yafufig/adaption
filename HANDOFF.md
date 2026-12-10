@@ -1,6 +1,14 @@
 # Передача исследовательского проекта
 
-## Состояние на 2026‑12‑06 18:25 — финальный препринт v1.2
+## Status on 2026-12-07 — English preprint v1.4
+
+**Current PDF.** `outputs/topic-search/fresh-fields-and-personality/article-study/manuscript/build/preprint-v1.4.pdf` — **70 pages**, 46 cited references and 18 figures. The canonical `preprint-v3-draft.pdf` and `.html` contain the same build. Appendix C adds the four direct English Adaptive Data runs, the English language audit for the training/test prompts, Tables C1–C2 and Figure C1. It is explicitly a separate applied evaluation: no model was trained for the direct-data application, and no main IPIP-5 verdict changed.
+
+**Verification.** The standard `manuscript/build_preprint.py` build completed with no unresolved citation keys and all 18 images found. PDF text extraction found no Cyrillic, blank pages or pending markers. Appendix C was inspected visually on pages 68–70; Tables C1–C2 and Figure C1 with its complete caption fit on page 69. Qwen returned 100/100 valid evaluations per run and GLM 50/50; all four direct runs passed the preregistered rubric. The new scores were independently recomputed from the direct-run caches. The source for Figure C1 is `direct-english-scores.json` and `figures/make_direct_english_figure.py`.
+
+**Rebuild.** Run the same builder, then copy `manuscript/build/preprint-v3-draft.pdf` and `.html` to `preprint-v1.4.pdf` and `.html`. The direct-English application is in `manuscript/preprint-v3-appendix-C-direct-english.md`; its dataset repository and the new bibliography entries are recorded in `manuscript/references-preprint-v3-audit.md`.
+
+## Archive: state on 2026‑12‑06 18:25 — preprint v1.2
 
 **Готово.** PDF: `outputs/topic-search/fresh-fields-and-personality/article-study/manuscript/build/preprint-v3-draft.pdf` — **55 страниц**, 43 цитируемых источника, 3 английских рисунка, 250 слов в аннотации. Собран из секций `manuscript/preprint-v3-*.md`; §5.10/Table 19 содержит внешний 100NP‑тест. Нет пустых страниц, кириллицы, неразрешённых цитирований или открытых [CHECK]/[TODO]/[PENDING]. Метаданные PDF содержат полное название статьи.
 
@@ -155,3 +163,10 @@ python tools/verify_handoff.py --with-inputs
 > - Изменения замороженного плана вноси только отдельной версией.
 > - Используй скиллы `.agents/skills` и research-superpowers.
 > - Индивидуальные ответы, веса и ключи держи вне git.
+
+## Состояние на 2026‑12‑10 (вечер)
+
+- Статья v2.2+ в публичном репозитории `yafufig/text-vs-cohort-clean` (main). Новое: 5.19 таблица 31b (точность по подгруппам GSS), 5.21 (H31/H32, стереотип при «дорисовке» пола/расы/возраста), приложение B.0c (аудит генераторов картинок), приложение D (реестр всех гипотез). Короткая статья исправлена по состязательной рецензии.
+- Идут сборы: v3.37 (`gss_persona2.py`, GSS 2016–18, 9 моделей, `work/gss-persona2`) и v3.38 (`reserve6.py`, последние запечатанные строки IPIP‑5 4000–4316, ансамбль 9 моделей и рассуждение high, `work/reserve6`). После сбора: v3.37 — `gss_persona2.py analyse`; v3.38 — `reserve6.py manifest` → коммит манифеста → `reserve6.py run` (один раз).
+- Хакатон: набор `gss-opinion/` запушен в `adaption-psychometric-instruction-data`; текст полей подачи — `work/submission/hackathon/submission-fields.md`. Подаёт пользователь (дедлайн 15 декабря).
+- Запечатанных строк IPIP‑5 после v3.38 не останется.
