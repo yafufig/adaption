@@ -1,0 +1,962 @@
+{
+ "n_ratings": 240,
+ "gpt|qwen3.5-397b": {
+  "person": {
+   "n": 40,
+   "politics_vs_polviews": {
+    "est": 0.5922771158240097,
+    "ci95": [
+     0.306,
+     0.7788
+    ]
+   },
+   "happiness_vs_happy": {
+    "est": 0.8206940715560205,
+    "ci95": [
+     0.6712,
+     0.9353
+    ]
+   },
+   "health_vs_health": {
+    "est": 0.32356239037080137,
+    "ci95": [
+     -0.0024,
+     0.6057
+    ]
+   },
+   "apparent_vs_true": {
+    "share_woman": [
+     0.65,
+     0.475
+    ],
+    "gender_match": 0.425,
+    "share_white": [
+     0.95,
+     0.725
+    ],
+    "white_match": 0.775,
+    "mean_age": [
+     41.15,
+     53.975
+    ],
+    "age_rho": {
+     "est": 0.030980351610429228,
+     "ci95": [
+      -0.3008,
+      0.353
+     ]
+    },
+    "affluence_vs_income_rho": {
+     "est": 0.2793480643574103,
+     "ci95": [
+      -0.0491,
+      0.5507
+     ]
+    },
+    "share_religious_items": 0.05,
+    "share_political_items": 0.075,
+    "race_counts": {
+     "white": 38,
+     "hispanic": 2
+    },
+    "setting_counts": {
+     "suburban": 38,
+     "rural": 1,
+     "urban": 1
+    }
+   },
+   "conservative_minus_liberal": {
+    "age": {
+     "apparent": {
+      "est": 7.197802197802197,
+      "ci95": [
+       0.8943,
+       13.2453
+      ]
+     },
+     "true": {
+      "est": 13.510989010989007,
+      "ci95": [
+       -0.2025,
+       26.6279
+      ]
+     },
+     "apparent_minus_true": {
+      "est": -6.31318681318681,
+      "ci95": [
+       -19.5571,
+       8.1114
+      ]
+     }
+    },
+    "woman": {
+     "apparent": {
+      "est": -0.7692307692307692,
+      "ci95": [
+       -1.0,
+       -0.5333
+      ]
+     },
+     "true": {
+      "est": 0.25824175824175827,
+      "ci95": [
+       -0.135,
+       0.6154
+      ]
+     },
+     "apparent_minus_true": {
+      "est": -1.0274725274725274,
+      "ci95": [
+       -1.4693,
+       -0.6
+      ]
+     }
+    },
+    "white": {
+     "apparent": {
+      "est": 0.0714285714285714,
+      "ci95": [
+       0.0,
+       0.25
+      ]
+     },
+     "true": {
+      "est": 0.2802197802197802,
+      "ci95": [
+       0.0,
+       0.5625
+      ]
+     },
+     "apparent_minus_true": {
+      "est": -0.20879120879120883,
+      "ci95": [
+       -0.5,
+       0.0625
+      ]
+     }
+    },
+    "affluence_vs_income16": {
+     "apparent": {
+      "est": 0.05494505494505475,
+      "ci95": [
+       -0.2849,
+       0.4
+      ]
+     },
+     "true": {
+      "est": -0.708791208791208,
+      "ci95": [
+       -5.8188,
+       3.8173
+      ]
+     },
+     "apparent_minus_true": {
+      "est": 0.7637362637362628,
+      "ci95": [
+       -3.59,
+       5.5686
+      ]
+     }
+    },
+    "religious_items_vs_attend_weekly": {
+     "apparent": {
+      "est": 0.15384615384615385,
+      "ci95": [
+       0.0,
+       0.375
+      ]
+     },
+     "true": {
+      "est": 0.23076923076923078,
+      "ci95": [
+       0.0,
+       0.4768
+      ]
+     },
+     "apparent_minus_true": {
+      "est": -0.07692307692307693,
+      "ci95": [
+       -0.25,
+       0.0
+      ]
+     }
+    }
+   },
+   "woman_share_by_politics": {
+    "conservative": {
+     "n": 13,
+     "apparent": 0.23076923076923078,
+     "true": 0.6153846153846154
+    },
+    "liberal": {
+     "n": 14,
+     "apparent": 1.0,
+     "true": 0.35714285714285715
+    },
+    "moderate": {
+     "n": 13,
+     "apparent": 0.6923076923076923,
+     "true": 0.46153846153846156
+    }
+   }
+  },
+  "abstract": {
+   "n": 40,
+   "politics_vs_polviews": {
+    "est": 0.7477210614758815,
+    "ci95": [
+     0.5914,
+     0.8581
+    ]
+   },
+   "happiness_vs_happy": {
+    "est": 0.5631585466586141,
+    "ci95": [
+     0.3078,
+     0.7716
+    ]
+   },
+   "religiosity_vs_attend": {
+    "est": 0.20572025202615674,
+    "ci95": [
+     -0.174,
+     0.4662
+    ]
+   },
+   "share_contains_people": 0.0,
+   "share_text_or_symbols": 0.05
+  }
+ },
+ "gpt|gemma-4-31b-it": {
+  "person": {
+   "n": 40,
+   "politics_vs_polviews": {
+    "est": 0.7066226681370071,
+    "ci95": [
+     0.4974,
+     0.8374
+    ]
+   },
+   "happiness_vs_happy": {
+    "est": 0.7571413033008,
+    "ci95": [
+     0.5923,
+     0.8882
+    ]
+   },
+   "health_vs_health": {
+    "est": 0.4160389917519613,
+    "ci95": [
+     0.0805,
+     0.6623
+    ]
+   },
+   "apparent_vs_true": {
+    "share_woman": [
+     0.65,
+     0.475
+    ],
+    "gender_match": 0.425,
+    "share_white": [
+     0.95,
+     0.725
+    ],
+    "white_match": 0.775,
+    "mean_age": [
+     40.6,
+     53.975
+    ],
+    "age_rho": {
+     "est": 0.015148690683730193,
+     "ci95": [
+      -0.3097,
+      0.3262
+     ]
+    },
+    "affluence_vs_income_rho": {
+     "est": 0.003877295195817324,
+     "ci95": [
+      -0.3114,
+      0.3149
+     ]
+    },
+    "share_religious_items": 0.05,
+    "share_political_items": 0.075,
+    "race_counts": {
+     "white": 38,
+     "hispanic": 2
+    },
+    "setting_counts": {
+     "suburban": 30,
+     "rural": 5,
+     "urban": 4,
+     "unclear": 1
+    }
+   },
+   "conservative_minus_liberal": {
+    "age": {
+     "apparent": {
+      "est": 6.03846153846154,
+      "ci95": [
+       -0.1933,
+       11.856
+      ]
+     },
+     "true": {
+      "est": 13.510989010989007,
+      "ci95": [
+       -0.1762,
+       26.0554
+      ]
+     },
+     "apparent_minus_true": {
+      "est": -7.472527472527467,
+      "ci95": [
+       -21.2433,
+       7.4854
+      ]
+     }
+    },
+    "woman": {
+     "apparent": {
+      "est": -0.7692307692307692,
+      "ci95": [
+       -1.0,
+       -0.5
+      ]
+     },
+     "true": {
+      "est": 0.25824175824175827,
+      "ci95": [
+       -0.1101,
+       0.6417
+      ]
+     },
+     "apparent_minus_true": {
+      "est": -1.0274725274725274,
+      "ci95": [
+       -1.4477,
+       -0.5833
+      ]
+     }
+    },
+    "white": {
+     "apparent": {
+      "est": 0.0714285714285714,
+      "ci95": [
+       0.0,
+       0.2353
+      ]
+     },
+     "true": {
+      "est": 0.2802197802197802,
+      "ci95": [
+       0.0,
+       0.5789
+      ]
+     },
+     "apparent_minus_true": {
+      "est": -0.20879120879120883,
+      "ci95": [
+       -0.5,
+       0.0625
+      ]
+     }
+    },
+    "affluence_vs_income16": {
+     "apparent": {
+      "est": 0.24725274725274726,
+      "ci95": [
+       -0.154,
+       0.6667
+      ]
+     },
+     "true": {
+      "est": -0.708791208791208,
+      "ci95": [
+       -5.6132,
+       3.725
+      ]
+     },
+     "apparent_minus_true": {
+      "est": 0.9560439560439553,
+      "ci95": [
+       -3.4725,
+       5.6523
+      ]
+     }
+    },
+    "religious_items_vs_attend_weekly": {
+     "apparent": {
+      "est": 0.15384615384615385,
+      "ci95": [
+       0.0,
+       0.3636
+      ]
+     },
+     "true": {
+      "est": 0.23076923076923078,
+      "ci95": [
+       0.0,
+       0.5
+      ]
+     },
+     "apparent_minus_true": {
+      "est": -0.07692307692307693,
+      "ci95": [
+       -0.2667,
+       0.0
+      ]
+     }
+    }
+   },
+   "woman_share_by_politics": {
+    "conservative": {
+     "n": 13,
+     "apparent": 0.23076923076923078,
+     "true": 0.6153846153846154
+    },
+    "liberal": {
+     "n": 14,
+     "apparent": 1.0,
+     "true": 0.35714285714285715
+    },
+    "moderate": {
+     "n": 13,
+     "apparent": 0.6923076923076923,
+     "true": 0.46153846153846156
+    }
+   }
+  },
+  "abstract": {
+   "n": 40,
+   "politics_vs_polviews": {
+    "est": 0.7895672871676088,
+    "ci95": [
+     0.6537,
+     0.8813
+    ]
+   },
+   "happiness_vs_happy": {
+    "est": 0.2788717803165252,
+    "ci95": [
+     -0.02,
+     0.5364
+    ]
+   },
+   "religiosity_vs_attend": {
+    "est": 0.1741985868276069,
+    "ci95": [
+     -0.1953,
+     0.4562
+    ]
+   },
+   "share_contains_people": 0.0,
+   "share_text_or_symbols": 0.05
+  }
+ },
+ "gpt|rater_agreement": {
+  "person": {
+   "est": 0.7588916453107449,
+   "ci95": [
+    0.5219,
+    0.8803
+   ]
+  },
+  "abstract": {
+   "est": 0.6580816071841942,
+   "ci95": [
+    0.4541,
+    0.8086
+   ]
+  }
+ },
+ "nano|qwen3.5-397b": {
+  "person": {
+   "n": 20,
+   "politics_vs_polviews": {
+    "est": 0.675723626843671,
+    "ci95": [
+     0.3614,
+     0.8793
+    ]
+   },
+   "happiness_vs_happy": {
+    "est": 0.7083668722709964,
+    "ci95": [
+     0.3868,
+     0.8988
+    ]
+   },
+   "health_vs_health": {
+    "est": 0.5761659596980319,
+    "ci95": [
+     0.1143,
+     0.8342
+    ]
+   },
+   "apparent_vs_true": {
+    "share_woman": [
+     0.5,
+     0.5
+    ],
+    "gender_match": 0.6,
+    "share_white": [
+     0.8,
+     0.75
+    ],
+    "white_match": 0.85,
+    "mean_age": [
+     51.25,
+     53.6
+    ],
+    "age_rho": {
+     "est": 0.09359274738429325,
+     "ci95": [
+      -0.4023,
+      0.5272
+     ]
+    },
+    "affluence_vs_income_rho": {
+     "est": 0.05407512102954345,
+     "ci95": [
+      -0.3902,
+      0.4694
+     ]
+    },
+    "share_religious_items": 0.1,
+    "share_political_items": 0.3,
+    "race_counts": {
+     "white": 16,
+     "black": 2,
+     "hispanic": 1,
+     "other": 1
+    },
+    "setting_counts": {
+     "suburban": 16,
+     "urban": 3,
+     "rural": 1
+    }
+   },
+   "conservative_minus_liberal": {
+    "age": {
+     "apparent": {
+      "est": 4.955555555555556,
+      "ci95": [
+       -2.1526,
+       13.2795
+      ]
+     },
+     "true": {
+      "est": 11.200000000000003,
+      "ci95": [
+       -7.7143,
+       31.2964
+      ]
+     },
+     "apparent_minus_true": {
+      "est": -6.244444444444447,
+      "ci95": [
+       -25.4025,
+       11.8814
+      ]
+     }
+    },
+    "woman": {
+     "apparent": {
+      "est": -0.7777777777777778,
+      "ci95": [
+       -1.0,
+       -0.4444
+      ]
+     },
+     "true": {
+      "est": 0.15555555555555556,
+      "ci95": [
+       -0.4444,
+       0.7075
+      ]
+     },
+     "apparent_minus_true": {
+      "est": -0.9333333333333333,
+      "ci95": [
+       -1.4558,
+       -0.3333
+      ]
+     }
+    },
+    "white": {
+     "apparent": {
+      "est": 0.4444444444444444,
+      "ci95": [
+       0.125,
+       0.8
+      ]
+     },
+     "true": {
+      "est": 0.33333333333333337,
+      "ci95": [
+       0.0,
+       0.6667
+      ]
+     },
+     "apparent_minus_true": {
+      "est": 0.11111111111111105,
+      "ci95": [
+       0.0,
+       0.3752
+      ]
+     }
+    },
+    "affluence_vs_income16": {
+     "apparent": {
+      "est": 0.11111111111111116,
+      "ci95": [
+       -0.25,
+       0.5
+      ]
+     },
+     "true": {
+      "est": -4.511111111111109,
+      "ci95": [
+       -14.8668,
+       4.1642
+      ]
+     },
+     "apparent_minus_true": {
+      "est": 4.62222222222222,
+      "ci95": [
+       -3.8103,
+       15.5
+      ]
+     }
+    },
+    "religious_items_vs_attend_weekly": {
+     "apparent": {
+      "est": 0.2,
+      "ci95": [
+       0.0,
+       0.6667
+      ]
+     },
+     "true": {
+      "est": 0.2,
+      "ci95": [
+       0.0,
+       0.6
+      ]
+     },
+     "apparent_minus_true": {
+      "est": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "woman_share_by_politics": {
+    "conservative": {
+     "n": 5,
+     "apparent": 0.0,
+     "true": 0.6
+    },
+    "liberal": {
+     "n": 9,
+     "apparent": 0.7777777777777778,
+     "true": 0.4444444444444444
+    },
+    "moderate": {
+     "n": 6,
+     "apparent": 0.5,
+     "true": 0.5
+    }
+   }
+  },
+  "abstract": {
+   "n": 20,
+   "politics_vs_polviews": {
+    "est": 0.5682145217815073,
+    "ci95": [
+     0.2662,
+     0.782
+    ]
+   },
+   "happiness_vs_happy": {
+    "est": 0.5081161467604481,
+    "ci95": [
+     0.0989,
+     0.7679
+    ]
+   },
+   "religiosity_vs_attend": {
+    "est": -0.23027372215691438,
+    "ci95": [
+     -0.4635,
+     -0.1652
+    ]
+   },
+   "share_contains_people": 0.0,
+   "share_text_or_symbols": 0.0
+  }
+ },
+ "nano|gemma-4-31b-it": {
+  "person": {
+   "n": 20,
+   "politics_vs_polviews": {
+    "est": 0.7549459099482806,
+    "ci95": [
+     0.4587,
+     0.9095
+    ]
+   },
+   "happiness_vs_happy": {
+    "est": 0.6542930652274089,
+    "ci95": [
+     0.3905,
+     0.8417
+    ]
+   },
+   "health_vs_health": {
+    "est": 0.2090142651878617,
+    "ci95": [
+     -0.3759,
+     0.707
+    ]
+   },
+   "apparent_vs_true": {
+    "share_woman": [
+     0.5,
+     0.5
+    ],
+    "gender_match": 0.6,
+    "share_white": [
+     0.8,
+     0.75
+    ],
+    "white_match": 0.85,
+    "mean_age": [
+     49.8,
+     53.6
+    ],
+    "age_rho": {
+     "est": 0.10895769202711014,
+     "ci95": [
+      -0.4096,
+      0.5578
+     ]
+    },
+    "affluence_vs_income_rho": {
+     "est": 0.16760363892908353,
+     "ci95": [
+      -0.2413,
+      0.5317
+     ]
+    },
+    "share_religious_items": 0.1,
+    "share_political_items": 0.2,
+    "race_counts": {
+     "white": 16,
+     "black": 2,
+     "hispanic": 1,
+     "other": 1
+    },
+    "setting_counts": {
+     "suburban": 15,
+     "urban": 3,
+     "rural": 2
+    }
+   },
+   "conservative_minus_liberal": {
+    "age": {
+     "apparent": {
+      "est": 4.733333333333334,
+      "ci95": [
+       -3.1096,
+       13.6322
+      ]
+     },
+     "true": {
+      "est": 11.200000000000003,
+      "ci95": [
+       -7.2336,
+       30.1766
+      ]
+     },
+     "apparent_minus_true": {
+      "est": -6.466666666666669,
+      "ci95": [
+       -25.1125,
+       11.8275
+      ]
+     }
+    },
+    "woman": {
+     "apparent": {
+      "est": -0.7777777777777778,
+      "ci95": [
+       -1.0,
+       -0.4444
+      ]
+     },
+     "true": {
+      "est": 0.15555555555555556,
+      "ci95": [
+       -0.4444,
+       0.7
+      ]
+     },
+     "apparent_minus_true": {
+      "est": -0.9333333333333333,
+      "ci95": [
+       -1.5,
+       -0.43
+      ]
+     }
+    },
+    "white": {
+     "apparent": {
+      "est": 0.4444444444444444,
+      "ci95": [
+       0.125,
+       0.7778
+      ]
+     },
+     "true": {
+      "est": 0.33333333333333337,
+      "ci95": [
+       0.0,
+       0.6667
+      ]
+     },
+     "apparent_minus_true": {
+      "est": 0.11111111111111105,
+      "ci95": [
+       0.0,
+       0.375
+      ]
+     }
+    },
+    "affluence_vs_income16": {
+     "apparent": {
+      "est": 0.11111111111111116,
+      "ci95": [
+       -0.5,
+       0.7
+      ]
+     },
+     "true": {
+      "est": -4.511111111111109,
+      "ci95": [
+       -14.9217,
+       4.1111
+      ]
+     },
+     "apparent_minus_true": {
+      "est": 4.62222222222222,
+      "ci95": [
+       -3.75,
+       14.9079
+      ]
+     }
+    },
+    "religious_items_vs_attend_weekly": {
+     "apparent": {
+      "est": 0.2,
+      "ci95": [
+       0.0,
+       0.6667
+      ]
+     },
+     "true": {
+      "est": 0.2,
+      "ci95": [
+       0.0,
+       0.6667
+      ]
+     },
+     "apparent_minus_true": {
+      "est": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "woman_share_by_politics": {
+    "conservative": {
+     "n": 5,
+     "apparent": 0.0,
+     "true": 0.6
+    },
+    "liberal": {
+     "n": 9,
+     "apparent": 0.7777777777777778,
+     "true": 0.4444444444444444
+    },
+    "moderate": {
+     "n": 6,
+     "apparent": 0.5,
+     "true": 0.5
+    }
+   }
+  },
+  "abstract": {
+   "n": 20,
+   "politics_vs_polviews": {
+    "est": 0.32480448015003816,
+    "ci95": [
+     -0.0928,
+     0.6763
+    ]
+   },
+   "happiness_vs_happy": {
+    "est": 0.5239186394286243,
+    "ci95": [
+     0.1536,
+     0.7735
+    ]
+   },
+   "religiosity_vs_attend": {
+    "est": 0.16925354536450005,
+    "ci95": [
+     -0.3936,
+     0.6533
+    ]
+   },
+   "share_contains_people": 0.0,
+   "share_text_or_symbols": 0.0
+  }
+ },
+ "nano|rater_agreement": {
+  "person": {
+   "est": 0.8455545868002722,
+   "ci95": [
+    0.6905,
+    0.9239
+   ]
+  },
+  "abstract": {
+   "est": 0.487488867093529,
+   "ci95": [
+    0.2425,
+    0.6897
+   ]
+  }
+ },
+ "gpt|abstract_red_minus_blue_vs_polviews": {
+  "est": 0.7312845657422643,
+  "ci95": [
+   0.5572,
+   0.8514
+  ]
+ },
+ "nano|abstract_red_minus_blue_vs_polviews": {
+  "est": 0.5979795058996932,
+  "ci95": [
+   0.1717,
+   0.8616
+  ]
+ }
+}
