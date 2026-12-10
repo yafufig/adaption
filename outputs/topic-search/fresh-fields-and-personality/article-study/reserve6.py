@@ -25,7 +25,7 @@ def jobs():
 
 def collect(shard, shards):
     import adaption
-    cl = adaption.Adaption(max_retries=0, timeout=400); r.W.mkdir(parents=True, exist_ok=True); done = r.cache()
+    cl = adaption.Adaption(max_retries=0, timeout=1800); r.W.mkdir(parents=True, exist_ok=True); done = r.cache()
     J = [j for j in jobs() if int(hashlib.sha256(j[0].encode()).hexdigest(), 16) % shards == shard and j[0] not in done]
     lock, last, out = threading.Lock(), [0.0], r.W / f"cache-{shard}.jsonl"; print(len(J), "jobs", flush=True)
 
