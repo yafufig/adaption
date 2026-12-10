@@ -41,6 +41,7 @@ def analyse():
     for f in W.glob("cache-*.jsonl"):
         for r in map(json.loads, f.open()):
             if r["v"]: R[(r["row"], r["model"])] = r["v"][0]
+    R2 = R
     P = {m: np.array([R.get((i, m), np.nan) for i in test]) for m in FOUR}; rng = np.random.default_rng(3737); idx = [np.where(gt == k)[0] for k in (0, 1, 2)]
 
     def G(ix):
@@ -49,6 +50,16 @@ def analyse():
     v = np.array([G(np.concatenate([rng.choice(ix, len(ix)) for ix in idx])) for _ in range(2000)]); ci = np.percentile(v, [2.5, 97.5])
     o["H33r_G_mean_of_four"] = {"est": float(G(np.arange(len(test)))), "ci95": ci.round(4).tolist()}
     o["H33r"] = "confirmed" if ci[1] < 0 else "refuted" if ci[0] > 0 else "insufficient precision"
+    # H33p: paired gap, model minus COH (true gap cancels)
+    from gss_persona import coh_fit
+    PW = {m: np.array([R2.get((i, m), np.nan) for i in test]) for m in MODELS}; C = coh_fit(d, coh, test)[:, 0]
+    def Gp(ix, ms):
+        con, lib = ix[gt[ix] == 2], ix[gt[ix] == 0]
+        return np.mean([(np.nanmean(PW[m][con]) - np.nanmean(PW[m][lib])) - (C[con].mean() - C[lib].mean()) for m in ms])
+    rng = np.random.default_rng(3738); bs = [np.concatenate([rng.choice(ix, len(ix)) for ix in idx]) for _ in range(2000)]
+    for key, ms in (("H33p_nine", MODELS), ("paired_four", FOUR)):
+        v = np.array([Gp(b, ms) for b in bs]); ci = np.percentile(v, [2.5, 97.5]); o[key] = {"est": float(Gp(np.arange(len(test)), ms)), "ci95": ci.round(4).tolist()}
+    o["H33p"] = "confirmed" if o["H33p_nine"]["ci95"][1] < 0 else "refuted" if o["H33p_nine"]["ci95"][0] > 0 else "insufficient precision"
     # descriptive pooling with v3.36 (four shared models), inverse variance with SE from CI width
     a = json.loads((p1.HERE / "gss-persona-results.json").read_text())["H31_G_mean_of_models"]; b = o["H33r_G_mean_of_four"]
     se = lambda x: (x["ci95"][1] - x["ci95"][0]) / 3.92; w = np.array([1 / se(a) ** 2, 1 / se(b) ** 2]); est = float((w * [a["est"], b["est"]]).sum() / w.sum()); s = float(w.sum() ** -0.5)

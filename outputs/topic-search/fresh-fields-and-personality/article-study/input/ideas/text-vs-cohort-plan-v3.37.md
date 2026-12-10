@@ -23,3 +23,7 @@ methodology: quantitative
 **Forecast.** H33 and H33r confirmed with G between −0.05 and −0.20; H34 confirmed for most models.
 
 **Order.** This file and `gss_persona2.py` → commit → model calls → one analysis run → report.
+
+## Addendum v3.37a (committed during collection, before any analysis of v3.37 responses)
+
+Prompted by an internal adversarial review: H31/H33 subtract a noisy true gap. **Registered secondary H33p:** the paired gap Gp = mean over the nine models of [(conservative − liberal mean p_woman of the model) − (conservative − liberal mean p_woman of COH)], on the same test people and the same bootstraps; the true gap cancels. Confirmed if the upper 95 % bound < 0. The same statistic is reported for the four v3.36 models on v3.36 data, labelled post hoc there. H33 stays the primary.
