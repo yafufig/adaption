@@ -1,4 +1,26 @@
 {
+  "t5-bs-4b": {
+    "created_utc": "2026-12-04T20:00:13Z",
+    "csv_sha256": "5109315f2f1f9632eaa202f97b4b0ce49d1daa5f857f7b8f0e3fef1707f6c14f",
+    "dataset_id": "19c2581c-c48e-447a-9c2d-a09388eea4c1",
+    "hyperparams_requested": {
+      "batch_size": 8,
+      "learning_rate": 0.0001,
+      "lora_alpha": 32,
+      "lora_dropout": 0.05,
+      "lora_r": 16,
+      "lora_trainable_modules": "all-linear",
+      "lr_scheduler_type": "cosine",
+      "n_epochs": 2,
+      "train_on_inputs": false,
+      "training_type": "lora",
+      "warmup_ratio": 0.03
+    },
+    "idempotency_key": "t5-bs-4b-v3.5.1",
+    "max_iterations": 1,
+    "model": "Qwen/Qwen3.5-4B",
+    "run_id": "f70adea0-215a-4409-8294-b56310974f67"
+  },
   "t5-g4b": {
     "created_utc": "2026-12-04T19:11:24Z",
     "csv_sha256": "5109315f2f1f9632eaa202f97b4b0ce49d1daa5f857f7b8f0e3fef1707f6c14f",

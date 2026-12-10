@@ -24,5 +24,26 @@
       "warmup_ratio": 0.03
     },
     "model": "google/gemma-3-4b-pt"
+  },
+  "t5-oss20b": {
+    "created_utc": "2026-12-04T20:00:07Z",
+    "csv_sha256": "5109315f2f1f9632eaa202f97b4b0ce49d1daa5f857f7b8f0e3fef1707f6c14f",
+    "dataset_id": "80e9abfe-4ead-4079-b7db-6bd5ad9276ac",
+    "hyperparams_requested": {
+      "learning_rate": 0.0001,
+      "lora_alpha": 32,
+      "lora_dropout": 0.05,
+      "lora_r": 16,
+      "lora_trainable_modules": "all-linear",
+      "lr_scheduler_type": "cosine",
+      "n_epochs": 2,
+      "train_on_inputs": false,
+      "training_type": "lora",
+      "warmup_ratio": 0.03
+    },
+    "idempotency_key": "t5-oss20b-v3.5",
+    "max_iterations": 1,
+    "model": "openai/gpt-oss-20b",
+    "run_id": "ccd517e6-a44a-4160-bfaa-89b9c08d33c5"
   }
 }
