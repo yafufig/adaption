@@ -262,3 +262,6 @@ type: meta
 - Post hoc (labelled in 5.23): R over cells with COH CI excluding 0 = 0.67; large groups only 0.60; Asian R = 1.27.
 - 12 flagged cells; sign errors: Asian (liberal, death penalty, same-sex), Orthodox Christian (God, attendance).
 - Manuscript: Section 5.23, Table 35, ledger H37–H40, short paper sentence; test counts now 46 run, 32 sealed.
+
+## 2026-12-10 — disk cleanup (data volume 99 % full, 5.4 GB free)
+- Deleted after recording provenance in knowledge/_meta/deleted-local-provenance.json (commit 67d6fb1: HF repo, revision, per-file sha256, restore commands): 9 HF vision/embedding models (12.4 GB; results already in v327-*.json, v329-layers.json), work/models/Qwen3.5-2B (duplicate of the kept HF blob, same sha256), work/t5/merged-chk-2b-real and merged-t5-2b-relabel (rebuildable from kept adapters; t5_local_eval re-merges), pip cache. Free space now 32 GB. No sealed data, cache of answers, or manifest-referenced array touched.
