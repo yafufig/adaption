@@ -310,3 +310,10 @@ type: meta
 - Re-ask: 68 of 68 answered; 2 still invalid (P1 fallback). GPT-6.2 over all 800: Brier 0.4661; minus COH +0.009 [+0.003, +0.015] (90 % CI inside ±0.02 -> H44 "level"); minus GLM-5.2 -0.005 [-0.010, -0.001] (H45 confirmed); minus ensemble -0.012; minus COH-200 -0.0003 [-0.006, +0.006]; minus COH-50 -0.027.
 - So GPT-6.2 is worth about 200 ANES respondents (log-interpolated N* ≈ 198), not ≥ 969: the v3.41 200-person value was sampling noise. Paper text and Figure 2 corrected accordingly.
 - Per item minus COH: vote +0.003, death penalty +0.008, abortion +0.020, guns +0.018, immigration +0.030, health spending -0.003, size of government -0.013. Vote share Harris: GPT 0.551, COH 0.577, true 0.573.
+
+## 2026-12-11 — v3.44 result (single run after manifest commit 920dee3; sealed GSS 2024 spending items)
+- 1,208 sealed test people, nine items; gates passed (1 invalid Gemma-31B; GPT-6.2 web 200/200 valid). COH 0.4837, P1 0.5307; COH curve 20: 0.515 ... 2,713: 0.484.
+- H48 confirmed 9/9 (COH ahead, +0.039 to +0.151, Holm p < 0.001). H49 confirmed: all nine N* <= 20 (censored at the grid edge); 7 of 9 models also behind P1.
+- H50 refuted: Spearman(N* ANES, N* GSS) = -0.28 (all GSS values tied at the floor, so the ranking carries little information).
+- H51 refuted: GPT-6.2 (200 people) minus COH +0.021 [+0.008, +0.033]; N* ≈ 26 (forecast >= 200).
+- Reading: the exchange rate is set mainly by the domain (ANES vote/opinions tied to party: GPT-6.2 ≈ 198, best open 143; GSS spending items: GPT-6.2 ≈ 26, open <= 20).
