@@ -1,0 +1,89 @@
+{
+ "block": "GSS 2024 nine spending items (sealed)",
+ "plan": "input/ideas/text-vs-cohort-plan-v3.44.md",
+ "targets_seen": false,
+ "n_test": 1208,
+ "gate": {
+  "qwen3.5-397b": {
+   "calls": 1208,
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "deepseek-v4-flash": {
+   "calls": 1208,
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "glm-5.2": {
+   "calls": 1208,
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "gemma-4-31b-it": {
+   "calls": 1208,
+   "missing": 0,
+   "invalid": 1,
+   "passed": true
+  },
+  "qwen3.8-27b": {
+   "calls": 1208,
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "glm-5.3-flash": {
+   "calls": 1208,
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "gemma-4-26b-a4b-it": {
+   "calls": 1208,
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "nemotron-SEA-LION-v4.8-120b-a12b": {
+   "calls": 1208,
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "qwen-SEA-LION-v5-397b-a17b-plus": {
+   "calls": 1208,
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "gpt-web": {
+   "calls": 200,
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "ensemble9": {
+   "passed": true
+  }
+ },
+ "coh_C": {
+  "natenvir": 0.1,
+  "natheal": 0.1,
+  "natcrime": 0.03,
+  "nateduc": 0.03,
+  "natarms": 0.1,
+  "natrace": 0.1,
+  "natfare": 0.03,
+  "natspac": 0.01,
+  "natdrug": 0.01
+ },
+ "forecasts_sha256": "b95283bad889eeb06da7dfc1929457c37852c24ffa96320329f69528f257c940",
+ "code_sha256": {
+  "gss_v344.py": "2efd26a6eedad0215332ecebf0dd1a6a8d78ed70fd0bf2dc26a8727f97dc22fc",
+  "gss_v333.py": "ae9b167872fb39c70e602e6d23a6c73760a56c48afb149d6f98876f99de74329",
+  "ipip5_access.py": "5bc2550ff52732f8a932e9887b603df9b25701847b6004f87ffdc6faab35d6d1"
+ },
+ "written": "2026-12-11 18:19:41"
+}
