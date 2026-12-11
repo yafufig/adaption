@@ -270,3 +270,9 @@ type: meta
 - Deviation: the 4B run on 1,000 people did not finish under memory pressure; all three sizes compared on the first 300 IPIP-4 test people (v329_textscale.py; same text and pooling as v329.textlayers). Single analysis run -> v329-textscale.json.
 - Best-layer CKA minus null with the history kernel: 0.8B 0.368, 2B 0.347, 4B 0.582 (last layer 0.299, 0.305, 0.482). With the C kernel: 0.019, 0.020, 0.022. Vision-text (best pair minus matched null): DINOv2-L 0.634, 0.605, 0.628; MAE-H 0.620, 0.602, 0.620.
 - Manuscript B.0b: replaced the incorrect "not fully cached, not downloaded" sentence; three-point series reported, no intervals.
+
+## 2026-12-11 — v3.41 registered: ANES 2024 silicon respondents (sealed test split)
+- After two top-venue reviews of the short paper (adversarial 4/10; both asked for the silicon-sample home data and a closed frontier model). ANES 2024 CSV downloaded through the ANES Data Center at the user's request (sha256 31082da1…773c, work/anes/raw, outside git).
+- Seen before registration: codebook, eligible count 1,769 (test 800 / cohort 969), cohort target counts. No test answer read; loader refuses test targets until the manifest is committed (`anes_v341.py check`: seal ok).
+- Private repository yafufig/adaption made public with the user's explicit yes (full history, so the registration order is checkable). History scanned first: no keys, no .env, no individual answers.
+- Short-paper abstract corrected after the adversarial review (registered N*₀ grid 10–20, post hoc and descriptive labels).
