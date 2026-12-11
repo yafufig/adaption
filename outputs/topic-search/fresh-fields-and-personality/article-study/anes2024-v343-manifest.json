@@ -1,0 +1,72 @@
+{
+ "block": "ANES 2024 test (open since v3.41)",
+ "plan": "input/ideas/text-vs-cohort-plan-v3.43.md",
+ "gate": {
+  "V1|qwen3.5-397b": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "V1|deepseek-v4-flash": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "V1|glm-5.2": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "V1|gemma-4-31b-it": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "V2|qwen3.5-397b": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "V2|deepseek-v4-flash": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "V2|glm-5.2": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "V2|gemma-4-31b-it": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "V3|qwen3.5-397b": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "V3|deepseek-v4-flash": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "V3|glm-5.2": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "V3|gemma-4-31b-it": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  }
+ },
+ "forecasts_sha256": "8331aa5a70b7977776ed430e83ee39ad293ae29455c57e9f6203aec130ecac16",
+ "code_sha256": {
+  "anes_v343.py": "a90c3428bf9a248349a567301310116d1d26eea7409e830f54de763f95053f35",
+  "anes_v341.py": "89ea6c77858f618f98094e8d6c66fc52e58365fe0003266376a285b0bb376eac"
+ },
+ "written": "2026-12-11 19:16:29"
+}
