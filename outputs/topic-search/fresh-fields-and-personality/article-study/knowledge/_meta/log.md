@@ -322,3 +322,8 @@ type: meta
 - Gates: 12/12 cells 800/800 valid. H46 confirmed: COH ahead in all 12 cells (Holm).
 - V1 first-person: +0.015 (GLM) to +0.036 (Qwen) vs COH; vs v3.41 prompt -0.004 to +0.000. V3 reasoning medium: +0.015 to +0.045; vs v3.41 -0.003 to +0.008. V2 sampled (5 draws, temp 1): +0.099 (GLM) to +0.207 (Gemma); vs v3.41 +0.085 to +0.170.
 - All author forecasts borne out (V2 worst; V1 close to baseline; reasoning no help).
+
+## 2026-12-11 — third adversarial review (5/10) and fixes
+- Review: N* lacked intervals; domain explanation untested within survey; v3.42a framed next to sealed results; text slips (twice vs 1.4x; mean 96 = ensemble).
+- Post hoc nstar_ci.py / nstar-ci.json: ANES N* (30 subsamples per N, bootstrap 2,000): GPT-6.2 237 [141, 414]; GLM-5.2 152 [94, 264]; ensemble 95 [71, 163]; others 20–108. GSS v3.44: open models <= 20; GPT-6.2 26 [20, 137]. Within-survey check over 16 items: Spearman(party-only Brier gain, model minus COH) = -0.52 (ensemble), -0.33 (GPT-6.2).
+- Text: abstract no longer calls the GPT-6.2 800-person result sealed; P1-filled +0.018 reported; Section 5.24b added; ledger lists H44–H47 as open-data tests.
