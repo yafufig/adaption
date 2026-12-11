@@ -6,10 +6,7 @@
 
 **Results added 2026-12-11.** v3.38 (H35/H36 refuted: nine-model ensemble and high reasoning behind tuned ridge); v3.41 ANES 2024 (H41/H42 confirmed: COH beats every open model and the ensemble; H43 insufficient precision: GPT-6.2 via ChatGPT web level with COH, −0.003 [−0.014, +0.009]); post hoc: stronger rivals (Table 29b), ANES N* and win/lose breakdown, GSS N*; `nstar/` package. Ledger: 55 rows, 37 of 51 tests sealed. Reviews: adversarial A*-style 4/10 → 5/10 (major revision).
 
-**Running (check before anything else).**
-- v3.42 GPT-6.2 on ANES people 201–800: ChatGPT web, Business workspace, temporary chats; queue in the page's IndexedDB `anesweb2` (stores kv/claim/res); export with the anchor-download snippet as in the log, then `anes_v342.py manifest` → commit → `run`. Prompts reach the page by file upload of `work/anes/v341/compact2.json` (hand-pasting failed a hash check once). Chrome throttles hidden tabs: keep the window visible.
-- v3.43 elicitation variants (Adaption, `anes_v343.py collect`; cache `work/anes/v343`), then `manifest` → commit → `run`.
-- v3.44 sealed GSS 2024 spending items with registered N* forecasts (`gss_v344.py`; cache `work/gss/v344`); web arm for GPT-6.2 still to run with `work/gss/v344/webprompts.json` (200 people), then `manifest` → commit → `run`.
+**Done 2026-12-11 evening.** v3.42 (gate failed: scraper read 61 replies before they streamed; not tested) and v3.42a (amended re-ask of 68: GPT-6.2 within ±0.02 of COH over all 800, N* ≈ 198, ahead of GLM-5.2); v3.43 (H46 confirmed 12/12; sampled silicon respondents worst); v3.44 (sealed GSS 2024 spending items with registered N* forecasts: H48/H49 confirmed, H50/H51 refuted; GPT-6.2 N* ≈ 26). Ledger 59 rows, 41 of 55 tests sealed. Final PDFs in ~/Downloads/text-vs-cohort-2026-12-11/ (main-paper 13 pp incl. references, full-preprint 109 pp, short-paper). ChatGPT web scraper lesson: wait for a closed JSON object; use a Web Worker timer to avoid background-tab throttling.
 
 **User decisions pending.** arXiv author names/affiliation/account (user submits); ESRA 2027 abstract (deadline 12 Jan 2027, session 83); Adaption hackathon submission by the user (15 Dec 2026, 11:59 PM IST).
 
