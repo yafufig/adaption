@@ -305,3 +305,8 @@ type: meta
 - v3.42 single run (manifest commit before run): 61 of 600 new GPT-6.2 replies invalid (> 5 % gate) -> H44, H45 "not tested". With invalid -> P1: GPT minus COH +0.018 [+0.011, +0.025]; minus GLM-5.2 +0.004 [-0.002, +0.009].
 - Cause: 60 of 61 (and all 7 invalid in v3.41) stored only the header "ChatGPT said:" — the scraper read before streaming began. Scraper fixed (waits for a closed JSON object) before the v3.44 GSS web arm stored any reply.
 - v3.42a (plan input/ideas/text-vs-cohort-plan-v3.42a.md, code anes_v342a.py): re-ask the 68 persons once; amended analysis, labelled as decided after the v3.42 numbers. Registered verdicts of v3.41 and v3.42 stand.
+
+## 2026-12-11 — v3.42a result (amended analysis, after re-asking 68 persons; open data)
+- Re-ask: 68 of 68 answered; 2 still invalid (P1 fallback). GPT-6.2 over all 800: Brier 0.4661; minus COH +0.009 [+0.003, +0.015] (90 % CI inside ±0.02 -> H44 "level"); minus GLM-5.2 -0.005 [-0.010, -0.001] (H45 confirmed); minus ensemble -0.012; minus COH-200 -0.0003 [-0.006, +0.006]; minus COH-50 -0.027.
+- So GPT-6.2 is worth about 200 ANES respondents (log-interpolated N* ≈ 198), not ≥ 969: the v3.41 200-person value was sampling noise. Paper text and Figure 2 corrected accordingly.
+- Per item minus COH: vote +0.003, death penalty +0.008, abortion +0.020, guns +0.018, immigration +0.030, health spending -0.003, size of government -0.013. Vote share Harris: GPT 0.551, COH 0.577, true 0.573.
