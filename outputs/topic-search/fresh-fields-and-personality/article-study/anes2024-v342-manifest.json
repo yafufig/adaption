@@ -1,0 +1,17 @@
+{
+ "block": "ANES 2024 test, all 800 (open since v3.41)",
+ "plan": "input/ideas/text-vs-cohort-plan-v3.42.md",
+ "gate": {
+  "new_calls": 600,
+  "missing": 0,
+  "invalid": 61,
+  "passed": false
+ },
+ "gpt800_sha256": "6d27ef5707f89f6f6babefafef3c424555f20d8331ad835699b7322d196e6812",
+ "web2_sha256": "dbc40a00c5860b8b580daad11bddb27b09881e935fb7b7ac3e8cd9730c328db9",
+ "code_sha256": {
+  "anes_v342.py": "840f0dd0e3ee91deb0033df821fd319cf77b9582666d2d79f336d8f845df86f1",
+  "anes_v341.py": "89ea6c77858f618f98094e8d6c66fc52e58365fe0003266376a285b0bb376eac"
+ },
+ "written": "2026-12-11 16:23:43"
+}
