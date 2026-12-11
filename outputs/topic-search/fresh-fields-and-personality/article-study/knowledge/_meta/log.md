@@ -295,3 +295,8 @@ type: meta
 - H36 refuted 3/3: high reasoning GLM-5.2 +0.163, DeepSeek +0.172, Qwen3.5-397B +0.321; H minus E same model: DeepSeek +0.002, GLM +0.012 (n.s.), Qwen +0.121 [+0.036, +0.209]. All author forecasts borne out.
 - Manuscript: Section 5.25 (Table 37), ledger H35–H36 (55 rows; 12 refuted; 37 of 51 sealed), main paper Section 3.
 - v3.42 registered (d0b3ead) and GPT-6.2 collection for ANES people 201–800 started; prompts loaded into the page from the file (sha256 3d8371c5… matched; an earlier hand-pasted copy failed the hash check on one digit and was not used).
+
+## 2026-12-11 — v3.44 code correction before the manifest
+- gss_v344.py forecasts(): at N = 20 a cross-validation fold can contain one class, which crashes sklearn. Added a fallback to the subsample's marginals for that fit (same as the existing single-class rule). Technical fix, before any manifest and before any 2024 target is read; no change to the registered design. Same fix in the post hoc gss_worth.py.
+- Post hoc (after the v3.41 run): anes-worth.json (N* per model on ANES: open models ≤20–143, ensemble 96, GPT-6.2 ≥ 969 on its 200 people); anes-breakdown.json (win/lose by item and subgroup).
+- v3.43 and v3.44 collecting; v3.42 web arm slow (browser throttling).

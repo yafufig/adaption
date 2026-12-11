@@ -54,7 +54,9 @@ def forecasts():
             ix = rng.choice(len(d), N, replace=False)
             for j, v in enumerate(g.TARGETS):
                 y = d[v].to_numpy().astype(int)[ix]
-                acc[j].append(np.tile(np.bincount(y, minlength=4)[1:] / N, (len(t), 1)) if len(np.unique(y)) < 2 else g.coh_fit(Xc[ix], y, Xt, 3, Cs=(0.03, 0.1, 0.3, 1.0))[0])
+                marg = np.tile(np.bincount(y, minlength=4)[1:] / N, (len(t), 1))
+                try: acc[j].append(marg if len(np.unique(y)) < 2 else g.coh_fit(Xc[ix], y, Xt, 3, Cs=(0.03, 0.1, 0.3, 1.0))[0])
+                except ValueError: acc[j].append(marg)  # a CV fold with one class at small N
         F[f"COH{N}"] = [np.mean(a, 0) for a in acc]; print("N", N, flush=True)
     C = {json.loads(l)["key"]: json.loads(l) for p in g.W.glob("cache-*.jsonl") for l in p.open()}
     web = {}
