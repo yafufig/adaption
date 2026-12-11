@@ -1,0 +1,88 @@
+{
+ "block": "ANES 2024 fresh cross-section, sealed test split",
+ "plan": "input/ideas/text-vs-cohort-plan-v3.41.md",
+ "targets_seen": false,
+ "n_test": 800,
+ "n_cohort": 969,
+ "data_zip_sha256": "31082da127f1ebcfb1d2736ba650d52cd67a4a6ab13fbe639c2db2515779773c",
+ "gate": {
+  "qwen3.5-397b": {
+   "calls": 800,
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "deepseek-v4-flash": {
+   "calls": 800,
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "glm-5.2": {
+   "calls": 800,
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "gemma-4-31b-it": {
+   "calls": 800,
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "qwen3.8-27b": {
+   "calls": 800,
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "glm-5.3-flash": {
+   "calls": 800,
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "gemma-4-26b-a4b-it": {
+   "calls": 800,
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "nemotron-SEA-LION-v4.8-120b-a12b": {
+   "calls": 800,
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "qwen-SEA-LION-v5-397b-a17b-plus": {
+   "calls": 800,
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "gpt-web": {
+   "calls": 200,
+   "missing": 0,
+   "invalid": 7,
+   "passed": true
+  },
+  "ensemble9": {
+   "passed": true
+  }
+ },
+ "coh_C": {
+  "VOTE": 0.3,
+  "V241308x": 0.1,
+  "V241302": 0.1,
+  "V242325": 0.1,
+  "V242227": 0.03,
+  "V242351": 0.03,
+  "V242246": 0.1
+ },
+ "forecasts_sha256": "10169c8636a4e40339178713500d49b860f7c446638d83bd7825bc8cafd2a749",
+ "code_sha256": {
+  "anes_v341.py": "89ea6c77858f618f98094e8d6c66fc52e58365fe0003266376a285b0bb376eac",
+  "ipip5_access.py": "5bc2550ff52732f8a932e9887b603df9b25701847b6004f87ffdc6faab35d6d1"
+ },
+ "written": "2026-12-11 09:04:36"
+}
