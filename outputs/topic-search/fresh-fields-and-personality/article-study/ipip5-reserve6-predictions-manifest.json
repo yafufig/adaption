@@ -1,0 +1,89 @@
+{
+ "block": "IPIP-5 reserve rows 4000-4316",
+ "plan": "input/ideas/text-vs-cohort-plan-v3.38.md",
+ "targets_seen": false,
+ "index_sha256": "75c0aa34052722919a6f4e6512405433fa1c452380b3207673e38b7192e3dfda",
+ "gate": {
+  "E|qwen3.5-397b": {
+   "calls": 634,
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "E|deepseek-v4-flash": {
+   "calls": 634,
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "E|glm-5.2": {
+   "calls": 634,
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "E|gemma-4-31b-it": {
+   "calls": 634,
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "E|qwen3.8-27b": {
+   "calls": 634,
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "E|glm-5.3-flash": {
+   "calls": 634,
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "E|gemma-4-26b-a4b-it": {
+   "calls": 634,
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "E|nemotron-SEA-LION-v4.8-120b-a12b": {
+   "calls": 634,
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "E|qwen-SEA-LION-v5-397b-a17b-plus": {
+   "calls": 634,
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "H|qwen3.5-397b": {
+   "calls": 634,
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "H|deepseek-v4-flash": {
+   "calls": 634,
+   "missing": 0,
+   "invalid": 1,
+   "passed": true
+  },
+  "H|glm-5.2": {
+   "calls": 634,
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  }
+ },
+ "arrays_sha256": "61a86d6747f163ddd030c3a03687eb12e9cf3159b7996f729c87591ac079c0dc",
+ "code_sha256": {
+  "reserve6.py": "4361f562884c92e1d607447ba3f5ebb3fd91fcf704c04b28efca67839484487e",
+  "reserve3.py": "cd0a5bb31653618501c2efeaaa7e79ccebdda8158e13730bca55513b2ed0769b",
+  "reserve2.py": "e1d34720781ccfe0fd43a0a6db6c1a40f3c90bbbcf359cffcb5909758049f242",
+  "adapter_identity_r5.py": "f409eb5a08938b99d2025e6efa978a15848aaeb8e589b67187d22cbb1d017278",
+  "ipip5_access.py": "5bc2550ff52732f8a932e9887b603df9b25701847b6004f87ffdc6faab35d6d1"
+ },
+ "written": "2026-12-11 09:31:59"
+}
