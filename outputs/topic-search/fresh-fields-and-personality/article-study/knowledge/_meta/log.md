@@ -288,3 +288,10 @@ type: meta
 - Descriptive: COH 0.457, COH-50 0.493, P1 0.596; GLM-5.2, GLM-5.3-Flash, DeepSeek, ensemble and GPT-6.2 ahead of COH-50 (unlike GSS). Vote share Harris: models 0.51–0.53, true 0.57, COH 0.58.
 - Web arm note: Chrome restarted mid-run; ChatGPT came back signed in to a personal Pro account; collection resumed only after the user switched back to the same Business workspace (GPT-6.2 checked before every send). 4 claimed-but-unsent persons released and re-queued. 6 replies cut off while the tab was throttled count as invalid.
 - Manuscript: Section 5.24 (Table 36), ledger H41–H43 (53 rows; 21 confirmed; 7 insufficient precision; 35 of 49 sealed), main paper Section 3.4 and abstract.
+
+## 2026-12-11 — v3.38 result (single analysis run, after manifest commit c9187cc)
+- Collection: 7,608 of 7,608 (dropped DeepSeek high-reasoning jobs re-collected after collector restarts); gate passed for all arms (1 invalid in H|DeepSeek).
+- H35 refuted: nine-model ensemble minus P4-CV +0.099 [+0.060, +0.138]; also behind P1 (+0.020 [+0.003, +0.038]); better than best single model (GLM-5.3-Flash +0.111).
+- H36 refuted 3/3: high reasoning GLM-5.2 +0.163, DeepSeek +0.172, Qwen3.5-397B +0.321; H minus E same model: DeepSeek +0.002, GLM +0.012 (n.s.), Qwen +0.121 [+0.036, +0.209]. All author forecasts borne out.
+- Manuscript: Section 5.25 (Table 37), ledger H35–H36 (55 rows; 12 refuted; 37 of 51 sealed), main paper Section 3.
+- v3.42 registered (d0b3ead) and GPT-6.2 collection for ANES people 201–800 started; prompts loaded into the page from the file (sha256 3d8371c5… matched; an earlier hand-pasted copy failed the hash check on one digit and was not used).
