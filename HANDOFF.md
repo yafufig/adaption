@@ -1,5 +1,18 @@
 # Передача исследовательского проекта
 
+## Status on 2026-12-11 — main 9-page paper, ANES, exchange rate N*
+
+**Repositories.** Working history (public since 2026-12-11, shows registration order): github.com/yafufig/adaption, path `outputs/topic-search/fresh-fields-and-personality/article-study` (A). Clean companion: github.com/yafufig/text-vs-cohort-clean (C; local copy `work/text-vs-cohort-public/...`; push with `git push git@github.com:yafufig/text-vs-cohort-clean.git main`). Manuscript sources and builds live in C: `manuscript/main-paper.md` (`build_main.py`), `short-paper.md` (`build_short.py`), full `preprint-v3-*.md` (`build_preprint.py`). Latest PDFs copied to `~/Downloads/text-vs-cohort-2026-12-11/`.
+
+**Results added 2026-12-11.** v3.38 (H35/H36 refuted: nine-model ensemble and high reasoning behind tuned ridge); v3.41 ANES 2024 (H41/H42 confirmed: COH beats every open model and the ensemble; H43 insufficient precision: GPT-6.2 via ChatGPT web level with COH, −0.003 [−0.014, +0.009]); post hoc: stronger rivals (Table 29b), ANES N* and win/lose breakdown, GSS N*; `nstar/` package. Ledger: 55 rows, 37 of 51 tests sealed. Reviews: adversarial A*-style 4/10 → 5/10 (major revision).
+
+**Running (check before anything else).**
+- v3.42 GPT-6.2 on ANES people 201–800: ChatGPT web, Business workspace, temporary chats; queue in the page's IndexedDB `anesweb2` (stores kv/claim/res); export with the anchor-download snippet as in the log, then `anes_v342.py manifest` → commit → `run`. Prompts reach the page by file upload of `work/anes/v341/compact2.json` (hand-pasting failed a hash check once). Chrome throttles hidden tabs: keep the window visible.
+- v3.43 elicitation variants (Adaption, `anes_v343.py collect`; cache `work/anes/v343`), then `manifest` → commit → `run`.
+- v3.44 sealed GSS 2024 spending items with registered N* forecasts (`gss_v344.py`; cache `work/gss/v344`); web arm for GPT-6.2 still to run with `work/gss/v344/webprompts.json` (200 people), then `manifest` → commit → `run`.
+
+**User decisions pending.** arXiv author names/affiliation/account (user submits); ESRA 2027 abstract (deadline 12 Jan 2027, session 83); Adaption hackathon submission by the user (15 Dec 2026, 11:59 PM IST).
+
 ## Status on 2026-12-07 — English preprint v1.4
 
 **Current PDF.** `outputs/topic-search/fresh-fields-and-personality/article-study/manuscript/build/preprint-v1.4.pdf` — **70 pages**, 46 cited references and 18 figures. The canonical `preprint-v3-draft.pdf` and `.html` contain the same build. Appendix C adds the four direct English Adaptive Data runs, the English language audit for the training/test prompts, Tables C1–C2 and Figure C1. It is explicitly a separate applied evaluation: no model was trained for the direct-data application, and no main IPIP-5 verdict changed.
