@@ -317,3 +317,8 @@ type: meta
 - H50 refuted: Spearman(N* ANES, N* GSS) = -0.28 (all GSS values tied at the floor, so the ranking carries little information).
 - H51 refuted: GPT-6.2 (200 people) minus COH +0.021 [+0.008, +0.033]; N* ≈ 26 (forecast >= 200).
 - Reading: the exchange rate is set mainly by the domain (ANES vote/opinions tied to party: GPT-6.2 ≈ 198, best open 143; GSS spending items: GPT-6.2 ≈ 26, open <= 20).
+
+## 2026-12-11 — v3.43 result (single run after manifest commit; open ANES data)
+- Gates: 12/12 cells 800/800 valid. H46 confirmed: COH ahead in all 12 cells (Holm).
+- V1 first-person: +0.015 (GLM) to +0.036 (Qwen) vs COH; vs v3.41 prompt -0.004 to +0.000. V3 reasoning medium: +0.015 to +0.045; vs v3.41 -0.003 to +0.008. V2 sampled (5 draws, temp 1): +0.099 (GLM) to +0.207 (Gemma); vs v3.41 +0.085 to +0.170.
+- All author forecasts borne out (V2 worst; V1 close to baseline; reasoning no help).
