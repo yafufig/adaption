@@ -300,3 +300,8 @@ type: meta
 - gss_v344.py forecasts(): at N = 20 a cross-validation fold can contain one class, which crashes sklearn. Added a fallback to the subsample's marginals for that fit (same as the existing single-class rule). Technical fix, before any manifest and before any 2024 target is read; no change to the registered design. Same fix in the post hoc gss_worth.py.
 - Post hoc (after the v3.41 run): anes-worth.json (N* per model on ANES: open models ≤20–143, ensemble 96, GPT-6.2 ≥ 969 on its 200 people); anes-breakdown.json (win/lose by item and subgroup).
 - v3.43 and v3.44 collecting; v3.42 web arm slow (browser throttling).
+
+## 2026-12-11 — v3.42 result: gate failed (not tested); cause diagnosed; amendment v3.42a registered before re-asking
+- v3.42 single run (manifest commit before run): 61 of 600 new GPT-6.2 replies invalid (> 5 % gate) -> H44, H45 "not tested". With invalid -> P1: GPT minus COH +0.018 [+0.011, +0.025]; minus GLM-5.2 +0.004 [-0.002, +0.009].
+- Cause: 60 of 61 (and all 7 invalid in v3.41) stored only the header "ChatGPT said:" — the scraper read before streaming began. Scraper fixed (waits for a closed JSON object) before the v3.44 GSS web arm stored any reply.
+- v3.42a (plan input/ideas/text-vs-cohort-plan-v3.42a.md, code anes_v342a.py): re-ask the 68 persons once; amended analysis, labelled as decided after the v3.42 numbers. Registered verdicts of v3.41 and v3.42 stand.
