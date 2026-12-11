@@ -276,3 +276,8 @@ type: meta
 - Seen before registration: codebook, eligible count 1,769 (test 800 / cohort 969), cohort target counts. No test answer read; loader refuses test targets until the manifest is committed (`anes_v341.py check`: seal ok).
 - Private repository yafufig/adaption made public with the user's explicit yes (full history, so the registration order is checkable). History scanned first: no keys, no .env, no individual answers.
 - Short-paper abstract corrected after the adversarial review (registered N*₀ grid 10–20, post hoc and descriptive labels).
+
+## 2026-12-11 — v3.41 collection notes (before the manifest)
+- Open-weight arm complete: 7,200 of 7,200 calls cached (9 models × 800 test people); gate counts in the manifest.
+- ChatGPT web arm (GPT-6.2 shown in the composer; temporary chats; the registered prompt, rebuilt in the page from persona codes and checked against the sha256 of all 200 prompts, d510df35…d7fb). Technical deviation: for the second person (case 200380) the first send carried a leftover draft from an earlier image prompt in front of the registered text, so the registered prompt had not been sent; that reply was discarded unread for scoring and the person was re-sent with the registered prompt. From then on the loop clears the composer and checks that its text equals the registered prompt before sending. One person (200469) failed before sending (no temporary chat) and was re-queued. No reply was discarded for its content.
+- Post hoc stronger rivals (rivals_posthoc.py; open IPIP-4 only): no rival beats P4-CV; LM prior ahead at N ≤ 100 (N = 50: −0.021 [−0.032, −0.014]).
