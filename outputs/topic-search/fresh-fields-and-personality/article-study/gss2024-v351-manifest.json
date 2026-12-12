@@ -1,0 +1,74 @@
+{
+ "block": "GSS 2024, 12 unread items (sealed), task-dependent exchange rate",
+ "plan": "input/ideas/text-vs-cohort-plan-v3.51.md",
+ "targets_seen": false,
+ "gate": {
+  "qwen3.5-397b": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "deepseek-v4-flash": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "glm-5.2": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "gemma-4-31b-it": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "qwen3.8-27b": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "glm-5.3-flash": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "gemma-4-26b-a4b-it": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "nemotron-SEA-LION-v4.8-120b-a12b": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "qwen-SEA-LION-v5-397b-a17b-plus": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  }
+ },
+ "coh_C": {
+  "helppoor": 0.1,
+  "helpsick": 0.1,
+  "helpblk": 0.1,
+  "eqwlth": 0.1,
+  "affrmact": 0.03,
+  "wrkwayup": 0.1,
+  "confinan": 0.03,
+  "conclerg": 0.03,
+  "xmarsex": 0.03,
+  "premarsx": 0.1,
+  "spanking": 0.03,
+  "letin1a": 0.1
+ },
+ "forecasts_sha256": "e4e442934c77e2fc13b11518f682c56e1e1d3b952f44c7f73b98b5769a8bc0e2",
+ "code_sha256": {
+  "gss_v351.py": "c3fb9ffc134c1027e01b8d199948dcc76a1bb69e177501034cabab802538fe75",
+  "gss_v346.py": "0f1b06aad943f142dc54b6b1665e766277e66a21924b68cc03f6af72a0cfe883",
+  "gss_v333.py": "ae9b167872fb39c70e602e6d23a6c73760a56c48afb149d6f98876f99de74329",
+  "ipip5_access.py": "5bc2550ff52732f8a932e9887b603df9b25701847b6004f87ffdc6faab35d6d1"
+ },
+ "written": "2026-12-12 15:21:13"
+}
