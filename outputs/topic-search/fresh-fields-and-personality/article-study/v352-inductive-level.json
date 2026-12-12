@@ -1,0 +1,59 @@
+{
+ "note": "Exploratory sensitivity (post hoc on opened v3.52 data, 2026-12-12), prompted by the second adversarial review: an INDUCTIVE level correction.\nThe registered correction compared the model's mean prediction over the test people with the N cohort people's answers. Here the model is also\nqueried on 400 cohort (2021-22) people; for a calibration set of N of them, the correction is mean(Y - f(X)) on those N people (the rectifier of\nprediction-powered inference), added to the model's test predictions. Three models (GLM-5.2, Gemma-4-31B, Qwen3.5-397B).\ncollect SHARD SHARDS | run",
+ "models": {
+  "glm-5.2": {
+   "missing_or_invalid": 0,
+   "50": {
+    "brier": 0.4730102192937588,
+    "N_prime": 219.09666124737416,
+    "registered_transductive_N_prime": 154.34025170609078
+   },
+   "100": {
+    "brier": 0.4678610366044502,
+    "N_prime": 389.44916624024967,
+    "registered_transductive_N_prime": 349.9322068564086
+   },
+   "200": {
+    "brier": 0.4636635310597955,
+    "N_prime": 537.5195644985616,
+    "registered_transductive_N_prime": 476.1484230058531
+   }
+  },
+  "gemma-4-31b-it": {
+   "missing_or_invalid": 0,
+   "50": {
+    "brier": 0.4785233363024449,
+    "N_prime": 131.55049282047855,
+    "registered_transductive_N_prime": 142.14533279556215
+   },
+   "100": {
+    "brier": 0.4705121479791197,
+    "N_prime": 289.62154350702644,
+    "registered_transductive_N_prime": 314.196872941511
+   },
+   "200": {
+    "brier": 0.4663226667633027,
+    "N_prime": 440.73660003775404,
+    "registered_transductive_N_prime": 439.4606633055611
+   }
+  },
+  "qwen3.5-397b": {
+   "missing_or_invalid": 0,
+   "50": {
+    "brier": 0.49175132695096346,
+    "N_prime": 63.02349605017557,
+    "registered_transductive_N_prime": 56.78792336171133
+   },
+   "100": {
+    "brier": 0.4863242023218078,
+    "N_prime": 80.66201027366532,
+    "registered_transductive_N_prime": 77.92435670110402
+   },
+   "200": {
+    "brier": 0.4822830225785843,
+    "N_prime": 96.93220087924185,
+    "registered_transductive_N_prime": 90.06195633457259
+   }
+  }
+ }
+}
