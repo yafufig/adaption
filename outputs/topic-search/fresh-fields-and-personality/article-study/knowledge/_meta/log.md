@@ -343,3 +343,7 @@ type: meta
 - Review: stale "political moment" explanations after H56; H56 diagnosis used signed means; N* domain-vs-model claim untested; GPT 237 vs 198 inconsistency; no-vote 800 figure; flips not independent.
 - H56 diagnosis (cohort only, post hoc): mean |judged r| persona-item 0.12–0.31 by model vs cohort 0.34; sign agreement 0.12–0.46 (reverse-coded abortion items). Read as elicitation failure, not missing knowledge.
 - Text fixed accordingly in main paper and preprint (5.26, 5.30).
+
+## 2026-12-12 — v3.48 result (open data; H56 elicitation check) and authors
+- Directed wording of the abortion items: sign agreement of persona–item judged correlations 1.00 (v3.47: 0.12–0.46 by model) -> H57b confirmed. Prior minus P4-CV: N = 20 -0.0068 [-0.0095, -0.0042]; N = 50 +0.0001 [-0.0022, +0.0021] (H57 insufficient precision); N = 100 +0.0019 [-0.0009, +0.0046]. The H56 failure was an elicitation artefact; with correct signs the prior is level with the tuned ridge and ahead only at N = 20.
+- Authors set by the user: Dmitrii Iarochkin, Aleksandr Mamleev, Matvei Sokolov, Egor Yurov (no affiliations).
