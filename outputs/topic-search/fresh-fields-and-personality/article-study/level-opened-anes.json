@@ -1,0 +1,123 @@
+{
+ "note": "Exploratory (post hoc, 2026-12-12): does the level correction of v3.51/v3.52 also hold on the three opened surveys (ANES 2024, GSS v3.44\nspending items, GSS v3.33 opinions)? For each model: uncorrected individual N*, and individual N* after shifting the model's mean predicted\ndistribution per item to the answer distribution of the same N cohort people (crossing with the regression on those N people).\nUsage: level_opened.py anes|gss344|gss333 -> level-opened-<mode>.json (aggregates only).",
+ "curve": {
+  "20": 0.5877379899504452,
+  "50": 0.5352135244126759,
+  "100": 0.5069444994142329,
+  "200": 0.4873134115704296,
+  "400": 0.47143639163035544,
+  "800": 0.45997877411698573
+ },
+ "models": {
+  "qwen3.5-397b": {
+   "ind": [
+    156.68650075819588,
+    ""
+   ],
+   "ind_level_sameN": [
+    406.9433101367196,
+    ""
+   ]
+  },
+  "deepseek-v4-flash": {
+   "ind": [
+    223.67510511739474,
+    ""
+   ],
+   "ind_level_sameN": [
+    379.9435688641848,
+    ""
+   ]
+  },
+  "glm-5.2": {
+   "ind": [
+    404.176017709764,
+    ""
+   ],
+   "ind_level_sameN": [
+    645.8857308649542,
+    ""
+   ]
+  },
+  "gemma-4-31b-it": {
+   "ind": [
+    157.3900661027855,
+    ""
+   ],
+   "ind_level_sameN": [
+    444.59977382925535,
+    ""
+   ]
+  },
+  "qwen3.8-27b": {
+   "ind": [
+    122.81592774833504,
+    ""
+   ],
+   "ind_level_sameN": [
+    306.0354902679732,
+    ""
+   ]
+  },
+  "glm-5.3-flash": {
+   "ind": [
+    332.31137398213883,
+    ""
+   ],
+   "ind_level_sameN": [
+    505.9766404825317,
+    ""
+   ]
+  },
+  "gemma-4-26b-a4b-it": {
+   "ind": [
+    49.13800433920988,
+    ""
+   ],
+   "ind_level_sameN": [
+    137.08320655390398,
+    ""
+   ]
+  },
+  "nemotron-SEA-LION-v4.8-120b-a12b": {
+   "ind": [
+    126.1597564157668,
+    ""
+   ],
+   "ind_level_sameN": [
+    286.8514773784534,
+    ""
+   ]
+  },
+  "qwen-SEA-LION-v5-397b-a17b-plus": {
+   "ind": [
+    173.03184298043584,
+    ""
+   ],
+   "ind_level_sameN": [
+    445.7042040743891,
+    ""
+   ]
+  },
+  "ensemble9": {
+   "ind": [
+    302.4933550586354,
+    ""
+   ],
+   "ind_level_sameN": [
+    672.4049681085322,
+    ""
+   ]
+  },
+  "gpt-6.2 (800)": {
+   "ind": [
+    553.8037118569025,
+    ""
+   ],
+   "ind_level_sameN": [
+    733.4734121588514,
+    ""
+   ]
+  }
+ }
+}

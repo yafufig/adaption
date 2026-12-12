@@ -1,0 +1,55 @@
+{
+ "note": "Exploratory (post hoc, 2026-12-12): does the level correction of v3.51/v3.52 also hold on the three opened surveys (ANES 2024, GSS v3.44\nspending items, GSS v3.33 opinions)? For each model: uncorrected individual N*, and individual N* after shifting the model's mean predicted\ndistribution per item to the answer distribution of the same N cohort people (crossing with the regression on those N people).\nUsage: level_opened.py anes|gss344|gss333 -> level-opened-<mode>.json (aggregates only).",
+ "curve": {
+  "20": 0.5479989938434614,
+  "50": 0.5241348846272784,
+  "100": 0.5069826461364996,
+  "200": 0.4987344253487809,
+  "400": 0.489922347195255,
+  "800": 0.48211384778122035,
+  "1600": 0.4769277300254364,
+  "3200": 0.4729188270288328
+ },
+ "models": {
+  "qwen3.5-397b": {
+   "ind": [
+    59.59162906709964,
+    ""
+   ],
+   "ind_level_sameN": [
+    185.12440594298508,
+    ""
+   ]
+  },
+  "deepseek-v4-flash": {
+   "ind": [
+    68.16289175540152,
+    ""
+   ],
+   "ind_level_sameN": [
+    104.8014124069089,
+    ""
+   ]
+  },
+  "glm-5.2": {
+   "ind": [
+    213.0053604041753,
+    ""
+   ],
+   "ind_level_sameN": [
+    390.168142080619,
+    ""
+   ]
+  },
+  "gemma-4-31b-it": {
+   "ind": [
+    22.014817951098628,
+    ""
+   ],
+   "ind_level_sameN": [
+    223.19794914068947,
+    ""
+   ]
+  }
+ }
+}

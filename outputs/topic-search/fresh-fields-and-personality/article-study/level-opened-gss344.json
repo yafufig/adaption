@@ -1,0 +1,114 @@
+{
+ "note": "Exploratory (post hoc, 2026-12-12): does the level correction of v3.51/v3.52 also hold on the three opened surveys (ANES 2024, GSS v3.44\nspending items, GSS v3.33 opinions)? For each model: uncorrected individual N*, and individual N* after shifting the model's mean predicted\ndistribution per item to the answer distribution of the same N cohort people (crossing with the regression on those N people).\nUsage: level_opened.py anes|gss344|gss333 -> level-opened-<mode>.json (aggregates only).",
+ "curve": {
+  "20": 0.5674280824007649,
+  "50": 0.5381290836839552,
+  "100": 0.522389778217226,
+  "200": 0.5096117192718308,
+  "400": 0.5014273884041967,
+  "800": 0.4938075571898507,
+  "1600": 0.4879515788906721
+ },
+ "models": {
+  "qwen3.5-397b": {
+   "ind": [
+    83.405236328006,
+    ""
+   ],
+   "ind_level_sameN": [
+    291.38771750808155,
+    ""
+   ]
+  },
+  "deepseek-v4-flash": {
+   "ind": [
+    20.0,
+    "<="
+   ],
+   "ind_level_sameN": [
+    87.71968966162027,
+    ""
+   ]
+  },
+  "glm-5.2": {
+   "ind": [
+    24.946799861173023,
+    ""
+   ],
+   "ind_level_sameN": [
+    311.56552818824065,
+    ""
+   ]
+  },
+  "gemma-4-31b-it": {
+   "ind": [
+    24.668290807436126,
+    ""
+   ],
+   "ind_level_sameN": [
+    372.58344483084034,
+    ""
+   ]
+  },
+  "qwen3.8-27b": {
+   "ind": [
+    20.0,
+    "<="
+   ],
+   "ind_level_sameN": [
+    195.33613905772103,
+    ""
+   ]
+  },
+  "glm-5.3-flash": {
+   "ind": [
+    36.86386769908909,
+    ""
+   ],
+   "ind_level_sameN": [
+    274.97624901867147,
+    ""
+   ]
+  },
+  "gemma-4-26b-a4b-it": {
+   "ind": [
+    20.0,
+    "<="
+   ],
+   "ind_level_sameN": [
+    158.5812283176917,
+    ""
+   ]
+  },
+  "nemotron-SEA-LION-v4.8-120b-a12b": {
+   "ind": [
+    28.12165251864884,
+    ""
+   ],
+   "ind_level_sameN": [
+    95.45762637845306,
+    ""
+   ]
+  },
+  "qwen-SEA-LION-v5-397b-a17b-plus": {
+   "ind": [
+    97.30930914254746,
+    ""
+   ],
+   "ind_level_sameN": [
+    453.0061027061495,
+    ""
+   ]
+  },
+  "ensemble9": {
+   "ind": [
+    46.48084554043402,
+    ""
+   ],
+   "ind_level_sameN": [
+    534.845605521041,
+    ""
+   ]
+  }
+ }
+}
