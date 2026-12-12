@@ -1,0 +1,227 @@
+{
+ "note": "Post hoc on the sealed v3.52 data (2026-12-12), prompted by a second adversarial review. The registered 'level-corrected N*' is a crossover\npoint (the N at which a regression on N people overtakes the model corrected with the same N people). Here we report the ADDED worth:\nfor a researcher holding N respondents, N'(N) = the cohort size at which the rival curve reaches the Brier score of the model corrected with those\nN people; added worth = N'(N) - N. The rival curve is an envelope (per N, the best of): the persona logit of the registered analysis, a logit on\nparty x ideology only, and the N-person marginals. Also reported: the share of subsamples in which the corrected model beats the best rival on the\nsame N people. Point estimates; 40 subsamples per size.",
+ "rival_family": {
+  "20": {
+   "logit": 0.5430320760692722,
+   "partyideo": 0.5274142138185611,
+   "marg": 0.5333746895049508
+  },
+  "50": {
+   "logit": 0.5086061088816173,
+   "partyideo": 0.4968424895386983,
+   "marg": 0.5057994899543212
+  },
+  "100": {
+   "logit": 0.4943734631773863,
+   "partyideo": 0.481597739247894,
+   "marg": 0.4971178588950709
+  },
+  "200": {
+   "logit": 0.4787323632104208,
+   "partyideo": 0.47382657258807515,
+   "marg": 0.4934402534243346
+  },
+  "400": {
+   "logit": 0.4684575361735982,
+   "partyideo": 0.46762174771595416,
+   "marg": 0.4916575333061698
+  },
+  "800": {
+   "logit": 0.4583370741472409,
+   "partyideo": 0.4627472503079398,
+   "marg": 0.48955204006176256
+  },
+  "1600": {
+   "logit": 0.45190729416657566,
+   "partyideo": 0.4602474051715376,
+   "marg": 0.4891254185642498
+  },
+  "3200": {
+   "logit": 0.44665346454569,
+   "partyideo": 0.4588936853449563,
+   "marg": 0.4888161404854025
+  }
+ },
+ "envelope": {
+  "20": 0.5274142138185611,
+  "50": 0.4968424895386983,
+  "100": 0.481597739247894,
+  "200": 0.47382657258807515,
+  "400": 0.46762174771595416,
+  "800": 0.4583370741472409,
+  "1600": 0.45190729416657566,
+  "3200": 0.44665346454569
+ },
+ "models": {
+  "qwen3.5-397b": {
+   "50": {
+    "N_prime": 56.78792336171133,
+    "added": 6.787923361711329,
+    "share_subsamples_model_wins": 0.6
+   },
+   "100": {
+    "N_prime": 77.92435670110402,
+    "added": -22.075643298895983,
+    "share_subsamples_model_wins": 0.1
+   },
+   "200": {
+    "N_prime": 90.06195633457259,
+    "added": -109.93804366542741,
+    "share_subsamples_model_wins": 0.0
+   }
+  },
+  "deepseek-v4-flash": {
+   "50": {
+    "N_prime": 50.58513333097818,
+    "added": 0.5851333309781808,
+    "share_subsamples_model_wins": 0.45
+   },
+   "100": {
+    "N_prime": 74.45576571635135,
+    "added": -25.54423428364865,
+    "share_subsamples_model_wins": 0.075
+   },
+   "200": {
+    "N_prime": 87.90208922205686,
+    "added": -112.09791077794314,
+    "share_subsamples_model_wins": 0.0
+   }
+  },
+  "glm-5.2": {
+   "50": {
+    "N_prime": 154.34025170609078,
+    "added": 104.34025170609078,
+    "share_subsamples_model_wins": 1.0
+   },
+   "100": {
+    "N_prime": 349.9322068564086,
+    "added": 249.93220685640858,
+    "share_subsamples_model_wins": 1.0
+   },
+   "200": {
+    "N_prime": 476.1484230058531,
+    "added": 276.1484230058531,
+    "share_subsamples_model_wins": 1.0
+   }
+  },
+  "gemma-4-31b-it": {
+   "50": {
+    "N_prime": 142.14533279556215,
+    "added": 92.14533279556215,
+    "share_subsamples_model_wins": 1.0
+   },
+   "100": {
+    "N_prime": 314.196872941511,
+    "added": 214.196872941511,
+    "share_subsamples_model_wins": 1.0
+   },
+   "200": {
+    "N_prime": 439.4606633055611,
+    "added": 239.46066330556113,
+    "share_subsamples_model_wins": 0.975
+   }
+  },
+  "qwen3.8-27b": {
+   "50": {
+    "N_prime": 75.75059209985888,
+    "added": 25.750592099858878,
+    "share_subsamples_model_wins": 0.975
+   },
+   "100": {
+    "N_prime": 111.6414692597633,
+    "added": 11.641469259763298,
+    "share_subsamples_model_wins": 0.6
+   },
+   "200": {
+    "N_prime": 150.01529599219194,
+    "added": -49.98470400780806,
+    "share_subsamples_model_wins": 0.175
+   }
+  },
+  "glm-5.3-flash": {
+   "50": {
+    "N_prime": 81.5434516608588,
+    "added": 31.543451660858807,
+    "share_subsamples_model_wins": 1.0
+   },
+   "100": {
+    "N_prime": 139.0755540592012,
+    "added": 39.07555405920121,
+    "share_subsamples_model_wins": 0.75
+   },
+   "200": {
+    "N_prime": 191.19885478013555,
+    "added": -8.801145219864452,
+    "share_subsamples_model_wins": 0.375
+   }
+  },
+  "gemma-4-26b-a4b-it": {
+   "50": {
+    "N_prime": 60.93910090215431,
+    "added": 10.939100902154308,
+    "share_subsamples_model_wins": 0.725
+   },
+   "100": {
+    "N_prime": 87.08123814894866,
+    "added": -12.918761851051343,
+    "share_subsamples_model_wins": 0.2
+   },
+   "200": {
+    "N_prime": 102.1433709852062,
+    "added": -97.8566290147938,
+    "share_subsamples_model_wins": 0.025
+   }
+  },
+  "nemotron-SEA-LION-v4.8-120b-a12b": {
+   "50": {
+    "N_prime": 72.32942937062097,
+    "added": 22.32942937062097,
+    "share_subsamples_model_wins": 0.975
+   },
+   "100": {
+    "N_prime": 108.93904161659793,
+    "added": 8.939041616597933,
+    "share_subsamples_model_wins": 0.525
+   },
+   "200": {
+    "N_prime": 149.47731818627892,
+    "added": -50.52268181372108,
+    "share_subsamples_model_wins": 0.175
+   }
+  },
+  "qwen-SEA-LION-v5-397b-a17b-plus": {
+   "50": {
+    "N_prime": 74.53503932551997,
+    "added": 24.535039325519975,
+    "share_subsamples_model_wins": 0.975
+   },
+   "100": {
+    "N_prime": 107.21259426647511,
+    "added": 7.212594266475108,
+    "share_subsamples_model_wins": 0.55
+   },
+   "200": {
+    "N_prime": 144.8879696697913,
+    "added": -55.11203033020871,
+    "share_subsamples_model_wins": 0.175
+   }
+  },
+  "ensemble9": {
+   "50": {
+    "N_prime": 165.03164563259898,
+    "added": 115.03164563259898,
+    "share_subsamples_model_wins": 1.0
+   },
+   "100": {
+    "N_prime": 388.13166886499636,
+    "added": 288.13166886499636,
+    "share_subsamples_model_wins": 1.0
+   },
+   "200": {
+    "N_prime": 510.4262682004491,
+    "added": 310.4262682004491,
+    "share_subsamples_model_wins": 1.0
+   }
+  }
+ }
+}
