@@ -1,0 +1,27 @@
+{
+ "block": "GSS 2024 gender-role items (sealed)",
+ "plan": "input/ideas/text-vs-cohort-plan-v3.49.md",
+ "targets_seen": false,
+ "valid_pairs": {
+  "qwen3.5-397b": 36,
+  "deepseek-v4-flash": 36,
+  "glm-5.2": 36,
+  "gemma-4-31b-it": 36
+ },
+ "sha256": "d5e76c4daa27af8fc3eafb5275f2d9da763a102ab97a1c7c02f4d88058b22bfb",
+ "n_cohort": 2321,
+ "n_test": 940,
+ "forecasts_sha256": {
+  "forecasts-100.npz": "fb5ad785468acce5718f67a8761c499a2abd1228b6d50039170f6004cc234fbe",
+  "forecasts-20.npz": "9d48b85f9b12872f3eb8d8f614226beb3ec090468ea157295674aa5230d3d6dd",
+  "forecasts-50.npz": "dda5ba07972e2bdae290191bcd5c3f7dec5945225945af16f7e1952d0e3233ea"
+ },
+ "code_sha256": {
+  "gss_prior.py": "92e366a23e1883138eacc20c31948c98b24c474ac66e952397379396d02099f0",
+  "llm_prior_explore.py": "ba42addb4378bcb1a96a0e0d6be65d64906a50bbf2cdb8df93873d6780eae336",
+  "reserve2.py": "e1d34720781ccfe0fd43a0a6db6c1a40f3c90bbbcf359cffcb5909758049f242",
+  "ipip5_access.py": "5bc2550ff52732f8a932e9887b603df9b25701847b6004f87ffdc6faab35d6d1",
+  "gss_v349.py": "7c0ea2bebad397a92ef53665e483efb62158996d14976351afbe5804370dbd0c"
+ },
+ "written": "2026-12-12 04:51:36"
+}
