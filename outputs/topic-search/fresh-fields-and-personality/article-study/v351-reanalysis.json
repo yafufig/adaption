@@ -1,0 +1,297 @@
+{
+ "note": "Post hoc re-analysis of the sealed v3.51 block (2026-12-12), prompted by an adversarial review. Two questions:\n(1) Is the individual-vs-gap ordering produced by LEVEL error? Level-corrected individual loss: shift each predictor's per-item mean predicted\n    distribution to a reference level, then renormalise. Two references: (a) the full-cohort marginals (level-free comparison for model and\n    regression alike); (b) the marginals of the SAME N cohort people (a hybrid 'model + N people' whose N* is the first N at which the regression\n    on N people beats it).\n(2) Is the gap rival too weak? Task-appropriate rival for the gap: the raw Democrat-minus-Republican difference among the N cohort people;\n    the gap curve is the better of the logit and the raw estimator at each N.\nGrid extended to 1,600 and 3,200. Point estimates; per-person loss curves stored privately for bootstraps.",
+ "curve": {
+  "20": {
+   "ind": 0.7496123044196822,
+   "ind_lvl_full": 0.6904112822050867,
+   "gap_logit": 0.3053065030977546,
+   "gap_raw": 0.45751678304505783
+  },
+  "50": {
+   "ind": 0.7016600682891676,
+   "ind_lvl_full": 0.6831243504398934,
+   "gap_logit": 0.28765006286171263,
+   "gap_raw": 0.28339664422116073
+  },
+  "100": {
+   "ind": 0.6825094799321775,
+   "ind_lvl_full": 0.6735466181035248,
+   "gap_logit": 0.26761027741448873,
+   "gap_raw": 0.21105621510697414
+  },
+  "200": {
+   "ind": 0.6676491807242111,
+   "ind_lvl_full": 0.6634950947008347,
+   "gap_logit": 0.2314729660169718,
+   "gap_raw": 0.16900994072527808
+  },
+  "400": {
+   "ind": 0.6546419203610899,
+   "ind_lvl_full": 0.6530974040399448,
+   "gap_logit": 0.19150552198705784,
+   "gap_raw": 0.1364757839320553
+  },
+  "800": {
+   "ind": 0.6424003306024322,
+   "ind_lvl_full": 0.6421320133532771,
+   "gap_logit": 0.14822022245232608,
+   "gap_raw": 0.1227981330655152
+  },
+  "1600": {
+   "ind": 0.6313103016318241,
+   "ind_lvl_full": 0.6317809167214951,
+   "gap_logit": 0.1157911656883529,
+   "gap_raw": 0.11238016333894749
+  },
+  "3200": {
+   "ind": 0.6234225643019242,
+   "ind_lvl_full": 0.6242807533655194,
+   "gap_logit": 0.10233536652647182,
+   "gap_raw": 0.10831944668761725
+  }
+ },
+ "models": {
+  "qwen3.5-397b": {
+   "ind": [
+    144.13843890219374,
+    ""
+   ],
+   "ind_level_full": [
+    1093.7175276617088,
+    ""
+   ],
+   "gap_vs_logit": [
+    999.3966311000983,
+    ""
+   ],
+   "gap_vs_best": [
+    388.80108524934076,
+    ""
+   ],
+   "ind_level_sameN": [
+    1039.857669694349,
+    ""
+   ]
+  },
+  "deepseek-v4-flash": {
+   "ind": [
+    45.46283780170454,
+    ""
+   ],
+   "ind_level_full": [
+    189.6783389754368,
+    ""
+   ],
+   "gap_vs_logit": [
+    100.1023777500004,
+    ""
+   ],
+   "gap_vs_best": [
+    58.19474325674785,
+    ""
+   ],
+   "ind_level_sameN": [
+    183.79336864828772,
+    ""
+   ]
+  },
+  "glm-5.2": {
+   "ind": [
+    95.52911077998442,
+    ""
+   ],
+   "ind_level_full": [
+    1119.0146734032812,
+    ""
+   ],
+   "gap_vs_logit": [
+    748.7162617568922,
+    ""
+   ],
+   "gap_vs_best": [
+    285.17465182450024,
+    ""
+   ],
+   "ind_level_sameN": [
+    1065.6434086472516,
+    ""
+   ]
+  },
+  "gemma-4-31b-it": {
+   "ind": [
+    42.1240748040366,
+    ""
+   ],
+   "ind_level_full": [
+    818.7867914603498,
+    ""
+   ],
+   "gap_vs_logit": [
+    526.4287032827558,
+    ""
+   ],
+   "gap_vs_best": [
+    183.13340103508557,
+    ""
+   ],
+   "ind_level_sameN": [
+    787.8108526526754,
+    ""
+   ]
+  },
+  "qwen3.8-27b": {
+   "ind": [
+    23.63068182776595,
+    ""
+   ],
+   "ind_level_full": [
+    452.6020465529606,
+    ""
+   ],
+   "gap_vs_logit": [
+    308.90519473225913,
+    ""
+   ],
+   "gap_vs_best": [
+    107.9660766777995,
+    ""
+   ],
+   "ind_level_sameN": [
+    441.03365633765287,
+    ""
+   ]
+  },
+  "glm-5.3-flash": {
+   "ind": [
+    84.95232258849576,
+    ""
+   ],
+   "ind_level_full": [
+    596.8323041411041,
+    ""
+   ],
+   "gap_vs_logit": [
+    313.232659810138,
+    ""
+   ],
+   "gap_vs_best": [
+    109.40330193067004,
+    ""
+   ],
+   "ind_level_sameN": [
+    572.8168872363979,
+    ""
+   ]
+  },
+  "gemma-4-26b-a4b-it": {
+   "ind": [
+    27.314697537195975,
+    ""
+   ],
+   "ind_level_full": [
+    442.47831024271954,
+    ""
+   ],
+   "gap_vs_logit": [
+    300.1383754359769,
+    ""
+   ],
+   "gap_vs_best": [
+    105.0513980768981,
+    ""
+   ],
+   "ind_level_sameN": [
+    434.4956211851335,
+    ""
+   ]
+  },
+  "nemotron-SEA-LION-v4.8-120b-a12b": {
+   "ind": [
+    34.76847742511893,
+    ""
+   ],
+   "ind_level_full": [
+    338.48817326449364,
+    ""
+   ],
+   "gap_vs_logit": [
+    265.54383847901727,
+    ""
+   ],
+   "gap_vs_best": [
+    96.17339325223051,
+    ""
+   ],
+   "ind_level_sameN": [
+    329.76040796312435,
+    ""
+   ]
+  },
+  "qwen-SEA-LION-v5-397b-a17b-plus": {
+   "ind": [
+    151.64968440169028,
+    ""
+   ],
+   "ind_level_full": [
+    1267.5985306442694,
+    ""
+   ],
+   "gap_vs_logit": [
+    1034.6304036813362,
+    ""
+   ],
+   "gap_vs_best": [
+    405.8840315548708,
+    ""
+   ],
+   "ind_level_sameN": [
+    1202.3148639849821,
+    ""
+   ]
+  },
+  "ensemble9": {
+   "ind": [
+    121.20097929421391,
+    ""
+   ],
+   "ind_level_full": [
+    1437.242799937783,
+    ""
+   ],
+   "gap_vs_logit": [
+    619.2225049819504,
+    ""
+   ],
+   "gap_vs_best": [
+    221.50697869145588,
+    ""
+   ],
+   "ind_level_sameN": [
+    1358.828605055678,
+    ""
+   ]
+  },
+  "P1": {
+   "ind": [
+    95.38683893110561,
+    ""
+   ],
+   "ind_level_full": [
+    45.84463423936023,
+    ""
+   ],
+   "gap_vs_logit": [
+    20.0,
+    "<="
+   ],
+   "gap_vs_best": [
+    20.0,
+    "<="
+   ],
+   "ind_level_sameN": [
+    50.592101605235015,
+    ""
+   ]
+  }
+ }
+}
