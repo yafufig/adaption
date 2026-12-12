@@ -360,3 +360,9 @@ type: meta
 
 ## 2026-12-12 — Zenodo version 3.1 published (user: 'публикуй все что можно')
 - DOI 10.5281/zenodo.25119486 (concept 10.5281/zenodo.25036399). Adds zenodo_v31.zip: v3.50 plan, image code, aggregate results (10 and 20 persons), updated PDFs, timeline, SHA256SUMS; no respondent-level data, no images.
+
+## 2026-12-12 — Erratum after external referee review (post hoc corrections, labelled)
+- N*: GSS/ANES curves scored the averaged prediction of many subsample fits (bagging). erratum_bagging.py replays every loop (same seeds; published curves reproduced to 2e-8) and scores each fit; erratum_analyse.py → erratum-bagging-results.json. GPT-6.2 N*: ANES 237→538 [392,780], GSS spending 26→257 [94,788]; GLM-5.2 ANES 152→404, GSS opinions 24→201. H49 stays confirmed (7/9 ≤50), H50 stays refuted (+0.34; published −0.28 undefined on ties, withdrawn), H51 refuted→mixed.
+- Twin-2K-500: earlier answers to repeated questions are NOT in the twins' persona (verified on sample; referee on all 2,058). Claims of 'same input'/'in their own prompt' withdrawn; now a test–retest benchmark.
+- Image contrasts (v3.40/v3.50): race/religion/nativity rows mixed other swaps; genimage_contrast_fix.py → Table B7c. Withdrawn: foreign-born slimmer, Muslim/Jewish 'more books' (pooled), Asian slimmer.
+- Cited Panda (arXiv 2612.12946, 8 Dec 2026) as parallel work; our v3.10 N* commit 5 Dec, deposit 10 Dec.
