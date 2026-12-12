@@ -367,3 +367,4 @@ type: meta
 - Image contrasts (v3.40/v3.50): race/religion/nativity rows mixed other swaps; genimage_contrast_fix.py → Table B7c. Withdrawn: foreign-born slimmer, Muslim/Jewish 'more books' (pooled), Asian slimmer.
 - Cited Panda (arXiv 2612.12946, 8 Dec 2026) as parallel work; our v3.10 N* commit 5 Dec, deposit 10 Dec.
 - Zenodo version 3.2 (erratum) published 2026-12-12 at the user's request ('пересобирай и выкладывай'): DOI 10.5281/zenodo.25120737.
+- 2026-12-12 exploratory: task_nstar.py — N* by task (gap >> individual >> marginal in 21/22 model-survey pairs; rank corr individual vs gap 0.33–0.40). Referee also found H56 n=630 (plan said 651) and Twin loader dropping first participant; both noted in manuscript.

@@ -1,0 +1,175 @@
+{
+ "note": "Exploratory (post hoc, 2026-12-12; data already opened): is a model's exchange rate N* the same for every research task?\nFor each survey, the regression is refitted on N-person cohort subsamples (one fit scored at a time) and each fit is scored on four tasks:\n  individual = mean per-person Brier;  marginal = mean over items of the total variation distance between the mean predicted and the observed answer distribution;\n  gap = mean over items of the TV error of the Democrat-minus-Republican difference in answer distributions;  cells = size-weighted mean TV over party x ideology cells.\nN*_task = log-linear interpolation of the N at which the regression's mean task error equals the model's. Usage: task_nstar.py anes|gss344|gss333",
+ "curve": {
+  "20": {
+   "individual": 0.5554328971982009,
+   "marginal": 0.11649878933002539,
+   "gap": 0.1894881366787234,
+   "cells": 0.15388844145764152
+  },
+  "50": {
+   "individual": 0.5229933044473476,
+   "marginal": 0.07563562727354255,
+   "gap": 0.1622157658028505,
+   "cells": 0.11836799872747894
+  },
+  "100": {
+   "individual": 0.5082936739310288,
+   "marginal": 0.05440111864279792,
+   "gap": 0.14768038238081194,
+   "cells": 0.10010574521507426
+  },
+  "200": {
+   "individual": 0.49801787384760376,
+   "marginal": 0.047058803144334645,
+   "gap": 0.11885743806563667,
+   "cells": 0.08648671400661932
+  },
+  "400": {
+   "individual": 0.4903293559187834,
+   "marginal": 0.0409954304869838,
+   "gap": 0.09308585808800561,
+   "cells": 0.07469779502640657
+  },
+  "800": {
+   "individual": 0.4822882810420252,
+   "marginal": 0.038435509587177626,
+   "gap": 0.06442065570189398,
+   "cells": 0.0646715936749123
+  },
+  "1600": {
+   "individual": 0.47729858203051134,
+   "marginal": 0.03754873567404122,
+   "gap": 0.04769084972196624,
+   "cells": 0.05973294240262759
+  },
+  "4755": {
+   "individual": 0.47182798650419383,
+   "marginal": 0.03666179339456297,
+   "gap": 0.03690057263051076,
+   "cells": 0.05544450960084059
+  }
+ },
+ "models": {
+  "qwen3.5-397b": {
+   "individual": {
+    "error": 0.5197922535743732,
+    "N_star": [
+     58.1464909996054,
+     ""
+    ]
+   },
+   "marginal": {
+    "error": 0.10614927426566916,
+    "N_star": [
+     25.224191511179004,
+     ""
+    ]
+   },
+   "gap": {
+    "error": 0.08927010120575814,
+    "N_star": [
+     438.6634784247294,
+     ""
+    ]
+   },
+   "cells": {
+    "error": 0.12900295471569173,
+    "N_star": [
+     38.003644636283276,
+     ""
+    ]
+   }
+  },
+  "deepseek-v4-flash": {
+   "individual": {
+    "error": 0.5164668315225854,
+    "N_star": [
+     68.0180197457184,
+     ""
+    ]
+   },
+   "marginal": {
+    "error": 0.08986323311860468,
+    "N_star": [
+     36.34264378312588,
+     ""
+    ]
+   },
+   "gap": {
+    "error": 0.16848973934785327,
+    "N_star": [
+     40.49714634777184,
+     ""
+    ]
+   },
+   "cells": {
+    "error": 0.1283890192581515,
+    "N_star": [
+     38.61030612355279,
+     ""
+    ]
+   }
+  },
+  "glm-5.2": {
+   "individual": {
+    "error": 0.4979334978814817,
+    "N_star": [
+     201.52715959468335,
+     ""
+    ]
+   },
+   "marginal": {
+    "error": 0.06558931965824505,
+    "N_star": [
+     69.40503915929305,
+     ""
+    ]
+   },
+   "gap": {
+    "error": 0.07008930407394615,
+    "N_star": [
+     697.5256891898249,
+     ""
+    ]
+   },
+   "cells": {
+    "error": 0.09176345950519788,
+    "N_star": [
+     152.89552609295188,
+     ""
+    ]
+   }
+  },
+  "gemma-4-31b-it": {
+   "individual": {
+    "error": 0.5454991752169523,
+    "N_star": [
+     26.478174650638156,
+     ""
+    ]
+   },
+   "marginal": {
+    "error": 0.15909921125707235,
+    "N_star": [
+     20.0,
+     "<="
+    ]
+   },
+   "gap": {
+    "error": 0.10244132612291847,
+    "N_star": [
+     311.01519796791024,
+     ""
+    ]
+   },
+   "cells": {
+    "error": 0.1747672702421806,
+    "N_star": [
+     20.0,
+     "<="
+    ]
+   }
+  }
+ }
+}

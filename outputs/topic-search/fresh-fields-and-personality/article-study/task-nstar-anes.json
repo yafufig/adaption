@@ -1,0 +1,379 @@
+{
+ "note": "Exploratory (post hoc, 2026-12-12; data already opened): is a model's exchange rate N* the same for every research task?\nFor each survey, the regression is refitted on N-person cohort subsamples (one fit scored at a time) and each fit is scored on four tasks:\n  individual = mean per-person Brier;  marginal = mean over items of the total variation distance between the mean predicted and the observed answer distribution;\n  gap = mean over items of the TV error of the Democrat-minus-Republican difference in answer distributions;  cells = size-weighted mean TV over party x ideology cells.\nN*_task = log-linear interpolation of the N at which the regression's mean task error equals the model's. Usage: task_nstar.py anes|gss344|gss333",
+ "curve": {
+  "20": {
+   "individual": 0.5852655154493884,
+   "marginal": 0.12731206038269152,
+   "gap": 0.40337439138154507,
+   "cells": 0.2384556358803932
+  },
+  "50": {
+   "individual": 0.5352923959450977,
+   "marginal": 0.07790923710602086,
+   "gap": 0.31459356106339764,
+   "cells": 0.18149039377338125
+  },
+  "100": {
+   "individual": 0.5064032592982933,
+   "marginal": 0.056020250676843235,
+   "gap": 0.2523607942944863,
+   "cells": 0.14714381958109107
+  },
+  "200": {
+   "individual": 0.4863110375602587,
+   "marginal": 0.03941852188355745,
+   "gap": 0.20018957370780524,
+   "cells": 0.11940058846951435
+  },
+  "400": {
+   "individual": 0.4713828598095904,
+   "marginal": 0.031042521439309877,
+   "gap": 0.15756591175376503,
+   "cells": 0.09890541837177297
+  },
+  "600": {
+   "individual": 0.46395276048616607,
+   "marginal": 0.026876390836153514,
+   "gap": 0.130389017778407,
+   "cells": 0.08656372213142056
+  },
+  "969": {
+   "individual": 0.456982050018341,
+   "marginal": 0.02240282417408058,
+   "gap": 0.10224634572102868,
+   "cells": 0.07477779947319893
+  }
+ },
+ "models": {
+  "qwen3.5-397b": {
+   "individual": {
+    "error": 0.49422589273965023,
+    "N_star": [
+     152.2111103718285,
+     ""
+    ]
+   },
+   "marginal": {
+    "error": 0.1117768235717501,
+    "N_star": [
+     26.67880742524927,
+     ""
+    ]
+   },
+   "gap": {
+    "error": 0.12670325643925737,
+    "N_star": [
+     638.8736580646264,
+     ""
+    ]
+   },
+   "cells": {
+    "error": 0.1365506081375222,
+    "N_star": [
+     130.29940417923828,
+     ""
+    ]
+   }
+  },
+  "deepseek-v4-flash": {
+   "individual": {
+    "error": 0.4847507860192723,
+    "N_star": [
+     215.02690899208383,
+     ""
+    ]
+   },
+   "marginal": {
+    "error": 0.091628468771066,
+    "N_star": [
+     38.76693973102532,
+     ""
+    ]
+   },
+   "gap": {
+    "error": 0.1708630724955462,
+    "N_star": [
+     322.2171663661583,
+     ""
+    ]
+   },
+   "cells": {
+    "error": 0.13452092059323004,
+    "N_star": [
+     137.07735180130487,
+     ""
+    ]
+   }
+  },
+  "glm-5.2": {
+   "individual": {
+    "error": 0.47126471389606334,
+    "N_star": [
+     402.58724960129763,
+     ""
+    ]
+   },
+   "marginal": {
+    "error": 0.0756446323543787,
+    "N_star": [
+     53.717297839645475,
+     ""
+    ]
+   },
+   "gap": {
+    "error": 0.10040712061169375,
+    "N_star": [
+     969.0,
+     ">="
+    ]
+   },
+   "cells": {
+    "error": 0.09744079093724936,
+    "N_star": [
+     419.7177036540102,
+     ""
+    ]
+   }
+  },
+  "gemma-4-31b-it": {
+   "individual": {
+    "error": 0.494099005329939,
+    "N_star": [
+     152.87885941003623,
+     ""
+    ]
+   },
+   "marginal": {
+    "error": 0.12056583443922657,
+    "N_star": [
+     22.66579111891445,
+     ""
+    ]
+   },
+   "gap": {
+    "error": 0.13604535027186038,
+    "N_star": [
+     551.4439046941176,
+     ""
+    ]
+   },
+   "cells": {
+    "error": 0.14153309308135534,
+    "N_star": [
+     115.04814107225775,
+     ""
+    ]
+   }
+  },
+  "qwen3.8-27b": {
+   "individual": {
+    "error": 0.50112392754945,
+    "N_star": [
+     119.97676203430005,
+     ""
+    ]
+   },
+   "marginal": {
+    "error": 0.12176425092986652,
+    "N_star": [
+     22.167546636261683,
+     ""
+    ]
+   },
+   "gap": {
+    "error": 0.13200575103498138,
+    "N_star": [
+     585.7006581547215,
+     ""
+    ]
+   },
+   "cells": {
+    "error": 0.15084521240041285,
+    "N_star": [
+     92.80239882327155,
+     ""
+    ]
+   }
+  },
+  "glm-5.3-flash": {
+   "individual": {
+    "error": 0.475682928086128,
+    "N_star": [
+     327.6032235386045,
+     ""
+    ]
+   },
+   "marginal": {
+    "error": 0.0762215247111661,
+    "N_star": [
+     52.7448912068257,
+     ""
+    ]
+   },
+   "gap": {
+    "error": 0.1557288275218325,
+    "N_star": [
+     411.1149616165551,
+     ""
+    ]
+   },
+   "cells": {
+    "error": 0.1118987722810236,
+    "N_star": [
+     257.76001645123694,
+     ""
+    ]
+   }
+  },
+  "gemma-4-26b-a4b-it": {
+   "individual": {
+    "error": 0.5362103844726808,
+    "N_star": [
+     49.165446448949474,
+     ""
+    ]
+   },
+   "marginal": {
+    "error": 0.14529981785586904,
+    "N_star": [
+     20.0,
+     "<="
+    ]
+   },
+   "gap": {
+    "error": 0.19164441497443535,
+    "N_star": [
+     229.8159971641976,
+     ""
+    ]
+   },
+   "cells": {
+    "error": 0.17903306280964432,
+    "N_star": [
+     52.5420776528079,
+     ""
+    ]
+   }
+  },
+  "nemotron-SEA-LION-v4.8-120b-a12b": {
+   "individual": {
+    "error": 0.5003631422762552,
+    "N_star": [
+     123.16733291983185,
+     ""
+    ]
+   },
+   "marginal": {
+    "error": 0.10600181402904647,
+    "N_star": [
+     29.695055772306567,
+     ""
+    ]
+   },
+   "gap": {
+    "error": 0.1498851245475808,
+    "N_star": [
+     448.5669264060695,
+     ""
+    ]
+   },
+   "cells": {
+    "error": 0.14898601504646466,
+    "N_star": [
+     96.35052991277456,
+     ""
+    ]
+   }
+  },
+  "qwen-SEA-LION-v5-397b-a17b-plus": {
+   "individual": {
+    "error": 0.49141557156879806,
+    "N_star": [
+     167.70721654723823,
+     ""
+    ]
+   },
+   "marginal": {
+    "error": 0.10715886645019056,
+    "N_star": [
+     29.064582024497003,
+     ""
+    ]
+   },
+   "gap": {
+    "error": 0.11885574308268529,
+    "N_star": [
+     730.2362152313474,
+     ""
+    ]
+   },
+   "cells": {
+    "error": 0.13802761911753528,
+    "N_star": [
+     125.57870846183926,
+     ""
+    ]
+   }
+  },
+  "ensemble9": {
+   "individual": {
+    "error": 0.4778363635810444,
+    "N_star": [
+     296.4310312830242,
+     ""
+    ]
+   },
+   "marginal": {
+    "error": 0.09588433007044452,
+    "N_star": [
+     35.824532632722324,
+     ""
+    ]
+   },
+   "gap": {
+    "error": 0.1278364615254102,
+    "N_star": [
+     626.6609260503592,
+     ""
+    ]
+   },
+   "cells": {
+    "error": 0.12459510452350052,
+    "N_star": [
+     175.6574251027188,
+     ""
+    ]
+   }
+  },
+  "gpt-6.2 (800, v3.42a)": {
+   "individual": {
+    "error": 0.4660584755795582,
+    "N_star": [
+     534.8677297983938,
+     ""
+    ]
+   },
+   "marginal": {
+    "error": 0.05768575771562153,
+    "N_star": [
+     94.86259141656998,
+     ""
+    ]
+   },
+   "gap": {
+    "error": 0.10192318424519123,
+    "N_star": [
+     969.0,
+     ">="
+    ]
+   },
+   "cells": {
+    "error": 0.08639247143110594,
+    "N_star": [
+     604.1934588341181,
+     ""
+    ]
+   }
+  }
+ }
+}
