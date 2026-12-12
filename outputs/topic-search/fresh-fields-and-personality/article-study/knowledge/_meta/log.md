@@ -331,3 +331,6 @@ type: meta
 ## 2026-12-12 — v3.46 result (single run after manifest 9209c72; sealed GSS 2024, 13 unread items)
 - Gates 4/4 (no invalid). H54 REFUTED: Spearman(party gain, mean4 minus COH) = +0.25 (one-sided p 0.80), forecast <= -0.3. H55 confirmed: COH ahead on 12, 13, 10, 13 of 13 items (Qwen, DeepSeek, GLM, Gemma).
 - Largest model losses: grass +0.135, homosex +0.083, letdie1 +0.066, postlife +0.065 — items with large period shifts; party predictiveness did not protect the models. The post hoc domain explanation (Spearman -0.52 over 16 items) did not survive a sealed prediction.
+
+## 2026-12-12 — v3.45 stopped, not analysed
+- ChatGPT showed "Our systems have detected unusual activity coming from your system" after 131 of 1,008 new GPT-6.2 calls (128 complete). The automated loop was halted; we do not work around the site's protection. Per the plan's gate (no missing calls), v3.45 is not tested; its partial replies are kept locally and not analysed. GPT-6.2 on GSS spending items remains the 200-person v3.44 result (N* ≈ 26, 95 % interval 20–137).
