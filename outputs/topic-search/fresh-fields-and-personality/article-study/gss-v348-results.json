@@ -183,5 +183,15 @@
    0.002132288658384492
   ],
   "verdict": "insufficient precision"
+ },
+ "H57b_diagnostic_posthoc_computed": {
+  "sign_agreement": {
+   "qwen3.5-397b": 1.0,
+   "deepseek-v4-flash": 0.375,
+   "glm-5.2": 1.0,
+   "gemma-4-31b-it": 1.0,
+   "mean4": 1.0
+  },
+  "verdict": "confirmed"
  }
 }
