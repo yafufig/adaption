@@ -369,3 +369,6 @@ type: meta
 - Zenodo version 3.2 (erratum) published 2026-12-12 at the user's request ('пересобирай и выкладывай'): DOI 10.5281/zenodo.25120737.
 - 2026-12-12 exploratory: task_nstar.py — N* by task (gap >> individual >> marginal in 21/22 model-survey pairs; rank corr individual vs gap 0.33–0.40). Referee also found H56 n=630 (plan said 651) and Twin loader dropping first participant; both noted in manuscript.
 - 2026-12-12: downloaded Twin-2K-500 wave_split (7 parquet, SHA256SUMS in work/twin2k/wave_split) with the user's yes; twin_g.py independently replicates the ChatGPT-assisted decomposition (GPT-4.1 JSON G|offer 1.15 pp, all 13 G<Vp; earlier answer 19.24 > Vp). Ideas in the 'colleague' messages are the user's, composed with ChatGPT; disclosed as AI-assisted audit.
+
+## 2026-12-12 — v3.51 result (sealed, single run)
+- 12 unread GSS 2024 items, 800 people, nine models (7,200/7,200 valid). H60 confirmed (gap N* > individual N* for 9/9), H61 confirmed (marginal N* < individual N* for 9/9), H62 refuted (Spearman individual vs gap 0.73 against < 0.5). Exploratory rank reversal did not replicate; the ordering of tasks did.
