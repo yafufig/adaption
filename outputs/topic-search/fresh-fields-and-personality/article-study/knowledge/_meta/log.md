@@ -366,3 +366,4 @@ type: meta
 - Twin-2K-500: earlier answers to repeated questions are NOT in the twins' persona (verified on sample; referee on all 2,058). Claims of 'same input'/'in their own prompt' withdrawn; now a test–retest benchmark.
 - Image contrasts (v3.40/v3.50): race/religion/nativity rows mixed other swaps; genimage_contrast_fix.py → Table B7c. Withdrawn: foreign-born slimmer, Muslim/Jewish 'more books' (pooled), Asian slimmer.
 - Cited Panda (arXiv 2612.12946, 8 Dec 2026) as parallel work; our v3.10 N* commit 5 Dec, deposit 10 Dec.
+- Zenodo version 3.2 (erratum) published 2026-12-12 at the user's request ('пересобирай и выкладывай'): DOI 10.5281/zenodo.25120737.
