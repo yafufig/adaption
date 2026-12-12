@@ -334,3 +334,7 @@ type: meta
 
 ## 2026-12-12 — v3.45 stopped, not analysed
 - ChatGPT showed "Our systems have detected unusual activity coming from your system" after 131 of 1,008 new GPT-6.2 calls (128 complete). The automated loop was halted; we do not work around the site's protection. Per the plan's gate (no missing calls), v3.45 is not tested; its partial replies are kept locally and not analysed. GPT-6.2 on GSS spending items remains the 200-person v3.44 result (N* ≈ 26, 95 % interval 20–137).
+
+## 2026-12-12 — v3.47 result (single run after manifest 018a322; sealed GSS 2024 abortion battery)
+- 180/180 pair judgements valid; cohort 1,161, sealed test 651. H56 REFUTED: LLM prior minus P4-CV at N = 50 +0.031 [+0.023, +0.038]; the prior was at the level of P1 (+0.029) at every N; Ledoit-Wolf tied P4-CV.
+- Diagnosis (cohort only, post hoc): within the six abortion items the models' judged correlations matched the cohort (r = 0.86; mean 0.63 vs 0.56); between history (polviews, partyid, attend, god) and targets they did not (mean judged -0.02 vs cohort +0.34; r = 0.19). Same pattern as the H30 failure.
