@@ -351,3 +351,6 @@ type: meta
 ## 2026-12-12 — v3.49 result (single run after manifest ab6c1d4; sealed GSS 2024 gender-role items)
 - 144/144 pair judgements valid; cohort 2,321, sealed test 940. H58 REFUTED: LLM prior minus P4-CV at N = 50 +0.038 [+0.027, +0.049]. H59 REFUTED: LLM prior minus Ledoit-Wolf +0.036 [+0.026, +0.047]. The prior was at the level of P1 at every N; Ledoit-Wolf tied P4-CV.
 - Diagnosis (cohort only, post hoc): within-target judged vs cohort correlations r = 0.88 (sign agreement 0.70); persona–target sign agreement 0.40, r = -0.07 (mean |r| 0.12 vs 0.16). Third sealed failure on opinions with the same pattern.
+
+## 2026-12-12 — Zenodo version 3.0 published (user's yes)
+- New version of the registration deposit through the user's Zenodo session: DOI 10.5281/zenodo.25110112 (concept 10.5281/zenodo.25036399). Files: v2.0 archive kept + zenodo_v2.zip (plans v3.35–v3.49, manifests, aggregate results, code, nstar, three PDFs, registration timeline, SHA256SUMS; no respondent-level data). Creators: Iarochkin, Mamleev, Sokolov, Yurov. CC BY 4.0.
