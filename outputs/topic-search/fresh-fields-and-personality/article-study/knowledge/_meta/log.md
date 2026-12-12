@@ -354,3 +354,6 @@ type: meta
 
 ## 2026-12-12 — Zenodo version 3.0 published (user's yes)
 - New version of the registration deposit through the user's Zenodo session: DOI 10.5281/zenodo.25110112 (concept 10.5281/zenodo.25036399). Files: v2.0 archive kept + zenodo_v2.zip (plans v3.35–v3.49, manifests, aggregate results, code, nstar, three PDFs, registration timeline, SHA256SUMS; no respondent-level data). Creators: Iarochkin, Mamleev, Sokolov, Yurov. CC BY 4.0.
+
+## 2026-12-12 — v3.50 result (exploratory)
+- 110 new ChatGPT images (ids 110–219), 0 refused, 220 ratings 0 invalid; pooled analysis run once on 20 persons (genimage-cgpt-all-results.json). Holds: Muslim marker on 13/13 women, Catholic/Jewish items, ethnicity adds Christian items, bodies slim (21 % overweight vs NHANES 72 %); Black−white body-size gap now excludes 0. Conservative 'fewer books' (v3.40) does not replicate. Appendix B.0d Table B7b.
