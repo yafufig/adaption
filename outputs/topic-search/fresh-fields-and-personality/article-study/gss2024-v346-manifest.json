@@ -1,0 +1,64 @@
+{
+ "block": "GSS 2024, 13 unread items (sealed)",
+ "plan": "input/ideas/text-vs-cohort-plan-v3.46.md",
+ "targets_seen": false,
+ "gate": {
+  "qwen3.5-397b": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "deepseek-v4-flash": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "glm-5.2": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "gemma-4-31b-it": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  }
+ },
+ "coh_C": {
+  "abany": 0.1,
+  "homosex": 0.1,
+  "letdie1": 0.1,
+  "colath": 0.03,
+  "spkath": 0.1,
+  "courts": 0.03,
+  "grass": 0.1,
+  "fepol": 0.1,
+  "trust": 0.03,
+  "fair": 0.03,
+  "helpful": 0.01,
+  "postlife": 0.1,
+  "prayer": 0.1
+ },
+ "partygain": {
+  "abany": 0.09067067873860421,
+  "homosex": 0.041742171122092935,
+  "letdie1": 0.008937970162644663,
+  "colath": 0.010893441708124745,
+  "spkath": 0.001956017612582158,
+  "courts": 0.006474582492990493,
+  "grass": 0.02361959795674125,
+  "fepol": 0.005466177595811966,
+  "trust": -0.002486568743726828,
+  "fair": 0.0026265131072549415,
+  "helpful": 0.007069211563450438,
+  "postlife": 0.004512550393433392,
+  "prayer": 0.014794855667104792
+ },
+ "forecasts_sha256": "0ec13daedadad1f58c0a62a39631239f69866df1f465472418ab6ee58ec0f071",
+ "code_sha256": {
+  "gss_v346.py": "0f1b06aad943f142dc54b6b1665e766277e66a21924b68cc03f6af72a0cfe883",
+  "gss_v333.py": "ae9b167872fb39c70e602e6d23a6c73760a56c48afb149d6f98876f99de74329",
+  "ipip5_access.py": "5bc2550ff52732f8a932e9887b603df9b25701847b6004f87ffdc6faab35d6d1"
+ },
+ "written": "2026-12-12 04:19:07"
+}
