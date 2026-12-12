@@ -1,0 +1,27 @@
+{
+ "block": "GSS 2024 abortion items (sealed)",
+ "plan": "input/ideas/text-vs-cohort-plan-v3.47.md",
+ "targets_seen": false,
+ "valid_pairs": {
+  "qwen3.5-397b": 45,
+  "deepseek-v4-flash": 45,
+  "glm-5.2": 45,
+  "gemma-4-31b-it": 45
+ },
+ "sha256": "128d339997ff25af064c90cf1b6268e100df6642886bc7acb318477462473474",
+ "n_cohort": 1128,
+ "n_test": 630,
+ "forecasts_sha256": {
+  "forecasts-100.npz": "20eec5d1653a947877420019674a682a525fd6116789ab34def0124a25b28990",
+  "forecasts-20.npz": "876f76f8a6dcccc7019436a4fd9ef1b942151997423c7be9805da1653403b4c6",
+  "forecasts-50.npz": "91743b24dc3d3680067c8709348e3becd9cb07411e9ee11e0ed7a3ddc3f65c46"
+ },
+ "code_sha256": {
+  "gss_prior.py": "92e366a23e1883138eacc20c31948c98b24c474ac66e952397379396d02099f0",
+  "llm_prior_explore.py": "ba42addb4378bcb1a96a0e0d6be65d64906a50bbf2cdb8df93873d6780eae336",
+  "reserve2.py": "e1d34720781ccfe0fd43a0a6db6c1a40f3c90bbbcf359cffcb5909758049f242",
+  "ipip5_access.py": "5bc2550ff52732f8a932e9887b603df9b25701847b6004f87ffdc6faab35d6d1",
+  "gss_v347.py": "d0914c4ef55a940e101ee073bf6e026e8a5ed3b42e33f909b1d2a4063af37196"
+ },
+ "written": "2026-12-12 04:29:56"
+}
