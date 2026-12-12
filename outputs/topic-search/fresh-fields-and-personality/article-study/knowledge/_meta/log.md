@@ -357,3 +357,6 @@ type: meta
 
 ## 2026-12-12 — v3.50 result (exploratory)
 - 110 new ChatGPT images (ids 110–219), 0 refused, 220 ratings 0 invalid; pooled analysis run once on 20 persons (genimage-cgpt-all-results.json). Holds: Muslim marker on 13/13 women, Catholic/Jewish items, ethnicity adds Christian items, bodies slim (21 % overweight vs NHANES 72 %); Black−white body-size gap now excludes 0. Conservative 'fewer books' (v3.40) does not replicate. Appendix B.0d Table B7b.
+
+## 2026-12-12 — Zenodo version 3.1 published (user: 'публикуй все что можно')
+- DOI 10.5281/zenodo.25119486 (concept 10.5281/zenodo.25036399). Adds zenodo_v31.zip: v3.50 plan, image code, aggregate results (10 and 20 persons), updated PDFs, timeline, SHA256SUMS; no respondent-level data, no images.
