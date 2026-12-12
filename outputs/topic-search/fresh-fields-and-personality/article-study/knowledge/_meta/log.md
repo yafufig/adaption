@@ -338,3 +338,8 @@ type: meta
 ## 2026-12-12 — v3.47 result (single run after manifest 018a322; sealed GSS 2024 abortion battery)
 - 180/180 pair judgements valid; cohort 1,161, sealed test 651. H56 REFUTED: LLM prior minus P4-CV at N = 50 +0.031 [+0.023, +0.038]; the prior was at the level of P1 (+0.029) at every N; Ledoit-Wolf tied P4-CV.
 - Diagnosis (cohort only, post hoc): within the six abortion items the models' judged correlations matched the cohort (r = 0.86; mean 0.63 vs 0.56); between history (polviews, partyid, attend, god) and targets they did not (mean judged -0.02 vs cohort +0.34; r = 0.19). Same pattern as the H30 failure.
+
+## 2026-12-12 — fourth adversarial review (6/10) and fixes
+- Review: stale "political moment" explanations after H56; H56 diagnosis used signed means; N* domain-vs-model claim untested; GPT 237 vs 198 inconsistency; no-vote 800 figure; flips not independent.
+- H56 diagnosis (cohort only, post hoc): mean |judged r| persona-item 0.12–0.31 by model vs cohort 0.34; sign agreement 0.12–0.46 (reverse-coded abortion items). Read as elicitation failure, not missing knowledge.
+- Text fixed accordingly in main paper and preprint (5.26, 5.30).
