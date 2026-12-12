@@ -327,3 +327,7 @@ type: meta
 - Review: N* lacked intervals; domain explanation untested within survey; v3.42a framed next to sealed results; text slips (twice vs 1.4x; mean 96 = ensemble).
 - Post hoc nstar_ci.py / nstar-ci.json: ANES N* (30 subsamples per N, bootstrap 2,000): GPT-6.2 237 [141, 414]; GLM-5.2 152 [94, 264]; ensemble 95 [71, 163]; others 20–108. GSS v3.44: open models <= 20; GPT-6.2 26 [20, 137]. Within-survey check over 16 items: Spearman(party-only Brier gain, model minus COH) = -0.52 (ensemble), -0.33 (GPT-6.2).
 - Text: abstract no longer calls the GPT-6.2 800-person result sealed; P1-filled +0.018 reported; Section 5.24b added; ledger lists H44–H47 as open-data tests.
+
+## 2026-12-12 — v3.46 result (single run after manifest 9209c72; sealed GSS 2024, 13 unread items)
+- Gates 4/4 (no invalid). H54 REFUTED: Spearman(party gain, mean4 minus COH) = +0.25 (one-sided p 0.80), forecast <= -0.3. H55 confirmed: COH ahead on 12, 13, 10, 13 of 13 items (Qwen, DeepSeek, GLM, Gemma).
+- Largest model losses: grass +0.135, homosex +0.083, letdie1 +0.066, postlife +0.065 — items with large period shifts; party predictiveness did not protect the models. The post hoc domain explanation (Spearman -0.52 over 16 items) did not survive a sealed prediction.
