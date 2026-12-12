@@ -372,3 +372,4 @@ type: meta
 
 ## 2026-12-12 — v3.51 result (sealed, single run)
 - 12 unread GSS 2024 items, 800 people, nine models (7,200/7,200 valid). H60 confirmed (gap N* > individual N* for 9/9), H61 confirmed (marginal N* < individual N* for 9/9), H62 refuted (Spearman individual vs gap 0.73 against < 0.5). Exploratory rank reversal did not replicate; the ordering of tasks did.
+- 2026-12-12: adversarial review (4/10) showed H60 ordering driven by level error and a weak gap rival; v351_reanalysis.py confirms (level-corrected individual N* 184–1,202 > gap vs best rival 58–406, all 9). Paper reframed: 'Right Structure, Wrong Level'. Registered verdicts unchanged; reinterpretation post hoc.
