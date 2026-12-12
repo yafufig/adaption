@@ -374,3 +374,6 @@ type: meta
 - 12 unread GSS 2024 items, 800 people, nine models (7,200/7,200 valid). H60 confirmed (gap N* > individual N* for 9/9), H61 confirmed (marginal N* < individual N* for 9/9), H62 refuted (Spearman individual vs gap 0.73 against < 0.5). Exploratory rank reversal did not replicate; the ordering of tasks did.
 - 2026-12-12: adversarial review (4/10) showed H60 ordering driven by level error and a weak gap rival; v351_reanalysis.py confirms (level-corrected individual N* 184–1,202 > gap vs best rival 58–406, all 9). Paper reframed: 'Right Structure, Wrong Level'. Registered verdicts unchanged; reinterpretation post hoc.
 - Zenodo version 3.3 published 2026-12-12 (user: 'доведи до выкладки'): DOI 10.5281/zenodo.25124749; deposit retitled 'Right Structure, Wrong Level'. Zenodo showed a transient 'not published' error but the record is live with all five files.
+
+## 2026-12-12 — v3.52 result (sealed, single run)
+- 12 further unread GSS 2024 items, 800 people, nine models (7,200 calls; 192 dropped by connection/429 errors were re-run before the manifest; 1 invalid). H63 confirmed (level-corrected individual N* > gap N* vs best rival), H64 confirmed 9/9 (level-corrected N* >= 100; 148–611), H65 confirmed 7/9 (correction at least doubles N*), H66 confirmed 7/9 (levelled model beats regression on the same 100 people, CI < 0).
