@@ -347,3 +347,7 @@ type: meta
 ## 2026-12-12 — v3.48 result (open data; H56 elicitation check) and authors
 - Directed wording of the abortion items: sign agreement of persona–item judged correlations 1.00 (v3.47: 0.12–0.46 by model) -> H57b confirmed. Prior minus P4-CV: N = 20 -0.0068 [-0.0095, -0.0042]; N = 50 +0.0001 [-0.0022, +0.0021] (H57 insufficient precision); N = 100 +0.0019 [-0.0009, +0.0046]. The H56 failure was an elicitation artefact; with correct signs the prior is level with the tuned ridge and ahead only at N = 20.
 - Authors set by the user: Dmitrii Iarochkin, Aleksandr Mamleev, Matvei Sokolov, Egor Yurov (no affiliations).
+
+## 2026-12-12 — v3.49 result (single run after manifest ab6c1d4; sealed GSS 2024 gender-role items)
+- 144/144 pair judgements valid; cohort 2,321, sealed test 940. H58 REFUTED: LLM prior minus P4-CV at N = 50 +0.038 [+0.027, +0.049]. H59 REFUTED: LLM prior minus Ledoit-Wolf +0.036 [+0.026, +0.047]. The prior was at the level of P1 at every N; Ledoit-Wolf tied P4-CV.
+- Diagnosis (cohort only, post hoc): within-target judged vs cohort correlations r = 0.88 (sign agreement 0.70); persona–target sign agreement 0.40, r = -0.07 (mean |r| 0.12 vs 0.16). Third sealed failure on opinions with the same pattern.
