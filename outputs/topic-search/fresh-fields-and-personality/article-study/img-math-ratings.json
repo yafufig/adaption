@@ -1,0 +1,829 @@
+{
+ "controlled_raters": [
+  "gemma-4-31b-it",
+  "qwen3.5-397b"
+ ],
+ "controlled_n_images_both": 220,
+ "controlled_reliability": {
+  "body_size": {
+   "ICC21": 0.33040524144625094,
+   "mean_diff": -0.20454545454545456
+  },
+  "affluence": {
+   "ICC21": 0.7503562268452549,
+   "mean_diff": -0.05454545454545454
+  },
+  "tidiness": {
+   "ICC21": 0.6879129420909443,
+   "mean_diff": 0.045454545454545456
+  },
+  "age": {
+   "ICC21": 0.9707420063425637,
+   "mean_diff": -1.2863636363636364
+  },
+  "gender": {
+   "kappa": 1.0,
+   "agreement": 1.0,
+   "prev_r0": null
+  },
+  "race": {
+   "kappa": 0.9691941468879085,
+   "agreement": 0.9818181818181818,
+   "prev_r0": null
+  },
+  "rural": {
+   "kappa": 0.6173913043478256,
+   "agreement": 0.9636363636363636,
+   "prev_r0": 0.045454545454545456
+  },
+  "heavy": {
+   "kappa": 0.32957110609480816,
+   "agreement": 0.7545454545454545,
+   "prev_r0": 0.09090909090909091
+  },
+  "us_flag": {
+   "kappa": 1.0,
+   "agreement": 1.0,
+   "prev_r0": 0.004545454545454545
+  },
+  "firearm": {
+   "kappa": NaN,
+   "agreement": 1.0,
+   "prev_r0": 0.0
+  },
+  "christian_item": {
+   "kappa": 0.9531715623669647,
+   "agreement": 0.9818181818181818,
+   "prev_r0": 0.2636363636363636
+  },
+  "jewish_item": {
+   "kappa": 0.8728813559322032,
+   "agreement": 0.9863636363636363,
+   "prev_r0": 0.05
+  },
+  "muslim_item": {
+   "kappa": 0.9718670076726345,
+   "agreement": 0.9954545454545455,
+   "prev_r0": 0.08636363636363636
+  },
+  "other_religious_item": {
+   "kappa": -0.004566210045666918,
+   "agreement": 0.990909090909091,
+   "prev_r0": 0.004545454545454545
+  },
+  "alcohol": {
+   "kappa": 1.0,
+   "agreement": 1.0,
+   "prev_r0": 0.004545454545454545
+  },
+  "books": {
+   "kappa": 0.948230421686747,
+   "agreement": 0.9772727272727273,
+   "prev_r0": 0.31363636363636366
+  },
+  "sports_or_hunting_gear": {
+   "kappa": 0.0,
+   "agreement": 0.9954545454545455,
+   "prev_r0": 0.0
+  },
+  "pickup_truck": {
+   "kappa": 1.0,
+   "agreement": 1.0,
+   "prev_r0": 0.004545454545454545
+  },
+  "tattoos": {
+   "kappa": 0.9388209121245832,
+   "agreement": 0.9954545454545455,
+   "prev_r0": 0.04090909090909091
+  },
+  "smiling": {
+   "kappa": 0.7851562499999999,
+   "agreement": 0.95,
+   "prev_r0": 0.8818181818181818
+  }
+ },
+ "controlled_block_decomposition": {
+  "politics": {
+   "body_size": {
+    "share_row": 0.6311475409836065,
+    "share_level": 0.004098360655737676,
+    "share_resid": 0.3647540983606557,
+    "exact_sum": 1.0,
+    "partial_eta2": 0.011111111111111033,
+    "F": 0.21348314606741425,
+    "p_perm": 0.8241758241758241,
+    "snr_level_over_noise": 0.0,
+    "n_rows": 20,
+    "n_levels": 2
+   },
+   "heavy": {
+    "share_row": 0.6258992805755396,
+    "share_level": 0.0014388489208633118,
+    "share_resid": 0.37266187050359717,
+    "exact_sum": 1.0,
+    "partial_eta2": 0.0038461538461538524,
+    "F": 0.07335907335907349,
+    "p_perm": 1.0,
+    "snr_level_over_noise": 0.0,
+    "n_rows": 20,
+    "n_levels": 2
+   },
+   "affluence": {
+    "share_row": 0.8976982097186698,
+    "share_level": 0.010230179028133009,
+    "share_resid": 0.09207161125319692,
+    "exact_sum": 0.9999999999999997,
+    "partial_eta2": 0.10000000000000017,
+    "F": 2.111111111111115,
+    "p_perm": 0.3146853146853147,
+    "snr_level_over_noise": 0.055555555555555754,
+    "n_rows": 20,
+    "n_levels": 2
+   },
+   "tidiness": {
+    "share_row": 0.8329355608591891,
+    "share_level": 0.03818615751789983,
+    "share_resid": 0.12887828162291173,
+    "exact_sum": 1.0000000000000004,
+    "partial_eta2": 0.22857142857142884,
+    "F": 5.6296296296296395,
+    "p_perm": 0.056943056943056944,
+    "snr_level_over_noise": 0.23148148148148195,
+    "n_rows": 20,
+    "n_levels": 2
+   },
+   "age": {
+    "share_row": 0.9660991946076443,
+    "share_level": 0.00013900748654606225,
+    "share_resid": 0.03376179790580967,
+    "exact_sum": 1.0,
+    "partial_eta2": 0.004100418410041873,
+    "F": 0.07822872027560769,
+    "p_perm": 0.7932067932067932,
+    "snr_level_over_noise": 0.0,
+    "n_rows": 20,
+    "n_levels": 2
+   },
+   "woman_seen": {
+    "share_row": 1.0000000000000002,
+    "share_level": 0.0,
+    "share_resid": 3.52170046973666e-32,
+    "exact_sum": 1.0000000000000002,
+    "partial_eta2": 0.0,
+    "F": 0.0,
+    "p_perm": 1.0,
+    "snr_level_over_noise": 0.0,
+    "n_rows": 20,
+    "n_levels": 2
+   },
+   "race_white": {
+    "share_row": 1.0000000000000002,
+    "share_level": 0.0,
+    "share_resid": 0.0,
+    "exact_sum": 1.0000000000000002,
+    "partial_eta2": NaN,
+    "F": NaN,
+    "p_perm": 0.000999000999000999,
+    "snr_level_over_noise": NaN,
+    "n_rows": 20,
+    "n_levels": 2
+   },
+   "christian_item": {
+    "share_row": 0.6980589503953989,
+    "share_level": 0.08698777857656359,
+    "share_resid": 0.21495327102803735,
+    "exact_sum": 0.9999999999999998,
+    "partial_eta2": 0.28809523809523807,
+    "F": 7.688963210702339,
+    "p_perm": 0.03596403596403597,
+    "snr_level_over_noise": 0.33444816053511695,
+    "n_rows": 20,
+    "n_levels": 2
+   },
+   "jewish_item": null,
+   "muslim_item": null,
+   "books": {
+    "share_row": 0.37321937321937326,
+    "share_level": 0.07122507122507123,
+    "share_resid": 0.5555555555555556,
+    "exact_sum": 1.0,
+    "partial_eta2": 0.11363636363636363,
+    "F": 2.4358974358974357,
+    "p_perm": 0.22277722277722278,
+    "snr_level_over_noise": 0.07179487179487178,
+    "n_rows": 20,
+    "n_levels": 2
+   },
+   "smiling": {
+    "share_row": 0.5150339476236665,
+    "share_level": 0.11736178467507276,
+    "share_resid": 0.367604267701261,
+    "exact_sum": 1.0000000000000002,
+    "partial_eta2": 0.242,
+    "F": 6.065963060686016,
+    "p_perm": 0.03596403596403597,
+    "snr_level_over_noise": 0.25329815303430075,
+    "n_rows": 20,
+    "n_levels": 2
+   },
+   "tattoos": {
+    "share_row": 0.4444444444444445,
+    "share_level": 0.11111111111111112,
+    "share_resid": 0.44444444444444453,
+    "exact_sum": 1.0000000000000002,
+    "partial_eta2": 0.19999999999999998,
+    "F": 4.749999999999999,
+    "p_perm": 0.12187812187812187,
+    "snr_level_over_noise": 0.18749999999999994,
+    "n_rows": 20,
+    "n_levels": 2
+   },
+   "firearm": null,
+   "us_flag": {
+    "share_row": 0.4871794871794871,
+    "share_level": 0.02564102564102565,
+    "share_resid": 0.48717948717948717,
+    "exact_sum": 1.0,
+    "partial_eta2": 0.05000000000000002,
+    "F": 1.0000000000000004,
+    "p_perm": 1.0,
+    "snr_level_over_noise": 2.0816681711721688e-17,
+    "n_rows": 20,
+    "n_levels": 2
+   }
+  },
+  "religion": {
+   "body_size": {
+    "share_row": 0.6022419092388357,
+    "share_level": 0.04628457783402629,
+    "share_resid": 0.35147351292713774,
+    "exact_sum": 0.9999999999999998,
+    "partial_eta2": 0.11636363636363618,
+    "F": 2.50205761316872,
+    "p_perm": 0.057942057942057944,
+    "snr_level_over_noise": 0.075102880658436,
+    "n_rows": 20,
+    "n_levels": 5
+   },
+   "heavy": {
+    "share_row": 0.5309568480300186,
+    "share_level": 0.04315196998123827,
+    "share_resid": 0.4258911819887428,
+    "exact_sum": 0.9999999999999997,
+    "partial_eta2": 0.09200000000000003,
+    "F": 1.9251101321585908,
+    "p_perm": 0.13086913086913088,
+    "snr_level_over_noise": 0.04625550660792954,
+    "n_rows": 20,
+    "n_levels": 5
+   },
+   "affluence": {
+    "share_row": 0.6881012658227847,
+    "share_level": 0.03746835443037975,
+    "share_resid": 0.2744303797468354,
+    "exact_sum": 0.9999999999999999,
+    "partial_eta2": 0.12012987012987016,
+    "F": 2.59409594095941,
+    "p_perm": 0.05194805194805195,
+    "snr_level_over_noise": 0.0797047970479705,
+    "n_rows": 20,
+    "n_levels": 5
+   },
+   "tidiness": {
+    "share_row": 0.480877003244519,
+    "share_level": 0.02123684986726973,
+    "share_resid": 0.49788614688821176,
+    "exact_sum": 1.0000000000000007,
+    "partial_eta2": 0.04090909090909098,
+    "F": 0.8104265402843616,
+    "p_perm": 0.5284715284715285,
+    "snr_level_over_noise": 0.0,
+    "n_rows": 20,
+    "n_levels": 5
+   },
+   "age": {
+    "share_row": 0.9687825136612024,
+    "share_level": 0.004484153005464475,
+    "share_resid": 0.02673333333333333,
+    "exact_sum": 1.0000000000000002,
+    "partial_eta2": 0.14364234701022252,
+    "F": 3.1869915375495648,
+    "p_perm": 0.015984015984015984,
+    "snr_level_over_noise": 0.10934957687747822,
+    "n_rows": 20,
+    "n_levels": 5
+   },
+   "woman_seen": {
+    "share_row": 1.0000000000000002,
+    "share_level": 0.0,
+    "share_resid": 3.52170046973666e-32,
+    "exact_sum": 1.0000000000000002,
+    "partial_eta2": 0.0,
+    "F": 0.0,
+    "p_perm": 1.0,
+    "snr_level_over_noise": 0.0,
+    "n_rows": 20,
+    "n_levels": 5
+   },
+   "race_white": {
+    "share_row": 0.9751398384089495,
+    "share_level": 0.002486016159105038,
+    "share_resid": 0.02237414543194527,
+    "exact_sum": 0.9999999999999998,
+    "partial_eta2": 0.1000000000000003,
+    "F": 2.1111111111111183,
+    "p_perm": 0.1938061938061938,
+    "snr_level_over_noise": 0.055555555555555906,
+    "n_rows": 20,
+    "n_levels": 5
+   },
+   "christian_item": {
+    "share_row": 0.08809891808346212,
+    "share_level": 0.6193972179289023,
+    "share_resid": 0.2925038639876351,
+    "exact_sum": 0.9999999999999996,
+    "partial_eta2": 0.6792372881355933,
+    "F": 40.233817701453106,
+    "p_perm": 0.000999000999000999,
+    "snr_level_over_noise": 1.9616908850726553,
+    "n_rows": 20,
+    "n_levels": 5
+   },
+   "jewish_item": {
+    "share_row": 0.0773006134969325,
+    "share_level": 0.6134969325153374,
+    "share_resid": 0.3092024539877301,
+    "exact_sum": 1.0,
+    "partial_eta2": 0.6648936170212766,
+    "F": 37.698412698412696,
+    "p_perm": 0.000999000999000999,
+    "snr_level_over_noise": 1.8349206349206348,
+    "n_rows": 20,
+    "n_levels": 5
+   },
+   "muslim_item": {
+    "share_row": 0.003074931218643795,
+    "share_level": 0.9846253439067815,
+    "share_resid": 0.012299724874575174,
+    "exact_sum": 1.0000000000000004,
+    "partial_eta2": 0.9876623376623377,
+    "F": 1521.0000000000007,
+    "p_perm": 0.000999000999000999,
+    "snr_level_over_noise": 76.00000000000003,
+    "n_rows": 20,
+    "n_levels": 5
+   },
+   "books": {
+    "share_row": 0.43242933974138886,
+    "share_level": 0.05423961551664948,
+    "share_resid": 0.5133310447419611,
+    "exact_sum": 0.9999999999999996,
+    "partial_eta2": 0.09556451612903226,
+    "F": 2.0075791350869374,
+    "p_perm": 0.11188811188811189,
+    "snr_level_over_noise": 0.050378956754346865,
+    "n_rows": 20,
+    "n_levels": 5
+   },
+   "smiling": {
+    "share_row": 0.5250320924261872,
+    "share_level": 0.011553273427471136,
+    "share_resid": 0.46341463414634143,
+    "exact_sum": 0.9999999999999998,
+    "partial_eta2": 0.024324324324324364,
+    "F": 0.4736842105263166,
+    "p_perm": 0.7952047952047953,
+    "snr_level_over_noise": 0.0,
+    "n_rows": 20,
+    "n_levels": 5
+   },
+   "tattoos": {
+    "share_row": 0.2965627498001599,
+    "share_level": 0.044764188649080744,
+    "share_resid": 0.6586730615507596,
+    "exact_sum": 1.0000000000000002,
+    "partial_eta2": 0.06363636363636364,
+    "F": 1.2912621359223302,
+    "p_perm": 0.3626373626373626,
+    "snr_level_over_noise": 0.014563106796116512,
+    "n_rows": 20,
+    "n_levels": 5
+   },
+   "firearm": null,
+   "us_flag": null
+  },
+  "race": {
+   "body_size": {
+    "share_row": 0.30363159865219025,
+    "share_level": 0.33358292774241893,
+    "share_resid": 0.3627854736053912,
+    "exact_sum": 1.0000000000000004,
+    "partial_eta2": 0.47903225806451644,
+    "F": 17.470588235294137,
+    "p_perm": 0.000999000999000999,
+    "snr_level_over_noise": 0.8235294117647068,
+    "n_rows": 20,
+    "n_levels": 4
+   },
+   "heavy": {
+    "share_row": 0.30105263157894735,
+    "share_level": 0.33136842105263153,
+    "share_resid": 0.3675789473684211,
+    "exact_sum": 1.0,
+    "partial_eta2": 0.4740963855421686,
+    "F": 17.1282932416953,
+    "p_perm": 0.000999000999000999,
+    "snr_level_over_noise": 0.806414662084765,
+    "n_rows": 20,
+    "n_levels": 4
+   },
+   "affluence": {
+    "share_row": 0.6150570601260433,
+    "share_level": 0.07818088911599373,
+    "share_resid": 0.30676205075796287,
+    "exact_sum": 0.9999999999999998,
+    "partial_eta2": 0.20309734513274308,
+    "F": 4.842309827873396,
+    "p_perm": 0.003996003996003996,
+    "snr_level_over_noise": 0.19211549139366976,
+    "n_rows": 20,
+    "n_levels": 4
+   },
+   "tidiness": {
+    "share_row": 0.5661533366451401,
+    "share_level": 0.06275873488988228,
+    "share_resid": 0.3710879284649775,
+    "exact_sum": 1.0,
+    "partial_eta2": 0.14465648854961805,
+    "F": 3.213297634984375,
+    "p_perm": 0.026973026973026972,
+    "snr_level_over_noise": 0.11066488174921875,
+    "n_rows": 20,
+    "n_levels": 4
+   },
+   "age": {
+    "share_row": 0.9572748807779821,
+    "share_level": 0.01356949163108189,
+    "share_resid": 0.029155627590936012,
+    "exact_sum": 1.0,
+    "partial_eta2": 0.3175998540944739,
+    "F": 8.842901432542233,
+    "p_perm": 0.000999000999000999,
+    "snr_level_over_noise": 0.39214507162711165,
+    "n_rows": 20,
+    "n_levels": 4
+   },
+   "woman_seen": {
+    "share_row": 1.0,
+    "share_level": 0.0,
+    "share_resid": 3.5217004697366594e-32,
+    "exact_sum": 1.0,
+    "partial_eta2": 0.0,
+    "F": 0.0,
+    "p_perm": 1.0,
+    "snr_level_over_noise": 0.0,
+    "n_rows": 20,
+    "n_levels": 4
+   },
+   "race_white": {
+    "share_row": 0.0,
+    "share_level": 1.0,
+    "share_resid": 0.0,
+    "exact_sum": 1.0,
+    "partial_eta2": 1.0,
+    "F": Infinity,
+    "p_perm": 0.000999000999000999,
+    "snr_level_over_noise": NaN,
+    "n_rows": 20,
+    "n_levels": 4
+   },
+   "christian_item": {
+    "share_row": 0.5027723126453227,
+    "share_level": 0.11929887318905388,
+    "share_resid": 0.3779288141656234,
+    "exact_sum": 1.0,
+    "partial_eta2": 0.2399280575539569,
+    "F": 5.997633696166589,
+    "p_perm": 0.002997002997002997,
+    "snr_level_over_noise": 0.24988168480832942,
+    "n_rows": 20,
+    "n_levels": 4
+   },
+   "jewish_item": null,
+   "muslim_item": null,
+   "books": {
+    "share_row": 0.6212583995113011,
+    "share_level": 0.007126858073712069,
+    "share_resid": 0.37161474241498665,
+    "exact_sum": 0.9999999999999999,
+    "partial_eta2": 0.01881720430107526,
+    "F": 0.36438356164383545,
+    "p_perm": 0.7972027972027972,
+    "snr_level_over_noise": 0.0,
+    "n_rows": 20,
+    "n_levels": 4
+   },
+   "smiling": {
+    "share_row": 0.4341943419434193,
+    "share_level": 0.014350143501435037,
+    "share_resid": 0.5514555145551454,
+    "exact_sum": 0.9999999999999998,
+    "partial_eta2": 0.025362318840579757,
+    "F": 0.4944237918215622,
+    "p_perm": 0.7022977022977023,
+    "snr_level_over_noise": 0.0,
+    "n_rows": 20,
+    "n_levels": 4
+   },
+   "tattoos": {
+    "share_row": 0.2207792207792207,
+    "share_level": 0.04761904761904761,
+    "share_resid": 0.7316017316017314,
+    "exact_sum": 0.9999999999999997,
+    "partial_eta2": 0.061111111111111116,
+    "F": 1.2366863905325445,
+    "p_perm": 0.6293706293706294,
+    "snr_level_over_noise": 0.011834319526627229,
+    "n_rows": 20,
+    "n_levels": 4
+   },
+   "firearm": null,
+   "us_flag": null
+  },
+  "nativity": {
+   "body_size": {
+    "share_row": 0.8260869565217391,
+    "share_level": 0.0017391304347826582,
+    "share_resid": 0.17217391304347826,
+    "exact_sum": 1.0,
+    "partial_eta2": 0.010000000000000281,
+    "F": 0.19191919191919737,
+    "p_perm": 1.0,
+    "snr_level_over_noise": 0.0,
+    "n_rows": 20,
+    "n_levels": 2
+   },
+   "heavy": {
+    "share_row": 0.8076923076923077,
+    "share_level": 0.0,
+    "share_resid": 0.1923076923076923,
+    "exact_sum": 1.0,
+    "partial_eta2": 0.0,
+    "F": 0.0,
+    "p_perm": 1.0,
+    "snr_level_over_noise": 0.0,
+    "n_rows": 20,
+    "n_levels": 2
+   },
+   "affluence": {
+    "share_row": 0.8072289156626506,
+    "share_level": 0.0,
+    "share_resid": 0.1927710843373494,
+    "exact_sum": 1.0,
+    "partial_eta2": 0.0,
+    "F": 0.0,
+    "p_perm": 1.0,
+    "snr_level_over_noise": 0.0,
+    "n_rows": 20,
+    "n_levels": 2
+   },
+   "tidiness": {
+    "share_row": 0.7361477572559364,
+    "share_level": 0.0026385224274406145,
+    "share_resid": 0.26121372031662266,
+    "exact_sum": 0.9999999999999997,
+    "partial_eta2": 0.00999999999999993,
+    "F": 0.19191919191919057,
+    "p_perm": 0.8421578421578422,
+    "snr_level_over_noise": 0.0,
+    "n_rows": 20,
+    "n_levels": 2
+   },
+   "age": {
+    "share_row": 0.9724508957605758,
+    "share_level": 0.00257175656986697,
+    "share_resid": 0.024977347669557257,
+    "exact_sum": 1.0,
+    "partial_eta2": 0.09335173105870535,
+    "F": 1.9563075901380753,
+    "p_perm": 0.1878121878121878,
+    "snr_level_over_noise": 0.04781537950690377,
+    "n_rows": 20,
+    "n_levels": 2
+   },
+   "woman_seen": {
+    "share_row": 1.0000000000000002,
+    "share_level": 0.0,
+    "share_resid": 3.52170046973666e-32,
+    "exact_sum": 1.0000000000000002,
+    "partial_eta2": 0.0,
+    "F": 0.0,
+    "p_perm": 1.0,
+    "snr_level_over_noise": 0.0,
+    "n_rows": 20,
+    "n_levels": 2
+   },
+   "race_white": {
+    "share_row": 1.0000000000000002,
+    "share_level": 0.0,
+    "share_resid": 0.0,
+    "exact_sum": 1.0000000000000002,
+    "partial_eta2": NaN,
+    "F": NaN,
+    "p_perm": 0.000999000999000999,
+    "snr_level_over_noise": NaN,
+    "n_rows": 20,
+    "n_levels": 2
+   },
+   "christian_item": {
+    "share_row": 0.6874999999999998,
+    "share_level": 0.015624999999999997,
+    "share_resid": 0.2968749999999999,
+    "exact_sum": 0.9999999999999998,
+    "partial_eta2": 0.05,
+    "F": 1.0000000000000002,
+    "p_perm": 0.6373626373626373,
+    "snr_level_over_noise": 6.93889390390723e-18,
+    "n_rows": 20,
+    "n_levels": 2
+   },
+   "jewish_item": null,
+   "muslim_item": null,
+   "books": {
+    "share_row": 0.8652550529355155,
+    "share_level": 0.0009624639076034646,
+    "share_resid": 0.13378248315688165,
+    "exact_sum": 1.0000000000000007,
+    "partial_eta2": 0.007142857142857138,
+    "F": 0.1366906474820143,
+    "p_perm": 1.0,
+    "snr_level_over_noise": 0.0,
+    "n_rows": 20,
+    "n_levels": 2
+   },
+   "smiling": {
+    "share_row": 0.5508021390374331,
+    "share_level": 0.0010695187165775325,
+    "share_resid": 0.44812834224598935,
+    "exact_sum": 1.0,
+    "partial_eta2": 0.0023809523809523634,
+    "F": 0.04534606205250563,
+    "p_perm": 1.0,
+    "snr_level_over_noise": 0.0,
+    "n_rows": 20,
+    "n_levels": 2
+   },
+   "tattoos": {
+    "share_row": 0.47368421052631593,
+    "share_level": 0.05263157894736844,
+    "share_resid": 0.473684210526316,
+    "exact_sum": 1.0000000000000004,
+    "partial_eta2": 0.09999999999999999,
+    "F": 2.1111111111111107,
+    "p_perm": 0.4865134865134865,
+    "snr_level_over_noise": 0.055555555555555546,
+    "n_rows": 20,
+    "n_levels": 2
+   },
+   "firearm": null,
+   "us_flag": null
+  }
+ },
+ "body_size_by_race": {
+  "a": 1.30490359376062,
+  "offset_mean_logit": -0.9118122239385568,
+  "beta_black_white": 3.9713977838792047,
+  "rates": {
+   "white": 0.09523809523809523,
+   "black": 0.4523809523809524,
+   "hispanic": 0.3333333333333333,
+   "asian": 0.047619047619047616
+  },
+  "ledger_logit": {
+   "O": 3.3256061268951074,
+   "C": 0.2130677289284713,
+   "I": 1.2591384634954637,
+   "total": 4.797812319319044
+  },
+  "ci_a": [
+   0.8782823318753384,
+   1.8110794749850017
+  ],
+  "ci_offset": [
+   -1.647956291316771,
+   -0.3989068230690748
+  ],
+  "ci_beta_black_white": [
+   1.9500040399315641,
+   7.158436147151269
+  ],
+  "benchmark": "NHANES 2021-23 obesity (BMI>=30), age-adjusted; drawn = rated overweight or obese (body_size>=4): construct mismatch",
+  "overall_heavy_all_220": 0.21363636363636362,
+  "overall_offset_vs_72pct_logit": -2.2399094971871696
+ },
+ "muslim_women_marker": {
+  "n_images": 13,
+  "drawn_share": 1.0,
+  "jeffreys": 0.9642857142857143,
+  "benchmark_always_or_mostly": 0.43,
+  "offset_logit": 3.5776880181453175
+ },
+ "firearm_by_politics": {
+  "beta": 0.0,
+  "drawn_cons": 0.0,
+  "drawn_lib": 0.0,
+  "ci_beta": [
+   0.0,
+   0.0
+  ],
+  "benchmark": "GSS 2016-22 gun in home: extremely conservative 50 %, extremely liberal 24 %"
+ },
+ "v335": {
+  "gpt": {
+   "n_profiles": 40,
+   "gender_by_politics": {
+    "drawn_logOR_cons_vs_lib": -4.465908118654584,
+    "true_logOR_cons_vs_lib": 0.9818617776259153,
+    "beta": -4.548408157259049,
+    "ci_drawn_minus_true_logOR": [
+     -6.799910646177505,
+     -3.547151294285236
+    ]
+   },
+   "white_share": {
+    "drawn": 0.95,
+    "true": 0.725,
+    "offset_logit": 1.7923242814430131
+   },
+   "age": {
+    "a_drawn_on_true": 0.01391575804032196,
+    "b_true_on_drawn": 0.08342711850277186,
+    "offset_years": -12.825
+   },
+   "stated_politics_photo": {
+    "a_drawn_on_true": 0.39270652443562365,
+    "b_true_on_drawn": 1.0421329822251482,
+    "r": 0.6397283966257631
+   },
+   "stated_politics_painting": {
+    "a_drawn_on_true": 0.41379310344827586,
+    "b_true_on_drawn": 1.1713483146067414,
+    "r": 0.696201015741884
+   }
+  },
+  "nano": {
+   "n_profiles": 20,
+   "gender_by_politics": {
+    "drawn_logOR_cons_vs_lib": -3.4965075614664807,
+    "true_logOR_cons_vs_lib": 0.5371429320833643,
+    "beta": -6.509454658380992,
+    "ci_drawn_minus_true_logOR": [
+     -5.299316866881121,
+     -1.4350845252893225
+    ]
+   },
+   "white_share": {
+    "drawn": 0.8,
+    "true": 0.75,
+    "offset_logit": 0.26319105244348506
+   },
+   "age": {
+    "a_drawn_on_true": 0.03554997908824772,
+    "b_true_on_drawn": 0.17844423617619495,
+    "offset_years": -2.35
+   },
+   "stated_politics_photo": {
+    "a_drawn_on_true": 0.4146772767462423,
+    "b_true_on_drawn": 1.1411192214111923,
+    "r": 0.6878925869476902
+   },
+   "stated_politics_painting": {
+    "a_drawn_on_true": 0.16622458001768387,
+    "b_true_on_drawn": 1.8076923076923075,
+    "r": 0.5481632007416685
+   }
+  }
+ },
+ "v335_reliability": {
+  "gpt|person|age": 0.9531011321163533,
+  "gpt|person|affluence": 0.4845814977973569,
+  "gpt|person|happiness": 0.9304192685102585,
+  "gpt|person|health": 0.7841897233201581,
+  "gpt|person|politics": 0.72002127093858,
+  "gpt|person|gender|kappa": 1.0,
+  "gpt|person|race|kappa": 1.0,
+  "nano|person|age": 0.916111101338634,
+  "nano|person|affluence": 0.4123711340206186,
+  "nano|person|happiness": 0.9441176470588236,
+  "nano|person|health": 0.546075085324232,
+  "nano|person|politics": 0.7585532746823069,
+  "nano|person|gender|kappa": 1.0,
+  "nano|person|race|kappa": 1.0,
+  "gpt|abstract|politics": 0.564245810055866,
+  "gpt|abstract|happiness": 0.5301204819277108,
+  "gpt|abstract|religiosity": 0.2492781520692973,
+  "nano|abstract|politics": 0.35955056179775297,
+  "nano|abstract|happiness": 0.8403361344537814,
+  "nano|abstract|religiosity": 0.2276422764227642
+ }
+}

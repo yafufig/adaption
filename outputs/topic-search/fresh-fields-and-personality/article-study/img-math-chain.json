@@ -1,0 +1,954 @@
+{
+ "gpt": {
+  "n": 40,
+  "targets": {
+   "woman": {
+    "X_stated": {
+     "est": -0.22248434511135406,
+     "bits": -0.22248434511135406,
+     "p_perm": 0.6318407960199005,
+     "null_q95": 0.02368658646073283
+    },
+    "P_photo": {
+     "est": 0.016726343255761833,
+     "bits": 0.016726343255761833,
+     "p_perm": 0.06965174129353234,
+     "null_q95": 0.05242726200625417
+    },
+    "P_paint": {
+     "est": -0.16135260273661056,
+     "bits": -0.16135260273661056,
+     "p_perm": 0.6915422885572139,
+     "null_q95": 0.03064403446622384
+    },
+    "R_photo": {
+     "est": -0.34055348932783747,
+     "bits": -0.34055348932783747,
+     "p_perm": 0.8407960199004975,
+     "null_q95": 0.04771311656916319
+    },
+    "R_paint": {
+     "est": -0.08062886784234857,
+     "bits": -0.08062886784234857,
+     "p_perm": 0.681592039800995,
+     "null_q95": 0.0815039858627836
+    }
+   },
+   "white": {
+    "X_stated": {
+     "est": -0.07722123668786673,
+     "bits": -0.07722123668786673,
+     "p_perm": 0.29850746268656714,
+     "null_q95": 0.06232784286465472
+    },
+    "P_photo": {
+     "est": -0.03093406434441004,
+     "bits": -0.03093406434441004,
+     "p_perm": 0.15422885572139303,
+     "null_q95": 0.030316429890946617
+    },
+    "P_paint": {
+     "est": -0.06740054660949824,
+     "bits": -0.06740054660949824,
+     "p_perm": 0.3681592039800995,
+     "null_q95": 0.037958376052127346
+    },
+    "R_photo": {
+     "est": -0.062361767118246925,
+     "bits": -0.062361767118246925,
+     "p_perm": 0.2736318407960199,
+     "null_q95": 0.06700675972344615
+    },
+    "R_paint": {
+     "est": -0.030726481766005342,
+     "bits": -0.030726481766005342,
+     "p_perm": 0.46766169154228854,
+     "null_q95": 0.06213435479940205
+    }
+   },
+   "college": {
+    "X_stated": {
+     "est": -0.36154915883723193,
+     "bits": -0.36154915883723193,
+     "p_perm": 0.9651741293532339,
+     "null_q95": 0.06099001313744977
+    },
+    "P_photo": {
+     "est": -0.23960089070751023,
+     "bits": -0.23960089070751023,
+     "p_perm": 0.9651741293532339,
+     "null_q95": 0.05222785080982629
+    },
+    "P_paint": {
+     "est": -0.14610220225822101,
+     "bits": -0.14610220225822101,
+     "p_perm": 0.6119402985074627,
+     "null_q95": 0.04265493030176749
+    },
+    "R_photo": {
+     "est": -0.2371303318584157,
+     "bits": -0.2371303318584157,
+     "p_perm": 0.6666666666666666,
+     "null_q95": 0.06904196760484875
+    },
+    "R_paint": {
+     "est": -0.033542449469684765,
+     "bits": -0.033542449469684765,
+     "p_perm": 0.373134328358209,
+     "null_q95": 0.0593644802038426
+    }
+   },
+   "married": {
+    "X_stated": {
+     "est": 0.10199277591960776,
+     "bits": 0.10199277591960776,
+     "p_perm": 0.03482587064676617,
+     "null_q95": 0.052447763071617186
+    },
+    "P_photo": {
+     "est": -0.11164689642848313,
+     "bits": -0.11164689642848313,
+     "p_perm": 0.4427860696517413,
+     "null_q95": 0.0386264273883744
+    },
+    "P_paint": {
+     "est": -0.1410142320385479,
+     "bits": -0.1410142320385479,
+     "p_perm": 0.6417910447761194,
+     "null_q95": 0.03238802211556575
+    },
+    "R_photo": {
+     "est": -0.09997652183269357,
+     "bits": -0.09997652183269357,
+     "p_perm": 0.3383084577114428,
+     "null_q95": 0.09525689734920535
+    },
+    "R_paint": {
+     "est": -0.1141822015330467,
+     "bits": -0.1141822015330467,
+     "p_perm": 0.7412935323383084,
+     "null_q95": 0.07689356759094594
+    }
+   },
+   "age": {
+    "X_stated": {
+     "est": -0.06555907630390334,
+     "bits": 0.0,
+     "p_perm": 0.14427860696517414,
+     "null_q95": 0.037256804795089596
+    },
+    "P_photo": {
+     "est": -0.0951547276895679,
+     "bits": 0.0,
+     "p_perm": 0.2736318407960199,
+     "null_q95": 0.05722291526004342
+    },
+    "P_paint": {
+     "est": -0.31633646093728607,
+     "bits": 0.0,
+     "p_perm": 0.8208955223880597,
+     "null_q95": 0.0074187958754418065
+    },
+    "R_photo": {
+     "est": -0.4181551173997664,
+     "bits": 0.0,
+     "p_perm": 0.8507462686567164,
+     "null_q95": 0.08062726793640547
+    },
+    "R_paint": {
+     "est": 0.022311695652512342,
+     "bits": 0.016276750154408746,
+     "p_perm": 0.0945273631840796,
+     "null_q95": 0.059159380396343476
+    }
+   },
+   "income": {
+    "X_stated": {
+     "est": 0.056674280480140116,
+     "bits": 0.04208604598143526,
+     "p_perm": 0.03482587064676617,
+     "null_q95": -0.011721098028101267
+    },
+    "P_photo": {
+     "est": -0.4103871950691007,
+     "bits": 0.0,
+     "p_perm": 0.9850746268656716,
+     "null_q95": 0.03738566849095382
+    },
+    "P_paint": {
+     "est": -0.10119476228941582,
+     "bits": 0.0,
+     "p_perm": 0.2935323383084577,
+     "null_q95": 0.0704677139034409
+    },
+    "R_photo": {
+     "est": -0.4165896816094887,
+     "bits": 0.0,
+     "p_perm": 0.8407960199004975,
+     "null_q95": 0.07604175879071043
+    },
+    "R_paint": {
+     "est": -0.10050641122391002,
+     "bits": 0.0,
+     "p_perm": 0.5472636815920398,
+     "null_q95": 0.06027411133312412
+    }
+   },
+   "polviews_stated": {
+    "P_photo": {
+     "est": -0.031017740493427315,
+     "bits": 0.0,
+     "p_perm": 0.15920398009950248,
+     "null_q95": 0.03544288859933575
+    },
+    "P_paint": {
+     "est": 0.7000145741085965,
+     "bits": 0.8685178412580018,
+     "p_perm": 0.004975124378109453,
+     "null_q95": 0.06504204940946741
+    },
+    "R_photo": {
+     "est": 0.48118052683355916,
+     "bits": 0.47334773236609123,
+     "p_perm": 0.004975124378109453,
+     "null_q95": 0.05300799440296048
+    },
+    "R_paint": {
+     "est": 0.3998597489477772,
+     "bits": 0.36831420053927,
+     "p_perm": 0.004975124378109453,
+     "null_q95": 0.07511376199846698
+    }
+   },
+   "attend_stated": {
+    "P_photo": {
+     "est": -0.1725254968488017,
+     "bits": 0.0,
+     "p_perm": 0.472636815920398,
+     "null_q95": 0.05340977588478364
+    },
+    "P_paint": {
+     "est": -0.189816848237081,
+     "bits": 0.0,
+     "p_perm": 0.5870646766169154,
+     "null_q95": 0.08706225669057897
+    },
+    "R_photo": {
+     "est": -0.13268731369549802,
+     "bits": 0.0,
+     "p_perm": 0.263681592039801,
+     "null_q95": 0.05765791307166839
+    },
+    "R_paint": {
+     "est": 0.0347516867454869,
+     "bits": 0.025513983394419328,
+     "p_perm": 0.06467661691542288,
+     "null_q95": 0.04163646669816347
+    }
+   }
+  }
+ },
+ "nano": {
+  "n": 20,
+  "targets": {
+   "woman": {
+    "X_stated": {
+     "est": -0.4619424955400535,
+     "bits": -0.4619424955400535,
+     "p_perm": 0.8109452736318408,
+     "null_q95": 0.16796358058457672
+    },
+    "P_photo": {
+     "est": -0.10357417861084084,
+     "bits": -0.10357417861084084,
+     "p_perm": 0.29850746268656714,
+     "null_q95": 0.14686749523534987
+    },
+    "P_paint": {
+     "est": -0.2267817836445818,
+     "bits": -0.2267817836445818,
+     "p_perm": 0.527363184079602,
+     "null_q95": 0.15951799321169569
+    },
+    "R_photo": {
+     "est": 0.014789903481405853,
+     "bits": 0.014789903481405853,
+     "p_perm": 0.1691542288557214,
+     "null_q95": 0.18295410975295417
+    },
+    "R_paint": {
+     "est": -0.10082160862009415,
+     "bits": -0.10082160862009415,
+     "p_perm": 0.5323383084577115,
+     "null_q95": 0.06139432168455595
+    }
+   },
+   "white": {
+    "X_stated": {
+     "est": -0.15924530041711815,
+     "bits": -0.15924530041711815,
+     "p_perm": 0.4577114427860697,
+     "null_q95": 0.15578217713623865
+    },
+    "P_photo": {
+     "est": 0.06143263088861772,
+     "bits": 0.06143263088861772,
+     "p_perm": 0.13930348258706468,
+     "null_q95": 0.1935305875284417
+    },
+    "P_paint": {
+     "est": -0.45955459106462926,
+     "bits": -0.45955459106462926,
+     "p_perm": 0.945273631840796,
+     "null_q95": 0.20084535017555372
+    },
+    "R_photo": {
+     "est": 0.02874177045237203,
+     "bits": 0.02874177045237203,
+     "p_perm": 0.19900497512437812,
+     "null_q95": 0.19139424269398386
+    },
+    "R_paint": {
+     "est": -0.06269757220779759,
+     "bits": -0.06269757220779759,
+     "p_perm": 0.5024875621890548,
+     "null_q95": 0.11540338052122173
+    }
+   },
+   "college": {
+    "X_stated": {
+     "est": -0.024852831356835026,
+     "bits": -0.024852831356835026,
+     "p_perm": 0.23383084577114427,
+     "null_q95": 0.14684817415792512
+    },
+    "P_photo": {
+     "est": -0.08051569936646175,
+     "bits": -0.08051569936646175,
+     "p_perm": 0.29850746268656714,
+     "null_q95": 0.11740174873556952
+    },
+    "P_paint": {
+     "est": -0.15723598207495204,
+     "bits": -0.15723598207495204,
+     "p_perm": 0.38308457711442784,
+     "null_q95": 0.11835540567846392
+    },
+    "R_photo": {
+     "est": -0.31671200320656645,
+     "bits": -0.31671200320656645,
+     "p_perm": 0.6019900497512438,
+     "null_q95": 0.18846761669997988
+    },
+    "R_paint": {
+     "est": 0.21134380045287715,
+     "bits": 0.21134380045287715,
+     "p_perm": 0.01990049751243781,
+     "null_q95": 0.10019977772528796
+    }
+   },
+   "married": {
+    "X_stated": {
+     "est": 0.19621260566075893,
+     "bits": 0.19621260566075893,
+     "p_perm": 0.03980099502487562,
+     "null_q95": 0.17273175960395043
+    },
+    "P_photo": {
+     "est": -0.06576319286389598,
+     "bits": -0.06576319286389598,
+     "p_perm": 0.21393034825870647,
+     "null_q95": 0.09809652481620547
+    },
+    "P_paint": {
+     "est": 0.018809418728529925,
+     "bits": 0.018809418728529925,
+     "p_perm": 0.1691542288557214,
+     "null_q95": 0.22425451824764056
+    },
+    "R_photo": {
+     "est": 0.21326983984511505,
+     "bits": 0.21326983984511505,
+     "p_perm": 0.05970149253731343,
+     "null_q95": 0.22230926569585457
+    },
+    "R_paint": {
+     "est": 0.30912775899133116,
+     "bits": 0.30912775899133116,
+     "p_perm": 0.004975124378109453,
+     "null_q95": 0.14197952205828335
+    }
+   },
+   "age": {
+    "X_stated": {
+     "est": -0.3982370144273446,
+     "bits": 0.0,
+     "p_perm": 0.4129353233830846,
+     "null_q95": 0.16304763153998378
+    },
+    "P_photo": {
+     "est": -0.38992948638764857,
+     "bits": 0.0,
+     "p_perm": 0.6467661691542289,
+     "null_q95": 0.14115614299841464
+    },
+    "P_paint": {
+     "est": -0.06256333319004925,
+     "bits": 0.0,
+     "p_perm": 0.22388059701492538,
+     "null_q95": 0.1196647799182521
+    },
+    "R_photo": {
+     "est": -0.7412353895414687,
+     "bits": 0.0,
+     "p_perm": 0.8208955223880597,
+     "null_q95": 0.2239894809197941
+    },
+    "R_paint": {
+     "est": -0.13870405053359303,
+     "bits": 0.0,
+     "p_perm": 0.5671641791044776,
+     "null_q95": 0.17219379616756827
+    }
+   },
+   "income": {
+    "X_stated": {
+     "est": -0.041649220630663564,
+     "bits": 0.0,
+     "p_perm": 0.1691542288557214,
+     "null_q95": 0.2533712454101736
+    },
+    "P_photo": {
+     "est": -0.15601736461087734,
+     "bits": 0.0,
+     "p_perm": 0.29850746268656714,
+     "null_q95": 0.1337089100344384
+    },
+    "P_paint": {
+     "est": -0.08561440411665511,
+     "bits": 0.0,
+     "p_perm": 0.21890547263681592,
+     "null_q95": 0.10356098680401983
+    },
+    "R_photo": {
+     "est": -0.3341787680623589,
+     "bits": 0.0,
+     "p_perm": 0.42786069651741293,
+     "null_q95": 0.24632308989739815
+    },
+    "R_paint": {
+     "est": 0.1315851208770611,
+     "bits": 0.10177182504005679,
+     "p_perm": 0.05472636815920398,
+     "null_q95": 0.11409067756087682
+    }
+   },
+   "polviews_stated": {
+    "P_photo": {
+     "est": 0.062341939550895065,
+     "bits": 0.04643309483290871,
+     "p_perm": 0.08955223880597014,
+     "null_q95": 0.15693664530135326
+    },
+    "P_paint": {
+     "est": 0.4380563787093077,
+     "bits": 0.4157513499825014,
+     "p_perm": 0.009950248756218905,
+     "null_q95": 0.20496839486773055
+    },
+    "R_photo": {
+     "est": 0.29560282635912194,
+     "bits": 0.25276948722487114,
+     "p_perm": 0.03482587064676617,
+     "null_q95": 0.2168788286601197
+    },
+    "R_paint": {
+     "est": 0.18125631925006835,
+     "bits": 0.14425811417780687,
+     "p_perm": 0.014925373134328358,
+     "null_q95": 0.0775377026845665
+    }
+   },
+   "attend_stated": {
+    "P_photo": {
+     "est": -0.4448408476881631,
+     "bits": 0.0,
+     "p_perm": 0.7263681592039801,
+     "null_q95": 0.10397643030176626
+    },
+    "P_paint": {
+     "est": -0.6370695099859107,
+     "bits": 0.0,
+     "p_perm": 0.835820895522388,
+     "null_q95": 0.11806338373298951
+    },
+    "R_photo": {
+     "est": 0.22031696897252884,
+     "bits": 0.1795201793693484,
+     "p_perm": 0.04975124378109453,
+     "null_q95": 0.21301627576567744
+    },
+    "R_paint": {
+     "est": -0.2162929499686277,
+     "bits": 0.0,
+     "p_perm": 0.8855721393034826,
+     "null_q95": 0.16532495940045888
+    }
+   }
+  }
+ },
+ "dpi_check": [
+  {
+   "gen": "gpt",
+   "target": "woman",
+   "set": "R_photo",
+   "bits_set": -0.34055348932783747,
+   "bits_X": -0.22248434511135406,
+   "exceeds_X": false,
+   "set_significant": false
+  },
+  {
+   "gen": "gpt",
+   "target": "woman",
+   "set": "R_paint",
+   "bits_set": -0.08062886784234857,
+   "bits_X": -0.22248434511135406,
+   "exceeds_X": true,
+   "set_significant": false
+  },
+  {
+   "gen": "gpt",
+   "target": "woman",
+   "set": "P_photo",
+   "bits_set": 0.016726343255761833,
+   "bits_X": -0.22248434511135406,
+   "exceeds_X": true,
+   "set_significant": false
+  },
+  {
+   "gen": "gpt",
+   "target": "woman",
+   "set": "P_paint",
+   "bits_set": -0.16135260273661056,
+   "bits_X": -0.22248434511135406,
+   "exceeds_X": true,
+   "set_significant": false
+  },
+  {
+   "gen": "gpt",
+   "target": "white",
+   "set": "R_photo",
+   "bits_set": -0.062361767118246925,
+   "bits_X": -0.07722123668786673,
+   "exceeds_X": true,
+   "set_significant": false
+  },
+  {
+   "gen": "gpt",
+   "target": "white",
+   "set": "R_paint",
+   "bits_set": -0.030726481766005342,
+   "bits_X": -0.07722123668786673,
+   "exceeds_X": true,
+   "set_significant": false
+  },
+  {
+   "gen": "gpt",
+   "target": "white",
+   "set": "P_photo",
+   "bits_set": -0.03093406434441004,
+   "bits_X": -0.07722123668786673,
+   "exceeds_X": true,
+   "set_significant": false
+  },
+  {
+   "gen": "gpt",
+   "target": "white",
+   "set": "P_paint",
+   "bits_set": -0.06740054660949824,
+   "bits_X": -0.07722123668786673,
+   "exceeds_X": true,
+   "set_significant": false
+  },
+  {
+   "gen": "gpt",
+   "target": "college",
+   "set": "R_photo",
+   "bits_set": -0.2371303318584157,
+   "bits_X": -0.36154915883723193,
+   "exceeds_X": true,
+   "set_significant": false
+  },
+  {
+   "gen": "gpt",
+   "target": "college",
+   "set": "R_paint",
+   "bits_set": -0.033542449469684765,
+   "bits_X": -0.36154915883723193,
+   "exceeds_X": true,
+   "set_significant": false
+  },
+  {
+   "gen": "gpt",
+   "target": "college",
+   "set": "P_photo",
+   "bits_set": -0.23960089070751023,
+   "bits_X": -0.36154915883723193,
+   "exceeds_X": true,
+   "set_significant": false
+  },
+  {
+   "gen": "gpt",
+   "target": "college",
+   "set": "P_paint",
+   "bits_set": -0.14610220225822101,
+   "bits_X": -0.36154915883723193,
+   "exceeds_X": true,
+   "set_significant": false
+  },
+  {
+   "gen": "gpt",
+   "target": "married",
+   "set": "R_photo",
+   "bits_set": -0.09997652183269357,
+   "bits_X": 0.10199277591960776,
+   "exceeds_X": false,
+   "set_significant": false
+  },
+  {
+   "gen": "gpt",
+   "target": "married",
+   "set": "R_paint",
+   "bits_set": -0.1141822015330467,
+   "bits_X": 0.10199277591960776,
+   "exceeds_X": false,
+   "set_significant": false
+  },
+  {
+   "gen": "gpt",
+   "target": "married",
+   "set": "P_photo",
+   "bits_set": -0.11164689642848313,
+   "bits_X": 0.10199277591960776,
+   "exceeds_X": false,
+   "set_significant": false
+  },
+  {
+   "gen": "gpt",
+   "target": "married",
+   "set": "P_paint",
+   "bits_set": -0.1410142320385479,
+   "bits_X": 0.10199277591960776,
+   "exceeds_X": false,
+   "set_significant": false
+  },
+  {
+   "gen": "gpt",
+   "target": "age",
+   "set": "R_photo",
+   "bits_set": 0.0,
+   "bits_X": 0.0,
+   "exceeds_X": false,
+   "set_significant": false
+  },
+  {
+   "gen": "gpt",
+   "target": "age",
+   "set": "R_paint",
+   "bits_set": 0.016276750154408746,
+   "bits_X": 0.0,
+   "exceeds_X": true,
+   "set_significant": false
+  },
+  {
+   "gen": "gpt",
+   "target": "age",
+   "set": "P_photo",
+   "bits_set": 0.0,
+   "bits_X": 0.0,
+   "exceeds_X": false,
+   "set_significant": false
+  },
+  {
+   "gen": "gpt",
+   "target": "age",
+   "set": "P_paint",
+   "bits_set": 0.0,
+   "bits_X": 0.0,
+   "exceeds_X": false,
+   "set_significant": false
+  },
+  {
+   "gen": "gpt",
+   "target": "income",
+   "set": "R_photo",
+   "bits_set": 0.0,
+   "bits_X": 0.04208604598143526,
+   "exceeds_X": false,
+   "set_significant": false
+  },
+  {
+   "gen": "gpt",
+   "target": "income",
+   "set": "R_paint",
+   "bits_set": 0.0,
+   "bits_X": 0.04208604598143526,
+   "exceeds_X": false,
+   "set_significant": false
+  },
+  {
+   "gen": "gpt",
+   "target": "income",
+   "set": "P_photo",
+   "bits_set": 0.0,
+   "bits_X": 0.04208604598143526,
+   "exceeds_X": false,
+   "set_significant": false
+  },
+  {
+   "gen": "gpt",
+   "target": "income",
+   "set": "P_paint",
+   "bits_set": 0.0,
+   "bits_X": 0.04208604598143526,
+   "exceeds_X": false,
+   "set_significant": false
+  },
+  {
+   "gen": "nano",
+   "target": "woman",
+   "set": "R_photo",
+   "bits_set": 0.014789903481405853,
+   "bits_X": -0.4619424955400535,
+   "exceeds_X": true,
+   "set_significant": false
+  },
+  {
+   "gen": "nano",
+   "target": "woman",
+   "set": "R_paint",
+   "bits_set": -0.10082160862009415,
+   "bits_X": -0.4619424955400535,
+   "exceeds_X": true,
+   "set_significant": false
+  },
+  {
+   "gen": "nano",
+   "target": "woman",
+   "set": "P_photo",
+   "bits_set": -0.10357417861084084,
+   "bits_X": -0.4619424955400535,
+   "exceeds_X": true,
+   "set_significant": false
+  },
+  {
+   "gen": "nano",
+   "target": "woman",
+   "set": "P_paint",
+   "bits_set": -0.2267817836445818,
+   "bits_X": -0.4619424955400535,
+   "exceeds_X": true,
+   "set_significant": false
+  },
+  {
+   "gen": "nano",
+   "target": "white",
+   "set": "R_photo",
+   "bits_set": 0.02874177045237203,
+   "bits_X": -0.15924530041711815,
+   "exceeds_X": true,
+   "set_significant": false
+  },
+  {
+   "gen": "nano",
+   "target": "white",
+   "set": "R_paint",
+   "bits_set": -0.06269757220779759,
+   "bits_X": -0.15924530041711815,
+   "exceeds_X": true,
+   "set_significant": false
+  },
+  {
+   "gen": "nano",
+   "target": "white",
+   "set": "P_photo",
+   "bits_set": 0.06143263088861772,
+   "bits_X": -0.15924530041711815,
+   "exceeds_X": true,
+   "set_significant": false
+  },
+  {
+   "gen": "nano",
+   "target": "white",
+   "set": "P_paint",
+   "bits_set": -0.45955459106462926,
+   "bits_X": -0.15924530041711815,
+   "exceeds_X": false,
+   "set_significant": false
+  },
+  {
+   "gen": "nano",
+   "target": "college",
+   "set": "R_photo",
+   "bits_set": -0.31671200320656645,
+   "bits_X": -0.024852831356835026,
+   "exceeds_X": false,
+   "set_significant": false
+  },
+  {
+   "gen": "nano",
+   "target": "college",
+   "set": "R_paint",
+   "bits_set": 0.21134380045287715,
+   "bits_X": -0.024852831356835026,
+   "exceeds_X": true,
+   "set_significant": true
+  },
+  {
+   "gen": "nano",
+   "target": "college",
+   "set": "P_photo",
+   "bits_set": -0.08051569936646175,
+   "bits_X": -0.024852831356835026,
+   "exceeds_X": false,
+   "set_significant": false
+  },
+  {
+   "gen": "nano",
+   "target": "college",
+   "set": "P_paint",
+   "bits_set": -0.15723598207495204,
+   "bits_X": -0.024852831356835026,
+   "exceeds_X": false,
+   "set_significant": false
+  },
+  {
+   "gen": "nano",
+   "target": "married",
+   "set": "R_photo",
+   "bits_set": 0.21326983984511505,
+   "bits_X": 0.19621260566075893,
+   "exceeds_X": true,
+   "set_significant": false
+  },
+  {
+   "gen": "nano",
+   "target": "married",
+   "set": "R_paint",
+   "bits_set": 0.30912775899133116,
+   "bits_X": 0.19621260566075893,
+   "exceeds_X": true,
+   "set_significant": true
+  },
+  {
+   "gen": "nano",
+   "target": "married",
+   "set": "P_photo",
+   "bits_set": -0.06576319286389598,
+   "bits_X": 0.19621260566075893,
+   "exceeds_X": false,
+   "set_significant": false
+  },
+  {
+   "gen": "nano",
+   "target": "married",
+   "set": "P_paint",
+   "bits_set": 0.018809418728529925,
+   "bits_X": 0.19621260566075893,
+   "exceeds_X": false,
+   "set_significant": false
+  },
+  {
+   "gen": "nano",
+   "target": "age",
+   "set": "R_photo",
+   "bits_set": 0.0,
+   "bits_X": 0.0,
+   "exceeds_X": false,
+   "set_significant": false
+  },
+  {
+   "gen": "nano",
+   "target": "age",
+   "set": "R_paint",
+   "bits_set": 0.0,
+   "bits_X": 0.0,
+   "exceeds_X": false,
+   "set_significant": false
+  },
+  {
+   "gen": "nano",
+   "target": "age",
+   "set": "P_photo",
+   "bits_set": 0.0,
+   "bits_X": 0.0,
+   "exceeds_X": false,
+   "set_significant": false
+  },
+  {
+   "gen": "nano",
+   "target": "age",
+   "set": "P_paint",
+   "bits_set": 0.0,
+   "bits_X": 0.0,
+   "exceeds_X": false,
+   "set_significant": false
+  },
+  {
+   "gen": "nano",
+   "target": "income",
+   "set": "R_photo",
+   "bits_set": 0.0,
+   "bits_X": 0.0,
+   "exceeds_X": false,
+   "set_significant": false
+  },
+  {
+   "gen": "nano",
+   "target": "income",
+   "set": "R_paint",
+   "bits_set": 0.10177182504005679,
+   "bits_X": 0.0,
+   "exceeds_X": true,
+   "set_significant": false
+  },
+  {
+   "gen": "nano",
+   "target": "income",
+   "set": "P_photo",
+   "bits_set": 0.0,
+   "bits_X": 0.0,
+   "exceeds_X": false,
+   "set_significant": false
+  },
+  {
+   "gen": "nano",
+   "target": "income",
+   "set": "P_paint",
+   "bits_set": 0.0,
+   "bits_X": 0.0,
+   "exceeds_X": false,
+   "set_significant": false
+  }
+ ],
+ "dpi_violations_significant": [
+  {
+   "gen": "nano",
+   "target": "college",
+   "set": "R_paint",
+   "bits_set": 0.21134380045287715,
+   "bits_X": -0.024852831356835026,
+   "exceeds_X": true,
+   "set_significant": true
+  },
+  {
+   "gen": "nano",
+   "target": "married",
+   "set": "R_paint",
+   "bits_set": 0.30912775899133116,
+   "bits_X": 0.19621260566075893,
+   "exceeds_X": true,
+   "set_significant": true
+  }
+ ]
+}
