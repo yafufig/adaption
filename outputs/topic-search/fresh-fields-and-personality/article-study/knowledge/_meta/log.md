@@ -391,3 +391,6 @@ type: meta
 - 2026-12-13: Zenodo version 3.8 published (user: 'да'): DOI 10.5281/zenodo.25145945 (v3.53 sealed ANES test).
 - 2026-12-13 post hoc survey_methods.py: vs classical/PPI/PPI++/MRP on sealed forecasts. Population means: model adds ~5-10% effective n. Subgroup gaps at n<=100 (GSS) / n=50 (ANES): level-corrected ensemble 14-46% less error than all survey estimators; advantage fades by n≈100-200. Main paper section 3.8.
 - 2026-12-13 v3.54: before the manifest, run() was refactored into analyse() (no change to the computation) and a calibration-only smoke test was run as the plan prescribes (pseudo-test = 200 calibration people). Its output was seen (facet correction worse than global for most models; ensemble beats rival); the registered analysis was NOT changed.
+
+## 2026-12-13 — v3.54 result (sealed, single run, IPIP-NEO 120 subset)
+- 10,800 calls; Gemma-4-26B failed the gate (117/800 invalid test, 70/400 cal) -> not tested. H71 refuted (facet correction WORSE than global for all 8 gated models, +0.08 to +0.16 MSE), H72 refuted, H73 confirmed (multilevel-corrected ensemble beats facet-score rival -0.144 [-0.161,-0.128]; even uncorrected ensemble 1.050 vs rival 1.300). Level errors are item-specific; only the root level transfers.
