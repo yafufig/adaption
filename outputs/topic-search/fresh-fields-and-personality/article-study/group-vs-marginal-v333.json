@@ -1,0 +1,29 @@
+{
+ "block": "v333",
+ "predictors": {
+  "qwen3.5-397b": {
+   "marginal_slope": 0.7069784271632238,
+   "group_slope": 0.526418709635807
+  },
+  "deepseek-v4-flash": {
+   "marginal_slope": 0.7861989662816274,
+   "group_slope": 0.11201243159086528
+  },
+  "glm-5.2": {
+   "marginal_slope": 0.8231748604728881,
+   "group_slope": 0.48820621590403757
+  },
+  "gemma-4-31b-it": {
+   "marginal_slope": 0.39853145350749414,
+   "group_slope": 0.5229598559928761
+  },
+  "COH": {
+   "marginal_slope": 0.9540461084129674,
+   "group_slope": 0.5763386165257829
+  },
+  "P1": {
+   "marginal_slope": 0.960248270091418,
+   "group_slope": 0.0
+  }
+ }
+}

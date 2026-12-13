@@ -1,0 +1,53 @@
+{
+ "block": "v344",
+ "predictors": {
+  "qwen3.5-397b": {
+   "marginal_slope": 0.7061618949154062,
+   "group_slope": 0.587458791949996
+  },
+  "deepseek-v4-flash": {
+   "marginal_slope": 0.5727089918551265,
+   "group_slope": 0.20709352317718016
+  },
+  "glm-5.2": {
+   "marginal_slope": 0.5168083706633049,
+   "group_slope": 0.6284689297910857
+  },
+  "gemma-4-31b-it": {
+   "marginal_slope": 0.3975872784752859,
+   "group_slope": 0.5494923223565218
+  },
+  "qwen3.8-27b": {
+   "marginal_slope": 0.22863630391134437,
+   "group_slope": 0.3715137953439836
+  },
+  "glm-5.3-flash": {
+   "marginal_slope": 0.5681702630131682,
+   "group_slope": 0.29164636119024606
+  },
+  "gemma-4-26b-a4b-it": {
+   "marginal_slope": 0.30203684754748455,
+   "group_slope": 0.6128002311235454
+  },
+  "nemotron-SEA-LION-v4.8-120b-a12b": {
+   "marginal_slope": 0.5671996531088559,
+   "group_slope": 0.35067680240095495
+  },
+  "qwen-SEA-LION-v5-397b-a17b-plus": {
+   "marginal_slope": 0.6457449567843657,
+   "group_slope": 0.5421933621363074
+  },
+  "ensemble9": {
+   "marginal_slope": 0.5005616131207342,
+   "group_slope": 0.4601493423952707
+  },
+  "COH": {
+   "marginal_slope": 0.9507681726848695,
+   "group_slope": 0.755592687861741
+  },
+  "P1": {
+   "marginal_slope": 0.950467518743006,
+   "group_slope": 0.0
+  }
+ }
+}

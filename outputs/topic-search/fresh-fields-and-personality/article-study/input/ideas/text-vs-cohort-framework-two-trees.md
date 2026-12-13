@@ -49,6 +49,7 @@ Estimate the node biases from n surveyed people with empirical-Bayes shrinkage t
 | Image audit (B.0c–B.0d, B7c) | persons: group nodes (religion, race, party) in another output channel | group associations are drawn, often exaggerated (level of markers) |
 | Renderers, glyphs, JEPA, charts (Appendix B) | channel between f and the reader | a transformation cannot add information about the leaf |
 | Adaption explanation dataset (gate) | text channel for node levels | keeping the stated level intact is itself a measurable failure |
+| Shared compression (Section 3.10, post hoc) | items: item node across all blocks; persons: cell nodes | every model compresses item levels; errors shared across models; structure reproduced better than level; larger models compress less |
 | Early plan B3 (nuances) and B9 (semantic item correlations) | items: nuance node; item × item structure | B9 became the prior line; B3 (nuance) is untested and is the lowest node of this tree |
 
 ## The missing test
