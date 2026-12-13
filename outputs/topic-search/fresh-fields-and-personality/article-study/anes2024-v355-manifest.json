@@ -1,0 +1,59 @@
+{
+ "block": "ANES 2024, 12 unread items (sealed), reader-model test",
+ "plan": "input/ideas/text-vs-cohort-plan-v3.55.md",
+ "targets_seen": false,
+ "gate": {
+  "qwen3.5-397b": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "deepseek-v4-flash": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "glm-5.2": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "gemma-4-31b-it": {
+   "missing": 0,
+   "invalid": 3,
+   "passed": true
+  },
+  "qwen3.8-27b": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "glm-5.3-flash": {
+   "missing": 0,
+   "invalid": 15,
+   "passed": true
+  },
+  "gemma-4-26b-a4b-it": {
+   "missing": 0,
+   "invalid": 19,
+   "passed": true
+  },
+  "nemotron-SEA-LION-v4.8-120b-a12b": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "qwen-SEA-LION-v5-397b-a17b-plus": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  }
+ },
+ "forecasts_sha256": "d4443b9088aa725d7c8081cb8ebd20f801d7096251067cd95225d80f62ea2e75",
+ "code_sha256": {
+  "anes_v355.py": "367cef79954d520db5f7a666a786240a2057fcda955c678c5d003dcfb50e909d",
+  "anes_v341.py": "89ea6c77858f618f98094e8d6c66fc52e58365fe0003266376a285b0bb376eac",
+  "ipip5_access.py": "5bc2550ff52732f8a932e9887b603df9b25701847b6004f87ffdc6faab35d6d1"
+ },
+ "written": "2026-12-13 17:53:04"
+}
