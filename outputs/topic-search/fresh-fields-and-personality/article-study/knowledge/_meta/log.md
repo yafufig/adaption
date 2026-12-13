@@ -388,3 +388,4 @@ type: meta
 
 ## 2026-12-13 — v3.53 result (sealed, single run, ANES 2024, 12 unread items)
 - 7,200/7,200 calls (invalid: GLM-5.3 28, Nemotron 10, Gemma-26B 1; gate passed). H67 refuted (halfway shrinkage beats original, CI<0, 6/9; point 9/9), H68 confirmed (beats own cell mean 8/9), H69 refuted (level-corrected beats logit on same 100 people 6/9), H70 confirmed (level-corrected ensemble beats best rival on same 100: −0.011 [−0.015, −0.007]).
+- 2026-12-13: Zenodo version 3.8 published (user: 'да'): DOI 10.5281/zenodo.25145945 (v3.53 sealed ANES test).
