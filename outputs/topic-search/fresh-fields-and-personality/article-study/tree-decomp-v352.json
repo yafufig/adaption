@@ -1,0 +1,116 @@
+{
+ "note": "Unified two-tree re-analysis (post hoc, 2026-12-13) of the stored sealed forecasts of every opinion block, one block per process.\nFor each predictor (each model, ensemble, the full-cohort regression COH and the cohort marginals P1):\n  brier      mean Brier score over items (test people who answered);\n  level      share of the Brier score removed by an oracle per-item level fix (shift the predictor's mean forecast per item to the observed answer\n             distribution, clip, renormalise): the error that sits at the root of the person tree;\n  gap        total-variation error of the Democrat-minus-Republican difference (structure between groups), and 1 - gap/gap(P1) as structure skill;\n  G, V       within party x ideology (3 x 3) cells, matching gain and forecast spread; G - V is the gain of individual forecasts over the cell mean.\nUsage: tree_decomp.py v333|v344|v346|v351|v352|v341|v353 -> tree-decomp-<block>.json",
+ "block": "v352",
+ "n_items": 12,
+ "n_test": 800,
+ "predictors": {
+  "qwen3.5-397b": {
+   "brier": 0.5071877136725716,
+   "level_share": 0.06197598881907196,
+   "gap_tv": 0.13601244827876144,
+   "structure_skill": 0.421220562756229,
+   "G": 0.021825630771521165,
+   "V": 0.02778677531580818,
+   "G_minus_V": -0.005961144544287016
+  },
+  "deepseek-v4-flash": {
+   "brier": 0.49774749591571804,
+   "level_share": 0.04443861240796111,
+   "gap_tv": 0.19249992079944725,
+   "structure_skill": 0.18084706775201698,
+   "G": 0.007047964450987913,
+   "V": 0.007044172144411456,
+   "G_minus_V": 3.7923065764567873e-06
+  },
+  "glm-5.2": {
+   "brier": 0.4801012486442094,
+   "level_share": 0.04858201081112687,
+   "gap_tv": 0.12181090150764466,
+   "structure_skill": 0.48165299634739434,
+   "G": 0.022229407239138188,
+   "V": 0.016019285811379007,
+   "G_minus_V": 0.006210121427759181
+  },
+  "gemma-4-31b-it": {
+   "brier": 0.4997766410282059,
+   "level_share": 0.08269466427846468,
+   "gap_tv": 0.11155004565322772,
+   "structure_skill": 0.5253164437172058,
+   "G": 0.01770368558131508,
+   "V": 0.01453858231975614,
+   "G_minus_V": 0.00316510326155894
+  },
+  "qwen3.8-27b": {
+   "brier": 0.5050566659400828,
+   "level_share": 0.07121286208149626,
+   "gap_tv": 0.15502966366821028,
+   "structure_skill": 0.34029581387964036,
+   "G": 0.022607323212288633,
+   "V": 0.02194775354272231,
+   "G_minus_V": 0.0006595696695663247
+  },
+  "glm-5.3-flash": {
+   "brier": 0.48374748011828167,
+   "level_share": 0.037239032492074206,
+   "gap_tv": 0.15265552239330063,
+   "structure_skill": 0.3503985961500774,
+   "G": 0.012078846347920695,
+   "V": 0.008787172019508776,
+   "G_minus_V": 0.003291674328411919
+  },
+  "gemma-4-26b-a4b-it": {
+   "brier": 0.5391215259027192,
+   "level_share": 0.12044083488262068,
+   "gap_tv": 0.15020920568654453,
+   "structure_skill": 0.36080850954237553,
+   "G": 0.015284123729739916,
+   "V": 0.02085512508151768,
+   "G_minus_V": -0.005571001351777764
+  },
+  "nemotron-SEA-LION-v4.8-120b-a12b": {
+   "brier": 0.5007994735718552,
+   "level_share": 0.06467426537552881,
+   "gap_tv": 0.1543406553051658,
+   "structure_skill": 0.34322777987000186,
+   "G": 0.014614282351937012,
+   "V": 0.016843005001574318,
+   "G_minus_V": -0.0022287226496373064
+  },
+  "qwen-SEA-LION-v5-397b-a17b-plus": {
+   "brier": 0.4982414744018168,
+   "level_share": 0.05792289052855424,
+   "gap_tv": 0.13395392346127086,
+   "structure_skill": 0.4299802891672827,
+   "G": 0.019042449677759265,
+   "V": 0.020460428396323893,
+   "G_minus_V": -0.0014179787185646282
+  },
+  "ensemble9": {
+   "brier": 0.4793016999123226,
+   "level_share": 0.04873090364507104,
+   "gap_tv": 0.12008414220799596,
+   "structure_skill": 0.4890009471295007,
+   "G": 0.016937079445211816,
+   "V": 0.009295134393591255,
+   "G_minus_V": 0.007641945051620561
+  },
+  "COH": {
+   "brier": 0.44308273934859804,
+   "level_share": 0.006623509421699165,
+   "gap_tv": 0.04953955535557974,
+   "structure_skill": 0.7891922663487094,
+   "G": 0.03662620236756344,
+   "V": 0.02226513082591774,
+   "G_minus_V": 0.0143610715416457
+  },
+  "P1": {
+   "brier": 0.48876615773034754,
+   "level_share": 0.008487297320738007,
+   "gap_tv": 0.23499875691242908,
+   "structure_skill": 0.0,
+   "G": 0.0,
+   "V": 0.0,
+   "G_minus_V": 0.0
+  }
+ }
+}

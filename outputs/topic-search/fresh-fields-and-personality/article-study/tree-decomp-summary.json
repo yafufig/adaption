@@ -1,0 +1,547 @@
+{
+ "v333": {
+  "qwen3.5-397b": {
+   "level_abs": 0.026492194020105997,
+   "deficit_to_COH": 0.04796426707017937,
+   "level_share_of_deficit": 0.5523318845119367,
+   "structure_skill": 0.5745648132490866,
+   "COH_structure_skill": 0.8241421262140688,
+   "G_minus_V": -0.0024097622049557895,
+   "COH_G_minus_V": 0.014377545127503184
+  },
+  "deepseek-v4-flash": {
+   "level_abs": 0.017130035490056483,
+   "deficit_to_COH": 0.044638845018391604,
+   "level_share_of_deficit": 0.38374728295498584,
+   "structure_skill": 0.1970260481861581,
+   "COH_structure_skill": 0.8241421262140688,
+   "G_minus_V": -0.0016818070339145374,
+   "COH_G_minus_V": 0.014377545127503184
+  },
+  "glm-5.2": {
+   "level_abs": 0.012314054005901631,
+   "deficit_to_COH": 0.026105511377287893,
+   "level_share_of_deficit": 0.4717032287907988,
+   "structure_skill": 0.6659726952655397,
+   "COH_structure_skill": 0.8241421262140688,
+   "G_minus_V": 0.0014547531297114166,
+   "COH_G_minus_V": 0.014377545127503184
+  },
+  "gemma-4-31b-it": {
+   "level_abs": 0.05422071211882551,
+   "deficit_to_COH": 0.07367118871275852,
+   "level_share_of_deficit": 0.7359825878503229,
+   "structure_skill": 0.5117932764610854,
+   "COH_structure_skill": 0.8241421262140688,
+   "G_minus_V": -0.0009892290865639412,
+   "COH_G_minus_V": 0.014377545127503184
+  }
+ },
+ "v344": {
+  "qwen3.5-397b": {
+   "level_abs": 0.02599242461718765,
+   "deficit_to_COH": 0.04281286365151815,
+   "level_share_of_deficit": 0.6071171699411878,
+   "structure_skill": 0.5622664211627129,
+   "COH_structure_skill": 0.7599705084128432,
+   "G_minus_V": -0.0009680436781258385,
+   "COH_G_minus_V": 0.013915148652344368
+  },
+  "deepseek-v4-flash": {
+   "level_abs": 0.05276513071644417,
+   "deficit_to_COH": 0.08594612385633316,
+   "level_share_of_deficit": 0.6139326399948639,
+   "structure_skill": 0.28085915549885243,
+   "COH_structure_skill": 0.7599705084128432,
+   "G_minus_V": -0.004524561705439327,
+   "COH_G_minus_V": 0.013915148652344368
+  },
+  "glm-5.2": {
+   "level_abs": 0.06040963862559373,
+   "deficit_to_COH": 0.0766637280405621,
+   "level_share_of_deficit": 0.7879820114361191,
+   "structure_skill": 0.4473020051927019,
+   "COH_structure_skill": 0.7599705084128432,
+   "G_minus_V": 0.001552531564988805,
+   "COH_G_minus_V": 0.013915148652344368
+  },
+  "gemma-4-31b-it": {
+   "level_abs": 0.06297303056880543,
+   "deficit_to_COH": 0.07702271574226394,
+   "level_share_of_deficit": 0.8175903687884488,
+   "structure_skill": 0.5780572640675263,
+   "COH_structure_skill": 0.7599705084128432,
+   "G_minus_V": 0.002493709415933647,
+   "COH_G_minus_V": 0.013915148652344368
+  },
+  "qwen3.8-27b": {
+   "level_abs": 0.1295764150217753,
+   "deficit_to_COH": 0.1507581731230797,
+   "level_share_of_deficit": 0.8594984426880027,
+   "structure_skill": 0.47901873617396906,
+   "COH_structure_skill": 0.7599705084128432,
+   "G_minus_V": 0.00014654715631669604,
+   "COH_G_minus_V": 0.013915148652344368
+  },
+  "glm-5.3-flash": {
+   "level_abs": 0.04681255419677388,
+   "deficit_to_COH": 0.06417767103260541,
+   "level_share_of_deficit": 0.7294212059049447,
+   "structure_skill": 0.38695551309371934,
+   "COH_structure_skill": 0.7599705084128432,
+   "G_minus_V": 0.004337772870835059,
+   "COH_G_minus_V": 0.013915148652344368
+  },
+  "gemma-4-26b-a4b-it": {
+   "level_abs": 0.09637169922081767,
+   "deficit_to_COH": 0.12062664233286613,
+   "level_share_of_deficit": 0.7989254890713317,
+   "structure_skill": 0.47059834125037503,
+   "COH_structure_skill": 0.7599705084128432,
+   "G_minus_V": -0.0038293624540273533,
+   "COH_G_minus_V": 0.013915148652344368
+  },
+  "nemotron-SEA-LION-v4.8-120b-a12b": {
+   "level_abs": 0.04099403574515126,
+   "deficit_to_COH": 0.07283322715961948,
+   "level_share_of_deficit": 0.5628479932010942,
+   "structure_skill": 0.2919900450859404,
+   "COH_structure_skill": 0.7599705084128432,
+   "G_minus_V": -0.005232875036044856,
+   "COH_G_minus_V": 0.013915148652344368
+  },
+  "qwen-SEA-LION-v5-397b-a17b-plus": {
+   "level_abs": 0.027178927536522568,
+   "deficit_to_COH": 0.03931181464818545,
+   "level_share_of_deficit": 0.6913679202996824,
+   "structure_skill": 0.5840837149998741,
+   "COH_structure_skill": 0.7599705084128432,
+   "G_minus_V": 0.0034085063911385802,
+   "COH_G_minus_V": 0.013915148652344368
+  },
+  "ensemble9": {
+   "level_abs": 0.04623036502526229,
+   "deficit_to_COH": 0.05676544411678697,
+   "level_share_of_deficit": 0.814410346726959,
+   "structure_skill": 0.521734785093027,
+   "COH_structure_skill": 0.7599705084128432,
+   "G_minus_V": 0.006648033217107733,
+   "COH_G_minus_V": 0.013915148652344368
+  }
+ },
+ "v346": {
+  "qwen3.5-397b": {
+   "level_abs": 0.02393801308046878,
+   "deficit_to_COH": 0.05168824859579252,
+   "level_share_of_deficit": 0.4631229289207791,
+   "structure_skill": 0.5001723558721751,
+   "COH_structure_skill": 0.616875245536596,
+   "G_minus_V": 0.010532621388690669,
+   "COH_G_minus_V": 0.03242645456764059
+  },
+  "deepseek-v4-flash": {
+   "level_abs": 0.04450347424057244,
+   "deficit_to_COH": 0.07105407380364098,
+   "level_share_of_deficit": 0.6263324797330899,
+   "structure_skill": 0.4077030874787966,
+   "COH_structure_skill": 0.616875245536596,
+   "G_minus_V": 0.01195168876829029,
+   "COH_G_minus_V": 0.03242645456764059
+  },
+  "glm-5.2": {
+   "level_abs": 0.018553086318190415,
+   "deficit_to_COH": 0.035632726150235994,
+   "level_share_of_deficit": 0.5206754667034518,
+   "structure_skill": 0.6485841353933999,
+   "COH_structure_skill": 0.616875245536596,
+   "G_minus_V": 0.013329466764002366,
+   "COH_G_minus_V": 0.03242645456764059
+  },
+  "gemma-4-31b-it": {
+   "level_abs": 0.06806921384192716,
+   "deficit_to_COH": 0.09203809943426011,
+   "level_share_of_deficit": 0.739576482569013,
+   "structure_skill": 0.5713082695776392,
+   "COH_structure_skill": 0.616875245536596,
+   "G_minus_V": 0.009414836334661975,
+   "COH_G_minus_V": 0.03242645456764059
+  },
+  "mean4": {
+   "level_abs": 0.02268619039594927,
+   "deficit_to_COH": 0.035970851309042096,
+   "level_share_of_deficit": 0.6306826102346534,
+   "structure_skill": 0.6530801733594122,
+   "COH_structure_skill": 0.616875245536596,
+   "G_minus_V": 0.01900173854722335,
+   "COH_G_minus_V": 0.03242645456764059
+  }
+ },
+ "v351": {
+  "qwen3.5-397b": {
+   "level_abs": 0.04296030436878018,
+   "deficit_to_COH": 0.05660705728155613,
+   "level_share_of_deficit": 0.7589213506560007,
+   "structure_skill": 0.590989835711007,
+   "COH_structure_skill": 0.7048791474099182,
+   "G_minus_V": 0.013465032378508178,
+   "COH_G_minus_V": 0.029110880336604646
+  },
+  "deepseek-v4-flash": {
+   "level_abs": 0.047733319630793636,
+   "deficit_to_COH": 0.08857410723608095,
+   "level_share_of_deficit": 0.5389082782801035,
+   "structure_skill": 0.20590241921134056,
+   "COH_structure_skill": 0.7048791474099182,
+   "G_minus_V": 0.006837722197788504,
+   "COH_G_minus_V": 0.029110880336604646
+  },
+  "glm-5.2": {
+   "level_abs": 0.051755284179783916,
+   "deficit_to_COH": 0.06570890076417213,
+   "level_share_of_deficit": 0.7876449549130725,
+   "structure_skill": 0.5478095110651041,
+   "COH_structure_skill": 0.7048791474099182,
+   "G_minus_V": 0.015075782759008921,
+   "COH_G_minus_V": 0.029110880336604646
+  },
+  "gemma-4-31b-it": {
+   "level_abs": 0.07426598445511234,
+   "deficit_to_COH": 0.09256584891707076,
+   "level_share_of_deficit": 0.8023043630448076,
+   "structure_skill": 0.4825240516154772,
+   "COH_structure_skill": 0.7048791474099182,
+   "G_minus_V": 0.011322856854622344,
+   "COH_G_minus_V": 0.029110880336604646
+  },
+  "qwen3.8-27b": {
+   "level_abs": 0.09565591867041356,
+   "deficit_to_COH": 0.12281816410443491,
+   "level_share_of_deficit": 0.7788417891434632,
+   "structure_skill": 0.38739334696921435,
+   "COH_structure_skill": 0.7048791474099182,
+   "G_minus_V": 0.009510789386092577,
+   "COH_G_minus_V": 0.029110880336604646
+  },
+  "glm-5.3-flash": {
+   "level_abs": 0.045626281456920936,
+   "deficit_to_COH": 0.06895084726646739,
+   "level_share_of_deficit": 0.6617218390456269,
+   "structure_skill": 0.38977414485363215,
+   "COH_structure_skill": 0.7048791474099182,
+   "G_minus_V": 0.012826326113517578,
+   "COH_G_minus_V": 0.029110880336604646
+  },
+  "gemma-4-26b-a4b-it": {
+   "level_abs": 0.08779337388116892,
+   "deficit_to_COH": 0.11523621332481115,
+   "level_share_of_deficit": 0.7618557686697816,
+   "structure_skill": 0.38246623684636294,
+   "COH_structure_skill": 0.7048791474099182,
+   "G_minus_V": 0.0096475337451176,
+   "COH_G_minus_V": 0.029110880336604646
+  },
+  "nemotron-SEA-LION-v4.8-120b-a12b": {
+   "level_abs": 0.07049058817255982,
+   "deficit_to_COH": 0.10260898300775168,
+   "level_share_of_deficit": 0.6869826218551893,
+   "structure_skill": 0.3615084279971241,
+   "COH_structure_skill": 0.7048791474099182,
+   "G_minus_V": 0.0077107767738795775,
+   "COH_G_minus_V": 0.029110880336604646
+  },
+  "qwen-SEA-LION-v5-397b-a17b-plus": {
+   "level_abs": 0.04400682339411388,
+   "deficit_to_COH": 0.0555179850322034,
+   "level_share_of_deficit": 0.7926588720499775,
+   "structure_skill": 0.5958009136197615,
+   "COH_structure_skill": 0.7048791474099182,
+   "G_minus_V": 0.016103278207678155,
+   "COH_G_minus_V": 0.029110880336604646
+  },
+  "ensemble9": {
+   "level_abs": 0.050456103508957906,
+   "deficit_to_COH": 0.060322931116659095,
+   "level_share_of_deficit": 0.8364332199206362,
+   "structure_skill": 0.5126140118049165,
+   "COH_structure_skill": 0.7048791474099182,
+   "G_minus_V": 0.02106886532585752,
+   "COH_G_minus_V": 0.029110880336604646
+  }
+ },
+ "v352": {
+  "qwen3.5-397b": {
+   "level_abs": 0.03143346007174197,
+   "deficit_to_COH": 0.06410497432397361,
+   "level_share_of_deficit": 0.4903435404697864,
+   "structure_skill": 0.421220562756229,
+   "COH_structure_skill": 0.7891922663487094,
+   "G_minus_V": -0.005961144544287016,
+   "COH_G_minus_V": 0.0143610715416457
+  },
+  "deepseek-v4-flash": {
+   "level_abs": 0.022119208048031802,
+   "deficit_to_COH": 0.05466475656712,
+   "level_share_of_deficit": 0.40463379766216984,
+   "structure_skill": 0.18084706775201698,
+   "COH_structure_skill": 0.7891922663487094,
+   "G_minus_V": 3.7923065764567873e-06,
+   "COH_G_minus_V": 0.0143610715416457
+  },
+  "glm-5.2": {
+   "level_abs": 0.02332428405206849,
+   "deficit_to_COH": 0.037018509295611346,
+   "level_share_of_deficit": 0.6300708617360141,
+   "structure_skill": 0.48165299634739434,
+   "COH_structure_skill": 0.7891922663487094,
+   "G_minus_V": 0.006210121427759181,
+   "COH_G_minus_V": 0.0143610715416457
+  },
+  "gemma-4-31b-it": {
+   "level_abs": 0.04132886154404625,
+   "deficit_to_COH": 0.05669390167960786,
+   "level_share_of_deficit": 0.72898248876231,
+   "structure_skill": 0.5253164437172058,
+   "COH_structure_skill": 0.7891922663487094,
+   "G_minus_V": 0.00316510326155894,
+   "COH_G_minus_V": 0.0143610715416457
+  },
+  "qwen3.8-27b": {
+   "level_abs": 0.03596653069493144,
+   "deficit_to_COH": 0.06197392659148476,
+   "level_share_of_deficit": 0.5803493932539245,
+   "structure_skill": 0.34029581387964036,
+   "COH_structure_skill": 0.7891922663487094,
+   "G_minus_V": 0.0006595696695663247,
+   "COH_G_minus_V": 0.0143610715416457
+  },
+  "glm-5.3-flash": {
+   "level_abs": 0.01801428813008371,
+   "deficit_to_COH": 0.04066474076968363,
+   "level_share_of_deficit": 0.44299527770539043,
+   "structure_skill": 0.3503985961500774,
+   "COH_structure_skill": 0.7891922663487094,
+   "G_minus_V": 0.003291674328411919,
+   "COH_G_minus_V": 0.0143610715416457
+  },
+  "gemma-4-26b-a4b-it": {
+   "level_abs": 0.06493224668291592,
+   "deficit_to_COH": 0.09603878655412118,
+   "level_share_of_deficit": 0.6761044054458596,
+   "structure_skill": 0.36080850954237553,
+   "COH_structure_skill": 0.7891922663487094,
+   "G_minus_V": -0.005571001351777764,
+   "COH_G_minus_V": 0.0143610715416457
+  },
+  "nemotron-SEA-LION-v4.8-120b-a12b": {
+   "level_abs": 0.03238883805371129,
+   "deficit_to_COH": 0.05771673422325713,
+   "level_share_of_deficit": 0.5611689311530746,
+   "structure_skill": 0.34322777987000186,
+   "COH_structure_skill": 0.7891922663487094,
+   "G_minus_V": -0.0022287226496373064,
+   "COH_G_minus_V": 0.0143610715416457
+  },
+  "qwen-SEA-LION-v5-397b-a17b-plus": {
+   "level_abs": 0.028859586378561897,
+   "deficit_to_COH": 0.05515873505321878,
+   "level_share_of_deficit": 0.5232097210118636,
+   "structure_skill": 0.4299802891672827,
+   "COH_structure_skill": 0.7891922663487094,
+   "G_minus_V": -0.0014179787185646282,
+   "COH_G_minus_V": 0.0143610715416457
+  },
+  "ensemble9": {
+   "level_abs": 0.023356804955346144,
+   "deficit_to_COH": 0.036218960563724534,
+   "level_share_of_deficit": 0.6448778372380843,
+   "structure_skill": 0.4890009471295007,
+   "COH_structure_skill": 0.7891922663487094,
+   "G_minus_V": 0.007641945051620561,
+   "COH_G_minus_V": 0.0143610715416457
+  }
+ },
+ "v341": {
+  "qwen3.5-397b": {
+   "level_abs": 0.02592700163872219,
+   "deficit_to_COH": 0.037243842721309206,
+   "level_share_of_deficit": 0.6961419591616941,
+   "structure_skill": 0.7613510894560722,
+   "COH_structure_skill": 0.8074160107886261,
+   "G_minus_V": -0.002819561753113854,
+   "COH_G_minus_V": 0.006604175819863056
+  },
+  "deepseek-v4-flash": {
+   "level_abs": 0.015415909443870002,
+   "deficit_to_COH": 0.02776873600093127,
+   "level_share_of_deficit": 0.5551534446275481,
+   "structure_skill": 0.6781741255584196,
+   "COH_structure_skill": 0.8074160107886261,
+   "G_minus_V": -7.333890325085697e-05,
+   "COH_G_minus_V": 0.006604175819863056
+  },
+  "glm-5.2": {
+   "level_abs": 0.01019129389449741,
+   "deficit_to_COH": 0.014282663877722312,
+   "level_share_of_deficit": 0.7135429344097005,
+   "structure_skill": 0.8108797897130047,
+   "COH_structure_skill": 0.8074160107886261,
+   "G_minus_V": 0.0013260093728721216,
+   "COH_G_minus_V": 0.006604175819863056
+  },
+  "gemma-4-31b-it": {
+   "level_abs": 0.0276190229024601,
+   "deficit_to_COH": 0.03711695531159798,
+   "level_share_of_deficit": 0.7441079870532903,
+   "structure_skill": 0.7437539496602363,
+   "COH_structure_skill": 0.8074160107886261,
+   "G_minus_V": 0.0009995501360499058,
+   "COH_G_minus_V": 0.006604175819863056
+  },
+  "qwen3.8-27b": {
+   "level_abs": 0.027279930093886906,
+   "deficit_to_COH": 0.044141877531108986,
+   "level_share_of_deficit": 0.6180056585645088,
+   "structure_skill": 0.7513627358674948,
+   "COH_structure_skill": 0.8074160107886261,
+   "G_minus_V": -0.007746505401966988,
+   "COH_G_minus_V": 0.006604175819863056
+  },
+  "glm-5.3-flash": {
+   "level_abs": 0.010928426532053559,
+   "deficit_to_COH": 0.018700878067786975,
+   "level_share_of_deficit": 0.584380396066975,
+   "structure_skill": 0.7066798463542324,
+   "COH_structure_skill": 0.8074160107886261,
+   "G_minus_V": 0.0024882637870267676,
+   "COH_G_minus_V": 0.006604175819863056
+  },
+  "gemma-4-26b-a4b-it": {
+   "level_abs": 0.04355075714735907,
+   "deficit_to_COH": 0.07922833445433974,
+   "level_share_of_deficit": 0.5496866423773922,
+   "structure_skill": 0.6390316119927584,
+   "COH_structure_skill": 0.8074160107886261,
+   "G_minus_V": -0.0160973989829536,
+   "COH_G_minus_V": 0.006604175819863056
+  },
+  "nemotron-SEA-LION-v4.8-120b-a12b": {
+   "level_abs": 0.02471082530512786,
+   "deficit_to_COH": 0.0433810922579142,
+   "level_share_of_deficit": 0.5696220177724952,
+   "structure_skill": 0.7176864353949186,
+   "COH_structure_skill": 0.8074160107886261,
+   "G_minus_V": -0.00688037117774689,
+   "COH_G_minus_V": 0.006604175819863056
+  },
+  "qwen-SEA-LION-v5-397b-a17b-plus": {
+   "level_abs": 0.024642074576403883,
+   "deficit_to_COH": 0.034433521550457036,
+   "level_share_of_deficit": 0.7156420100771484,
+   "structure_skill": 0.7761316516237644,
+   "COH_structure_skill": 0.8074160107886261,
+   "G_minus_V": -0.002016011078428078,
+   "COH_G_minus_V": 0.006604175819863056
+  },
+  "ensemble9": {
+   "level_abs": 0.01728745463063769,
+   "deficit_to_COH": 0.020854313562703397,
+   "level_share_of_deficit": 0.8289630142300725,
+   "structure_skill": 0.7592161019115162,
+   "COH_structure_skill": 0.8074160107886261,
+   "G_minus_V": 0.003577457925806495,
+   "COH_G_minus_V": 0.006604175819863056
+  }
+ },
+ "v353": {
+  "qwen3.5-397b": {
+   "level_abs": 0.05265199881383952,
+   "deficit_to_COH": null,
+   "level_share_of_deficit": null,
+   "structure_skill": 0.4414280897012357,
+   "COH_structure_skill": null,
+   "G_minus_V": 0.0026471873505086764,
+   "COH_G_minus_V": null
+  },
+  "deepseek-v4-flash": {
+   "level_abs": 0.029553364991356187,
+   "deficit_to_COH": null,
+   "level_share_of_deficit": null,
+   "structure_skill": 0.48937022909615535,
+   "COH_structure_skill": null,
+   "G_minus_V": 0.004413615814681221,
+   "COH_G_minus_V": null
+  },
+  "glm-5.2": {
+   "level_abs": 0.02454959643057453,
+   "deficit_to_COH": null,
+   "level_share_of_deficit": null,
+   "structure_skill": 0.6277827772602205,
+   "COH_structure_skill": null,
+   "G_minus_V": 0.0025909431503607985,
+   "COH_G_minus_V": null
+  },
+  "gemma-4-31b-it": {
+   "level_abs": 0.05875856747486641,
+   "deficit_to_COH": null,
+   "level_share_of_deficit": null,
+   "structure_skill": 0.4491083118110325,
+   "COH_structure_skill": null,
+   "G_minus_V": 0.007635248753284404,
+   "COH_G_minus_V": null
+  },
+  "qwen3.8-27b": {
+   "level_abs": 0.0736882268221195,
+   "deficit_to_COH": null,
+   "level_share_of_deficit": null,
+   "structure_skill": 0.4177140656082028,
+   "COH_structure_skill": null,
+   "G_minus_V": -0.0028497718884026944,
+   "COH_G_minus_V": null
+  },
+  "glm-5.3-flash": {
+   "level_abs": 0.03371657595388999,
+   "deficit_to_COH": null,
+   "level_share_of_deficit": null,
+   "structure_skill": 0.5020757916420293,
+   "COH_structure_skill": null,
+   "G_minus_V": 0.0039181916331542214,
+   "COH_G_minus_V": null
+  },
+  "gemma-4-26b-a4b-it": {
+   "level_abs": 0.05976148162124917,
+   "deficit_to_COH": null,
+   "level_share_of_deficit": null,
+   "structure_skill": 0.3301073541671129,
+   "COH_structure_skill": null,
+   "G_minus_V": -0.0021334913876188723,
+   "COH_G_minus_V": null
+  },
+  "nemotron-SEA-LION-v4.8-120b-a12b": {
+   "level_abs": 0.07466314798377238,
+   "deficit_to_COH": null,
+   "level_share_of_deficit": null,
+   "structure_skill": 0.33274157687706896,
+   "COH_structure_skill": null,
+   "G_minus_V": -0.003160386488908694,
+   "COH_G_minus_V": null
+  },
+  "qwen-SEA-LION-v5-397b-a17b-plus": {
+   "level_abs": 0.0538137792510488,
+   "deficit_to_COH": null,
+   "level_share_of_deficit": null,
+   "structure_skill": 0.4632473740752967,
+   "COH_structure_skill": null,
+   "G_minus_V": 0.004653644512413003,
+   "COH_G_minus_V": null
+  },
+  "ensemble9": {
+   "level_abs": 0.04093204989099464,
+   "deficit_to_COH": null,
+   "level_share_of_deficit": null,
+   "structure_skill": 0.5255425027316363,
+   "COH_structure_skill": null,
+   "G_minus_V": 0.010973991151244514,
+   "COH_G_minus_V": null
+  }
+ }
+}
