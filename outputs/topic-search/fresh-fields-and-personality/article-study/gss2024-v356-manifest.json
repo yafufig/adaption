@@ -1,0 +1,75 @@
+{
+ "block": "GSS 2024, 12 unread items (sealed), severe test and pilot repair",
+ "plan": "input/ideas/text-vs-cohort-plan-v3.56.md",
+ "targets_seen": false,
+ "gate": {
+  "qwen3.5-397b": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "deepseek-v4-flash": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "glm-5.2": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "gemma-4-31b-it": {
+   "missing": 0,
+   "invalid": 8,
+   "passed": true
+  },
+  "qwen3.8-27b": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "glm-5.3-flash": {
+   "missing": 0,
+   "invalid": 2,
+   "passed": true
+  },
+  "gemma-4-26b-a4b-it": {
+   "missing": 0,
+   "invalid": 2,
+   "passed": true
+  },
+  "nemotron-SEA-LION-v4.8-120b-a12b": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "qwen-SEA-LION-v5-397b-a17b-plus": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  }
+ },
+ "coh_C": {
+  "natenviy": 0.1,
+  "natcrimy": 0.1,
+  "natdrugy": 0.03,
+  "nataidy": 0.1,
+  "colmslm": 0.03,
+  "pillok": 0.03,
+  "suicide1": 0.1,
+  "polescap": 0.03,
+  "discaff": 0.03,
+  "immcrime": 0.03,
+  "religinf": 0.1,
+  "marblk": 0.03
+ },
+ "forecasts_sha256": "b375b3059ec474222d648dfcb2373d6936ccb5f083ae00bfd082c0740a5f3149",
+ "code_sha256": {
+  "gss_v356.py": "9f37fa69790762f4f9e9278663afa783a80bf49db333f38d156f25717b2bafc6",
+  "gss_v346.py": "0f1b06aad943f142dc54b6b1665e766277e66a21924b68cc03f6af72a0cfe883",
+  "gss_v333.py": "ae9b167872fb39c70e602e6d23a6c73760a56c48afb149d6f98876f99de74329",
+  "ipip5_access.py": "5bc2550ff52732f8a932e9887b603df9b25701847b6004f87ffdc6faab35d6d1",
+  "v356-frozen-params.json": "8b7bdd587ce245e1ad0686da174e007521490fdf2f894564f8fd2a8344cddd36"
+ },
+ "written": "2026-12-13 21:51:43"
+}
