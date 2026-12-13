@@ -1,0 +1,58 @@
+{
+ "block": "v3.56 items in Spanish (targets opened by v3.56)",
+ "plan": "input/ideas/text-vs-cohort-plan-v3.57.md",
+ "gate": {
+  "qwen3.5-397b": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "deepseek-v4-flash": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "glm-5.2": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "gemma-4-31b-it": {
+   "missing": 0,
+   "invalid": 2,
+   "passed": true
+  },
+  "qwen3.8-27b": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "glm-5.3-flash": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "gemma-4-26b-a4b-it": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "nemotron-SEA-LION-v4.8-120b-a12b": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "qwen-SEA-LION-v5-397b-a17b-plus": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  }
+ },
+ "forecasts_sha256": "e9631b8e9bb951540be05dcc11dff95beeed694da2953cfb3829f0367a25e6cf",
+ "code_sha256": {
+  "gss_v357.py": "7fe158797460a6abeeb09a64fed4c50d08e740bf0125622d93460b4c97b78889",
+  "gss_v356.py": "9f37fa69790762f4f9e9278663afa783a80bf49db333f38d156f25717b2bafc6",
+  "gss_v346.py": "0f1b06aad943f142dc54b6b1665e766277e66a21924b68cc03f6af72a0cfe883"
+ },
+ "written": "2026-12-13 23:12:54"
+}
