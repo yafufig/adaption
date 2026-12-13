@@ -1,0 +1,103 @@
+{
+ "loo_item_ranges": {
+  "v333": {
+   "max_abs_change_in_a_dropping_one_item": 0.07769459537210943,
+   "median": 0.07142148440892815,
+   "models_where_some_drop_gives_a_ge_1": 0
+  },
+  "v344": {
+   "max_abs_change_in_a_dropping_one_item": 0.1309747488173757,
+   "median": 0.031739526378200766,
+   "models_where_some_drop_gives_a_ge_1": 0
+  },
+  "v346": {
+   "max_abs_change_in_a_dropping_one_item": 0.1031601507876937,
+   "median": 0.05805096759460432,
+   "models_where_some_drop_gives_a_ge_1": 0
+  },
+  "v351": {
+   "max_abs_change_in_a_dropping_one_item": 0.16051876065465365,
+   "median": 0.11518495202352241,
+   "models_where_some_drop_gives_a_ge_1": 0
+  },
+  "v352": {
+   "max_abs_change_in_a_dropping_one_item": 0.1193095190969451,
+   "median": 0.05804121752251101,
+   "models_where_some_drop_gives_a_ge_1": 0
+  },
+  "v341": {
+   "max_abs_change_in_a_dropping_one_item": 0.0751079817850433,
+   "median": 0.045436153759284226,
+   "models_where_some_drop_gives_a_ge_1": 0
+  },
+  "v353": {
+   "max_abs_change_in_a_dropping_one_item": 0.09129390646009672,
+   "median": 0.056843278351440096,
+   "models_where_some_drop_gives_a_ge_1": 0
+  },
+  "v355": {
+   "max_abs_change_in_a_dropping_one_item": 0.07687347592043725,
+   "median": 0.05597251159735406,
+   "models_where_some_drop_gives_a_ge_1": 0
+  },
+  "ipipneo": {
+   "max_abs_change_in_a_dropping_one_item": 0.04702481900493982,
+   "median": 0.031313825029184617,
+   "models_where_some_drop_gives_a_ge_1": 0
+  }
+ },
+ "pooled_item_relations": {
+  "n_items": 66,
+  "spearman_blockcentred_a_vs_polarisation": 0.06727969189064821,
+  "spearman_blockcentred_a_vs_gap": -0.24845265059959507
+ },
+ "S_vs_persona_spearman_median": {
+  "v333": {
+   "party_strength": 0.08195596906948113,
+   "ideology_extremity": 0.054663258751044386,
+   "age": 0.006423106686940276,
+   "education": -0.0010042009016191372
+  },
+  "v344": {
+   "party_strength": 0.07203029283409172,
+   "ideology_extremity": 0.08625727442091544,
+   "age": 0.035360021120468176,
+   "education": 0.03125555024812208
+  },
+  "v346": {
+   "party_strength": -0.0411522109987405,
+   "ideology_extremity": -0.056314479161230606,
+   "age": -0.01783214527951767,
+   "education": -0.02155875523976406
+  },
+  "v351": {
+   "party_strength": 0.14004564811201067,
+   "ideology_extremity": 0.213697650903148,
+   "age": 0.0022589481931366722,
+   "education": 0.03534768031649121
+  },
+  "v352": {
+   "party_strength": 0.023534539404890288,
+   "ideology_extremity": 0.07181460909870412,
+   "age": 0.010805253166019513,
+   "education": 0.0881794906122845
+  },
+  "v341": {
+   "party_strength": 0.04228536919286806,
+   "ideology_extremity": 0.04911900697846433,
+   "age": 0.018541721917763945,
+   "education": 0.0007591849318109293
+  },
+  "v353": {},
+  "v355": {
+   "party_strength": 0.158341359763217,
+   "ideology_extremity": 0.24216146338841926,
+   "age": 0.019630343766931648,
+   "education": -0.1018919926261387
+  },
+  "ipipneo": {
+   "history_atypicality": 0.30987983574974337,
+   "history_extremity": 0.17781985114456142
+  }
+ }
+}
