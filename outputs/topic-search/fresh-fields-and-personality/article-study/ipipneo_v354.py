@@ -105,14 +105,20 @@ def run():
     m_ = json.loads(MAN.read_text()); z = np.load(W / "forecasts.npz"); assert hashlib.sha256((W / "forecasts.npz").read_bytes()).hexdigest() == m_["forecasts_sha256"]; assert not OUT.exists(), "single run"
     te, ca = people(); Yt = targets("test").iloc[:, 1:].to_numpy(float); Yc = targets("cal").iloc[:, 1:].to_numpy(float)
     assert (targets("test").case.to_numpy() == z["test_case"]).all()
+    res = analyse({mm: z[f"{mm}|test"] for mm in (*MODELS, "ensemble9")}, {mm: z[f"{mm}|cal"] for mm in (*MODELS, "ensemble9")}, Yt, Yc, te.iloc[:, 1:].to_numpy(float), ca.iloc[:, 1:].to_numpy(float))
+    res |= {"plan": "v3.54", "status": "pre-registered, single run", "n_test": len(te)}
+    OUT.write_text(json.dumps(res, indent=1, default=float) + "\n"); print(json.dumps({k: res[k] for k in ("H71", "H72", "H73")}, indent=1))
+    for mm, r in res["models"].items(): print(mm, round(r["mse_none"], 4), {k: round(v, 4) for k, v in r["100"].items() if isinstance(v, float)})
+def analyse(PT, PC, Yt, Yc, Ht, Hc):
+    """Pure analysis used by run() and by the calibration-only smoke test."""
     T = len(TGT); dom = TGT["domain"].to_numpy(); fac = TGT["Key"].to_numpy(); sib = np.array([np.where((fac == fac[i]) & (np.arange(T) != i))[0][0] for i in range(T)])
-    Ht = te.iloc[:, 1:].to_numpy(float); hk = HIST["Key"].to_numpy()
+    hk = HIST["Key"].to_numpy()
     ev = lambda P: (P * np.arange(1, 6)).sum(-1)
     # facet-score rival: the person's mean on the two history items of the same facet (raw scale, keyed direction), flipped for reverse-keyed targets
     hk_rev = HIST["rev"].to_numpy(); trev = TGT["rev"].to_numpy()
     def fscore(H):
         Hk = np.where(hk_rev, 6 - H, H); f_ = np.stack([Hk[:, hk == fac[i]].mean(1) for i in range(T)], 1); return np.where(trev, 6 - f_, f_)
-    fs, fs_cal = fscore(Ht), fscore(ca.iloc[:, 1:].to_numpy(float))
+    fs, fs_cal = fscore(Ht), fscore(Hc)
     def corr(Rc, kind):
         """Leave-one-item-out correction for every target item from calibration residuals Rc (people x items)."""
         mu = Rc.mean(0); out = np.zeros(T)
@@ -133,13 +139,13 @@ def run():
     def pp(pred): return ((pred - Yt) ** 2).mean(1)
     def boot(d):
         rb = np.random.default_rng(42).integers(len(d), size=(10000, len(d))); return [float(d.mean()), *np.quantile(d[rb].mean(1), [.025, .975]).tolist()]
-    rng = np.random.default_rng(5454); res = {"plan": "v3.54", "status": "pre-registered, single run", "n_test": len(te), "models": {}}
+    rng = np.random.default_rng(5454); res = {"models": {}}; nT, nC = len(Yt), len(Yc)
     KINDS = ("none", "global", "domain", "facet", "multilevel")
-    for mm in (*MODELS, "ensemble9"):
-        Et, Ec = ev(z[f"{mm}|test"]), ev(z[f"{mm}|cal"]); r = {"mse_none": float(pp(Et).mean())}; L = {N: {k: np.zeros(len(te)) for k in KINDS} for N in (50, 100, 200)}; LR = {N: np.zeros(len(te)) for N in (50, 100, 200)}
+    for mm in PT:
+        Et, Ec = ev(PT[mm]), ev(PC[mm]); r = {"mse_none": float(pp(Et).mean())}; L = {N: {k: np.zeros(nT) for k in KINDS} for N in (50, 100, 200)}; LR = {N: np.zeros(nT) for N in (50, 100, 200)}
         for N in (50, 100, 200):
             for s in range(40):
-                ix = rng.choice(len(ca), N, replace=False); Rc = Yc[ix] - Ec[ix]
+                ix = rng.choice(nC, N, replace=False); Rc = Yc[ix] - Ec[ix]
                 for k in KINDS: L[N][k] += pp(Et + corr(Rc, k)) / 40
                 # rival: the person's facet score, shifted per item by the N people's mean (answer - facet score) on the SIBLING item of the facet
                 LR[N] += pp(fs + np.array([(Yc[ix, sib[i]] - fs_cal[ix, sib[i]]).mean() for i in range(T)])) / 40
@@ -153,9 +159,16 @@ def run():
     c72 = sum((R[x]["100"]["multilevel_minus_best_single"] <= 0.005) and (R[x]["100"]["multilevel_minus_none"][2] < 0) for x in nine)
     res["H72"] = {"count": int(c72), "verdict": "confirmed" if c72 >= 7 else "refuted"}
     res["H73"] = {"ensemble": R["ensemble9"]["100"]["multilevel_minus_rival"], "verdict": "confirmed" if R["ensemble9"]["100"]["multilevel_minus_rival"][2] < 0 else "refuted"}
-    OUT.write_text(json.dumps(res, indent=1, default=float) + "\n"); print(json.dumps({k: res[k] for k in ("H71", "H72", "H73")}, indent=1))
-    for mm, r in R.items(): print(mm, round(r["mse_none"], 4), {k: round(v, 4) for k, v in r["100"].items() if isinstance(v, float)})
+    return res
+
 if __name__ == "__main__":
     c_ = sys.argv[1]
     if c_ == "collect": collect(int(sys.argv[2]), int(sys.argv[3]))
+    elif c_ == "smoke":
+        # calibration people only: first 200 as pseudo-test, last 200 as pseudo-calibration; no test target is read
+        _, ca = people(); C = {json.loads(l)["key"]: json.loads(l) for p in W.glob("cache-*.jsonl") for l in p.open()}; Yc = targets("cal").iloc[:, 1:].to_numpy(float); H = ca.iloc[:, 1:].to_numpy(float)
+        P = {m: np.array([np.asarray(C[f"{m}|cal|{int(r.case)}"]["probs"]) if C.get(f"{m}|cal|{int(r.case)}", {}).get("probs") else np.full((len(TGT), 5), .2) for _, r in ca.iterrows()]) for m in MODELS}
+        P["ensemble9"] = np.mean([P[m] for m in MODELS], 0)
+        r = analyse({m: v[:200] for m, v in P.items()}, {m: v[200:] for m, v in P.items()}, Yc[:200], Yc[200:], H[:200], H[200:])
+        print("SMOKE (calibration only)", json.dumps({k: r[k] for k in ("H71", "H72", "H73")})); print({m: {k: round(v, 3) for k, v in x["100"].items() if isinstance(v, float)} for m, x in list(r["models"].items())[:2]})
     else: {"check": check, "manifest": manifest, "run": run}[c_]()
