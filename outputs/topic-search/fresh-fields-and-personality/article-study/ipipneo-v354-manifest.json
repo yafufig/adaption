@@ -1,0 +1,104 @@
+{
+ "block": "IPIP-NEO-120 subset, multilevel rectification (sealed)",
+ "plan": "input/ideas/text-vs-cohort-plan-v3.54.md",
+ "targets_seen": false,
+ "gate": {
+  "qwen3.5-397b|test": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "deepseek-v4-flash|test": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "glm-5.2|test": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "gemma-4-31b-it|test": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "qwen3.8-27b|test": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "glm-5.3-flash|test": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "gemma-4-26b-a4b-it|test": {
+   "missing": 0,
+   "invalid": 117,
+   "passed": false
+  },
+  "nemotron-SEA-LION-v4.8-120b-a12b|test": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "qwen-SEA-LION-v5-397b-a17b-plus|test": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "qwen3.5-397b|cal": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "deepseek-v4-flash|cal": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "glm-5.2|cal": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "gemma-4-31b-it|cal": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "qwen3.8-27b|cal": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "glm-5.3-flash|cal": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "gemma-4-26b-a4b-it|cal": {
+   "missing": 0,
+   "invalid": 70,
+   "passed": false
+  },
+  "nemotron-SEA-LION-v4.8-120b-a12b|cal": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "qwen-SEA-LION-v5-397b-a17b-plus|cal": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  }
+ },
+ "forecasts_sha256": "c4034ea3d1942ba095347aaf3c351d451fa4cbdc972fa725396799059d745d50",
+ "code_sha256": {
+  "ipipneo_v354.py": "e004ba871641970a7068fdb27195d2ee41e7615f4e0030e33cf963cc5b00a79b",
+  "ipip5_access.py": "5bc2550ff52732f8a932e9887b603df9b25701847b6004f87ffdc6faab35d6d1"
+ },
+ "data_sha256": "1bbb7189f5f0f2883bb4493f956cf639178c5c8ee95319fd3881f6d9d2f189a3",
+ "written": "2026-12-13 14:40:46"
+}
