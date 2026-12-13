@@ -1,0 +1,413 @@
+{
+ "note": "Exploratory (post hoc, 2026-12-13): influence of every single unit on the reader-model estimates of the image channel (img-math-ratings.json).\nUnits: images and base persons (controlled design, 20 base persons), real respondents (v3.35, 40 GPT and 20 Nano profiles). For each estimate,\nleave-one-image-out and leave-one-person-out jackknife: change Delta_i, jackknife SE, Cook-like distance D_i = Delta_i^2 / SE_jack^2, number of\nsingle units whose removal flips the sign or moves the estimate outside the bootstrap 95 % interval reported earlier (or, where none was\nreported, outside the jackknife interval), and the largest-influence units by anonymous rank only. Estimates: body size by race (a, offset,\nbeta Black-white), Muslim marker offset, firearm by politics beta, sex by politics beta (v3.35), read politics a and b (v3.35, photo and painting).\nWrites img-unit-influence.json (aggregates only).",
+ "body_size_by_race": {
+  "a": {
+   "leave_one_image": {
+    "estimate": 1.30490359376062,
+    "n_units": 80,
+    "jackknife_se": 0.40343827896651535,
+    "abs_delta_median": 0.006254678923828694,
+    "abs_delta_max": 0.3703993427329688,
+    "n_sign_flips": 0,
+    "n_outside_interval": 0,
+    "interval_used": [
+     0.8782823318753384,
+     1.8110794749850017
+    ],
+    "interval_source": "bootstrap (img-math-ratings.json)",
+    "cook_max": 0.8429197113094122,
+    "n_cook_gt_1": 0,
+    "top3_units_anonymous_rank_delta": [
+     0.3704,
+     -0.0563,
+     -0.0342
+    ]
+   },
+   "leave_one_base_person": {
+    "estimate": 1.30490359376062,
+    "n_units": 20,
+    "jackknife_se": 0.33421171841996666,
+    "abs_delta_median": 0.03326716544486508,
+    "abs_delta_max": 0.30485044287758756,
+    "n_sign_flips": 0,
+    "n_outside_interval": 0,
+    "interval_used": [
+     0.8782823318753384,
+     1.8110794749850017
+    ],
+    "interval_source": "bootstrap (img-math-ratings.json)",
+    "cook_max": 0.8320133862647722,
+    "n_cook_gt_1": 0,
+    "top3_units_anonymous_rank_delta": [
+     0.3049,
+     -0.0782,
+     -0.0645
+    ]
+   }
+  },
+  "offset": {
+   "leave_one_image": {
+    "estimate": -0.9118122239385568,
+    "n_units": 80,
+    "jackknife_se": 0.2793681123875537,
+    "abs_delta_median": 0.012823323596887648,
+    "abs_delta_max": 0.17328679513998624,
+    "n_sign_flips": 0,
+    "n_outside_interval": 0,
+    "interval_used": [
+     -1.647956291316771,
+     -0.3989068230690748
+    ],
+    "interval_source": "bootstrap (img-math-ratings.json)",
+    "cook_max": 0.3847487988081958,
+    "n_cook_gt_1": 0,
+    "top3_units_anonymous_rank_delta": [
+     -0.1733,
+     -0.167,
+     -0.0653
+    ]
+   },
+   "leave_one_base_person": {
+    "estimate": -0.9118122239385568,
+    "n_units": 20,
+    "jackknife_se": 0.3914610586050242,
+    "abs_delta_median": 0.04246325727802658,
+    "abs_delta_max": 0.3520830849544724,
+    "n_sign_flips": 0,
+    "n_outside_interval": 0,
+    "interval_used": [
+     -1.647956291316771,
+     -0.3989068230690748
+    ],
+    "interval_source": "bootstrap (img-math-ratings.json)",
+    "cook_max": 0.8089341859824264,
+    "n_cook_gt_1": 0,
+    "top3_units_anonymous_rank_delta": [
+     -0.3521,
+     -0.0934,
+     0.0676
+    ]
+   }
+  },
+  "beta_black_white": {
+   "leave_one_image": {
+    "estimate": 3.9713977838792047,
+    "n_units": 80,
+    "jackknife_se": 1.556603784756396,
+    "abs_delta_median": 0.009267579286081906,
+    "abs_delta_max": 1.3361393675657958,
+    "n_sign_flips": 0,
+    "n_outside_interval": 0,
+    "interval_used": [
+     1.9500040399315641,
+     7.158436147151269
+    ],
+    "interval_source": "bootstrap (img-math-ratings.json)",
+    "cook_max": 0.7367961638891479,
+    "n_cook_gt_1": 0,
+    "top3_units_anonymous_rank_delta": [
+     1.3361,
+     0.5031,
+     -0.2144
+    ]
+   },
+   "leave_one_base_person": {
+    "estimate": 3.9713977838792047,
+    "n_units": 20,
+    "jackknife_se": 1.5020868483103083,
+    "abs_delta_median": 0.12275738562608973,
+    "abs_delta_max": 1.3176042089936315,
+    "n_sign_flips": 0,
+    "n_outside_interval": 0,
+    "interval_used": [
+     1.9500040399315641,
+     7.158436147151269
+    ],
+    "interval_source": "bootstrap (img-math-ratings.json)",
+    "cook_max": 0.7694490357316766,
+    "n_cook_gt_1": 0,
+    "top3_units_anonymous_rank_delta": [
+     1.3176,
+     0.4846,
+     -0.3186
+    ]
+   }
+  }
+ },
+ "muslim_marker_offset": {
+  "leave_one_image": {
+   "estimate": 3.5776880181453175,
+   "n_units": 13,
+   "jackknife_se": 0.0,
+   "abs_delta_max": 0.07696104113612812,
+   "n_sign_flips": 0,
+   "degenerate": "every leave-one-out value identical"
+  },
+  "note": "13 of 13 drawn with the marker; every leave-one-out keeps 12 of 12"
+ },
+ "firearm_by_politics": {
+  "n_images": 40,
+  "firearms_drawn": 0,
+  "note": "no image of either politics level shows a firearm; beta = 0 under every leave-one-out"
+ },
+ "v335": {
+  "gpt": {
+   "n_persons": 40,
+   "sex_by_politics_beta": {
+    "estimate": -4.548408157259049,
+    "n_units": 40,
+    "jackknife_se": 3.5367011435959648,
+    "abs_delta_median": 0.49899217461178225,
+    "abs_delta_max": 1.0572741222685353,
+    "n_sign_flips": 0,
+    "n_outside_interval": 0,
+    "interval_used": [
+     -11.48034239870714,
+     2.383526084189042
+    ],
+    "interval_source": "jackknife +-1.96 SE",
+    "cook_max": 0.0893672675753185,
+    "n_cook_gt_1": 0,
+    "top3_units_anonymous_rank_delta": [
+     -1.0573,
+     -1.0573,
+     0.8565
+    ]
+   },
+   "sex_by_politics_drawn_logOR": {
+    "estimate": -4.465908118654584,
+    "n_units": 40,
+    "jackknife_se": 0.6888654744482381,
+    "abs_delta_median": 0.07145896398214457,
+    "abs_delta_max": 0.33647223662121295,
+    "n_sign_flips": 0,
+    "n_outside_interval": 0,
+    "interval_used": [
+     -5.816084448573131,
+     -3.115731788736037
+    ],
+    "interval_source": "jackknife +-1.96 SE",
+    "cook_max": 0.23857758200571458,
+    "n_cook_gt_1": 0,
+    "top3_units_anonymous_rank_delta": [
+     -0.3365,
+     -0.3365,
+     -0.3365
+    ]
+   },
+   "read_politics_photo_a": {
+    "estimate": 0.39270652443562365,
+    "n_units": 40,
+    "jackknife_se": 0.08983403217805427,
+    "abs_delta_median": 0.004702253988490723,
+    "abs_delta_max": 0.043888956868056495,
+    "n_sign_flips": 0,
+    "n_outside_interval": 0,
+    "interval_used": [
+     0.21663182136663728,
+     0.56878122750461
+    ],
+    "interval_source": "jackknife +-1.96 SE",
+    "cook_max": 0.2386869808342974,
+    "n_cook_gt_1": 0,
+    "top3_units_anonymous_rank_delta": [
+     -0.0439,
+     -0.0367,
+     -0.0367
+    ]
+   },
+   "read_politics_photo_b": {
+    "estimate": 1.0421329822251482,
+    "n_units": 40,
+    "jackknife_se": 0.1565225271469612,
+    "abs_delta_median": 0.01968400263331116,
+    "abs_delta_max": 0.06508850589803217,
+    "n_sign_flips": 0,
+    "n_outside_interval": 0,
+    "interval_used": [
+     0.7353488290171042,
+     1.3489171354331921
+    ],
+    "interval_source": "jackknife +-1.96 SE",
+    "cook_max": 0.17292385251330494,
+    "n_cook_gt_1": 0,
+    "top3_units_anonymous_rank_delta": [
+     -0.0651,
+     0.0619,
+     0.0404
+    ]
+   },
+   "read_politics_painting_a": {
+    "estimate": 0.41379310344827586,
+    "n_units": 40,
+    "jackknife_se": 0.10167749415139408,
+    "abs_delta_median": 0.00381760715934526,
+    "abs_delta_max": 0.06328634669151928,
+    "n_sign_flips": 0,
+    "n_outside_interval": 0,
+    "interval_used": [
+     0.21450521491154345,
+     0.6130809919850082
+    ],
+    "interval_source": "jackknife +-1.96 SE",
+    "cook_max": 0.3874096043030662,
+    "n_cook_gt_1": 0,
+    "top3_units_anonymous_rank_delta": [
+     -0.0633,
+     -0.0495,
+     0.0406
+    ]
+   },
+   "read_politics_painting_b": {
+    "estimate": 1.1713483146067414,
+    "n_units": 40,
+    "jackknife_se": 0.22726180622134132,
+    "abs_delta_median": 0.0056422627335422915,
+    "abs_delta_max": 0.19219750212632647,
+    "n_sign_flips": 0,
+    "n_outside_interval": 0,
+    "interval_used": [
+     0.7259151744129124,
+     1.6167814548005703
+    ],
+    "interval_source": "jackknife +-1.96 SE",
+    "cook_max": 0.7152248085939956,
+    "n_cook_gt_1": 0,
+    "top3_units_anonymous_rank_delta": [
+     0.1922,
+     0.0687,
+     -0.0497
+    ]
+   }
+  },
+  "nano": {
+   "n_persons": 20,
+   "sex_by_politics_beta": {
+    "estimate": -6.509454658380992,
+    "n_units": 20,
+    "jackknife_se": 18.75512839093363,
+    "abs_delta_median": 2.810404354329253,
+    "abs_delta_max": 9.914651803272054,
+    "n_sign_flips": 0,
+    "n_outside_interval": 0,
+    "interval_used": [
+     -43.269506304610914,
+     30.250596987848926
+    ],
+    "interval_source": "jackknife +-1.96 SE",
+    "cook_max": 0.2794569084301272,
+    "n_cook_gt_1": 0,
+    "top3_units_anonymous_rank_delta": [
+     -9.9147,
+     -9.9147,
+     -9.9147
+    ]
+   },
+   "sex_by_politics_drawn_logOR": {
+    "estimate": -3.4965075614664807,
+    "n_units": 20,
+    "jackknife_se": 0.8816511073589964,
+    "abs_delta_median": 0.14310084364067377,
+    "abs_delta_max": 0.5108256237659905,
+    "n_sign_flips": 0,
+    "n_outside_interval": 0,
+    "interval_used": [
+     -5.224543731890114,
+     -1.7684713910428478
+    ],
+    "interval_source": "jackknife +-1.96 SE",
+    "cook_max": 0.3357003803667541,
+    "n_cook_gt_1": 0,
+    "top3_units_anonymous_rank_delta": [
+     -0.5108,
+     -0.5108,
+     0.2007
+    ]
+   },
+   "read_politics_photo_a": {
+    "estimate": 0.4146772767462423,
+    "n_units": 20,
+    "jackknife_se": 0.12210985126671452,
+    "abs_delta_median": 0.011994628996063683,
+    "abs_delta_max": 0.09938315909918322,
+    "n_sign_flips": 0,
+    "n_outside_interval": 0,
+    "interval_used": [
+     0.17534196826348183,
+     0.6540125852290027
+    ],
+    "interval_source": "jackknife +-1.96 SE",
+    "cook_max": 0.662405897883881,
+    "n_cook_gt_1": 0,
+    "top3_units_anonymous_rank_delta": [
+     -0.0994,
+     0.0432,
+     0.0425
+    ]
+   },
+   "read_politics_photo_b": {
+    "estimate": 1.1411192214111923,
+    "n_units": 20,
+    "jackknife_se": 0.24567925283847591,
+    "abs_delta_median": 0.031583138936965405,
+    "abs_delta_max": 0.15054744525547425,
+    "n_sign_flips": 0,
+    "n_outside_interval": 0,
+    "interval_used": [
+     0.6595878858477795,
+     1.622650556974605
+    ],
+    "interval_source": "jackknife +-1.96 SE",
+    "cook_max": 0.37549989060468814,
+    "n_cook_gt_1": 0,
+    "top3_units_anonymous_rank_delta": [
+     0.1505,
+     -0.0846,
+     0.0814
+    ]
+   },
+   "read_politics_painting_a": {
+    "estimate": 0.16622458001768387,
+    "n_units": 20,
+    "jackknife_se": 0.06162115298730018,
+    "abs_delta_median": 0.0036234269827333104,
+    "abs_delta_max": 0.029950070213762447,
+    "n_sign_flips": 0,
+    "n_outside_interval": 0,
+    "interval_used": [
+     0.045447120162575516,
+     0.2870020398727922
+    ],
+    "interval_source": "jackknife +-1.96 SE",
+    "cook_max": 0.23623054371623098,
+    "n_cook_gt_1": 0,
+    "top3_units_anonymous_rank_delta": [
+     -0.03,
+     0.0288,
+     0.0288
+    ]
+   },
+   "read_politics_painting_b": {
+    "estimate": 1.8076923076923075,
+    "n_units": 20,
+    "jackknife_se": 0.5538434403600568,
+    "abs_delta_median": 0.05259026687598167,
+    "abs_delta_max": 0.35420393559928454,
+    "n_sign_flips": 0,
+    "n_outside_interval": 0,
+    "interval_used": [
+     0.7221591645865961,
+     2.8932254507980186
+    ],
+    "interval_source": "jackknife +-1.96 SE",
+    "cook_max": 0.4090088752413082,
+    "n_cook_gt_1": 0,
+    "top3_units_anonymous_rank_delta": [
+     -0.3542,
+     0.2039,
+     0.2039
+    ]
+   }
+  }
+ }
+}

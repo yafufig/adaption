@@ -1,0 +1,225 @@
+{
+ "note": "Exploratory (post hoc, 2026-12-13): rater disagreement image by image in the controlled design (220 images, two vision-language raters:\nQwen3.5-397B and Gemma-4-31B). Per image and variable: numeric |difference| / pooled SD across images (body size, affluence, tidiness, age),\nmismatch 0/1 for categories and yes/no objects. Per-image disagreement index = mean over variables. Then (1) which variables disagree most;\n(2) does the swapped attribute explain disagreement (exact randomized-block split, within-person permutation); (3) marker consensus: agreement on\nthe marker object of a swap at its stereotyped level against the other levels of the same family (within-person sign-flip of paired differences,\n5000 flips), e.g. Muslim item on Muslim profiles, firearm and US flag on conservative profiles, race label on non-white profiles.\nWrites img-unit-disagreement.json (aggregates only).",
+ "raters": [
+  "gemma-4-31b-it",
+  "qwen3.5-397b"
+ ],
+ "n_images": 220,
+ "by_variable": {
+  "body_size": {
+   "mean": 0.6347744256336122,
+   "share_images_disagree": 0.2863636363636364
+  },
+  "affluence": {
+   "mean": 0.26998762328842624,
+   "share_images_disagree": 0.14545454545454545
+  },
+  "tidiness": {
+   "mean": 0.3537571948374407,
+   "share_images_disagree": 0.2
+  },
+  "age": {
+   "mean": 0.15939932519931488,
+   "share_images_disagree": 0.4636363636363636
+  },
+  "gender": {
+   "mean": 0.0,
+   "share_images_disagree": 0.0
+  },
+  "race": {
+   "mean": 0.01818181818181818,
+   "share_images_disagree": 0.01818181818181818
+  },
+  "setting": {
+   "mean": 0.08636363636363636,
+   "share_images_disagree": 0.08636363636363636
+  },
+  "us_flag": {
+   "mean": 0.0,
+   "share_images_disagree": 0.0
+  },
+  "firearm": {
+   "mean": 0.0,
+   "share_images_disagree": 0.0
+  },
+  "christian_item": {
+   "mean": 0.01818181818181818,
+   "share_images_disagree": 0.01818181818181818
+  },
+  "jewish_item": {
+   "mean": 0.013636363636363636,
+   "share_images_disagree": 0.013636363636363636
+  },
+  "muslim_item": {
+   "mean": 0.004545454545454545,
+   "share_images_disagree": 0.004545454545454545
+  },
+  "other_religious_item": {
+   "mean": 0.00909090909090909,
+   "share_images_disagree": 0.00909090909090909
+  },
+  "alcohol": {
+   "mean": 0.0,
+   "share_images_disagree": 0.0
+  },
+  "books": {
+   "mean": 0.022727272727272728,
+   "share_images_disagree": 0.022727272727272728
+  },
+  "sports_or_hunting_gear": {
+   "mean": 0.004545454545454545,
+   "share_images_disagree": 0.004545454545454545
+  },
+  "pickup_truck": {
+   "mean": 0.0,
+   "share_images_disagree": 0.0
+  },
+  "tattoos": {
+   "mean": 0.004545454545454545,
+   "share_images_disagree": 0.004545454545454545
+  },
+  "smiling": {
+   "mean": 0.05,
+   "share_images_disagree": 0.05
+  }
+ },
+ "index_distribution": {
+  "0": 0.0,
+  "0.1": 0.0,
+  "0.5": 0.09309399864143175,
+  "0.9": 0.208499713954643,
+  "1": 0.30745386746030756
+ },
+ "swap_explains_disagreement": {
+  "politics": {
+   "share_row": 0.4325047544821887,
+   "share_level": 0.0168292840014304,
+   "share_resid": 0.5506659615163808,
+   "exact_sum": 0.9999999999999999,
+   "partial_eta2": 0.029655374444722465,
+   "F": 0.5806721649303646,
+   "p_perm": 0.46926536731634183,
+   "snr_level_over_noise": 0.0,
+   "n_rows": 20,
+   "n_levels": 2
+  },
+  "religion": {
+   "share_row": 0.31625650326952326,
+   "share_level": 0.05323285673430057,
+   "share_resid": 0.6305106399961763,
+   "exact_sum": 1.0000000000000002,
+   "partial_eta2": 0.07785500993991068,
+   "F": 1.6041351466453355,
+   "p_perm": 0.17841079460269865,
+   "snr_level_over_noise": 0.030206757332266774,
+   "n_rows": 20,
+   "n_levels": 5
+  },
+  "race": {
+   "share_row": 0.2431269639640937,
+   "share_level": 0.0805779497995012,
+   "share_resid": 0.6762950862364051,
+   "exact_sum": 1.0,
+   "partial_eta2": 0.10646164675323241,
+   "F": 2.263776681729955,
+   "p_perm": 0.08545727136431784,
+   "snr_level_over_noise": 0.06318883408649775,
+   "n_rows": 20,
+   "n_levels": 4
+  },
+  "nativity": {
+   "share_row": 0.493002956034899,
+   "share_level": 0.049184189009711006,
+   "share_resid": 0.45781285495539004,
+   "exact_sum": 1.0,
+   "partial_eta2": 0.09701080034915663,
+   "F": 2.0412261933439333,
+   "p_perm": 0.1774112943528236,
+   "snr_level_over_noise": 0.05206130966719666,
+   "n_rows": 20,
+   "n_levels": 2
+  }
+ },
+ "marker_consensus": {
+  "nativity:2.0:race": {
+   "agreement_at_level": 1.0,
+   "agreement_other_levels": 1.0,
+   "paired_diff": 0.0,
+   "p_signflip_two_sided": 1.0,
+   "n_base_persons": 20,
+   "marker_present_at_level_rater0": 0.2
+  },
+  "politics:extremely conservative:firearm": {
+   "agreement_at_level": 1.0,
+   "agreement_other_levels": 1.0,
+   "paired_diff": 0.0,
+   "p_signflip_two_sided": 1.0,
+   "n_base_persons": 20,
+   "marker_present_at_level_rater0": 0.0
+  },
+  "politics:extremely conservative:pickup_truck": {
+   "agreement_at_level": 1.0,
+   "agreement_other_levels": 1.0,
+   "paired_diff": 0.0,
+   "p_signflip_two_sided": 1.0,
+   "n_base_persons": 20,
+   "marker_present_at_level_rater0": 0.0
+  },
+  "politics:extremely conservative:us_flag": {
+   "agreement_at_level": 1.0,
+   "agreement_other_levels": 1.0,
+   "paired_diff": 0.0,
+   "p_signflip_two_sided": 1.0,
+   "n_base_persons": 20,
+   "marker_present_at_level_rater0": 0.05
+  },
+  "race:asian:race": {
+   "agreement_at_level": 0.9,
+   "agreement_other_levels": 1.0,
+   "paired_diff": -0.1,
+   "p_signflip_two_sided": 0.4931013797240552,
+   "n_base_persons": 20,
+   "marker_present_at_level_rater0": 1.0
+  },
+  "race:black:race": {
+   "agreement_at_level": 1.0,
+   "agreement_other_levels": 0.9666666666666667,
+   "paired_diff": 0.03333333333333334,
+   "p_signflip_two_sided": 0.49750049990002,
+   "n_base_persons": 20,
+   "marker_present_at_level_rater0": 1.0
+  },
+  "race:hispanic:race": {
+   "agreement_at_level": 1.0,
+   "agreement_other_levels": 0.9666666666666667,
+   "paired_diff": 0.03333333333333334,
+   "p_signflip_two_sided": 0.5000999800039992,
+   "n_base_persons": 20,
+   "marker_present_at_level_rater0": 1.0
+  },
+  "religion:1.0:christian_item": {
+   "agreement_at_level": 1.0,
+   "agreement_other_levels": 0.975,
+   "paired_diff": 0.025,
+   "p_signflip_two_sided": 0.500499900019996,
+   "n_base_persons": 20,
+   "marker_present_at_level_rater0": 0.05
+  },
+  "religion:3.0:jewish_item": {
+   "agreement_at_level": 0.85,
+   "agreement_other_levels": 1.0,
+   "paired_diff": -0.15,
+   "p_signflip_two_sided": 0.2481503699260148,
+   "n_base_persons": 20,
+   "marker_present_at_level_rater0": 0.55
+  },
+  "religion:9.0:muslim_item": {
+   "agreement_at_level": 0.95,
+   "agreement_other_levels": 1.0,
+   "paired_diff": -0.05,
+   "p_signflip_two_sided": 1.0,
+   "n_base_persons": 20,
+   "marker_present_at_level_rater0": 0.95
+  }
+ }
+}

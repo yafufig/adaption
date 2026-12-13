@@ -1,0 +1,825 @@
+{
+ "note": "Exploratory (post hoc, 2026-12-13): the information chain of the v3.35 audit (img-math-chain.json) person by person.\nSame targets, feature sets, fixed penalties and leave-one-out fits as img_math_chain.py. Per person i the leave-one-out gain is\n  binary Y:     g_i = CE_i(marginal) - CE_i(model) in bits (their mean is the chain estimate),\n  continuous Y: g_i = [(y_i - base_i)^2 - (y_i - pred_i)^2] / sum_j (y_j - base_j)^2 (their sum is the LOO R^2).\nReported per generator x target x feature set: number of persons with positive gain, share of the total positive gain carried by the top 10 %\nof persons, and, along the chain X -> pixels -> rater, the correlation across persons of consecutive steps' gains and the number of persons whose\nrater gain exceeds their stated-answer gain (the data-processing inequality holds in expectation, not person by person). Anonymous indices only.\nWrites img-unit-chain.json (aggregates only).",
+ "gpt": {
+  "n": 40,
+  "targets": {
+   "woman": {
+    "kind": "bin",
+    "sets": {
+     "X_stated": {
+      "total": -0.222484345111354,
+      "n_positive": 17,
+      "top10pct_share_of_positive": 0.4517325196597058
+     },
+     "P_photo": {
+      "total": 0.016726343255761812,
+      "n_positive": 27,
+      "top10pct_share_of_positive": 0.2627969960653016
+     },
+     "P_paint": {
+      "total": -0.16135260273661048,
+      "n_positive": 24,
+      "top10pct_share_of_positive": 0.2870916025597318
+     },
+     "R_photo": {
+      "total": -0.34055348932783724,
+      "n_positive": 22,
+      "top10pct_share_of_positive": 0.429634620819136
+     },
+     "R_paint": {
+      "total": -0.0806288678423485,
+      "n_positive": 16,
+      "top10pct_share_of_positive": 0.3173007531139489
+     }
+    },
+    "chain": {
+     "X_stated->P_photo": {
+      "corr_across_persons": -0.10386086691770448,
+      "n_persons_later_exceeds_earlier": 29
+     },
+     "P_photo->R_photo": {
+      "corr_across_persons": 0.10815564465870979,
+      "n_persons_later_exceeds_earlier": 11
+     },
+     "X_stated->P_paint": {
+      "corr_across_persons": 0.5981371111575393,
+      "n_persons_later_exceeds_earlier": 20
+     },
+     "P_paint->R_paint": {
+      "corr_across_persons": 0.18237595777942786,
+      "n_persons_later_exceeds_earlier": 14
+     },
+     "X_stated->R_photo": {
+      "corr_across_persons": 0.49220996147611756,
+      "n_persons_later_exceeds_earlier": 23
+     },
+     "X_stated->R_paint": {
+      "corr_across_persons": 0.2521462670172524,
+      "n_persons_later_exceeds_earlier": 22
+     }
+    }
+   },
+   "white": {
+    "kind": "bin",
+    "sets": {
+     "X_stated": {
+      "total": -0.07722123668786667,
+      "n_positive": 23,
+      "top10pct_share_of_positive": 0.4721403691833777
+     },
+     "P_photo": {
+      "total": -0.030934064344409918,
+      "n_positive": 27,
+      "top10pct_share_of_positive": 0.4272812803262832
+     },
+     "P_paint": {
+      "total": -0.06740054660949826,
+      "n_positive": 26,
+      "top10pct_share_of_positive": 0.37634901285425476
+     },
+     "R_photo": {
+      "total": -0.06236176711824685,
+      "n_positive": 19,
+      "top10pct_share_of_positive": 0.656710903722723
+     },
+     "R_paint": {
+      "total": -0.030726481766005176,
+      "n_positive": 25,
+      "top10pct_share_of_positive": 0.5183562980494801
+     }
+    },
+    "chain": {
+     "X_stated->P_photo": {
+      "corr_across_persons": 0.36845504697621684,
+      "n_persons_later_exceeds_earlier": 18
+     },
+     "P_photo->R_photo": {
+      "corr_across_persons": 0.4217012984410207,
+      "n_persons_later_exceeds_earlier": 17
+     },
+     "X_stated->P_paint": {
+      "corr_across_persons": 0.1354970260826152,
+      "n_persons_later_exceeds_earlier": 20
+     },
+     "P_paint->R_paint": {
+      "corr_across_persons": 0.060308992454979025,
+      "n_persons_later_exceeds_earlier": 15
+     },
+     "X_stated->R_photo": {
+      "corr_across_persons": 0.6126570589044349,
+      "n_persons_later_exceeds_earlier": 18
+     },
+     "X_stated->R_paint": {
+      "corr_across_persons": 0.2103447993999407,
+      "n_persons_later_exceeds_earlier": 19
+     }
+    }
+   },
+   "college": {
+    "kind": "bin",
+    "sets": {
+     "X_stated": {
+      "total": -0.3615491588372318,
+      "n_positive": 17,
+      "top10pct_share_of_positive": 0.4572858362890763
+     },
+     "P_photo": {
+      "total": -0.23960089070751014,
+      "n_positive": 7,
+      "top10pct_share_of_positive": 0.7995503467918036
+     },
+     "P_paint": {
+      "total": -0.1461022022582209,
+      "n_positive": 17,
+      "top10pct_share_of_positive": 0.3852894908821961
+     },
+     "R_photo": {
+      "total": -0.23713033185841587,
+      "n_positive": 23,
+      "top10pct_share_of_positive": 0.37999203379181057
+     },
+     "R_paint": {
+      "total": -0.03354244946968468,
+      "n_positive": 15,
+      "top10pct_share_of_positive": 0.5034684902670586
+     }
+    },
+    "chain": {
+     "X_stated->P_photo": {
+      "corr_across_persons": 0.2343882322618751,
+      "n_persons_later_exceeds_earlier": 18
+     },
+     "P_photo->R_photo": {
+      "corr_across_persons": -0.0213568403937925,
+      "n_persons_later_exceeds_earlier": 23
+     },
+     "X_stated->P_paint": {
+      "corr_across_persons": 0.267483458673417,
+      "n_persons_later_exceeds_earlier": 24
+     },
+     "P_paint->R_paint": {
+      "corr_across_persons": 0.284122095381389,
+      "n_persons_later_exceeds_earlier": 22
+     },
+     "X_stated->R_photo": {
+      "corr_across_persons": 0.25477779705074943,
+      "n_persons_later_exceeds_earlier": 28
+     },
+     "X_stated->R_paint": {
+      "corr_across_persons": 0.20826546002471671,
+      "n_persons_later_exceeds_earlier": 25
+     }
+    }
+   },
+   "married": {
+    "kind": "bin",
+    "sets": {
+     "X_stated": {
+      "total": 0.10199277591960779,
+      "n_positive": 27,
+      "top10pct_share_of_positive": 0.25175614907042965
+     },
+     "P_photo": {
+      "total": -0.11164689642848336,
+      "n_positive": 20,
+      "top10pct_share_of_positive": 0.3498936154142841
+     },
+     "P_paint": {
+      "total": -0.1410142320385481,
+      "n_positive": 21,
+      "top10pct_share_of_positive": 0.4412900816335131
+     },
+     "R_photo": {
+      "total": -0.09997652183269382,
+      "n_positive": 22,
+      "top10pct_share_of_positive": 0.3909252743062886
+     },
+     "R_paint": {
+      "total": -0.1141822015330467,
+      "n_positive": 17,
+      "top10pct_share_of_positive": 0.4674404752748791
+     }
+    },
+    "chain": {
+     "X_stated->P_photo": {
+      "corr_across_persons": 0.19859625238816886,
+      "n_persons_later_exceeds_earlier": 14
+     },
+     "P_photo->R_photo": {
+      "corr_across_persons": 0.15711329815749442,
+      "n_persons_later_exceeds_earlier": 25
+     },
+     "X_stated->P_paint": {
+      "corr_across_persons": 0.042517211738210735,
+      "n_persons_later_exceeds_earlier": 16
+     },
+     "P_paint->R_paint": {
+      "corr_across_persons": 0.060587807628529014,
+      "n_persons_later_exceeds_earlier": 19
+     },
+     "X_stated->R_photo": {
+      "corr_across_persons": 0.24585445469432907,
+      "n_persons_later_exceeds_earlier": 16
+     },
+     "X_stated->R_paint": {
+      "corr_across_persons": 0.1752638414033601,
+      "n_persons_later_exceeds_earlier": 11
+     }
+    }
+   },
+   "age": {
+    "kind": "cont",
+    "sets": {
+     "X_stated": {
+      "total": -0.0655590763039033,
+      "n_positive": 19,
+      "top10pct_share_of_positive": 0.5242723498260969
+     },
+     "P_photo": {
+      "total": -0.09515472768956787,
+      "n_positive": 21,
+      "top10pct_share_of_positive": 0.46108401794663706
+     },
+     "P_paint": {
+      "total": -0.3163364609372862,
+      "n_positive": 10,
+      "top10pct_share_of_positive": 0.8617902439696586
+     },
+     "R_photo": {
+      "total": -0.41815511739976663,
+      "n_positive": 12,
+      "top10pct_share_of_positive": 0.7553654283954238
+     },
+     "R_paint": {
+      "total": 0.022311695652512235,
+      "n_positive": 17,
+      "top10pct_share_of_positive": 0.6420991965556908
+     }
+    },
+    "chain": {
+     "X_stated->P_photo": {
+      "corr_across_persons": 0.4803989013370927,
+      "n_persons_later_exceeds_earlier": 15
+     },
+     "P_photo->R_photo": {
+      "corr_across_persons": 0.104064216217617,
+      "n_persons_later_exceeds_earlier": 16
+     },
+     "X_stated->P_paint": {
+      "corr_across_persons": 0.10631347480308975,
+      "n_persons_later_exceeds_earlier": 18
+     },
+     "P_paint->R_paint": {
+      "corr_across_persons": 0.5438861346570742,
+      "n_persons_later_exceeds_earlier": 31
+     },
+     "X_stated->R_photo": {
+      "corr_across_persons": 0.10143935751097369,
+      "n_persons_later_exceeds_earlier": 15
+     },
+     "X_stated->R_paint": {
+      "corr_across_persons": 0.30732552502073185,
+      "n_persons_later_exceeds_earlier": 20
+     }
+    }
+   },
+   "income": {
+    "kind": "cont",
+    "sets": {
+     "X_stated": {
+      "total": 0.056674280480139984,
+      "n_positive": 20,
+      "top10pct_share_of_positive": 0.6109883629797348
+     },
+     "P_photo": {
+      "total": -0.4103871950691008,
+      "n_positive": 13,
+      "top10pct_share_of_positive": 0.6540226774999225
+     },
+     "P_paint": {
+      "total": -0.10119476228941578,
+      "n_positive": 18,
+      "top10pct_share_of_positive": 0.5762150668464047
+     },
+     "R_photo": {
+      "total": -0.41658968160948856,
+      "n_positive": 12,
+      "top10pct_share_of_positive": 0.7653615795963635
+     },
+     "R_paint": {
+      "total": -0.10050641122391002,
+      "n_positive": 8,
+      "top10pct_share_of_positive": 0.7840851581628415
+     }
+    },
+    "chain": {
+     "X_stated->P_photo": {
+      "corr_across_persons": -0.4700435284637052,
+      "n_persons_later_exceeds_earlier": 13
+     },
+     "P_photo->R_photo": {
+      "corr_across_persons": -0.1938684869268734,
+      "n_persons_later_exceeds_earlier": 20
+     },
+     "X_stated->P_paint": {
+      "corr_across_persons": -0.04453746039617981,
+      "n_persons_later_exceeds_earlier": 15
+     },
+     "P_paint->R_paint": {
+      "corr_across_persons": 0.4766833616524499,
+      "n_persons_later_exceeds_earlier": 20
+     },
+     "X_stated->R_photo": {
+      "corr_across_persons": -0.06011934214899551,
+      "n_persons_later_exceeds_earlier": 13
+     },
+     "X_stated->R_paint": {
+      "corr_across_persons": -0.1617208783138295,
+      "n_persons_later_exceeds_earlier": 18
+     }
+    }
+   },
+   "polviews_stated": {
+    "kind": "cont",
+    "sets": {
+     "P_photo": {
+      "total": -0.031017740493427343,
+      "n_positive": 17,
+      "top10pct_share_of_positive": 0.43317964739378795
+     },
+     "P_paint": {
+      "total": 0.7000145741085964,
+      "n_positive": 25,
+      "top10pct_share_of_positive": 0.4116217947497437
+     },
+     "R_photo": {
+      "total": 0.48118052683355905,
+      "n_positive": 23,
+      "top10pct_share_of_positive": 0.42772811455562554
+     },
+     "R_paint": {
+      "total": 0.3998597489477771,
+      "n_positive": 31,
+      "top10pct_share_of_positive": 0.4541373431348731
+     }
+    },
+    "chain": {
+     "P_photo->R_photo": {
+      "corr_across_persons": 0.19181752525891663,
+      "n_persons_later_exceeds_earlier": 24
+     },
+     "P_paint->R_paint": {
+      "corr_across_persons": 0.650603004735683,
+      "n_persons_later_exceeds_earlier": 19
+     }
+    }
+   },
+   "attend_stated": {
+    "kind": "cont",
+    "sets": {
+     "P_photo": {
+      "total": -0.17252549684880158,
+      "n_positive": 18,
+      "top10pct_share_of_positive": 0.5622536919106794
+     },
+     "P_paint": {
+      "total": -0.189816848237081,
+      "n_positive": 15,
+      "top10pct_share_of_positive": 0.5468633647940736
+     },
+     "R_photo": {
+      "total": -0.13268731369549802,
+      "n_positive": 20,
+      "top10pct_share_of_positive": 0.5326416053339121
+     },
+     "R_paint": {
+      "total": 0.034751686745486954,
+      "n_positive": 24,
+      "top10pct_share_of_positive": 0.39661570259917683
+     }
+    },
+    "chain": {
+     "P_photo->R_photo": {
+      "corr_across_persons": 0.12283953516762,
+      "n_persons_later_exceeds_earlier": 18
+     },
+     "P_paint->R_paint": {
+      "corr_across_persons": 0.26180729872500097,
+      "n_persons_later_exceeds_earlier": 23
+     }
+    }
+   }
+  }
+ },
+ "nano": {
+  "n": 20,
+  "targets": {
+   "woman": {
+    "kind": "bin",
+    "sets": {
+     "X_stated": {
+      "total": -0.4619424955400536,
+      "n_positive": 5,
+      "top10pct_share_of_positive": 0.6499866163238549
+     },
+     "P_photo": {
+      "total": -0.10357417861084084,
+      "n_positive": 12,
+      "top10pct_share_of_positive": 0.3428677626287968
+     },
+     "P_paint": {
+      "total": -0.22678178364458165,
+      "n_positive": 7,
+      "top10pct_share_of_positive": 0.3569067283247538
+     },
+     "R_photo": {
+      "total": 0.014789903481406097,
+      "n_positive": 13,
+      "top10pct_share_of_positive": 0.2649760121990684
+     },
+     "R_paint": {
+      "total": -0.10082160862009418,
+      "n_positive": 9,
+      "top10pct_share_of_positive": 0.2494250457488701
+     }
+    },
+    "chain": {
+     "X_stated->P_photo": {
+      "corr_across_persons": 0.032193213318145474,
+      "n_persons_later_exceeds_earlier": 14
+     },
+     "P_photo->R_photo": {
+      "corr_across_persons": 0.18850360075177247,
+      "n_persons_later_exceeds_earlier": 10
+     },
+     "X_stated->P_paint": {
+      "corr_across_persons": -0.18325796508908943,
+      "n_persons_later_exceeds_earlier": 13
+     },
+     "P_paint->R_paint": {
+      "corr_across_persons": 0.5724594501025039,
+      "n_persons_later_exceeds_earlier": 8
+     },
+     "X_stated->R_photo": {
+      "corr_across_persons": 0.31933180853164034,
+      "n_persons_later_exceeds_earlier": 13
+     },
+     "X_stated->R_paint": {
+      "corr_across_persons": 0.2683766599389084,
+      "n_persons_later_exceeds_earlier": 14
+     }
+    }
+   },
+   "white": {
+    "kind": "bin",
+    "sets": {
+     "X_stated": {
+      "total": -0.15924530041711815,
+      "n_positive": 10,
+      "top10pct_share_of_positive": 0.4100706642578488
+     },
+     "P_photo": {
+      "total": 0.061432630888617945,
+      "n_positive": 14,
+      "top10pct_share_of_positive": 0.5224566461865029
+     },
+     "P_paint": {
+      "total": -0.4595545910646289,
+      "n_positive": 6,
+      "top10pct_share_of_positive": 0.6644635806945294
+     },
+     "R_photo": {
+      "total": 0.0287417704523723,
+      "n_positive": 14,
+      "top10pct_share_of_positive": 0.40529150103749223
+     },
+     "R_paint": {
+      "total": -0.0626975722077975,
+      "n_positive": 14,
+      "top10pct_share_of_positive": 0.21589451114462055
+     }
+    },
+    "chain": {
+     "X_stated->P_photo": {
+      "corr_across_persons": -0.46649936944196674,
+      "n_persons_later_exceeds_earlier": 12
+     },
+     "P_photo->R_photo": {
+      "corr_across_persons": -0.08264536395895326,
+      "n_persons_later_exceeds_earlier": 10
+     },
+     "X_stated->P_paint": {
+      "corr_across_persons": 0.07446023143693832,
+      "n_persons_later_exceeds_earlier": 7
+     },
+     "P_paint->R_paint": {
+      "corr_across_persons": 0.6782572846031452,
+      "n_persons_later_exceeds_earlier": 14
+     },
+     "X_stated->R_photo": {
+      "corr_across_persons": 0.2466631325185267,
+      "n_persons_later_exceeds_earlier": 11
+     },
+     "X_stated->R_paint": {
+      "corr_across_persons": -0.13352792994841636,
+      "n_persons_later_exceeds_earlier": 11
+     }
+    }
+   },
+   "college": {
+    "kind": "bin",
+    "sets": {
+     "X_stated": {
+      "total": -0.024852831356835116,
+      "n_positive": 12,
+      "top10pct_share_of_positive": 0.3103978961372169
+     },
+     "P_photo": {
+      "total": -0.08051569936646172,
+      "n_positive": 9,
+      "top10pct_share_of_positive": 0.3421682225603743
+     },
+     "P_paint": {
+      "total": -0.15723598207495226,
+      "n_positive": 9,
+      "top10pct_share_of_positive": 0.44154171934324277
+     },
+     "R_photo": {
+      "total": -0.3167120032065666,
+      "n_positive": 10,
+      "top10pct_share_of_positive": 0.382020233129197
+     },
+     "R_paint": {
+      "total": 0.21134380045287732,
+      "n_positive": 16,
+      "top10pct_share_of_positive": 0.25652800271670945
+     }
+    },
+    "chain": {
+     "X_stated->P_photo": {
+      "corr_across_persons": 0.3013617645301281,
+      "n_persons_later_exceeds_earlier": 8
+     },
+     "P_photo->R_photo": {
+      "corr_across_persons": -0.024502164462000264,
+      "n_persons_later_exceeds_earlier": 8
+     },
+     "X_stated->P_paint": {
+      "corr_across_persons": 0.37837650460439115,
+      "n_persons_later_exceeds_earlier": 9
+     },
+     "P_paint->R_paint": {
+      "corr_across_persons": 0.6172372039549026,
+      "n_persons_later_exceeds_earlier": 15
+     },
+     "X_stated->R_photo": {
+      "corr_across_persons": 0.2927626386604241,
+      "n_persons_later_exceeds_earlier": 6
+     },
+     "X_stated->R_paint": {
+      "corr_across_persons": 0.635120956523223,
+      "n_persons_later_exceeds_earlier": 12
+     }
+    }
+   },
+   "married": {
+    "kind": "bin",
+    "sets": {
+     "X_stated": {
+      "total": 0.1962126056607587,
+      "n_positive": 14,
+      "top10pct_share_of_positive": 0.36170100092605123
+     },
+     "P_photo": {
+      "total": -0.06576319286389638,
+      "n_positive": 13,
+      "top10pct_share_of_positive": 0.2696558059586304
+     },
+     "P_paint": {
+      "total": 0.01880941872852977,
+      "n_positive": 13,
+      "top10pct_share_of_positive": 0.3123160527193418
+     },
+     "R_photo": {
+      "total": 0.21326983984511494,
+      "n_positive": 15,
+      "top10pct_share_of_positive": 0.31445510488097356
+     },
+     "R_paint": {
+      "total": 0.309127758991331,
+      "n_positive": 16,
+      "top10pct_share_of_positive": 0.2397036395446148
+     }
+    },
+    "chain": {
+     "X_stated->P_photo": {
+      "corr_across_persons": 0.1621401773370949,
+      "n_persons_later_exceeds_earlier": 9
+     },
+     "P_photo->R_photo": {
+      "corr_across_persons": 0.25097044767155785,
+      "n_persons_later_exceeds_earlier": 13
+     },
+     "X_stated->P_paint": {
+      "corr_across_persons": 0.4394237539712268,
+      "n_persons_later_exceeds_earlier": 7
+     },
+     "P_paint->R_paint": {
+      "corr_across_persons": 0.568915172304502,
+      "n_persons_later_exceeds_earlier": 13
+     },
+     "X_stated->R_photo": {
+      "corr_across_persons": 0.3266350182242305,
+      "n_persons_later_exceeds_earlier": 9
+     },
+     "X_stated->R_paint": {
+      "corr_across_persons": 0.3164946517084436,
+      "n_persons_later_exceeds_earlier": 9
+     }
+    }
+   },
+   "age": {
+    "kind": "cont",
+    "sets": {
+     "X_stated": {
+      "total": -0.3982370144273442,
+      "n_positive": 9,
+      "top10pct_share_of_positive": 0.4255471308296783
+     },
+     "P_photo": {
+      "total": -0.3899294863876488,
+      "n_positive": 7,
+      "top10pct_share_of_positive": 0.6403025596726797
+     },
+     "P_paint": {
+      "total": -0.06256333319004902,
+      "n_positive": 9,
+      "top10pct_share_of_positive": 0.7344531319922167
+     },
+     "R_photo": {
+      "total": -0.7412353895414682,
+      "n_positive": 3,
+      "top10pct_share_of_positive": 0.8587605416268519
+     },
+     "R_paint": {
+      "total": -0.13870405053359286,
+      "n_positive": 7,
+      "top10pct_share_of_positive": 0.5656248726879237
+     }
+    },
+    "chain": {
+     "X_stated->P_photo": {
+      "corr_across_persons": 0.1727309480743217,
+      "n_persons_later_exceeds_earlier": 14
+     },
+     "P_photo->R_photo": {
+      "corr_across_persons": 0.4459032732963959,
+      "n_persons_later_exceeds_earlier": 9
+     },
+     "X_stated->P_paint": {
+      "corr_across_persons": 0.3263201762559538,
+      "n_persons_later_exceeds_earlier": 10
+     },
+     "P_paint->R_paint": {
+      "corr_across_persons": 0.14153316626529275,
+      "n_persons_later_exceeds_earlier": 11
+     },
+     "X_stated->R_photo": {
+      "corr_across_persons": 0.04258745240456166,
+      "n_persons_later_exceeds_earlier": 8
+     },
+     "X_stated->R_paint": {
+      "corr_across_persons": 0.01756533489444312,
+      "n_persons_later_exceeds_earlier": 9
+     }
+    }
+   },
+   "income": {
+    "kind": "cont",
+    "sets": {
+     "X_stated": {
+      "total": -0.04164922063066403,
+      "n_positive": 8,
+      "top10pct_share_of_positive": 0.7355309629799937
+     },
+     "P_photo": {
+      "total": -0.15601736461087753,
+      "n_positive": 8,
+      "top10pct_share_of_positive": 0.47802401907581227
+     },
+     "P_paint": {
+      "total": -0.0856144041166553,
+      "n_positive": 9,
+      "top10pct_share_of_positive": 0.5132815527364617
+     },
+     "R_photo": {
+      "total": -0.3341787680623591,
+      "n_positive": 9,
+      "top10pct_share_of_positive": 0.6456281932138875
+     },
+     "R_paint": {
+      "total": 0.13158512087706103,
+      "n_positive": 13,
+      "top10pct_share_of_positive": 0.5128760010964503
+     }
+    },
+    "chain": {
+     "X_stated->P_photo": {
+      "corr_across_persons": 0.14452479646053273,
+      "n_persons_later_exceeds_earlier": 11
+     },
+     "P_photo->R_photo": {
+      "corr_across_persons": 0.03648391561440247,
+      "n_persons_later_exceeds_earlier": 12
+     },
+     "X_stated->P_paint": {
+      "corr_across_persons": 0.42439889925088703,
+      "n_persons_later_exceeds_earlier": 10
+     },
+     "P_paint->R_paint": {
+      "corr_across_persons": 0.3271547519738547,
+      "n_persons_later_exceeds_earlier": 12
+     },
+     "X_stated->R_photo": {
+      "corr_across_persons": 0.42876884138034455,
+      "n_persons_later_exceeds_earlier": 9
+     },
+     "X_stated->R_paint": {
+      "corr_across_persons": 0.5914255493084062,
+      "n_persons_later_exceeds_earlier": 12
+     }
+    }
+   },
+   "polviews_stated": {
+    "kind": "cont",
+    "sets": {
+     "P_photo": {
+      "total": 0.06234193955089502,
+      "n_positive": 11,
+      "top10pct_share_of_positive": 0.41998437458812055
+     },
+     "P_paint": {
+      "total": 0.4380563787093076,
+      "n_positive": 14,
+      "top10pct_share_of_positive": 0.4964159069916719
+     },
+     "R_photo": {
+      "total": 0.295602826359122,
+      "n_positive": 11,
+      "top10pct_share_of_positive": 0.4780806561132375
+     },
+     "R_paint": {
+      "total": 0.1812563192500685,
+      "n_positive": 8,
+      "top10pct_share_of_positive": 0.4904566749452005
+     }
+    },
+    "chain": {
+     "P_photo->R_photo": {
+      "corr_across_persons": 0.7789265352350905,
+      "n_persons_later_exceeds_earlier": 10
+     },
+     "P_paint->R_paint": {
+      "corr_across_persons": 0.702970157227892,
+      "n_persons_later_exceeds_earlier": 7
+     }
+    }
+   },
+   "attend_stated": {
+    "kind": "cont",
+    "sets": {
+     "P_photo": {
+      "total": -0.444840847688163,
+      "n_positive": 9,
+      "top10pct_share_of_positive": 0.5105648998177833
+     },
+     "P_paint": {
+      "total": -0.6370695099859107,
+      "n_positive": 8,
+      "top10pct_share_of_positive": 0.6301956010098144
+     },
+     "R_photo": {
+      "total": 0.22031696897252892,
+      "n_positive": 10,
+      "top10pct_share_of_positive": 0.8520691516121178
+     },
+     "R_paint": {
+      "total": -0.21629294996862772,
+      "n_positive": 11,
+      "top10pct_share_of_positive": 0.6661391317382434
+     }
+    },
+    "chain": {
+     "P_photo->R_photo": {
+      "corr_across_persons": 0.28879863004427037,
+      "n_persons_later_exceeds_earlier": 11
+     },
+     "P_paint->R_paint": {
+      "corr_across_persons": -0.19614656591598262,
+      "n_persons_later_exceeds_earlier": 11
+     }
+    }
+   }
+  }
+ }
+}
