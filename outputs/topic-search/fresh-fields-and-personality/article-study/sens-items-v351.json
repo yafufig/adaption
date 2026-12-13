@@ -1,0 +1,136 @@
+{
+ "note": "Post hoc sensitivity (2026-12-13): repeat the key v3.51 and v3.52 quantities without the items whose 2024 answers had been read as inputs in\nv3.34 (v3.51: helppoor, helpsick, eqwlth; v3.52: helpnot). v3.51: H60/H61 counts (registered logit curve). v3.52: level-corrected crossover N*,\ngap N* against the better of logit and raw difference, and the H66 difference at N = 100 with a person bootstrap. 40 subsamples per size.",
+ "dropped": [
+  "eqwlth",
+  "helppoor",
+  "helpsick"
+ ],
+ "models": {
+  "qwen3.5-397b": {
+   "ind": 210.69508504653462,
+   "gap_logit": 2089.77795785671,
+   "gap_best": 833.8181006103326,
+   "marg_note": null,
+   "ind_level_cross": 1065.6830261746372,
+   "h66": [
+    -0.038234830177595464,
+    -0.04479258764651657,
+    -0.03168176002431563
+   ]
+  },
+  "deepseek-v4-flash": {
+   "ind": 50.95395524930433,
+   "gap_logit": 92.77225150217087,
+   "gap_best": 59.046116518582366,
+   "marg_note": null,
+   "ind_level_cross": 168.8414393010078,
+   "h66": [
+    -0.007861476738364204,
+    -0.01104330134363292,
+    -0.004654107940885153
+   ]
+  },
+  "glm-5.2": {
+   "ind": 102.76234655859191,
+   "gap_logit": 1294.7817469861575,
+   "gap_best": 442.09414915008557,
+   "marg_note": null,
+   "ind_level_cross": 1089.0339401936494,
+   "h66": [
+    -0.037954697852332756,
+    -0.043607481293122495,
+    -0.03219124603206078
+   ]
+  },
+  "gemma-4-31b-it": {
+   "ind": 33.06752215534577,
+   "gap_logit": 486.2989829261066,
+   "gap_best": 158.98786987200126,
+   "marg_note": null,
+   "ind_level_cross": 672.2023243526834,
+   "h66": [
+    -0.03147680387414868,
+    -0.037642075212375746,
+    -0.025049545994638267
+   ]
+  },
+  "qwen3.8-27b": {
+   "ind": 20.0,
+   "gap_logit": 257.49057432908404,
+   "gap_best": 100.96293004646377,
+   "marg_note": null,
+   "ind_level_cross": 407.21958561340995,
+   "h66": [
+    -0.021287025015888042,
+    -0.025694300957192332,
+    -0.016909654439663836
+   ]
+  },
+  "glm-5.3-flash": {
+   "ind": 78.58191263785682,
+   "gap_logit": 249.51300867280662,
+   "gap_best": 99.13056862158557,
+   "marg_note": null,
+   "ind_level_cross": 469.5855401184731,
+   "h66": [
+    -0.023708650524676488,
+    -0.027248668121091356,
+    -0.02015491920778349
+   ]
+  },
+  "gemma-4-26b-a4b-it": {
+   "ind": 20.0,
+   "gap_logit": 235.80049235998888,
+   "gap_best": 96.37172107523088,
+   "marg_note": null,
+   "ind_level_cross": 363.30467835795633,
+   "h66": [
+    -0.021031262023662522,
+    -0.026872500458792543,
+    -0.015226749203162089
+   ]
+  },
+  "nemotron-SEA-LION-v4.8-120b-a12b": {
+   "ind": 33.05788714125104,
+   "gap_logit": 183.32617832635464,
+   "gap_best": 84.565826856497,
+   "marg_note": null,
+   "ind_level_cross": 333.687275417898,
+   "h66": [
+    -0.018449544740145055,
+    -0.02286296020084832,
+    -0.013963992031548484
+   ]
+  },
+  "qwen-SEA-LION-v5-397b-a17b-plus": {
+   "ind": 199.17463227706418,
+   "gap_logit": 1821.8048491751285,
+   "gap_best": 723.9744659919503,
+   "marg_note": null,
+   "ind_level_cross": 1262.1115706897056,
+   "h66": [
+    -0.040328720069238606,
+    -0.04661519790488911,
+    -0.034049613670629655
+   ]
+  },
+  "ensemble9": {
+   "ind": 120.29510993798812,
+   "gap_logit": 615.6415407805158,
+   "gap_best": 191.06009731515624,
+   "marg_note": null,
+   "ind_level_cross": 1233.2874917333704,
+   "h66": [
+    -0.039396635750429725,
+    -0.04360527929082462,
+    -0.035178041128953653
+   ]
+  }
+ },
+ "counts": {
+  "gap_logit_gt_ind": 9,
+  "level_cross_gt_gap_best": 9,
+  "level_cross_ge_100": 9,
+  "h66_ci_below_0": 9
+ }
+}
