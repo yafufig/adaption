@@ -1,0 +1,88 @@
+{
+ "L": 0.8316461730614036,
+ "kappa": 8.672030343127895,
+ "max_fit_error": 0.016746254122020465,
+ "models": {
+  "qwen3.5-397b": {
+   "N*_law_model": 26.88140921385266,
+   "N*_interp_model": 29,
+   "N*_law_level_repaired": 65.56961426099286,
+   "N*_law_level_and_scale_repaired": 71.96962346308935,
+   "N*_interp_pilot10": 46,
+   "N*_interp_pilot50": 61,
+   "N*_law_pilot50": 58.29857594133868
+  },
+  "deepseek-v4-flash": {
+   "N*_law_model": 24.697965220232724,
+   "N*_interp_model": 27,
+   "N*_law_level_repaired": 36.190861473588164,
+   "N*_law_level_and_scale_repaired": 36.45831378949204,
+   "N*_interp_pilot10": 31,
+   "N*_interp_pilot50": 37,
+   "N*_law_pilot50": 33.81432738785972
+  },
+  "glm-5.2": {
+   "N*_law_model": 38.054654362504536,
+   "N*_interp_model": 41,
+   "N*_law_level_repaired": 83.51857517782803,
+   "N*_law_level_and_scale_repaired": 92.14373255548617,
+   "N*_interp_pilot10": 57,
+   "N*_interp_pilot50": 84,
+   "N*_law_pilot50": 72.55271965312765
+  },
+  "gemma-4-31b-it": {
+   "N*_law_model": 30.728111311329567,
+   "N*_interp_model": 34,
+   "N*_law_level_repaired": 105.40371928708656,
+   "N*_law_level_and_scale_repaired": 109.90557755316463,
+   "N*_interp_pilot10": 70,
+   "N*_interp_pilot50": 108,
+   "N*_law_pilot50": 88.9311343072869
+  },
+  "qwen3.8-27b": {
+   "N*_law_model": 14.593334217167575,
+   "N*_interp_model": "<=10",
+   "N*_law_level_repaired": 22.41933886398631,
+   "N*_law_level_and_scale_repaired": 29.499589643816652,
+   "N*_interp_pilot10": 16,
+   "N*_interp_pilot50": 22,
+   "N*_law_pilot50": 21.292330194855136
+  },
+  "glm-5.3-flash": {
+   "N*_law_model": 19.972519214886802,
+   "N*_interp_model": 20,
+   "N*_law_level_repaired": 33.30492679418627,
+   "N*_law_level_and_scale_repaired": 33.3049712493508,
+   "N*_interp_pilot10": 28,
+   "N*_interp_pilot50": 34,
+   "N*_law_pilot50": 30.954539747373833
+  },
+  "nemotron-SEA-LION-v4.8-120b-a12b": {
+   "N*_law_model": 12.6642352000899,
+   "N*_interp_model": "<=10",
+   "N*_law_level_repaired": 23.21959180844305,
+   "N*_law_level_and_scale_repaired": 26.277913041880574,
+   "N*_interp_pilot10": 18,
+   "N*_interp_pilot50": 23,
+   "N*_law_pilot50": 21.952729166625392
+  },
+  "qwen-SEA-LION-v5-397b-a17b-plus": {
+   "N*_law_model": 30.332601227919636,
+   "N*_interp_model": 33,
+   "N*_law_level_repaired": 60.935861391154575,
+   "N*_law_level_and_scale_repaired": 62.7586923254229,
+   "N*_interp_pilot10": 45,
+   "N*_interp_pilot50": 55,
+   "N*_law_pilot50": 54.48299186793569
+  },
+  "ensemble9": {
+   "N*_law_model": 39.67684378223423,
+   "N*_interp_model": 42,
+   "N*_law_level_repaired": 87.97748106176472,
+   "N*_law_level_and_scale_repaired": 106.96829401274992,
+   "N*_interp_pilot10": 58,
+   "N*_interp_pilot50": 88,
+   "N*_law_pilot50": 75.41092430107393
+  }
+ }
+}

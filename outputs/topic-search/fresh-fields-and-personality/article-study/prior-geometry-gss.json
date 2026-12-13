@@ -1,0 +1,30 @@
+{
+ "note": "Post hoc (2026-12-13): geometry of an elicited correlation prior. Treat the off-diagonal correlations as vectors: rho (cohort truth) and R (prior).\nThe best attenuated prior kappa* R (kappa* = <R, rho> / <R, R>, as the registered methods choose kappa by CV) leaves squared error\n|rho|^2 (1 - cos^2 theta), theta the uncentred angle between R and rho; the zero prior (what a ridge shrinks toward) leaves |rho|^2.\nSo cos^2 theta is the share of the cohort's correlation structure the prior knows in advance, and the attenuated prior beats a sample of N\npeople on these entries while N < N_b = sum (1 - rho^2)^2 / (|rho|^2 (1 - cos^2 theta)). Computed for the IPIP-4 prior (H26, H27 helped)\nand the GSS v3.34 prior (H30 failed), by block.",
+ "hist_x_target": {
+  "n": 64,
+  "cos2": 0.061314642886160294,
+  "kappa_star": 0.5755817617768163,
+  "sign_agree": 0.46875,
+  "mean_abs_rho": 0.1638463770937974,
+  "N_b_attenuated": 27.98128927921428,
+  "N_b_zero_prior": 26.26562651956491
+ },
+ "within_hist": {
+  "n": 28,
+  "cos2": 0.794506876531618,
+  "kappa_star": 1.1016252334856749,
+  "sign_agree": 0.75,
+  "mean_abs_rho": 0.3987774018284304,
+  "N_b_attenuated": 17.804679538118815,
+  "N_b_zero_prior": 3.6587392106416243
+ },
+ "within_target": {
+  "n": 28,
+  "cos2": 0.8945713945260408,
+  "kappa_star": 0.7305289374355409,
+  "sign_agree": 1.0,
+  "mean_abs_rho": 0.26470864022177004,
+  "N_b_attenuated": 100.35208762679356,
+  "N_b_zero_prior": 10.579980654893395
+ }
+}
