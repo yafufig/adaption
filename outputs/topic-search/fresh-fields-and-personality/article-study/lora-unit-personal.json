@@ -1,0 +1,234 @@
+{
+ "note": "Post hoc (2026-12-13), opened IPIP-4: unit-level analysis of the personal LoRA (Qwen3-0.6B, T1) and, for comparison, the tuned ridge.\nPer history: leave-one-person-out jackknife of beta (slope of the adapter's item-centred deviation on the ridge's), of the calibration\nslope b and of the mean squared error; jackknife SE and the largest single-person shift in SE units; per-item ledger (level error,\nitem calibration slope, item correlation, item beta, share of the item's excess error over the ridge that is boldness); and the\nperson-by-history agreement of per-person excess error (does the same person defeat the adapter under both histories?). Aggregates only.",
+ "n_people": 1600,
+ "histories": {
+  "EXT+AGR": {
+   "lora": {
+    "beta": 1.3034012697403883,
+    "b": 0.13724471959485524,
+    "mse": 2.0050949588509828,
+    "jackknife_se": [
+     0.034768547234844696,
+     0.01827689079271998,
+     0.03372151607755486
+    ],
+    "max_single_person_shift_in_se": [
+     0.18471968450948853,
+     0.21291640746821028,
+     0.17567271173003293
+    ]
+   },
+   "ridge": {
+    "b": 0.8744094415933344,
+    "mse": 1.3405746776295882,
+    "jackknife_se": [
+     0.0,
+     0.0580477756764404,
+     0.01941527573672044
+    ],
+    "max_single_person_shift_in_se": [
+     NaN,
+     0.14809862234011498,
+     0.12009668002713664
+    ]
+   },
+   "items": [
+    {
+     "level_sq": 0.005334385280938819,
+     "b": 0.10460241107875244,
+     "rho": 0.0939103092707444,
+     "beta": 1.6356152093613001,
+     "excess_over_ridge": 0.8136433806433689,
+     "boldness_share_of_excess": 0.9693131080589088
+    },
+    {
+     "level_sq": 0.004454989584647431,
+     "b": 0.03003282654021126,
+     "rho": 0.015075499671987343,
+     "beta": 0.3563566092417145,
+     "excess_over_ridge": 0.5057315912584068,
+     "boldness_share_of_excess": 0.8855992096909473
+    },
+    {
+     "level_sq": 0.11565837856966367,
+     "b": 0.1784278298810665,
+     "rho": 0.12088423954797732,
+     "beta": 1.8824503749075654,
+     "excess_over_ridge": 0.4374754191338681,
+     "boldness_share_of_excess": 0.7307669342785564
+    },
+    {
+     "level_sq": 0.0207144690586374,
+     "b": 0.2563553345185436,
+     "rho": 0.19391995330355855,
+     "beta": 1.1436702522108375,
+     "excess_over_ridge": 0.627115319162874,
+     "boldness_share_of_excess": 0.762141794850187
+    },
+    {
+     "level_sq": 0.5276643467957002,
+     "b": 0.21383045044186835,
+     "rho": 0.13052328582265946,
+     "beta": 1.4799896399227335,
+     "excess_over_ridge": 0.9477412012713984,
+     "boldness_share_of_excess": 0.3771392937458536
+    },
+    {
+     "level_sq": 0.041929186974117835,
+     "b": 0.10789026578231199,
+     "rho": 0.055152421720523495,
+     "beta": 0.7197236278351781,
+     "excess_over_ridge": 0.4824690531592759,
+     "boldness_share_of_excess": 0.8328611067714712
+    },
+    {
+     "level_sq": 0.0007656752145086746,
+     "b": -0.00046616442375980413,
+     "rho": -0.0003631398235672305,
+     "beta": 0.8951484601598151,
+     "excess_over_ridge": 0.6767504706976308,
+     "boldness_share_of_excess": 1.0082689479955207
+    },
+    {
+     "level_sq": 0.0006073034913584295,
+     "b": 0.1970719977723169,
+     "rho": 0.16007907153125345,
+     "beta": 1.8633485455879146,
+     "excess_over_ridge": 0.5759837054654464,
+     "boldness_share_of_excess": 0.8963645661179154
+    },
+    {
+     "level_sq": 0.16462171900063444,
+     "b": 0.1428176803727411,
+     "rho": 0.08452262340274817,
+     "beta": 1.770839083865344,
+     "excess_over_ridge": 0.59604104230385,
+     "boldness_share_of_excess": 0.6619003554037278
+    },
+    {
+     "level_sq": 0.3207645134591066,
+     "b": 0.10508087621851073,
+     "rho": 0.09508996475887348,
+     "beta": 2.1803122238616948,
+     "excess_over_ridge": 0.9822516291178264,
+     "boldness_share_of_excess": 0.6539378091337001
+    }
+   ]
+  },
+  "EST+OPN": {
+   "lora": {
+    "beta": 0.9380511646749938,
+    "b": 0.2540160240490848,
+    "mse": 1.7606278389540706,
+    "jackknife_se": [
+     0.024640512038611326,
+     0.0204501666955098,
+     0.030591470920541288
+    ],
+    "max_single_person_shift_in_se": [
+     0.2510829940285779,
+     0.24326315489484426,
+     0.15065754566361417
+    ]
+   },
+   "ridge": {
+    "b": 0.9743630408230505,
+    "mse": 1.2825919361438736,
+    "jackknife_se": [
+     0.0,
+     0.043836414416491484,
+     0.018989552241108494
+    ],
+    "max_single_person_shift_in_se": [
+     NaN,
+     0.12538148876444416,
+     0.13731060933556735
+    ]
+   },
+   "items": [
+    {
+     "level_sq": 0.26972361419537794,
+     "b": 0.3001510725208755,
+     "rho": 0.18844264023678212,
+     "beta": 1.0019304521221646,
+     "excess_over_ridge": 0.5781401883114172,
+     "boldness_share_of_excess": 0.40754652436629746
+    },
+    {
+     "level_sq": 0.08504133714567741,
+     "b": 0.14409718513571038,
+     "rho": 0.07739030849114736,
+     "beta": 0.7678737030754945,
+     "excess_over_ridge": 0.5493338347526127,
+     "boldness_share_of_excess": 0.7267197048387704
+    },
+    {
+     "level_sq": 0.02103548925703513,
+     "b": 0.48171756052256476,
+     "rho": 0.2573058696303205,
+     "beta": 1.034050667143884,
+     "excess_over_ridge": 0.13518247945395778,
+     "boldness_share_of_excess": 0.5849974014718017
+    },
+    {
+     "level_sq": 0.0025384418466988558,
+     "b": 0.37222594530403663,
+     "rho": 0.272292067939045,
+     "beta": 1.174293211770061,
+     "excess_over_ridge": 0.4801875832588671,
+     "boldness_share_of_excess": 0.6633526585553797
+    },
+    {
+     "level_sq": 0.6830722528101003,
+     "b": 0.15410461692470914,
+     "rho": 0.08329647753510849,
+     "beta": 0.6281042247436406,
+     "excess_over_ridge": 1.0689205994148967,
+     "boldness_share_of_excess": 0.3035512652487205
+    },
+    {
+     "level_sq": 0.014771524987260708,
+     "b": 0.3058754660409353,
+     "rho": 0.13229544585470676,
+     "beta": 0.9092141053868298,
+     "excess_over_ridge": 0.2568272230606454,
+     "boldness_share_of_excess": 0.6780708482132685
+    },
+    {
+     "level_sq": 0.03809723966163971,
+     "b": 0.10714672158910613,
+     "rho": 0.06265380992929391,
+     "beta": 0.7444810102302588,
+     "excess_over_ridge": 0.4266984399964304,
+     "boldness_share_of_excess": 0.7176405663675443
+    },
+    {
+     "level_sq": 0.006245003562278161,
+     "b": 0.3093994453965339,
+     "rho": 0.21132667916273462,
+     "beta": 1.1669015934091156,
+     "excess_over_ridge": 0.36878857905762263,
+     "boldness_share_of_excess": 0.7322651604753978
+    },
+    {
+     "level_sq": 0.15150850095384838,
+     "b": 0.108194106946688,
+     "rho": 0.057145761306807055,
+     "beta": 0.2641962092969426,
+     "excess_over_ridge": 0.5836498016596432,
+     "boldness_share_of_excess": 0.5827597526654936
+    },
+    {
+     "level_sq": 0.015613696887809989,
+     "b": 0.2280964147181348,
+     "rho": 0.14941526037808844,
+     "beta": 1.1664456764055926,
+     "excess_over_ridge": 0.33263029913587583,
+     "boldness_share_of_excess": 0.7528126882043729
+    }
+   ]
+  }
+ },
+ "person_excess_agreement_across_histories_r": 0.20548112401035937,
+ "share_people_worse_than_ridge_both_histories": 0.619375
+}

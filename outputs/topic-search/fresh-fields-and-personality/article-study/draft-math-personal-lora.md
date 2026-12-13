@@ -43,3 +43,15 @@ Item count per history (17.5–32), scale and cohort size (188–2,000) do not o
 - The structure part of the per-person decomposition contains the ridge's own gain; its strong dependence on ridge predictability is partly mechanical.
 - The "linear information" is a Gaussian approximation from squared errors, not an entropy estimate and not an upper bound.
 - Thirteen runs share recipes and partly data; the correlation of 0.72 is descriptive.
+
+## Unit-level analysis (people and items)
+
+*Post hoc, opened IPIP-4, 1,600 test people (`lora_unit_personal.py`, `lora-unit-personal.json`).*
+
+**No single person drives the parameters.** Leave-one-person-out jackknife: β = 1.303 ± 0.035 and b = 0.137 ± 0.018 for the EXT+AGR history, β = 0.938 ± 0.025 and b = 0.254 ± 0.020 for EST+OPN; the most influential person shifts β, b or the error by at most 0.15–0.25 standard errors. The ridge's calibration slopes are 0.87 and 0.97 on the same people.
+
+**Item by item the adapter is noisy everywhere.** Item calibration slopes are −0.00 to 0.26 (EXT+AGR) and 0.11 to 0.48 (EST+OPN), all far below the ridge's; item evidence weights β_j range 0.36–2.18 and 0.26–1.17, so over-reaction is item-specific while the noise is general. Boldness is 38–101 % of each item's excess error over the ridge (EXT+AGR) and 30–75 % (EST+OPN).
+
+**The same people do not consistently defeat it.** A person's excess error over the ridge under one history correlates only r = 0.21 with the same person's excess under the other history, while 62 % of people are worse than the ridge under both: the adapter's failures are mostly history-specific noise around a general deficit, consistent with the recipe, not the person's data, producing the noise (Results above).
+
+**Other saved forecasts.** The r7 forecasts (`work/r7/r7-ipip4.npy`) contain only the cohort rivals and text rules for five target domains, no LoRA; the R2 forecast files referenced in HANDOFF (`work/r2-local`) are not present on this machine, so the cross-model per-person comparison of R2 cannot be repeated here.

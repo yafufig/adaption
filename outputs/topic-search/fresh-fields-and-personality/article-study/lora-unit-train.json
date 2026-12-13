@@ -1,0 +1,309 @@
+{
+ "note": "Post hoc (2026-12-13): the training data of the T5 adapters as units, and what the adapters learned from them.\nwork/t5/train-real.csv (40,000 prompt-completion rows = 2,000 IPIP-4 training people x 2 histories x 10 CSN targets; SHA-256 prefix 5109315f,\nas registered in t5-runs.json). Parsed: target statement, history answers (20 per row), completion.\n(1) Composition: answer distribution overall, per target item and per history; entropy.\n(2) Learnable pairing per item: in-sample linear R^2 of the completion on the 20 history answers (per item and history), i.e. how much\n    a reader could learn from the rows about which answer goes with which person.\n(3) Learned level: each adapter's mean expected answer per item on its first 400 training people and on 400 test people, against the\n    training marginal mean of the 2,000 people; residual = what the adapter adds to (or misses from) the training level.\n(4) Across the 10 items: correlation of per-item learnable R^2 with each adapter's per-item pairing nats (lora-unit-t5.json).\nAggregates only.",
+ "rows": 40000,
+ "history_len": 20,
+ "n_items": 10,
+ "n_history_variants": 2,
+ "answer_share_overall": [
+  0.1386,
+  0.1932,
+  0.22725,
+  0.2684,
+  0.17255
+ ],
+ "entropy_overall_nats": 1.58444248425586,
+ "items": [
+  {
+   "item": 0,
+   "n_rows": 4000,
+   "mean": 3.329,
+   "sd": 1.1197138027192484,
+   "share": [
+    0.0705,
+    0.168,
+    0.2605,
+    0.364,
+    0.137
+   ],
+   "entropy": 1.4772491944010917,
+   "learnable_R2_linear": 0.09308510868809783
+  },
+  {
+   "item": 1,
+   "n_rows": 4000,
+   "mean": 3.021,
+   "sd": 1.4023405435200111,
+   "share": [
+    0.2045,
+    0.183,
+    0.176,
+    0.26,
+    0.1765
+   ],
+   "entropy": 1.5974896201552646,
+   "learnable_R2_linear": 0.0682208055652827
+  },
+  {
+   "item": 2,
+   "n_rows": 4000,
+   "mean": 4.019,
+   "sd": 0.9958107249874346,
+   "share": [
+    0.0175,
+    0.0735,
+    0.161,
+    0.3685,
+    0.3795
+   ],
+   "entropy": 1.2922859617117188,
+   "learnable_R2_linear": 0.09345833621717797
+  },
+  {
+   "item": 3,
+   "n_rows": 4000,
+   "mean": 2.647,
+   "sd": 1.2579312381843453,
+   "share": [
+    0.2115,
+    0.2995,
+    0.2155,
+    0.1775,
+    0.096
+   ],
+   "entropy": 1.5522356382743066,
+   "learnable_R2_linear": 0.18582010737712784
+  },
+  {
+   "item": 4,
+   "n_rows": 4000,
+   "mean": 2.5795,
+   "sd": 1.250071897932275,
+   "share": [
+    0.235,
+    0.2835,
+    0.24,
+    0.15,
+    0.0915
+   ],
+   "entropy": 1.543574394559915,
+   "learnable_R2_linear": 0.08544691634061286
+  },
+  {
+   "item": 5,
+   "n_rows": 4000,
+   "mean": 2.852,
+   "sd": 1.4272687203186372,
+   "share": [
+    0.2285,
+    0.2435,
+    0.15,
+    0.2035,
+    0.1745
+   ],
+   "entropy": 1.594499085891824,
+   "learnable_R2_linear": 0.0894840864174134
+  },
+  {
+   "item": 6,
+   "n_rows": 4000,
+   "mean": 3.7075,
+   "sd": 1.091761764305748,
+   "share": [
+    0.0405,
+    0.1065,
+    0.2225,
+    0.366,
+    0.2645
+   ],
+   "entropy": 1.422396017011446,
+   "learnable_R2_linear": 0.06496982223917125
+  },
+  {
+   "item": 7,
+   "n_rows": 4000,
+   "mean": 2.5105,
+   "sd": 1.1326472310476903,
+   "share": [
+    0.227,
+    0.277,
+    0.3025,
+    0.1455,
+    0.048
+   ],
+   "entropy": 1.4801009202394608,
+   "learnable_R2_linear": 0.11730616063685084
+  },
+  {
+   "item": 8,
+   "n_rows": 4000,
+   "mean": 3.1655,
+   "sd": 1.2434266162504324,
+   "share": [
+    0.117,
+    0.202,
+    0.2305,
+    0.2995,
+    0.151
+   ],
+   "entropy": 1.558940506527169,
+   "learnable_R2_linear": 0.0799424236493611
+  },
+  {
+   "item": 9,
+   "n_rows": 4000,
+   "mean": 3.6,
+   "sd": 1.0242070103255494,
+   "share": [
+    0.034,
+    0.0955,
+    0.314,
+    0.3495,
+    0.207
+   ],
+   "entropy": 1.3964322819240704,
+   "learnable_R2_linear": 0.08309778326522094
+  }
+ ],
+ "item_alignment_max_abs_diff": 0.0,
+ "item_order_csv_to_loader": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "learned_level": {
+  "t5-2b-real": {
+   "rms_residual_vs_own_400_training_people": 0.027842637903081936,
+   "rms_residual_test_vs_test_truth": 0.07177619588578586,
+   "rms_residual_test_vs_training_marginal": 0.01743601446817766,
+   "slope_test_mean_on_training_mean": 1.0155536262105433,
+   "corr_items_learnable_R2_vs_pair_nats": 0.7449164655405263
+  },
+  "t5-2b-perm": {
+   "rms_residual_vs_own_400_training_people": 0.06667639107330568,
+   "rms_residual_test_vs_test_truth": 0.08887332269972453,
+   "rms_residual_test_vs_training_marginal": 0.06527764918138695,
+   "slope_test_mean_on_training_mean": 1.0522348333969191,
+   "corr_items_learnable_R2_vs_pair_nats": 0.5966869611713528
+  },
+  "t5-2b-relabel": {
+   "rms_residual_vs_own_400_training_people": 0.025616575478621728,
+   "rms_residual_test_vs_test_truth": 0.06649207245616717,
+   "rms_residual_test_vs_training_marginal": 0.033687802160516776,
+   "slope_test_mean_on_training_mean": 0.9587171374339981,
+   "corr_items_learnable_R2_vs_pair_nats": -0.19007416624933757
+  },
+  "t5-4b-real": {
+   "rms_residual_vs_own_400_training_people": 0.03742897417651986,
+   "rms_residual_test_vs_test_truth": 0.06591073260529703,
+   "rms_residual_test_vs_training_marginal": 0.04600271828502949,
+   "slope_test_mean_on_training_mean": 0.9485069766418571,
+   "corr_items_learnable_R2_vs_pair_nats": 0.7645932163449577
+  },
+  "t5-4b-perm": {
+   "rms_residual_vs_own_400_training_people": 0.05141949457624107,
+   "rms_residual_test_vs_test_truth": 0.09704522678421477,
+   "rms_residual_test_vs_training_marginal": 0.04917145400150699,
+   "slope_test_mean_on_training_mean": 0.9926911267053269,
+   "corr_items_learnable_R2_vs_pair_nats": 0.40784024794198903
+  },
+  "t5-bs-4b": {
+   "rms_residual_vs_own_400_training_people": 0.03623496883806857,
+   "rms_residual_test_vs_test_truth": 0.06924110957990262,
+   "rms_residual_test_vs_training_marginal": 0.035993198272399746,
+   "slope_test_mean_on_training_mean": 0.9662987620522062,
+   "corr_items_learnable_R2_vs_pair_nats": 0.8447584878283266
+  },
+  "t5-9b-real": {
+   "rms_residual_vs_own_400_training_people": 0.03880930394578835,
+   "rms_residual_test_vs_test_truth": 0.08836346162444424,
+   "rms_residual_test_vs_training_marginal": 0.031915279984253586,
+   "slope_test_mean_on_training_mean": 1.001294033259258,
+   "corr_items_learnable_R2_vs_pair_nats": 0.7278008505968431
+  },
+  "t5-9b-perm": {
+   "rms_residual_vs_own_400_training_people": 0.040215177124810444,
+   "rms_residual_test_vs_test_truth": 0.07927647163867386,
+   "rms_residual_test_vs_training_marginal": 0.043491385214671406,
+   "slope_test_mean_on_training_mean": 1.0005497424724683,
+   "corr_items_learnable_R2_vs_pair_nats": 0.1865152252002214
+  },
+  "t5-9b-rep": {
+   "rms_residual_vs_own_400_training_people": 0.06175549817420726,
+   "rms_residual_test_vs_test_truth": 0.10819139038760299,
+   "rms_residual_test_vs_training_marginal": 0.04837555716975011,
+   "slope_test_mean_on_training_mean": 0.9583725569694456,
+   "corr_items_learnable_R2_vs_pair_nats": 0.7642763628606783
+  },
+  "t5-bs-9b": {
+   "rms_residual_vs_own_400_training_people": 0.04057059053361059,
+   "rms_residual_test_vs_test_truth": 0.09359336297464602,
+   "rms_residual_test_vs_training_marginal": 0.034011659697776295,
+   "slope_test_mean_on_training_mean": 0.9557236145366961,
+   "corr_items_learnable_R2_vs_pair_nats": 0.8069075731053427
+  },
+  "t5-hp-9b": {
+   "rms_residual_vs_own_400_training_people": 0.12476953894707633,
+   "rms_residual_test_vs_test_truth": 0.1198174058696948,
+   "rms_residual_test_vs_training_marginal": 0.1172737851919522,
+   "slope_test_mean_on_training_mean": 1.005512399373546,
+   "corr_items_learnable_R2_vs_pair_nats": 0.7305711598590394
+  },
+  "t5-auto-9b": {
+   "rms_residual_vs_own_400_training_people": 0.034642087611727636,
+   "rms_residual_test_vs_test_truth": 0.05342119741000512,
+   "rms_residual_test_vs_training_marginal": 0.042219976665129666,
+   "slope_test_mean_on_training_mean": 1.001226504973438,
+   "corr_items_learnable_R2_vs_pair_nats": 0.6372652007512614
+  },
+  "t5-auto-9b-full": {
+   "rms_residual_vs_own_400_training_people": 0.03410481853719211,
+   "rms_residual_test_vs_test_truth": 0.05360384447600122,
+   "rms_residual_test_vs_training_marginal": 0.0419673983898935,
+   "slope_test_mean_on_training_mean": 1.000686126129299,
+   "corr_items_learnable_R2_vs_pair_nats": 0.5873661409672435
+  },
+  "t5-27b-real": {
+   "rms_residual_vs_own_400_training_people": 0.030340710078510313,
+   "rms_residual_test_vs_test_truth": 0.08832683662489554,
+   "rms_residual_test_vs_training_marginal": 0.027106906841784295,
+   "slope_test_mean_on_training_mean": 0.9898328318340924,
+   "corr_items_learnable_R2_vs_pair_nats": 0.39980471304587945
+  },
+  "t5-27b-perm": {
+   "rms_residual_vs_own_400_training_people": 0.037056075963122534,
+   "rms_residual_test_vs_test_truth": 0.061216077957779017,
+   "rms_residual_test_vs_training_marginal": 0.03669199533308507,
+   "slope_test_mean_on_training_mean": 0.9794724166559611,
+   "corr_items_learnable_R2_vs_pair_nats": 0.3931481295277507
+  },
+  "t5-g4b": {
+   "rms_residual_vs_own_400_training_people": 0.12332303961720777,
+   "rms_residual_test_vs_test_truth": 0.13921418429187754,
+   "rms_residual_test_vs_training_marginal": 0.11480444937373938,
+   "slope_test_mean_on_training_mean": 0.8920615007498328,
+   "corr_items_learnable_R2_vs_pair_nats": 0.8727568459785121
+  },
+  "t5-oss20b": {
+   "rms_residual_vs_own_400_training_people": 0.3279112427511982,
+   "rms_residual_test_vs_test_truth": 0.3066139819540832,
+   "rms_residual_test_vs_training_marginal": 0.318068165546143,
+   "slope_test_mean_on_training_mean": 0.3930614579917714,
+   "corr_items_learnable_R2_vs_pair_nats": 0.13555506409135573
+  },
+  "r3-4b-base": {
+   "rms_residual_vs_own_400_training_people": 0.06507745995073501,
+   "rms_residual_test_vs_test_truth": 0.053701971048543316,
+   "rms_residual_test_vs_training_marginal": 0.07401533418619557,
+   "slope_test_mean_on_training_mean": 0.9851628813726356,
+   "corr_items_learnable_R2_vs_pair_nats": 0.8222177348231762
+  }
+ },
+ "between_item_sd_training_means": 0.48919902902601936
+}
