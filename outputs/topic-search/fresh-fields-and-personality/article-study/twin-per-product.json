@@ -1,0 +1,362 @@
+[
+ {
+  "product": "Goya Cooked Ham 16 oz",
+  "n_records": 2058,
+  "human_buy": 0.1326530612244898,
+  "twin_best": 0.06462585034013606,
+  "twin_median_spec": 0.09127382146439318,
+  "retest": 0.12973760932944606,
+  "best_minus_human": -0.06802721088435375
+ },
+ {
+  "product": "Bud Light Beer, 24 Pack, 12 fl oz Aluminum Cans, 4.2% ABV, Domestic Lager",
+  "n_records": 2058,
+  "human_buy": 0.1836734693877551,
+  "twin_best": 0.06462585034013606,
+  "twin_median_spec": 0.3051506316812439,
+  "retest": 0.19144800777453838,
+  "best_minus_human": -0.11904761904761905
+ },
+ {
+  "product": "Horizon Organic Shelf-Stable Whole Milk Boxes, 8 oz., 12 Pack",
+  "n_records": 2058,
+  "human_buy": 0.2327502429543246,
+  "twin_best": 0.17055393586005832,
+  "twin_median_spec": 0.2768304914744233,
+  "retest": 0.20942662779397472,
+  "best_minus_human": -0.06219630709426627
+ },
+ {
+  "product": "Stella Artois Lager, 12 Pack, 11.2 fl oz Glass Bottles, 5% ABV, Domestic Beer",
+  "n_records": 2058,
+  "human_buy": 0.27793974732750243,
+  "twin_best": 0.11418853255587949,
+  "twin_median_spec": 0.22206025267249757,
+  "retest": 0.27696793002915454,
+  "best_minus_human": -0.16375121477162294
+ },
+ {
+  "product": "OZARKA Brand 100% Natural Spring Water, 16.9-ounce plastic bottles (Pack of 35)",
+  "n_records": 2058,
+  "human_buy": 0.2920310981535471,
+  "twin_best": 0.21137026239067055,
+  "twin_median_spec": 0.35374149659863946,
+  "retest": 0.2789115646258503,
+  "best_minus_human": -0.08066083576287655
+ },
+ {
+  "product": "Kool Aid Jammers Variety Pack with Tropical Punch, Grape & Cherry Kids Drink 0% Juice Box Pouches, 30 Ct Box, 6 fl oz Pouches",
+  "n_records": 2058,
+  "human_buy": 0.30903790087463556,
+  "twin_best": 0.25170068027210885,
+  "twin_median_spec": 0.35422740524781343,
+  "retest": 0.3012633624878523,
+  "best_minus_human": -0.05733722060252672
+ },
+ {
+  "product": "Coca-Cola Zero Sugar Soda Pop, 16.9 fl oz, 6 Pack Cans",
+  "n_records": 2058,
+  "human_buy": 0.31243926141885325,
+  "twin_best": 0.29737609329446063,
+  "twin_median_spec": 0.518555667001003,
+  "retest": 0.304178814382896,
+  "best_minus_human": -0.015063168124392623
+ },
+ {
+  "product": "Coca-Cola Soda Pop, 12 fl oz, 12 Pack Cans",
+  "n_records": 2058,
+  "human_buy": 0.33090379008746357,
+  "twin_best": 0.29008746355685133,
+  "twin_median_spec": 0.41282565130260523,
+  "retest": 0.3206997084548105,
+  "best_minus_human": -0.040816326530612235
+ },
+ {
+  "product": "Maruchan Ramen Noodle Chicken Flavor Soup, 3 Oz, 12 Count Shelf Stable Package",
+  "n_records": 2058,
+  "human_buy": 0.33187560738581146,
+  "twin_best": 0.326044703595724,
+  "twin_median_spec": 0.40421263791374124,
+  "retest": 0.32896015549076774,
+  "best_minus_human": -0.005830903790087438
+ },
+ {
+  "product": "HARIBO Goldbears Original Gummy Bears, 28.8oz Stand Up Bag",
+  "n_records": 2058,
+  "human_buy": 0.34062196307094267,
+  "twin_best": 0.3197278911564626,
+  "twin_median_spec": 0.45490981963927857,
+  "retest": 0.31486880466472306,
+  "best_minus_human": -0.02089407191448006
+ },
+ {
+  "product": "Capri Sun Variety Pack with Fruit Punch, Strawberry Kiwi & Pacific Cooler Juice Box Pouches, 30 ct Box, 6 fl oz Pouches",
+  "n_records": 2058,
+  "human_buy": 0.34402332361516036,
+  "twin_best": 0.30029154518950435,
+  "twin_median_spec": 0.38877755511022044,
+  "retest": 0.34499514091350825,
+  "best_minus_human": -0.04373177842565601
+ },
+ {
+  "product": "Purina Dog Chow Complete, Dry Dog Food for Adult Dogs High Protein, Real Chicken, 44 lb Bag",
+  "n_records": 2058,
+  "human_buy": 0.3493683187560739,
+  "twin_best": 0.12730806608357628,
+  "twin_median_spec": 0.3663751214771623,
+  "retest": 0.35082604470359574,
+  "best_minus_human": -0.2220602526724976
+ },
+ {
+  "product": "Folgers Classic Roast Ground Coffee, Medium Roast, 40.3-Ounce Canister",
+  "n_records": 2058,
+  "human_buy": 0.358600583090379,
+  "twin_best": 0.33527696793002915,
+  "twin_median_spec": 0.5641399416909622,
+  "retest": 0.35131195335276966,
+  "best_minus_human": -0.023323615160349864
+ },
+ {
+  "product": "Hershey's Milk Chocolate Candy, Bars 1.55 oz, 6 Count",
+  "n_records": 2058,
+  "human_buy": 0.3848396501457726,
+  "twin_best": 0.34402332361516036,
+  "twin_median_spec": 0.41063515509601184,
+  "retest": 0.37900874635568516,
+  "best_minus_human": -0.040816326530612235
+ },
+ {
+  "product": "Lay's Classic Potato Snack Chips, Party Size, 13 oz Bag",
+  "n_records": 2058,
+  "human_buy": 0.39261418853255586,
+  "twin_best": 0.3751214771622935,
+  "twin_median_spec": 0.48055145248645986,
+  "retest": 0.3819241982507289,
+  "best_minus_human": -0.01749271137026237
+ },
+ {
+  "product": "Oscar Mayer Chopped Ham & Water product Deli Lunch Meat, 16 Oz Package",
+  "n_records": 2058,
+  "human_buy": 0.3969873663751215,
+  "twin_best": 0.37026239067055394,
+  "twin_median_spec": 0.5476190476190477,
+  "retest": 0.3722060252672498,
+  "best_minus_human": -0.026724975704567555
+ },
+ {
+  "product": "Doritos Nacho Cheese Tortilla Snack Chips, Party Size, 14.5 oz Bag",
+  "n_records": 2058,
+  "human_buy": 0.4071914480077745,
+  "twin_best": 0.3838678328474247,
+  "twin_median_spec": 0.48299319727891155,
+  "retest": 0.40184645286686105,
+  "best_minus_human": -0.02332361516034981
+ },
+ {
+  "product": "Bounty Select-a-Size Paper Towels, 12 Double Rolls, White",
+  "n_records": 2058,
+  "human_buy": 0.4076773566569485,
+  "twin_best": 0.2400388726919339,
+  "twin_median_spec": 0.3891675025075226,
+  "retest": 0.39261418853255586,
+  "best_minus_human": -0.16763848396501457
+ },
+ {
+  "product": "Great Value All Natural Chicken Wing Sections, 4 lb (Frozen)",
+  "n_records": 2058,
+  "human_buy": 0.4203109815354713,
+  "twin_best": 0.3172983479105928,
+  "twin_median_spec": 0.5631681243926142,
+  "retest": 0.4139941690962099,
+  "best_minus_human": -0.1030126336248785
+ },
+ {
+  "product": "Little Debbie Zebra Cakes, 13 oz",
+  "n_records": 2058,
+  "human_buy": 0.423712342079689,
+  "twin_best": 0.6253644314868805,
+  "twin_median_spec": 0.6224489795918368,
+  "retest": 0.41448007774538387,
+  "best_minus_human": 0.20165208940719148
+ },
+ {
+  "product": "Pop-Ice Assorted Fruit Freezer Ice Pops, Gluten-Free Snack, 1.5 oz, 80 Count Fruit Pops",
+  "n_records": 2058,
+  "human_buy": 0.43197278911564624,
+  "twin_best": 0.4193391642371234,
+  "twin_median_spec": 0.5792031098153547,
+  "retest": 0.4159378036929057,
+  "best_minus_human": -0.01263362487852282
+ },
+ {
+  "product": "Oscar Mayer Fully Cooked Original Bacon, 2.52 oz Box",
+  "n_records": 2058,
+  "human_buy": 0.4421768707482993,
+  "twin_best": 0.3746355685131195,
+  "twin_median_spec": 0.4327917282127031,
+  "retest": 0.4334305150631681,
+  "best_minus_human": -0.06754130223517979
+ },
+ {
+  "product": "Purina Fancy Feast Chicken Feast Classic Grain Free Wet Cat Food Pate - 3 oz. Can",
+  "n_records": 2058,
+  "human_buy": 0.4421768707482993,
+  "twin_best": 0.37900874635568516,
+  "twin_median_spec": 0.6122448979591837,
+  "retest": 0.445578231292517,
+  "best_minus_human": -0.06316812439261416
+ },
+ {
+  "product": "Duracell Coppertop AA Battery, Long Lasting Double A Batteries, 16 Pack",
+  "n_records": 2058,
+  "human_buy": 0.4577259475218659,
+  "twin_best": 0.29737609329446063,
+  "twin_median_spec": 0.5733722060252673,
+  "retest": 0.4421768707482993,
+  "best_minus_human": -0.16034985422740528
+ },
+ {
+  "product": "Cinnamon Toast Crunch Breakfast Cereal, Crispy Cinnamon Cereal, Family Size, 18.8 oz",
+  "n_records": 2058,
+  "human_buy": 0.46647230320699706,
+  "twin_best": 0.5014577259475219,
+  "twin_median_spec": 0.6528803545051699,
+  "retest": 0.45724003887269193,
+  "best_minus_human": 0.03498542274052485
+ },
+ {
+  "product": "Chobani Non-Fat Greek Yogurt, Vanilla Blended 32 oz, Plastic",
+  "n_records": 2058,
+  "human_buy": 0.47619047619047616,
+  "twin_best": 0.4334305150631681,
+  "twin_median_spec": 0.5785327424913835,
+  "retest": 0.46890184645286687,
+  "best_minus_human": -0.042759961127308066
+ },
+ {
+  "product": "Oscar Mayer Classic Uncured Beef Franks Hot Dogs, 10 ct Pack",
+  "n_records": 2058,
+  "human_buy": 0.4931972789115646,
+  "twin_best": 0.45626822157434405,
+  "twin_median_spec": 0.6071887034659821,
+  "retest": 0.4737609329446064,
+  "best_minus_human": -0.03692905733722057
+ },
+ {
+  "product": "Tylenol Extra Strength Caplets with 500 mg Acetaminophen, 100 Ct",
+  "n_records": 2058,
+  "human_buy": 0.4931972789115646,
+  "twin_best": 0.4752186588921283,
+  "twin_median_spec": 0.7886297376093294,
+  "retest": 0.4771622934888241,
+  "best_minus_human": -0.017978620019436342
+ },
+ {
+  "product": "Haagen Dazs Coffee Ice Cream, Gluten Free, Kosher, 14.0 oz",
+  "n_records": 2058,
+  "human_buy": 0.5014577259475219,
+  "twin_best": 0.5082604470359572,
+  "twin_median_spec": 0.5860077021822849,
+  "retest": 0.48882410106899904,
+  "best_minus_human": 0.006802721088435271
+ },
+ {
+  "product": "Little Debbie Oatmeal Creme Pies, 12 ct, 16.2 oz",
+  "n_records": 2058,
+  "human_buy": 0.5068027210884354,
+  "twin_best": 0.7220602526724975,
+  "twin_median_spec": 0.7278911564625851,
+  "retest": 0.49514091350826045,
+  "best_minus_human": 0.21525753158406213
+ },
+ {
+  "product": "John Soules Foods Chicken Breast Fajita Strips, Refrigerated, 16oz, 18g Protein per 3oz Serving Size",
+  "n_records": 2058,
+  "human_buy": 0.5102040816326531,
+  "twin_best": 0.4426627793974733,
+  "twin_median_spec": 0.6836734693877551,
+  "retest": 0.5048590864917396,
+  "best_minus_human": -0.06754130223517979
+ },
+ {
+  "product": "Great Value Milk Whole Vitamin D Gallon",
+  "n_records": 2058,
+  "human_buy": 0.5276967930029155,
+  "twin_best": 0.6958211856171039,
+  "twin_median_spec": 0.8187560738581147,
+  "retest": 0.5092322643343051,
+  "best_minus_human": 0.16812439261418843
+ },
+ {
+  "product": "Land O Lakes Salted Stick Butter, 16 oz, 4 Sticks",
+  "n_records": 2058,
+  "human_buy": 0.5364431486880467,
+  "twin_best": 0.4902818270165209,
+  "twin_median_spec": 0.6834071885770556,
+  "retest": 0.5242954324586978,
+  "best_minus_human": -0.04616132167152576
+ },
+ {
+  "product": "Fresh Raspberries, 12 oz Container",
+  "n_records": 2058,
+  "human_buy": 0.5621963070942663,
+  "twin_best": 0.5286686103012633,
+  "twin_median_spec": 0.5526315789473685,
+  "retest": 0.5505344995140914,
+  "best_minus_human": -0.03352769679300294
+ },
+ {
+  "product": "Equate Value Size Honey Lemon Cough Drops with Menthol, 160 Count",
+  "n_records": 2058,
+  "human_buy": 0.5636540330417882,
+  "twin_best": 0.6530612244897959,
+  "twin_median_spec": 0.8333333333333334,
+  "retest": 0.5451895043731778,
+  "best_minus_human": 0.08940719144800768
+ },
+ {
+  "product": "Smart Ones Three Cheese Ziti Marinara Frozen Meal, 9 Oz Box",
+  "n_records": 2058,
+  "human_buy": 0.586977648202138,
+  "twin_best": 0.7108843537414966,
+  "twin_median_spec": 0.7521865889212828,
+  "retest": 0.5621963070942663,
+  "best_minus_human": 0.12390670553935856
+ },
+ {
+  "product": "Purex Liquid Laundry Detergent Plus OXI, Stain Defense Technology, 128 Fluid Ounces, 85 Wash Loads",
+  "n_records": 2058,
+  "human_buy": 0.6423712342079689,
+  "twin_best": 0.5447035957240038,
+  "twin_median_spec": 0.7346938775510204,
+  "retest": 0.6341107871720116,
+  "best_minus_human": -0.09766763848396509
+ },
+ {
+  "product": "Angel Soft Toilet Paper, 9 Mega Rolls, Soft and Strong Toilet Tissue",
+  "n_records": 2058,
+  "human_buy": 0.716715257531584,
+  "twin_best": 0.6904761904761905,
+  "twin_median_spec": 0.8790087463556852,
+  "retest": 0.7123420796890184,
+  "best_minus_human": -0.026239067055393583
+ },
+ {
+  "product": "Eggland's Best Classic Extra Large White Eggs, 12 count",
+  "n_records": 2058,
+  "human_buy": 0.8163265306122449,
+  "twin_best": 0.7653061224489796,
+  "twin_median_spec": 0.8741496598639455,
+  "retest": 0.7993197278911565,
+  "best_minus_human": -0.05102040816326536
+ },
+ {
+  "product": "ARM & HAMMER Pure Baking Soda, For Baking, Cleaning & Deodorizing, 1 lb Box",
+  "n_records": 2058,
+  "human_buy": 0.8362487852283771,
+  "twin_best": 0.956754130223518,
+  "twin_median_spec": 0.9763663220088626,
+  "retest": 0.8211856171039844,
+  "best_minus_human": 0.12050534499514087
+ }
+]

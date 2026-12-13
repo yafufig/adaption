@@ -7,12 +7,12 @@ import json
 from pathlib import Path
 import numpy as np
 from adapter_identity_ipip import load_ipip
-W = Path("/Users/fufig/Documents/Codex/2026-12-01/b/adaption-handoff/work"); N = 80
+import sys; W = Path("/Users/fufig/Documents/Codex/2026-12-01/b/adaption-handoff/work"); AD = sys.argv[1] if len(sys.argv) > 1 else "2b-real"; N = int(sys.argv[2]) if len(sys.argv) > 2 else 80
 _, test, *_ = load_ipip(W / "adapter-evidence/ipip50.zip", offset=10800); Y = np.repeat(test[:N, 20:30].astype(float)[:, None, :], 2, 1)  # (N,2,10)
 ev = lambda P: (P * np.arange(1, 6)).sum(-1)
-F = {"all": ev(np.load(W / "t5/probs/probs-t5-2b-real.npz")["test4"][:N, :, 0].astype(float))}
+F = {"all": ev(np.load(W / f"t5/probs/probs-t5-{AD}.npz")["test4"][:N, :, 0].astype(float))}
 for c in ("base", "early", "late"):
-    f = W / f"t5/ablation/probs-2b-real-{c}-real.npz"
+    f = W / f"t5/ablation/probs-{AD}-{c}-real.npz"
     if f.exists(): F[c] = ev(np.load(f)["test4"][:N, :, 0].astype(float))
 def stats(Fc, ix):
     y, f = Y[ix].reshape(-1, 10), Fc[ix].reshape(-1, 10); dy, df = y - y.mean(0), f - f.mean(0)
@@ -26,7 +26,7 @@ if {"base", "all"} <= F.keys():
     for c in ("early", "late"):
         if c in out["configs"]:
             x = out["configs"][c]; x["share_of_person_signal"] = (x["rho"] - b0["rho"]) / (a["rho"] - b0["rho"]); x["share_of_level_repair"] = (b0["level"] - x["level"]) / (b0["level"] - a["level"])
-json.dump(out, open("lora-ablation-2b.json", "w"), indent=1)
+json.dump(out, open(f"lora-ablation-{AD.split('-')[0]}.json", "w"), indent=1)
 for c, x in out["configs"].items(): print(c, {k: (round(v, 3) if isinstance(v, float) else [round(u, 3) for u in v]) for k, v in x.items()})
 # paired person-cluster bootstrap of differences against the base model and shares of the full adapter's effect
 if {"base", "all", "early", "late"} <= F.keys():
@@ -37,5 +37,5 @@ if {"base", "all", "early", "late"} <= F.keys():
         for c in ("early", "late"):
             D[f"{c}_share_signal"].append((s[c]["rho"] - s["base"]["rho"]) / (s["all"]["rho"] - s["base"]["rho"])); D[f"{c}_share_level"].append((s["base"]["level"] - s[c]["level"]) / (s["base"]["level"] - s["all"]["level"]))
     out["paired_bootstrap"] = {k: {"median": float(np.median(v)), "ci95": np.quantile(v, [.025, .975]).tolist()} for k, v in D.items()}
-    json.dump(out, open("lora-ablation-2b.json", "w"), indent=1)
+    json.dump(out, open(f"lora-ablation-{AD.split('-')[0]}.json", "w"), indent=1)
     for k, v in out["paired_bootstrap"].items(): print(k, round(v["median"], 3), np.round(v["ci95"], 3))
