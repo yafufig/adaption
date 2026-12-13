@@ -26,7 +26,7 @@ if {"base", "all"} <= F.keys():
     for c in ("early", "late"):
         if c in out["configs"]:
             x = out["configs"][c]; x["share_of_person_signal"] = (x["rho"] - b0["rho"]) / (a["rho"] - b0["rho"]); x["share_of_level_repair"] = (b0["level"] - x["level"]) / (b0["level"] - a["level"])
-json.dump(out, open(f"lora-ablation-{AD.split('-')[0]}.json", "w"), indent=1)
+json.dump(out, open(f"lora-ablation-{AD}.json", "w"), indent=1)
 for c, x in out["configs"].items(): print(c, {k: (round(v, 3) if isinstance(v, float) else [round(u, 3) for u in v]) for k, v in x.items()})
 # paired person-cluster bootstrap of differences against the base model and shares of the full adapter's effect
 if {"base", "all", "early", "late"} <= F.keys():
@@ -37,5 +37,5 @@ if {"base", "all", "early", "late"} <= F.keys():
         for c in ("early", "late"):
             D[f"{c}_share_signal"].append((s[c]["rho"] - s["base"]["rho"]) / (s["all"]["rho"] - s["base"]["rho"])); D[f"{c}_share_level"].append((s["base"]["level"] - s[c]["level"]) / (s["base"]["level"] - s["all"]["level"]))
     out["paired_bootstrap"] = {k: {"median": float(np.median(v)), "ci95": np.quantile(v, [.025, .975]).tolist()} for k, v in D.items()}
-    json.dump(out, open(f"lora-ablation-{AD.split('-')[0]}.json", "w"), indent=1)
+    json.dump(out, open(f"lora-ablation-{AD}.json", "w"), indent=1)
     for k, v in out["paired_bootstrap"].items(): print(k, round(v["median"], 3), np.round(v["ci95"], 3))
