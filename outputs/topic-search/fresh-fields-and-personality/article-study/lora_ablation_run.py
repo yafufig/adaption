@@ -15,7 +15,7 @@ ROOT = Path("/Users/fufig/Documents/Codex/2026-12-01/b/adaption-handoff"); BASE 
 adapter, config, N = sys.argv[1], sys.argv[2], int(sys.argv[3])
 LAYERS = {"all": range(24), "early": range(0, 8), "middle": range(8, 16), "late": range(16, 24), "no_early": range(8, 24), "no_late": range(0, 16), "base": range(0)}[config]
 dev = "mps" if torch.backends.mps.is_available() else "cpu"
-sc = T.Scorer(str(BASE), None, dev)
+import os; sc = T.Scorer(str(BASE), None, dev, dtype=os.environ.get("ABL_DTYPE", "bfloat16"))
 if config != "base":
     f = ROOT / "work/t5/weights" / adapter / "adapter_model.safetensors"; cfg = json.load(open(f.parent / "adapter_config.json")); s = cfg["lora_alpha"] / cfg["r"]
     mods = dict(sc.model.named_modules()); parts = {}
@@ -35,7 +35,7 @@ sc.validate_cache(T.texts(statements, hcols[0], shown[0, 0][:1]), "chat")
 probs = np.zeros((N, 2, 5, 10, 5), np.float32); mass = np.zeros((N, 2, 5, 10), np.float32); t0 = time.time()
 for p in range(N):
     for h, cols in enumerate(hcols):
-        q = np.exp(sc.score(T.texts(statements, cols, shown[p, h]), "chat")); mass[p, h] = q.sum(-1); probs[p, h] = q / q.sum(-1, keepdims=True)
+        k = 1 if os.environ.get("ABL_REAL_ONLY") else 5; q = np.exp(sc.score(T.texts(statements, cols, shown[p, h][:k]), "chat")); mass[p, h, :k] = q.sum(-1); probs[p, h, :k] = q / q.sum(-1, keepdims=True)
     if p % 25 == 0: print(adapter, config, p, f"{time.time() - t0:.0f}s", flush=True)
-np.savez_compressed(OUT / f"probs-{adapter}-{config}.npz", test4=probs, mass_test4=mass)
+np.savez_compressed(OUT / f"probs-{adapter}-{config}{'-real' if os.environ.get('ABL_REAL_ONLY') else ''}.npz", test4=probs, mass_test4=mass)
 print("done", adapter, config, N, f"{time.time() - t0:.0f}s mass {mass.mean():.4f}", flush=True)
