@@ -11,9 +11,10 @@ import torch
 from safetensors import safe_open
 sys.path.insert(0, str(Path(__file__).parent))
 import adapter_identity_t5 as T
-ROOT = Path("/Users/fufig/Documents/Codex/2026-12-01/b/adaption-handoff"); BASE = ROOT / "work/t5/ablation/Qwen3.5-2B"; OUT = ROOT / "work/t5/ablation"
+ROOT = Path("/Users/fufig/Documents/Codex/2026-12-01/b/adaption-handoff"); import os; BASE = ROOT / "work/t5/ablation" / os.environ.get("ABL_BASE", "Qwen3.5-2B"); OUT = ROOT / "work/t5/ablation"
 adapter, config, N = sys.argv[1], sys.argv[2], int(sys.argv[3])
-LAYERS = {"all": range(24), "early": range(0, 8), "middle": range(8, 16), "late": range(16, 24), "no_early": range(8, 24), "no_late": range(0, 16), "base": range(0)}[config]
+NL = json.load(open(BASE / "config.json")).get("text_config", {}).get("num_hidden_layers") or json.load(open(BASE / "config.json"))["num_hidden_layers"]; t1, t2 = NL // 3, 2 * NL // 3
+LAYERS = {"all": range(NL), "early": range(0, t1), "middle": range(t1, t2), "late": range(t2, NL), "no_early": range(t1, NL), "no_late": range(0, t2), "base": range(0)}[config]
 dev = "mps" if torch.backends.mps.is_available() else "cpu"
 import os; sc = T.Scorer(str(BASE), None, dev, dtype=os.environ.get("ABL_DTYPE", "bfloat16"))
 if config != "base":
