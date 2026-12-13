@@ -394,3 +394,4 @@ type: meta
 
 ## 2026-12-13 — v3.54 result (sealed, single run, IPIP-NEO 120 subset)
 - 10,800 calls; Gemma-4-26B failed the gate (117/800 invalid test, 70/400 cal) -> not tested. H71 refuted (facet correction WORSE than global for all 8 gated models, +0.08 to +0.16 MSE), H72 refuted, H73 confirmed (multilevel-corrected ensemble beats facet-score rival -0.144 [-0.161,-0.128]; even uncorrected ensemble 1.050 vs rival 1.300). Level errors are item-specific; only the root level transfers.
+- 2026-12-13: Zenodo version 3.9 published (user: 'да'): DOI 10.5281/zenodo.25153978 (v3.54 IPIP-NEO sealed test, survey-estimator comparison, two-tree decomposition, restructured paper).
