@@ -385,3 +385,6 @@ type: meta
 - 2026-12-13: Zenodo version 3.6 published (user: 'да'): DOI 10.5281/zenodo.25139604 (exact-code G, transferred scale shrinkage, H61 caveat).
 - 2026-12-13 fifth review found a real bug: scale_shrink.py imported gss_v351 and gss_v352 in one process; gss_v352 mutates the shared module, so the v3.51 half read v3.52 data (lambda 0.51 chosen and tested on v3.52; exact-code G repeated). Fixed with scale_shrink2.py (one process per block): v3.51 exact-code G−V>0 for 3/9; lambda* 0.73 (v3.51) vs 0.51 (v3.52); 0.73 transferred to v3.52 beats original for 9/9 (7 CI); reverse transfer mixed. Other scripts checked: g_and_sensitivity computed v3.51 before importing v3.52 (correct); the rest load one block.
 - 2026-12-13: Zenodo version 3.7 (erratum to 3.6, shared-module bug) published (user: 'да'): DOI 10.5281/zenodo.25142929.
+
+## 2026-12-13 — v3.53 result (sealed, single run, ANES 2024, 12 unread items)
+- 7,200/7,200 calls (invalid: GLM-5.3 28, Nemotron 10, Gemma-26B 1; gate passed). H67 refuted (halfway shrinkage beats original, CI<0, 6/9; point 9/9), H68 confirmed (beats own cell mean 8/9), H69 refuted (level-corrected beats logit on same 100 people 6/9), H70 confirmed (level-corrected ensemble beats best rival on same 100: −0.011 [−0.015, −0.007]).
