@@ -1,0 +1,74 @@
+{
+ "v358en": {
+  "rank1_share": 0.7489195948920859,
+  "rank1_share_centred": 0.42320800313779844,
+  "split_half_r2": 0.6442694992100116,
+  "singular_share": [
+   0.7489195948920859,
+   0.09435435087280121,
+   0.0581886354703128
+  ],
+  "loading_vs_gamma_r": -0.5220623902527327,
+  "loading_vs_entropy_r": -0.5127254972633143,
+  "loadings": {
+   "qwen3.5-397b": 0.637,
+   "deepseek-v4-flash": 0.54,
+   "glm-5.2": 0.512,
+   "gemma-4-31b-it": 0.888,
+   "qwen3.8-27b": 1.01,
+   "glm-5.3-flash": 0.659,
+   "gemma-4-26b-a4b-it": 0.946,
+   "nemotron-SEA-LION-v4.8-120b-a12b": 0.809,
+   "qwen-SEA-LION-v5-397b-a17b-plus": 0.695
+  }
+ },
+ "v358es": {
+  "rank1_share": 0.7758017253971159,
+  "rank1_share_centred": 0.42749503794482263,
+  "split_half_r2": 0.6749906261972415,
+  "singular_share": [
+   0.7758017253971159,
+   0.08729590785033857,
+   0.0569305060829757
+  ],
+  "loading_vs_gamma_r": -0.2891149734475538,
+  "loading_vs_entropy_r": -0.418103331242153,
+  "loadings": {
+   "qwen3.5-397b": 0.613,
+   "deepseek-v4-flash": 0.758,
+   "glm-5.2": 0.625,
+   "gemma-4-31b-it": 1.011,
+   "qwen3.8-27b": 1.023,
+   "glm-5.3-flash": 0.701,
+   "gemma-4-26b-a4b-it": 1.096,
+   "nemotron-SEA-LION-v4.8-120b-a12b": 0.804,
+   "qwen-SEA-LION-v5-397b-a17b-plus": 0.684
+  }
+ },
+ "size_gamma": [
+  [
+   "qwen3.5-397b",
+   "qwen3.8-27b",
+   0.6612424131587133,
+   0.726062467069763
+  ],
+  [
+   "glm-5.2",
+   "glm-5.3-flash",
+   0.7646176152254698,
+   0.8765987010953131
+  ],
+  [
+   "qwen-SEA-LION-v5-397b-a17b-plus",
+   "nemotron-SEA-LION-v4.8-120b-a12b",
+   0.7454644609241986,
+   0.7149512040727158
+  ],
+  [
+   "gemma-4-31b-it",
+   "gemma-4-26b-a4b-it",
+   0.7585233153116786,
+   0.6539023813977026
+  ]
+ ]
+}
