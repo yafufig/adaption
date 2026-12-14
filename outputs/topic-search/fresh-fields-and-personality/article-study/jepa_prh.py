@@ -8,9 +8,10 @@ TEXT = lambda r: "Description of one adult in the 2024 American National Electio
 ARMS = ("J-good", "J-bad", "NTP")
 def embed(ckpts):
     sys.path.insert(0, str(a.ROOT / "work/prh-proof")); from prh.features import embed_texts
-    texts = [TEXT(r) for _, r in M.test_inputs().iterrows()]
+    lines = [TEXT(r).split("\n") for _, r in M.test_inputs().iterrows()]; flat = [l for ls in lines for l in ls]; idx = np.cumsum([0] + [len(ls) for ls in lines])
     for arm, ck in zip(ARMS, ckpts):
-        E = embed_texts(ck, texts).numpy(); np.save(W / f"prh-{arm}.npy", E); print(arm, E.shape, hashlib.sha256(E.tobytes()).hexdigest()[:12])
+        F = embed_texts(ck, flat).numpy(); E = np.stack([F[idx[i]:idx[i + 1]].mean(0) for i in range(len(lines))])   # v3.61d: mean of line embeddings
+        np.save(W / f"prh-{arm}.npy", E); print(arm, E.shape, hashlib.sha256(E.tobytes()).hexdigest()[:12])
 def mknn(A, B, k=10):
     def nn(X):
         X = X / np.linalg.norm(X, axis=1, keepdims=True); S = X @ X.T; np.fill_diagonal(S, -np.inf); return np.argsort(-S, 1)[:, :k]
