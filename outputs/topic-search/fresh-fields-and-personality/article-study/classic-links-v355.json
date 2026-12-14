@@ -1,0 +1,38 @@
+{
+ "ambiguity": {
+  "mean_model_brier": 0.7365918666722147,
+  "diversity": 0.02257744890338854,
+  "ensemble_brier": 0.714014417768826,
+  "identity_check": 1.1102230246251565e-16,
+  "population_part": {
+   "mean_model": 0.07769264449848634,
+   "diversity": 0.009852253538409492,
+   "ensemble": 0.06784039096007688
+  },
+  "person_part": {
+   "mean_model": 0.6588992221737283,
+   "diversity": 0.012725195364979049,
+   "ensemble": 0.6461740268087491
+  }
+ },
+ "homogenisation": {
+  "model_model_corr_median": 0.7734495627912079,
+  "model_COH_corr_median": 0.6026735224291796,
+  "share_in_worst_decile_of_all_models": 0.015915119363395226,
+  "expected_if_independent": 1.0000000000000005e-09
+ },
+ "participation_ratio": {
+  "qwen3.5-397b": 1.6368359516887214,
+  "deepseek-v4-flash": 1.703257538362322,
+  "glm-5.2": 1.5805176507586856,
+  "gemma-4-31b-it": 1.6912058635192477,
+  "qwen3.8-27b": 1.9280381943580844,
+  "glm-5.3-flash": 1.6755892406788047,
+  "gemma-4-26b-a4b-it": 1.7450521692217884,
+  "nemotron-SEA-LION-v4.8-120b-a12b": 2.291673856323575,
+  "qwen-SEA-LION-v5-397b-a17b-plus": 1.6331896613095276,
+  "ensemble": 1.3795027327778657,
+  "COH": 2.2044419252319667,
+  "answers": 23.39359742197811
+ }
+}
