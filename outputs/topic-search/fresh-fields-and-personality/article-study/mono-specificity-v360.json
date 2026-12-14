@@ -1,0 +1,12 @@
+{
+ "raw_model_model": 0.7007589172646547,
+ "raw_model_COH": 0.605130303667531,
+ "persona_free_boot100_pairs": 0.945311476249185,
+ "persona_free_boot_vs_COH": 0.6037414563331972,
+ "model_vs_marginal": 0.5377003513290183,
+ "COH_vs_marginal": 0.626098257420753,
+ "excess_model_model": 0.6679145385102667,
+ "excess_model_COH": 0.41699440513182184,
+ "partial_model_model": 0.6030621125304123,
+ "partial_model_COH": 0.4083733502319899
+}
