@@ -1,0 +1,105 @@
+{
+ "block": "GSS 2024, 12 unread items, English and Spanish (sealed)",
+ "plan": "input/ideas/text-vs-cohort-plan-v3.58.md",
+ "targets_seen": false,
+ "gate": {
+  "en|qwen3.5-397b": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "en|deepseek-v4-flash": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "en|glm-5.2": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "en|gemma-4-31b-it": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "en|qwen3.8-27b": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "en|glm-5.3-flash": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "en|gemma-4-26b-a4b-it": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "en|nemotron-SEA-LION-v4.8-120b-a12b": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "en|qwen-SEA-LION-v5-397b-a17b-plus": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "es|qwen3.5-397b": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "es|deepseek-v4-flash": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "es|glm-5.2": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "es|gemma-4-31b-it": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "es|qwen3.8-27b": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "es|glm-5.3-flash": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "es|gemma-4-26b-a4b-it": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "es|nemotron-SEA-LION-v4.8-120b-a12b": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  },
+  "es|qwen-SEA-LION-v5-397b-a17b-plus": {
+   "missing": 0,
+   "invalid": 0,
+   "passed": true
+  }
+ },
+ "forecasts_sha256": "696de6e0d96ce8ee9ea7dfef2518097f0e284bf0553d4229bdb6a738f14624e8",
+ "code_sha256": {
+  "gss_v358.py": "2b49f73653dc8a4604a0837296618ee3aa71084dbd990ef6491fa161808bfb93",
+  "gss_v357.py": "7fe158797460a6abeeb09a64fed4c50d08e740bf0125622d93460b4c97b78889",
+  "gss_v356.py": "9f37fa69790762f4f9e9278663afa783a80bf49db333f38d156f25717b2bafc6",
+  "gss_v346.py": "0f1b06aad943f142dc54b6b1665e766277e66a21924b68cc03f6af72a0cfe883"
+ },
+ "written": "2026-12-14 03:27:35"
+}
