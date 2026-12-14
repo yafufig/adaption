@@ -6,12 +6,37 @@ import anes_v361 as M
 a = M.a; W = M.W; OUT = a.HERE / "anes-v361c-results.json"
 TEXT = lambda r: "Description of one adult in the 2024 American National Election Studies:\n" + a.persona_text(r)
 ARMS = ("J-good", "J-bad", "NTP")
-def embed(ckpts):
-    sys.path.insert(0, str(a.ROOT / "work/prh-proof")); from prh.features import embed_texts
+ARCH = {"tiny": (192, 3, 12), "small": (384, 6, 12), "base": (768, 12, 12), "large": (1024, 16, 24)}   # as prh/models.py
+def load_encoder(path):
+    """Backbone exported on the server as a plain state dict (prh TextEncoder keys "bert.*") plus a "causal" flag; rebuilt as in
+    prh.models.TextEncoder: BERT config of bert-base-uncased with the arm's width, pooler removed."""
+    import torch
+    from transformers import BertConfig, BertModel
+    d = torch.load(path, map_location="cpu", weights_only=True); sd, causal = d["state_dict"], bool(d["causal"])
+    w = sd["bert.embeddings.word_embeddings.weight"].shape[1]; _, h, L = {v[0]: v for v in ARCH.values()}[w]
+    cfg = BertConfig.from_pretrained("bert-base-uncased", hidden_size=w, num_hidden_layers=L, num_attention_heads=h, intermediate_size=4 * w, is_decoder=causal)
+    bert = BertModel(cfg); bert.pooler = None
+    missing, unexpected = bert.load_state_dict({k[5:]: v for k, v in sd.items() if k.startswith("bert.")}, strict=False)
+    assert not unexpected and all("pooler" in m for m in missing), (missing, unexpected)
+    return bert.eval(), causal
+def encode(bert, causal, texts, max_len=64):
+    """The authors' deterministic evaluation view (prh.views.TextView with scale (1, 1), no mask): [CLS] ids[:max_len-2] [SEP], padded;
+    pooling: [CLS] for bidirectional (JEPA) encoders, mean over non-padding tokens for causal (next-token) ones."""
+    import torch
+    from transformers import AutoTokenizer
+    tok = AutoTokenizer.from_pretrained("bert-base-uncased"); out = []
+    for t in texts:
+        ids = tok(t, add_special_tokens=False)["input_ids"][: max_len - 2]; seq = [tok.cls_token_id] + ids + [tok.sep_token_id]
+        out.append(seq + [tok.pad_token_id] * (max_len - len(seq)))
+    X = torch.tensor(out); mask = X.ne(tok.pad_token_id)
+    with torch.no_grad():
+        H = bert(input_ids=X, attention_mask=mask).last_hidden_state
+    return (H[:, 0] if not causal else (H * mask.unsqueeze(-1)).sum(1) / mask.sum(1, keepdim=True)).numpy()
+def embed(paths):
     lines = [TEXT(r).split("\n") for _, r in M.test_inputs().iterrows()]; flat = [l for ls in lines for l in ls]; idx = np.cumsum([0] + [len(ls) for ls in lines])
-    for arm, ck in zip(ARMS, ckpts):
-        F = embed_texts(ck, flat).numpy(); E = np.stack([F[idx[i]:idx[i + 1]].mean(0) for i in range(len(lines))])   # v3.61d: mean of line embeddings
-        np.save(W / f"prh-{arm}.npy", E); print(arm, E.shape, hashlib.sha256(E.tobytes()).hexdigest()[:12])
+    for arm, pth in zip(ARMS, paths):
+        bert, causal = load_encoder(pth); F = encode(bert, causal, flat); E = np.stack([F[idx[i]:idx[i + 1]].mean(0) for i in range(len(lines))])   # v3.61d
+        np.save(W / f"prh-{arm}.npy", E); print(arm, "causal" if causal else "bidirectional", E.shape, hashlib.sha256(E.tobytes()).hexdigest()[:12])
 def mknn(A, B, k=10):
     def nn(X):
         X = X / np.linalg.norm(X, axis=1, keepdims=True); S = X @ X.T; np.fill_diagonal(S, -np.inf); return np.argsort(-S, 1)[:, :k]
