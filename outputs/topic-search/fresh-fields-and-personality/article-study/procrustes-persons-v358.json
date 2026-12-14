@@ -1,0 +1,72 @@
+{
+ "n": 524,
+ "models": {
+  "qwen3.5-397b": {
+   "identity": 0.18021345734140226,
+   "procrustes_block_cv": 0.1675721746123072,
+   "procrustes_full_cv": 0.174542519198118,
+   "en_es_identity": 0.6944748507817594,
+   "en_es_procrustes_full_cv": 0.8325257018731417
+  },
+  "deepseek-v4-flash": {
+   "identity": 0.1198960150722531,
+   "procrustes_block_cv": 0.10965905547259969,
+   "procrustes_full_cv": 0.12830139975825966,
+   "en_es_identity": 0.4758818209521256,
+   "en_es_procrustes_full_cv": 0.5009972302082584
+  },
+  "glm-5.2": {
+   "identity": 0.1868770692102956,
+   "procrustes_block_cv": 0.17119466106261222,
+   "procrustes_full_cv": 0.19267624781260828,
+   "en_es_identity": 0.6818212041902959,
+   "en_es_procrustes_full_cv": 0.7676609784150521
+  },
+  "gemma-4-31b-it": {
+   "identity": 0.1954368116635094,
+   "procrustes_block_cv": 0.1967068692278748,
+   "procrustes_full_cv": 0.18742981275557077,
+   "en_es_identity": 0.9107898177248019,
+   "en_es_procrustes_full_cv": 0.9168051185316102
+  },
+  "qwen3.8-27b": {
+   "identity": 0.1814746316263463,
+   "procrustes_block_cv": 0.18219066953246568,
+   "procrustes_full_cv": 0.19480305399519923,
+   "en_es_identity": 0.8590429685904617,
+   "en_es_procrustes_full_cv": 0.8600719554863929
+  },
+  "glm-5.3-flash": {
+   "identity": 0.15215570719918153,
+   "procrustes_block_cv": 0.1579649158345768,
+   "procrustes_full_cv": 0.17082877206557273,
+   "en_es_identity": 0.6979977569824206,
+   "en_es_procrustes_full_cv": 0.7131575191022769
+  },
+  "gemma-4-26b-a4b-it": {
+   "identity": 0.17185539236492622,
+   "procrustes_block_cv": 0.18604523433105097,
+   "procrustes_full_cv": 0.18683153763463564,
+   "en_es_identity": 0.8922749495972438,
+   "en_es_procrustes_full_cv": 0.897947620836901
+  },
+  "nemotron-SEA-LION-v4.8-120b-a12b": {
+   "identity": 0.14117434884949237,
+   "procrustes_block_cv": 0.1233157620961702,
+   "procrustes_full_cv": 0.12958215656777758,
+   "en_es_identity": 0.41714787317408686,
+   "en_es_procrustes_full_cv": 0.4551744432058598
+  },
+  "qwen-SEA-LION-v5-397b-a17b-plus": {
+   "identity": 0.1866448395995203,
+   "procrustes_block_cv": 0.1764919798571392,
+   "procrustes_full_cv": 0.1794712633355305,
+   "en_es_identity": 0.6229630786295494,
+   "en_es_procrustes_full_cv": 0.7817540524553321
+  }
+ },
+ "model_model": {
+  "identity_median": 0.6316836736616189,
+  "procrustes_cv_median": 0.6999585232829708
+ }
+}

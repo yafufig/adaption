@@ -1,0 +1,77 @@
+{
+ "n": 754,
+ "models": {
+  "qwen3.5-397b": {
+   "identity": 0.2477513466043856,
+   "procrustes_block_cv": 0.2905728804191912,
+   "procrustes_full_cv": 0.2958899167422679,
+   "en_es_identity": NaN,
+   "en_es_procrustes_full_cv": NaN
+  },
+  "deepseek-v4-flash": {
+   "identity": 0.25367431556573783,
+   "procrustes_block_cv": 0.27775026610309506,
+   "procrustes_full_cv": 0.28473815412653264,
+   "en_es_identity": NaN,
+   "en_es_procrustes_full_cv": NaN
+  },
+  "glm-5.2": {
+   "identity": 0.27474862909473163,
+   "procrustes_block_cv": 0.2904013167837928,
+   "procrustes_full_cv": 0.3044390714205863,
+   "en_es_identity": NaN,
+   "en_es_procrustes_full_cv": NaN
+  },
+  "gemma-4-31b-it": {
+   "identity": 0.255686440568851,
+   "procrustes_block_cv": 0.2894007798884018,
+   "procrustes_full_cv": 0.30377641434198344,
+   "en_es_identity": NaN,
+   "en_es_procrustes_full_cv": NaN
+  },
+  "qwen3.8-27b": {
+   "identity": 0.18367218781490938,
+   "procrustes_block_cv": 0.2627718708875276,
+   "procrustes_full_cv": 0.2807033417690524,
+   "en_es_identity": NaN,
+   "en_es_procrustes_full_cv": NaN
+  },
+  "glm-5.3-flash": {
+   "identity": 0.25279461745279447,
+   "procrustes_block_cv": 0.2757845800329898,
+   "procrustes_full_cv": 0.29251817026629956,
+   "en_es_identity": NaN,
+   "en_es_procrustes_full_cv": NaN
+  },
+  "gemma-4-26b-a4b-it": {
+   "identity": 0.2403330541791947,
+   "procrustes_block_cv": 0.27033901667752824,
+   "procrustes_full_cv": 0.28148721979915775,
+   "en_es_identity": NaN,
+   "en_es_procrustes_full_cv": NaN
+  },
+  "nemotron-SEA-LION-v4.8-120b-a12b": {
+   "identity": 0.22670937607659472,
+   "procrustes_block_cv": 0.259624573647449,
+   "procrustes_full_cv": 0.2707279696880141,
+   "en_es_identity": NaN,
+   "en_es_procrustes_full_cv": NaN
+  },
+  "qwen-SEA-LION-v5-397b-a17b-plus": {
+   "identity": 0.250920500634054,
+   "procrustes_block_cv": 0.2907156805572824,
+   "procrustes_full_cv": 0.2988992890033837,
+   "en_es_identity": NaN,
+   "en_es_procrustes_full_cv": NaN
+  }
+ },
+ "model_model": {
+  "identity_median": 0.7666824748454233,
+  "procrustes_cv_median": 0.8485605420797786
+ },
+ "COH": {
+  "identity": 0.3269077800850003,
+  "procrustes_full_cv": 0.3111930120888637
+ },
+ "model_COH_identity_median": 0.6260526873061402
+}
