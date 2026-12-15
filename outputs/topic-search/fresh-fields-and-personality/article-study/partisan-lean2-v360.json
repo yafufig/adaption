@@ -1,0 +1,58 @@
+{
+ "corr_d_u": 0.025688799707918243,
+ "qwen3.5-397b": {
+  "beta_shrink": -0.26827970742081647,
+  "beta_d": -0.07307669819785109,
+  "partial_corr_e_d_given_u": -0.20703716615858794,
+  "r2_shrink_only": 0.1842285200947411
+ },
+ "deepseek-v4-flash": {
+  "beta_shrink": -0.3705379123092579,
+  "beta_d": -0.09854793166169588,
+  "partial_corr_e_d_given_u": -0.40346655783359914,
+  "r2_shrink_only": 0.473447214389087
+ },
+ "glm-5.2": {
+  "beta_shrink": -0.1999244771357703,
+  "beta_d": -0.17871512031482878,
+  "partial_corr_e_d_given_u": -0.5860625372810454,
+  "r2_shrink_only": 0.15017868880217045
+ },
+ "gemma-4-31b-it": {
+  "beta_shrink": -0.27657360142067205,
+  "beta_d": 0.0037427390909686078,
+  "partial_corr_e_d_given_u": 0.013408089694162224,
+  "r2_shrink_only": 0.2726135637045968
+ },
+ "qwen3.8-27b": {
+  "beta_shrink": -0.3794221076357661,
+  "beta_d": -0.06700146869884091,
+  "partial_corr_e_d_given_u": -0.1935570836589691,
+  "r2_shrink_only": 0.31784974200793314
+ },
+ "glm-5.3-flash": {
+  "beta_shrink": -0.2814286424418126,
+  "beta_d": -0.08680368826669449,
+  "partial_corr_e_d_given_u": -0.3292235345078373,
+  "r2_shrink_only": 0.30876477360336596
+ },
+ "gemma-4-26b-a4b-it": {
+  "beta_shrink": -0.30906622842866116,
+  "beta_d": -0.1333451288215735,
+  "partial_corr_e_d_given_u": -0.4359578638456102,
+  "r2_shrink_only": 0.28793341889770674
+ },
+ "nemotron-SEA-LION-v4.8-120b-a12b": {
+  "beta_shrink": -0.37163085835098025,
+  "beta_d": -0.08969191560683543,
+  "partial_corr_e_d_given_u": -0.30307625730764015,
+  "r2_shrink_only": 0.3807564247652977
+ },
+ "qwen-SEA-LION-v5-397b-a17b-plus": {
+  "beta_shrink": -0.3258611480900311,
+  "beta_d": -0.06653869826515187,
+  "partial_corr_e_d_given_u": -0.2413956427875341,
+  "r2_shrink_only": 0.3520229251884712
+ },
+ "median_partial": -0.30307625730764015
+}

@@ -1,0 +1,46 @@
+{
+ "corr_d_u": 0.36735443605547535,
+ "qwen3.5-397b": {
+  "beta_shrink": -0.6620774686571627,
+  "beta_d": -0.05497528287850768,
+  "partial_corr_e_d_given_u": -0.16854021447734668,
+  "r2_shrink_only": 0.6412982330150516
+ },
+ "deepseek-v4-flash": {
+  "beta_shrink": -0.7725386642878367,
+  "beta_d": -0.02154610359156041,
+  "partial_corr_e_d_given_u": -0.1315861830954336,
+  "r2_shrink_only": 0.9003132585858503
+ },
+ "glm-5.2": {
+  "beta_shrink": -0.5413212081455648,
+  "beta_d": -0.0551454713022554,
+  "partial_corr_e_d_given_u": -0.1716722408284745,
+  "r2_shrink_only": 0.5575857928350869
+ },
+ "gemma-4-31b-it": {
+  "beta_shrink": -0.7698989071975185,
+  "beta_d": -0.03254228251899079,
+  "partial_corr_e_d_given_u": -0.10581435499058911,
+  "r2_shrink_only": 0.7213111292993977
+ },
+ "qwen3.8-27b": {
+  "beta_shrink": -0.8820998049434368,
+  "beta_d": -0.013831837549286605,
+  "partial_corr_e_d_given_u": -0.04404166557955933,
+  "r2_shrink_only": 0.7591727205596147
+ },
+ "glm-5.3-flash": {
+  "beta_shrink": -0.6876556123230619,
+  "beta_d": -0.07307986379488327,
+  "partial_corr_e_d_given_u": -0.2479338603004485,
+  "r2_shrink_only": 0.7082968677393116
+ },
+ "qwen-SEA-LION-v5-397b-a17b-plus": {
+  "beta_shrink": -0.6882572874359594,
+  "beta_d": -0.04550115165141279,
+  "partial_corr_e_d_given_u": -0.14650550105599885,
+  "r2_shrink_only": 0.676171981165844
+ },
+ "median_partial": -0.14650550105599885
+}

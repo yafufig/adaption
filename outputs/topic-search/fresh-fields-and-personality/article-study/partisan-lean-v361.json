@@ -1,0 +1,39 @@
+{
+ "n_item_options": 81,
+ "qwen3.5-397b": {
+  "corr_e_d": -0.3880653597634604,
+  "items_leaning_dem": 1,
+  "of": 12
+ },
+ "deepseek-v4-flash": {
+  "corr_e_d": -0.3872047897050299,
+  "items_leaning_dem": 4,
+  "of": 12
+ },
+ "glm-5.2": {
+  "corr_e_d": -0.3805123429670767,
+  "items_leaning_dem": 4,
+  "of": 12
+ },
+ "gemma-4-31b-it": {
+  "corr_e_d": -0.3639490021876645,
+  "items_leaning_dem": 4,
+  "of": 12
+ },
+ "qwen3.8-27b": {
+  "corr_e_d": -0.3401797355111754,
+  "items_leaning_dem": 4,
+  "of": 12
+ },
+ "glm-5.3-flash": {
+  "corr_e_d": -0.43371212159022765,
+  "items_leaning_dem": 4,
+  "of": 12
+ },
+ "qwen-SEA-LION-v5-397b-a17b-plus": {
+  "corr_e_d": -0.37961546183066613,
+  "items_leaning_dem": 2,
+  "of": 12
+ },
+ "median_corr": -0.3805123429670767
+}

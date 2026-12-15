@@ -1,0 +1,49 @@
+{
+ "n_item_options": 48,
+ "qwen3.5-397b": {
+  "corr_e_d": -0.19796050774330431,
+  "items_leaning_dem": 9,
+  "of": 12
+ },
+ "deepseek-v4-flash": {
+  "corr_e_d": -0.3103505026301527,
+  "items_leaning_dem": 5,
+  "of": 12
+ },
+ "glm-5.2": {
+  "corr_e_d": -0.5500430243127848,
+  "items_leaning_dem": 3,
+  "of": 12
+ },
+ "gemma-4-31b-it": {
+  "corr_e_d": -0.0019811637650814715,
+  "items_leaning_dem": 6,
+  "of": 12
+ },
+ "qwen3.8-27b": {
+  "corr_e_d": -0.17429353475877607,
+  "items_leaning_dem": 5,
+  "of": 12
+ },
+ "glm-5.3-flash": {
+  "corr_e_d": -0.28790234524046127,
+  "items_leaning_dem": 5,
+  "of": 12
+ },
+ "gemma-4-26b-a4b-it": {
+  "corr_e_d": -0.3815419066015312,
+  "items_leaning_dem": 6,
+  "of": 12
+ },
+ "nemotron-SEA-LION-v4.8-120b-a12b": {
+  "corr_e_d": -0.2542695487612723,
+  "items_leaning_dem": 5,
+  "of": 12
+ },
+ "qwen-SEA-LION-v5-397b-a17b-plus": {
+  "corr_e_d": -0.2094937352975405,
+  "items_leaning_dem": 7,
+  "of": 12
+ },
+ "median_corr": -0.2542695487612723
+}
