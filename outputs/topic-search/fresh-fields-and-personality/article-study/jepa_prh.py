@@ -28,10 +28,12 @@ def encode(bert, causal, texts, max_len=64):
     for t in texts:
         ids = tok(t, add_special_tokens=False)["input_ids"][: max_len - 2]; seq = [tok.cls_token_id] + ids + [tok.sep_token_id]
         out.append(seq + [tok.pad_token_id] * (max_len - len(seq)))
-    X = torch.tensor(out); mask = X.ne(tok.pad_token_id)
+    X = torch.tensor(out); res = []
     with torch.no_grad():
-        H = bert(input_ids=X, attention_mask=mask).last_hidden_state
-    return (H[:, 0] if not causal else (H * mask.unsqueeze(-1)).sum(1) / mask.sum(1, keepdim=True)).numpy()
+        for i in range(0, len(X), 256):   # batches of 256 lines (memory)
+            x = X[i:i + 256]; mask = x.ne(tok.pad_token_id); H = bert(input_ids=x, attention_mask=mask).last_hidden_state
+            res.append(H[:, 0] if not causal else (H * mask.unsqueeze(-1)).sum(1) / mask.sum(1, keepdim=True))
+    return torch.cat(res).numpy()
 def embed(paths):
     lines = [TEXT(r).split("\n") for _, r in M.test_inputs().iterrows()]; flat = [l for ls in lines for l in ls]; idx = np.cumsum([0] + [len(ls) for ls in lines])
     for arm, pth in zip(ARMS, paths):
