@@ -1,0 +1,72 @@
+{
+ "n": 0,
+ "models": {
+  "qwen3.5-397b": {
+   "identity": NaN,
+   "procrustes_block_cv": NaN,
+   "procrustes_full_cv": NaN,
+   "en_es_identity": NaN,
+   "en_es_procrustes_full_cv": NaN
+  },
+  "deepseek-v4-flash": {
+   "identity": NaN,
+   "procrustes_block_cv": NaN,
+   "procrustes_full_cv": NaN,
+   "en_es_identity": NaN,
+   "en_es_procrustes_full_cv": NaN
+  },
+  "glm-5.2": {
+   "identity": NaN,
+   "procrustes_block_cv": NaN,
+   "procrustes_full_cv": NaN,
+   "en_es_identity": NaN,
+   "en_es_procrustes_full_cv": NaN
+  },
+  "gemma-4-31b-it": {
+   "identity": NaN,
+   "procrustes_block_cv": NaN,
+   "procrustes_full_cv": NaN,
+   "en_es_identity": NaN,
+   "en_es_procrustes_full_cv": NaN
+  },
+  "qwen3.8-27b": {
+   "identity": NaN,
+   "procrustes_block_cv": NaN,
+   "procrustes_full_cv": NaN,
+   "en_es_identity": NaN,
+   "en_es_procrustes_full_cv": NaN
+  },
+  "glm-5.3-flash": {
+   "identity": NaN,
+   "procrustes_block_cv": NaN,
+   "procrustes_full_cv": NaN,
+   "en_es_identity": NaN,
+   "en_es_procrustes_full_cv": NaN
+  },
+  "gemma-4-26b-a4b-it": {
+   "identity": NaN,
+   "procrustes_block_cv": NaN,
+   "procrustes_full_cv": NaN,
+   "en_es_identity": NaN,
+   "en_es_procrustes_full_cv": NaN
+  },
+  "nemotron-SEA-LION-v4.8-120b-a12b": {
+   "identity": NaN,
+   "procrustes_block_cv": NaN,
+   "procrustes_full_cv": NaN,
+   "en_es_identity": NaN,
+   "en_es_procrustes_full_cv": NaN
+  },
+  "qwen-SEA-LION-v5-397b-a17b-plus": {
+   "identity": NaN,
+   "procrustes_block_cv": NaN,
+   "procrustes_full_cv": NaN,
+   "en_es_identity": NaN,
+   "en_es_procrustes_full_cv": NaN
+  }
+ },
+ "model_model": {
+  "identity_median": NaN,
+  "procrustes_cv_median": NaN
+ }
+}
