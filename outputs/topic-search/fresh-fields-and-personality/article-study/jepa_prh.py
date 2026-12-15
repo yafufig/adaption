@@ -3,7 +3,9 @@ Readers' embeddings of the 800 v3.61 test persona texts; references from the sea
 import json, sys, hashlib
 import numpy as np
 import anes_v361 as M
-a = M.a; W = M.W; OUT = a.HERE / "anes-v361c-results.json"
+a = M.a; W = M.W; import os
+TAG = os.environ.get("PRH_TAG", "")   # "" for v3.61c, "e" for v3.61e
+OUT = a.HERE / f"anes-v361{TAG or 'c'}-results.json"
 TEXT = lambda r: "Description of one adult in the 2024 American National Election Studies:\n" + a.persona_text(r)
 ARMS = ("J-good", "J-bad", "NTP")
 ARCH = {"tiny": (192, 3, 12), "small": (384, 6, 12), "base": (768, 12, 12), "large": (1024, 16, 24)}   # as prh/models.py
@@ -38,7 +40,7 @@ def embed(paths):
     lines = [TEXT(r).split("\n") for _, r in M.test_inputs().iterrows()]; flat = [l for ls in lines for l in ls]; idx = np.cumsum([0] + [len(ls) for ls in lines])
     for arm, pth in zip(ARMS, paths):
         bert, causal = load_encoder(pth); F = encode(bert, causal, flat); E = np.stack([F[idx[i]:idx[i + 1]].mean(0) for i in range(len(lines))])   # v3.61d
-        np.save(W / f"prh-{arm}.npy", E); print(arm, "causal" if causal else "bidirectional", E.shape, hashlib.sha256(E.tobytes()).hexdigest()[:12])
+        np.save(W / f"prh{TAG}-{arm}.npy", E); print(arm, "causal" if causal else "bidirectional", E.shape, hashlib.sha256(E.tobytes()).hexdigest()[:12])
 def mknn(A, B, k=10):
     def nn(X):
         X = X / np.linalg.norm(X, axis=1, keepdims=True); S = X @ X.T; np.fill_diagonal(S, -np.inf); return np.argsort(-S, 1)[:, :k]
@@ -53,7 +55,7 @@ def run():
     for j, v in enumerate(M.ITEMS):
         yy = ct[v].to_numpy(); w = ~np.isnan(yy); COH.append(np.asarray(a.coh_fit(Xc[w], yy[w].astype(int), Xt, K[j])[0], float))
     R = {"answers": dev(OH), "COH": dev(COH)}; L = {m: dev([z[f"{m}|{j}"].astype(float) for j in range(J)]) for m in tested}; R["LLM consensus"] = np.mean(list(L.values()), 0)
-    E = {arm: np.load(W / f"prh-{arm}.npy")[allok] for arm in ARMS}
+    E = {arm: np.load(W / f"prh{TAG}-{arm}.npy")[allok] for arm in ARMS}
     for e in ("bge", "qwen2b"): E[e] = np.load(W / f"jepa-{e}.npz")["test"][allok]
     n = int(allok.sum()); rng = np.random.default_rng(6162); subs = [np.sort(rng.choice(n, int(.8 * n), replace=False)) for _ in range(1000)]
     def boot(f): v = [f(s) for s in subs]; return float(f(np.arange(n))), np.quantile(v, [.025, .975]).tolist()
@@ -66,7 +68,7 @@ def run():
     H = {"H117": {"diff": d117, "confirmed": d117[1][0] > 0}, "H118": {"diff": d118, "confirmed": d118[1][0] > 0}, "H119": {"diff": d119, "confirmed": d119[1][0] > 0},
          "H120": {"per_reader": {r: [tab[r]["LLM consensus"], tab[r]["answers"]] for r in E}, "confirmed": all(tab[r]["LLM consensus"] > tab[r]["answers"] for r in E)}}
     pair = {f"{x}~{y_}": mknn(E[x], E[y_]) for i, x in enumerate(E) for y_ in list(E)[i + 1:]}
-    o = {"plan": "v3.61c", "status": "pre-registered, single run", "n": n, "chance": 10 / (n - 1), "mknn": tab, "reader_pairs": pair, "hypotheses": H}
+    o = {"plan": "v3.61" + (TAG or "c"), "status": "pre-registered, single run", "n": n, "chance": 10 / (n - 1), "mknn": tab, "reader_pairs": pair, "hypotheses": H}
     json.dump(o, open(OUT, "x"), indent=1, default=float); print(json.dumps(tab, indent=1)); print(json.dumps(pair)); [print(k, v) for k, v in H.items()]
 if __name__ == "__main__":
     embed(sys.argv[2:]) if sys.argv[1] == "embed" else run()
