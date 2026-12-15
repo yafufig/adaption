@@ -40,24 +40,26 @@ def full_gm(m):
             u = cc == q; e0 = Y[u] - Y[u].mean(0); d = F[u] - F[u].mean(0); A_ += (e0 ** 2).sum(); B_ += (e0 * d).sum(); C_ += (d ** 2).sum()
     return float((A_ - B_ ** 2 / C_) / NOBS)
 out["full_group_means_COH_better"] = int(sum(full_gm(m) > bc for m in T))
-# (2) best linear ensemble by level
-def levels(F, j):
+# (2) best linear ensemble by level, centred on the uniform distribution: prediction = U + sum_l sum_m w_ml F_ml with
+# F_P = mu_F - U (item level), F_G, F_I the group and within-group deviations; the target is Y - U split the same way.
+# (Centring on U makes the class the natural extension of Proposition 16; no free constant is needed.)
+def levels(F, j, centre):
     o = ok[j]; Fo = F[j][o]; cc = cell[o]; mu = Fo.mean(0); G = np.zeros_like(Fo)
     for q in np.unique(cc): u = cc == q; G[u] = Fo[u].mean(0)
-    return {"P": np.broadcast_to(mu, Fo.shape), "G": G - mu, "I": Fo - G}
-risk = 0.0; Ylev_all = {"P": [], "G": [], "I": []}; Flev = {m: {"P": [], "G": [], "I": []} for m in T}
+    return {"P": np.broadcast_to(mu - centre, Fo.shape), "G": G - mu, "I": Fo - G}
+Ylev_all = {"P": [], "G": [], "I": []}; Flev = {m: {"P": [], "G": [], "I": []} for m in T}
 for j in range(J):
-    Yl = levels(OH, j)
+    U = np.full(K[j], 1.0 / K[j]); Yl = levels(OH, j, U)
     for l in "PGI": Ylev_all[l].append(Yl[l].ravel())
     for m in T:
-        Fl = levels(P[m], j)
+        Fl = levels(P[m], j, U)
         for l in "PGI": Flev[m][l].append(Fl[l].ravel())
 ens = 0.0
 for l in "PGI":
     Y = np.concatenate(Ylev_all[l]); X = np.stack([np.concatenate(Flev[m][l]) for m in T], 1)
-    if l == "P": X = np.c_[X, np.ones(len(Y)) / np.sqrt(len(Y))]  # allow a free constant at the item level
     Ap = np.linalg.pinv(X.T @ X); k = X.T @ Y; ens += float(Y @ Y - k @ Ap @ k)
-out["best_linear_ensemble_by_level"] = {"risk": ens / NOBS, "COH_better": bool(ens / NOBS > bc)}
+best_single = min(brier(P[m]) for m in T)
+out["best_linear_ensemble_by_level"] = {"risk": ens / NOBS, "COH_better": bool(ens / NOBS > bc), "best_single_model": best_single, "share_of_gap_closed": (best_single - ens / NOBS) / (best_single - bc)}
 # (3) H = C - V decomposition
 def parts(Fs):
     Cs = np.zeros(n); Vs = np.zeros(n); cnt = np.zeros(n)
@@ -77,5 +79,5 @@ out["H_parts"] = {"C_model_model": float(np.median([cor(PR[x][0], PR[y_][0]) for
                   "sign_agreement_observed": float(np.median(sign_obs)), "sign_agreement_if_independent": float(np.median(sign_ind))}
 json.dump(out, open(f"limits-exact-{blk}.json", "w"), indent=1)
 print(blk, "COH", round(bc, 5), "| LOO group means: COH better", out["loo_group_means"]["COH_better"], "/", len(T), "(full group means:", out["full_group_means_COH_better"], ")",
-      "| best linear ensemble by level", round(out["best_linear_ensemble_by_level"]["risk"], 5), "COH better:", out["best_linear_ensemble_by_level"]["COH_better"])
+      "| best linear ensemble by level", round(out["best_linear_ensemble_by_level"]["risk"], 5), "COH better:", out["best_linear_ensemble_by_level"]["COH_better"], "gap closed", round(out["best_linear_ensemble_by_level"]["share_of_gap_closed"], 3))
 print("  min LOO risk", round(min(v["risk"] for v in loo.values()), 5), "| H parts", {k: round(v, 3) for k, v in out["H_parts"].items()})

@@ -36,8 +36,10 @@
  },
  "full_group_means_COH_better": 6,
  "best_linear_ensemble_by_level": {
-  "risk": 0.75107286329004,
-  "COH_better": true
+  "risk": 0.7508038368337197,
+  "COH_better": true,
+  "best_single_model": 0.7807080133523362,
+  "share_of_gap_closed": 0.3121135407001237
  },
  "H_parts": {
   "C_model_model": 0.5989200557392844,
