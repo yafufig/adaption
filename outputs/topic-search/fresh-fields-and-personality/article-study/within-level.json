@@ -1,0 +1,95 @@
+{
+ "seven_blocks_53": {
+  "pairs": 53,
+  "P": {
+   "COH_raw_beats_LLM_opt": 53,
+   "COH_opt_beats_LLM_opt": 53,
+   "median_rho_LLM": 0.7911422189088746,
+   "median_rho_COH": 0.9882942943211139
+  },
+  "G": {
+   "COH_raw_beats_LLM_opt": 52,
+   "COH_opt_beats_LLM_opt": 53,
+   "median_rho_LLM": 0.7398767814240937,
+   "median_rho_COH": 0.8577787529959026
+  },
+  "I": {
+   "COH_raw_beats_LLM_opt": 53,
+   "COH_opt_beats_LLM_opt": 53,
+   "median_rho_LLM": 0.09831368623908118,
+   "median_rho_COH": 0.1843085642147785,
+   "ratio_rho2": {
+    "median": 0.30364160721964933,
+    "min": 0.026524173968559567,
+    "max": 0.5975556168269783
+   }
+  },
+  "exceptions_raw": [
+   [
+    "v341",
+    "deepseek-v4-flash",
+    "G"
+   ]
+  ]
+ },
+ "anes2024_16": {
+  "pairs": 16,
+  "P": {
+   "COH_raw_beats_LLM_opt": 16,
+   "COH_opt_beats_LLM_opt": 16,
+   "median_rho_LLM": 0.7640594958183833,
+   "median_rho_COH": 0.9939360885830738
+  },
+  "G": {
+   "COH_raw_beats_LLM_opt": 16,
+   "COH_opt_beats_LLM_opt": 16,
+   "median_rho_LLM": 0.7026730665377008,
+   "median_rho_COH": 0.9372755188501912
+  },
+  "I": {
+   "COH_raw_beats_LLM_opt": 16,
+   "COH_opt_beats_LLM_opt": 16,
+   "median_rho_LLM": 0.07152342801667003,
+   "median_rho_COH": 0.14146413187239948,
+   "ratio_rho2": {
+    "median": 0.22650109216523162,
+    "min": 0.12276387920199992,
+    "max": 0.45732086551837847
+   }
+  },
+  "exceptions_raw": []
+ },
+ "all": {
+  "pairs": 69,
+  "P": {
+   "COH_raw_beats_LLM_opt": 69,
+   "COH_opt_beats_LLM_opt": 69,
+   "median_rho_LLM": 0.7871604396722531,
+   "median_rho_COH": 0.9882942943211139
+  },
+  "G": {
+   "COH_raw_beats_LLM_opt": 68,
+   "COH_opt_beats_LLM_opt": 69,
+   "median_rho_LLM": 0.7319444547435456,
+   "median_rho_COH": 0.8833574619828304
+  },
+  "I": {
+   "COH_raw_beats_LLM_opt": 69,
+   "COH_opt_beats_LLM_opt": 69,
+   "median_rho_LLM": 0.09557188073815259,
+   "median_rho_COH": 0.1798844537253772,
+   "ratio_rho2": {
+    "median": 0.29161704627469326,
+    "min": 0.026524173968559567,
+    "max": 0.5975556168269783
+   }
+  },
+  "exceptions_raw": [
+   [
+    "v341",
+    "deepseek-v4-flash",
+    "G"
+   ]
+  ]
+ }
+}

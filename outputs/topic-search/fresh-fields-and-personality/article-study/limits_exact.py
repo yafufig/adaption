@@ -54,12 +54,14 @@ for j in range(J):
     for m in T:
         Fl = levels(P[m], j, U)
         for l in "PGI": Flev[m][l].append(Fl[l].ravel())
-ens = 0.0
+ens = 0.0; suff = {"models": list(T), "n_obs": int(NOBS)}
 for l in "PGI":
     Y = np.concatenate(Ylev_all[l]); X = np.stack([np.concatenate(Flev[m][l]) for m in T], 1)
     Ap = np.linalg.pinv(X.T @ X); k = X.T @ Y; ens += float(Y @ Y - k @ Ap @ k)
+    suff[l] = {"XtX": (X.T @ X).tolist(), "Xty": k.tolist(), "yty": float(Y @ Y), "weights": (Ap @ k).tolist()}
 best_single = min(brier(P[m]) for m in T)
-out["best_linear_ensemble_by_level"] = {"risk": ens / NOBS, "COH_better": bool(ens / NOBS > bc), "best_single_model": best_single, "share_of_gap_closed": (best_single - ens / NOBS) / (best_single - bc)}
+out["best_linear_ensemble_by_level"] = {"risk": ens / NOBS, "COH_better": bool(ens / NOBS > bc), "best_single_model": best_single, "share_of_gap_closed": (best_single - ens / NOBS) / (best_single - bc),
+    "sufficient_statistics": suff}  # risk = sum_l (yty - Xty' pinv(XtX) Xty) / n_obs
 # (3) H = C - V decomposition
 def parts(Fs):
     Cs = np.zeros(n); Vs = np.zeros(n); cnt = np.zeros(n)

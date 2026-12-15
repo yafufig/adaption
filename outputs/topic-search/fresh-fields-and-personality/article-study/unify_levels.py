@@ -1,9 +1,9 @@
-"""Post hoc (2026-12-14): one hierarchical decomposition for every channel. Nested partition root > group > person; for forecast F and answer Y
+"""One hierarchical decomposition for every channel. Nested partition root > group > person; for forecast F and answer Y
 (within item), level components are Doob-martingale increments: population P = mu (item mean, centred at 1/K), group G = E[.|cell] - mu,
 person I = value - E[.|cell]. They are orthogonal across levels, so per item MSE = sum_l E[(F_l - Y_l)^2] exactly, and on each level
 E[(F_l - Y_l)^2] = W_l (1 - rho_l^2) + V_l (1 - b_l)^2 with b_l = <F_l, Y_l>/<F_l, F_l> (calibration direction; b < 1: the reader spreads that
 level's differences too far) and rho_l = corr(F_l, Y_l). Noise in Y's cell means does not bias b_l (it is in the regressand). Pooled over items
-and options with person weights. Usage: unify_levels.py BLOCK  (v333 v344 v346 v351 v352 v341 v353 v355 v356 v357es ipip4)"""
+and options with person weights. Usage: unify_levels.py BLOCK  (v333 v344 v346 v351 v352 v341 v353 v355 v356 v357es v360 v361 ipip4)"""
 import json, sys
 import numpy as np
 blk = sys.argv[1]
@@ -54,6 +54,18 @@ elif blk in ("v356", "v357es"):
             y = Y[x].to_numpy(); ok = np.isfinite(y); K = len(V.b.Q[x][1]); Ys.append(np.eye(K)[y[ok].astype(int) - 1])
             F = np.mean([z[f"{m}|{j}"].astype(float)[:n] for m in V.b.MODELS], 0) if nm == "ensemble" else z[f"{nm}|{j}"].astype(float)[:n]; Fs.append(F[ok]); Cs.append(cell[ok]); Ks.append(K)
         res[nm] = levels(Ys, Fs, Cs, Ks)
+elif blk in ("v360", "v361"):
+    import importlib
+    M = importlib.import_module({"v360": "anes_v360", "v361": "anes_v361"}[blk]); a = M.a
+    man = json.loads(M.MAN.read_text()); z = np.load(M.W / "forecasts.npz"); t = M.test_inputs(); yt = M.test_targets(); c = a.cohort(); ct = M.cohort_targets()
+    Xc, Xt = a.onehot(c), a.onehot(t); T = [m for m in M.MODELS if man["gate"][m]["passed"]]
+    pid, ide = t.V241227x.to_numpy(), t.V241177.to_numpy(); cell = np.where(pid <= 3, 0, np.where(pid >= 5, 2, 1)) * 3 + np.where(ide <= 3, 0, np.where((ide >= 5) & (ide <= 7), 2, 1))
+    F_all = {m: [] for m in [*T, "COH"]}; Ys, Cs, Ks = [], [], []
+    for j, v in enumerate(M.ITEMS):
+        y = yt[v].to_numpy(); ok = ~np.isnan(y); K = len(M.Q[v][1]); Ys.append(np.eye(K)[y[ok].astype(int) - 1]); Cs.append(cell[ok]); Ks.append(K)
+        yy = ct[v].to_numpy(); w = ~np.isnan(yy); F_all["COH"].append(np.asarray(a.coh_fit(Xc[w], yy[w].astype(int), Xt, K)[0], float)[ok])
+        for m in T: F_all[m].append(z[f"{m}|{j}"].astype(float)[ok])
+    for nm, Fs in F_all.items(): res[nm] = levels(Ys, Fs, Cs, Ks)
 elif blk == "ipip4":
     from pathlib import Path
     from adapter_identity_ipip import load_ipip

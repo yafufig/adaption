@@ -25,6 +25,8 @@ trained = {k: np.load(W / f"prhe-{k}.npy")[allok] for k in P.ARMS}
 out = {}
 for k, E in R.items():
     E = E[allok]; out[k] = {**{r: P.mknn(E, v) for r, v in ref.items()}, **{f"~{tk}": P.mknn(E, tv) for tk, tv in trained.items()}}
-out["random-dictionary seeds 0~1"] = P.mknn(R["random-dictionary-0"][allok], R["random-dictionary-1"][allok]); out["untrained seeds 0~1"] = P.mknn(R["untrained-BERT-S-0"][allok], R["untrained-BERT-S-1"][allok])
+for kind in ("random-dictionary", "untrained-BERT-S"):
+    for i, j in ((0, 1), (0, 2), (1, 2)):
+        out[f"{kind} seeds {i}~{j}"] = P.mknn(R[f"{kind}-{i}"][allok], R[f"{kind}-{j}"][allok])
 json.dump(out, open("random-readers-v361.json", "w"), indent=1)
 for k, v in out.items(): print(k, {q: round(w, 3) for q, w in v.items()} if isinstance(v, dict) else round(v, 3))

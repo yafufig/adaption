@@ -48,5 +48,9 @@
   "~NTP": 0.3975163398692811
  },
  "random-dictionary seeds 0~1": 0.734640522875817,
- "untrained seeds 0~1": 0.5993464052287582
+ "random-dictionary seeds 0~2": 0.7332026143790851,
+ "random-dictionary seeds 1~2": 0.7420915032679739,
+ "untrained-BERT-S seeds 0~1": 0.5993464052287582,
+ "untrained-BERT-S seeds 0~2": 0.5922875816993464,
+ "untrained-BERT-S seeds 1~2": 0.5943790849673203
 }
