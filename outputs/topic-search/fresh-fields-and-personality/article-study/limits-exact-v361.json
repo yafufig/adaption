@@ -1,0 +1,50 @@
+{
+ "brier_COH": 0.6848961608721894,
+ "T": 7,
+ "loo_group_means": {
+  "per_model": {
+   "qwen3.5-397b": {
+    "t": 0.43025136750131937,
+    "risk": 0.7055740446402015
+   },
+   "deepseek-v4-flash": {
+    "t": 0.4737865335025025,
+    "risk": 0.7059809990675847
+   },
+   "glm-5.2": {
+    "t": 0.5967791261345224,
+    "risk": 0.7007785584540686
+   },
+   "gemma-4-31b-it": {
+    "t": 0.6471085811193461,
+    "risk": 0.702569031812988
+   },
+   "qwen3.8-27b": {
+    "t": 0.38931047063575003,
+    "risk": 0.7062742345228581
+   },
+   "glm-5.3-flash": {
+    "t": 0.7324825847247934,
+    "risk": 0.7022754396831848
+   },
+   "qwen-SEA-LION-v5-397b-a17b-plus": {
+    "t": 0.47865609161006906,
+    "risk": 0.705944292579697
+   }
+  },
+  "COH_better": 7
+ },
+ "full_group_means_COH_better": 6,
+ "best_linear_ensemble_by_level": {
+  "risk": 0.75107286329004,
+  "COH_better": true
+ },
+ "H_parts": {
+  "C_model_model": 0.5989200557392844,
+  "C_model_COH": 0.4296159851341685,
+  "V_model_model": 0.44951654118075396,
+  "V_model_COH": 0.3940379103799957,
+  "sign_agreement_observed": 0.68125,
+  "sign_agreement_if_independent": 0.49872031250000004
+ }
+}
