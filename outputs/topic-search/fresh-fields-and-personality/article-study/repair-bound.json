@@ -1,0 +1,771 @@
+{
+ "blocks": {
+  "v333": {
+   "qwen3.5-397b": {
+    "risk": 3.118753521446239,
+    "risk_three_optimal": 3.0679261663035993,
+    "risk_COH": 2.8309679190251624,
+    "COH_better": true,
+    "gap_remaining": 0.8233846491449176,
+    "bound_perfect_group_means": 2.843696593106368,
+    "COH_better_than_that": true,
+    "COH_better_after_one_level": {
+     "P": true,
+     "G": true,
+     "I": true
+    }
+   },
+   "deepseek-v4-flash": {
+    "risk": 3.098800989135512,
+    "risk_three_optimal": 3.0227455159278835,
+    "risk_COH": 2.8309679190251624,
+    "COH_better": true,
+    "gap_remaining": 0.7160340462203084,
+    "bound_perfect_group_means": 2.8545407693359537,
+    "COH_better_than_that": true,
+    "COH_better_after_one_level": {
+     "P": true,
+     "G": true,
+     "I": true
+    }
+   },
+   "glm-5.2": {
+    "risk": 2.9876009872888893,
+    "risk_three_optimal": 2.9643144870180334,
+    "risk_COH": 2.8309679190251624,
+    "COH_better": true,
+    "gap_remaining": 0.8513308809628377,
+    "bound_perfect_group_means": 2.8344957324957134,
+    "COH_better_than_that": true,
+    "COH_better_after_one_level": {
+     "P": true,
+     "G": true,
+     "I": true
+    }
+   },
+   "gemma-4-31b-it": {
+    "risk": 3.272995051301714,
+    "risk_three_optimal": 3.208089020934248,
+    "risk_COH": 2.8309679190251624,
+    "COH_better": true,
+    "gap_remaining": 0.8531627910866386,
+    "bound_perfect_group_means": 2.842155902328461,
+    "COH_better_than_that": true,
+    "COH_better_after_one_level": {
+     "P": true,
+     "G": true,
+     "I": true
+    }
+   }
+  },
+  "v341": {
+   "qwen3.5-397b": {
+    "risk": 3.4595812491775515,
+    "risk_three_optimal": 3.391045450723786,
+    "risk_COH": 3.198874350128387,
+    "COH_better": true,
+    "gap_remaining": 0.7371155166828132,
+    "bound_perfect_group_means": 3.118185790021166,
+    "COH_better_than_that": false,
+    "COH_better_after_one_level": {
+     "P": true,
+     "G": true,
+     "I": true
+    }
+   },
+   "deepseek-v4-flash": {
+    "risk": 3.3932555021349065,
+    "risk_three_optimal": 3.276934936482637,
+    "risk_COH": 3.198874350128387,
+    "COH_better": true,
+    "gap_remaining": 0.4015851616705708,
+    "bound_perfect_group_means": 3.123484758274008,
+    "COH_better_than_that": false,
+    "COH_better_after_one_level": {
+     "P": true,
+     "G": true,
+     "I": true
+    }
+   },
+   "glm-5.2": {
+    "risk": 3.2988529972724443,
+    "risk_three_optimal": 3.260835572067138,
+    "risk_COH": 3.198874350128387,
+    "COH_better": true,
+    "gap_remaining": 0.619744552549026,
+    "bound_perfect_group_means": 3.110317219332343,
+    "COH_better_than_that": false,
+    "COH_better_after_one_level": {
+     "P": true,
+     "G": true,
+     "I": true
+    }
+   },
+   "gemma-4-31b-it": {
+    "risk": 3.458693037309574,
+    "risk_three_optimal": 3.41928135372728,
+    "risk_COH": 3.198874350128387,
+    "COH_better": true,
+    "gap_remaining": 0.8483108200958245,
+    "bound_perfect_group_means": 3.1125898246240733,
+    "COH_better_than_that": false,
+    "COH_better_after_one_level": {
+     "P": true,
+     "G": true,
+     "I": true
+    }
+   },
+   "qwen3.8-27b": {
+    "risk": 3.50786749284615,
+    "risk_three_optimal": 3.4299573806633123,
+    "risk_COH": 3.198874350128387,
+    "COH_better": true,
+    "gap_remaining": 0.7478581191233696,
+    "bound_perfect_group_means": 3.1296932827022967,
+    "COH_better_than_that": false,
+    "COH_better_after_one_level": {
+     "P": true,
+     "G": true,
+     "I": true
+    }
+   },
+   "glm-5.3-flash": {
+    "risk": 3.3297804966028974,
+    "risk_three_optimal": 3.2832109482665044,
+    "risk_COH": 3.198874350128387,
+    "COH_better": true,
+    "gap_remaining": 0.6442523931031692,
+    "bound_perfect_group_means": 3.111132430437669,
+    "COH_better_than_that": false,
+    "COH_better_after_one_level": {
+     "P": true,
+     "G": true,
+     "I": true
+    }
+   },
+   "gemma-4-26b-a4b-it": {
+    "risk": 3.753472691308766,
+    "risk_three_optimal": 3.608227713939039,
+    "risk_COH": 3.198874350128387,
+    "COH_better": true,
+    "gap_remaining": 0.7381078041802375,
+    "bound_perfect_group_means": 3.12989894578284,
+    "COH_better_than_that": false,
+    "COH_better_after_one_level": {
+     "P": true,
+     "G": true,
+     "I": true
+    }
+   },
+   "nemotron-SEA-LION-v4.8-120b-a12b": {
+    "risk": 3.5025419959337865,
+    "risk_three_optimal": 3.4257163578090313,
+    "risk_COH": 3.198874350128387,
+    "COH_better": true,
+    "gap_remaining": 0.7470074959056135,
+    "bound_perfect_group_means": 3.128104161095982,
+    "COH_better_than_that": false,
+    "COH_better_after_one_level": {
+     "P": true,
+     "G": true,
+     "I": true
+    }
+   },
+   "qwen-SEA-LION-v5-397b-a17b-plus": {
+    "risk": 3.4399090009815865,
+    "risk_three_optimal": 3.380049884387194,
+    "risk_COH": 3.198874350128387,
+    "COH_better": true,
+    "gap_remaining": 0.7516576293802275,
+    "bound_perfect_group_means": 3.1179308093110376,
+    "COH_better_than_that": false,
+    "COH_better_after_one_level": {
+     "P": true,
+     "G": true,
+     "I": true
+    }
+   }
+  },
+  "v344": {
+   "qwen3.5-397b": {
+    "risk": 4.738591557859397,
+    "risk_three_optimal": 4.664848789178172,
+    "risk_COH": 4.353275784995734,
+    "COH_better": true,
+    "gap_remaining": 0.8086173111129866,
+    "bound_perfect_group_means": 4.362292040327815,
+    "COH_better_than_that": true,
+    "COH_better_after_one_level": {
+     "P": true,
+     "G": true,
+     "I": true
+    }
+   },
+   "deepseek-v4-flash": {
+    "risk": 5.1267908997027325,
+    "risk_three_optimal": 5.028088022869606,
+    "risk_COH": 4.353275784995734,
+    "COH_better": true,
+    "gap_remaining": 0.8723969642525805,
+    "bound_perfect_group_means": 4.398991750501754,
+    "COH_better_than_that": true,
+    "COH_better_after_one_level": {
+     "P": true,
+     "G": true,
+     "I": true
+    }
+   },
+   "glm-5.2": {
+    "risk": 5.043249337360793,
+    "risk_three_optimal": 4.998371324512236,
+    "risk_COH": 4.353275784995734,
+    "COH_better": true,
+    "gap_remaining": 0.9349569085731969,
+    "bound_perfect_group_means": 4.3577403880638155,
+    "COH_better_than_that": true,
+    "COH_better_after_one_level": {
+     "P": true,
+     "G": true,
+     "I": true
+    }
+   },
+   "gemma-4-31b-it": {
+    "risk": 5.046480226676109,
+    "risk_three_optimal": 4.897470553445651,
+    "risk_COH": 4.353275784995734,
+    "COH_better": true,
+    "gap_remaining": 0.7850422411182941,
+    "bound_perfect_group_means": 4.357609717513819,
+    "COH_better_than_that": true,
+    "COH_better_after_one_level": {
+     "P": true,
+     "G": true,
+     "I": true
+    }
+   },
+   "qwen3.8-27b": {
+    "risk": 5.710099343103451,
+    "risk_three_optimal": 5.583680771794582,
+    "risk_COH": 4.353275784995734,
+    "COH_better": true,
+    "gap_remaining": 0.906827552813737,
+    "bound_perfect_group_means": 4.370629491124442,
+    "COH_better_than_that": true,
+    "COH_better_after_one_level": {
+     "P": true,
+     "G": true,
+     "I": true
+    }
+   },
+   "glm-5.3-flash": {
+    "risk": 4.930874824289183,
+    "risk_three_optimal": 4.849697248697143,
+    "risk_COH": 4.353275784995734,
+    "COH_better": true,
+    "gap_remaining": 0.8594568722078537,
+    "bound_perfect_group_means": 4.360825281483024,
+    "COH_better_than_that": true,
+    "COH_better_after_one_level": {
+     "P": true,
+     "G": true,
+     "I": true
+    }
+   },
+   "gemma-4-26b-a4b-it": {
+    "risk": 5.43891556599153,
+    "risk_three_optimal": 5.364521717459717,
+    "risk_COH": 4.353275784995734,
+    "COH_better": true,
+    "gap_remaining": 0.9314746476371976,
+    "bound_perfect_group_means": 4.379934709763691,
+    "COH_better_than_that": true,
+    "COH_better_after_one_level": {
+     "P": true,
+     "G": true,
+     "I": true
+    }
+   },
+   "nemotron-SEA-LION-v4.8-120b-a12b": {
+    "risk": 5.0087748294323085,
+    "risk_three_optimal": 4.884601784048526,
+    "risk_COH": 4.353275784995734,
+    "COH_better": true,
+    "gap_remaining": 0.8105671603373363,
+    "bound_perfect_group_means": 4.383389020671618,
+    "COH_better_than_that": true,
+    "COH_better_after_one_level": {
+     "P": true,
+     "G": true,
+     "I": true
+    }
+   },
+   "qwen-SEA-LION-v5-397b-a17b-plus": {
+    "risk": 4.707082116829403,
+    "risk_three_optimal": 4.622168901636361,
+    "risk_COH": 4.353275784995734,
+    "COH_better": true,
+    "gap_remaining": 0.7600008604906461,
+    "bound_perfect_group_means": 4.353867995312318,
+    "COH_better_than_that": true,
+    "COH_better_after_one_level": {
+     "P": true,
+     "G": true,
+     "I": true
+    }
+   }
+  },
+  "v346": {
+   "qwen3.5-397b": {
+    "risk": 5.9135141532303415,
+    "risk_three_optimal": 5.796543232624346,
+    "risk_COH": 5.24156692148504,
+    "COH_better": true,
+    "gap_remaining": 0.8259224607530901,
+    "bound_perfect_group_means": 5.2320799155752375,
+    "COH_better_than_that": false,
+    "COH_better_after_one_level": {
+     "P": true,
+     "G": true,
+     "I": true
+    }
+   },
+   "deepseek-v4-flash": {
+    "risk": 6.165269880932372,
+    "risk_three_optimal": 6.122934334307768,
+    "risk_COH": 5.24156692148504,
+    "COH_better": true,
+    "gap_remaining": 0.9541675749854326,
+    "bound_perfect_group_means": 5.264124585361693,
+    "COH_better_than_that": true,
+    "COH_better_after_one_level": {
+     "P": true,
+     "G": true,
+     "I": true
+    }
+   },
+   "glm-5.2": {
+    "risk": 5.704792361438106,
+    "risk_three_optimal": 5.645475893582249,
+    "risk_COH": 5.24156692148504,
+    "COH_better": true,
+    "gap_remaining": 0.8719490279681812,
+    "bound_perfect_group_means": 5.190163593647307,
+    "COH_better_than_that": false,
+    "COH_better_after_one_level": {
+     "P": true,
+     "G": true,
+     "I": true
+    }
+   },
+   "gemma-4-31b-it": {
+    "risk": 6.438062214130421,
+    "risk_three_optimal": 6.385397241603793,
+    "risk_COH": 5.24156692148504,
+    "COH_better": true,
+    "gap_remaining": 0.9559839701415047,
+    "bound_perfect_group_means": 5.277358228833496,
+    "COH_better_than_that": true,
+    "COH_better_after_one_level": {
+     "P": true,
+     "G": true,
+     "I": true
+    }
+   }
+  },
+  "v351": {
+   "qwen3.5-397b": {
+    "risk": 8.096056067404836,
+    "risk_three_optimal": 8.015010493816707,
+    "risk_COH": 7.416771380026162,
+    "COH_better": true,
+    "gap_remaining": 0.8806898269694842,
+    "bound_perfect_group_means": 7.34577913821747,
+    "COH_better_than_that": false,
+    "COH_better_after_one_level": {
+     "P": true,
+     "G": true,
+     "I": true
+    }
+   },
+   "deepseek-v4-flash": {
+    "risk": 8.479660666859136,
+    "risk_three_optimal": 8.337897928336123,
+    "risk_COH": 7.416771380026162,
+    "COH_better": true,
+    "gap_remaining": 0.866625113001736,
+    "bound_perfect_group_means": 7.466745207873489,
+    "COH_better_than_that": true,
+    "COH_better_after_one_level": {
+     "P": true,
+     "G": true,
+     "I": true
+    }
+   },
+   "glm-5.2": {
+    "risk": 8.205278189196228,
+    "risk_three_optimal": 8.164591524916082,
+    "risk_COH": 7.416771380026162,
+    "COH_better": true,
+    "gap_remaining": 0.9484003640717183,
+    "bound_perfect_group_means": 7.336809939352876,
+    "COH_better_than_that": false,
+    "COH_better_after_one_level": {
+     "P": true,
+     "G": true,
+     "I": true
+    }
+   },
+   "gemma-4-31b-it": {
+    "risk": 8.527561567031013,
+    "risk_three_optimal": 8.4709691390447,
+    "risk_COH": 7.416771380026162,
+    "COH_better": true,
+    "gap_remaining": 0.9490520994438114,
+    "bound_perfect_group_means": 7.376300862276814,
+    "COH_better_than_that": false,
+    "COH_better_after_one_level": {
+     "P": true,
+     "G": true,
+     "I": true
+    }
+   },
+   "qwen3.8-27b": {
+    "risk": 8.89058934927938,
+    "risk_three_optimal": 8.7367728617558,
+    "risk_COH": 7.416771380026162,
+    "COH_better": true,
+    "gap_remaining": 0.8956339990877434,
+    "bound_perfect_group_means": 7.416653076777124,
+    "COH_better_than_that": false,
+    "COH_better_after_one_level": {
+     "P": true,
+     "G": true,
+     "I": true
+    }
+   },
+   "glm-5.3-flash": {
+    "risk": 8.244181547223771,
+    "risk_three_optimal": 8.205383829544976,
+    "risk_COH": 7.416771380026162,
+    "COH_better": true,
+    "gap_remaining": 0.9531094501652053,
+    "bound_perfect_group_means": 7.394776728854719,
+    "COH_better_than_that": false,
+    "COH_better_after_one_level": {
+     "P": true,
+     "G": true,
+     "I": true
+    }
+   },
+   "gemma-4-26b-a4b-it": {
+    "risk": 8.799605939923897,
+    "risk_three_optimal": 8.657993132494495,
+    "risk_COH": 7.416771380026162,
+    "COH_better": true,
+    "gap_remaining": 0.8975923718308901,
+    "bound_perfect_group_means": 7.387938978914765,
+    "COH_better_than_that": false,
+    "COH_better_after_one_level": {
+     "P": true,
+     "G": true,
+     "I": true
+    }
+   },
+   "nemotron-SEA-LION-v4.8-120b-a12b": {
+    "risk": 8.648079176119182,
+    "risk_three_optimal": 8.57007125465656,
+    "risk_COH": 7.416771380026162,
+    "COH_better": true,
+    "gap_remaining": 0.9366462864036558,
+    "bound_perfect_group_means": 7.424652454948819,
+    "COH_better_than_that": true,
+    "COH_better_after_one_level": {
+     "P": true,
+     "G": true,
+     "I": true
+    }
+   },
+   "qwen-SEA-LION-v5-397b-a17b-plus": {
+    "risk": 8.082987200412601,
+    "risk_three_optimal": 8.01279124768861,
+    "risk_COH": 7.416771380026162,
+    "COH_better": true,
+    "gap_remaining": 0.8946348156618753,
+    "bound_perfect_group_means": 7.337111601466906,
+    "COH_better_than_that": false,
+    "COH_better_after_one_level": {
+     "P": true,
+     "G": true,
+     "I": true
+    }
+   }
+  },
+  "v352": {
+   "qwen3.5-397b": {
+    "risk": 6.08625256407086,
+    "risk_three_optimal": 5.873359877956801,
+    "risk_COH": 5.316992872183176,
+    "COH_better": true,
+    "gap_remaining": 0.7232499137038595,
+    "bound_perfect_group_means": 5.2695147691683895,
+    "COH_better_than_that": false,
+    "COH_better_after_one_level": {
+     "P": true,
+     "G": true,
+     "I": true
+    }
+   },
+   "deepseek-v4-flash": {
+    "risk": 5.972969950988616,
+    "risk_three_optimal": 5.90474626894493,
+    "risk_COH": 5.316992872183176,
+    "COH_better": true,
+    "gap_remaining": 0.8959968507315467,
+    "bound_perfect_group_means": 5.299789515127929,
+    "COH_better_than_that": false,
+    "COH_better_after_one_level": {
+     "P": true,
+     "G": true,
+     "I": true
+    }
+   },
+   "glm-5.2": {
+    "risk": 5.761214983730515,
+    "risk_three_optimal": 5.7079694257163665,
+    "risk_COH": 5.316992872183176,
+    "COH_better": true,
+    "gap_remaining": 0.8801375333868897,
+    "bound_perfect_group_means": 5.228403859547299,
+    "COH_better_than_that": false,
+    "COH_better_after_one_level": {
+     "P": true,
+     "G": true,
+     "I": true
+    }
+   },
+   "gemma-4-31b-it": {
+    "risk": 5.997319692338472,
+    "risk_three_optimal": 5.963291798917472,
+    "risk_COH": 5.316992872183176,
+    "COH_better": true,
+    "gap_remaining": 0.9499830193182257,
+    "bound_perfect_group_means": 5.256271260860249,
+    "COH_better_than_that": false,
+    "COH_better_after_one_level": {
+     "P": true,
+     "G": true,
+     "I": true
+    }
+   },
+   "qwen3.8-27b": {
+    "risk": 6.060679991280993,
+    "risk_three_optimal": 5.961598111127447,
+    "risk_COH": 5.316992872183176,
+    "COH_better": true,
+    "gap_remaining": 0.8667694012587659,
+    "bound_perfect_group_means": 5.251084649097263,
+    "COH_better_than_that": false,
+    "COH_better_after_one_level": {
+     "P": true,
+     "G": true,
+     "I": true
+    }
+   },
+   "glm-5.3-flash": {
+    "risk": 5.804969761419381,
+    "risk_three_optimal": 5.780118662256438,
+    "risk_COH": 5.316992872183176,
+    "COH_better": true,
+    "gap_remaining": 0.9490732046719664,
+    "bound_perfect_group_means": 5.27113404623473,
+    "COH_better_than_that": false,
+    "COH_better_after_one_level": {
+     "P": true,
+     "G": true,
+     "I": true
+    }
+   },
+   "gemma-4-26b-a4b-it": {
+    "risk": 6.469458310832632,
+    "risk_three_optimal": 6.196066047989105,
+    "risk_COH": 5.316992872183176,
+    "COH_better": true,
+    "gap_remaining": 0.7627761721306731,
+    "bound_perfect_group_means": 5.287340902226421,
+    "COH_better_than_that": false,
+    "COH_better_after_one_level": {
+     "P": true,
+     "G": true,
+     "I": true
+    }
+   },
+   "nemotron-SEA-LION-v4.8-120b-a12b": {
+    "risk": 6.009593682862262,
+    "risk_three_optimal": 5.9030445287010735,
+    "risk_COH": 5.316992872183176,
+    "COH_better": true,
+    "gap_remaining": 0.846160800682982,
+    "bound_perfect_group_means": 5.28290337635485,
+    "COH_better_than_that": false,
+    "COH_better_after_one_level": {
+     "P": true,
+     "G": true,
+     "I": true
+    }
+   },
+   "qwen-SEA-LION-v5-397b-a17b-plus": {
+    "risk": 5.9788976928218025,
+    "risk_three_optimal": 5.851800558088752,
+    "risk_COH": 5.316992872183176,
+    "COH_better": true,
+    "gap_remaining": 0.8079827631253338,
+    "bound_perfect_group_means": 5.267776566104315,
+    "COH_better_than_that": false,
+    "COH_better_after_one_level": {
+     "P": true,
+     "G": true,
+     "I": true
+    }
+   }
+  },
+  "v356": {
+   "qwen3.5-397b": {
+    "risk": 7.844683502837619,
+    "risk_three_optimal": 7.585886630721946,
+    "risk_COH": 6.332927124850977,
+    "COH_better": true,
+    "gap_remaining": 0.8288104645139059,
+    "bound_perfect_group_means": 6.3440014476429845,
+    "COH_better_than_that": true,
+    "COH_better_after_one_level": {
+     "P": true,
+     "G": true,
+     "I": true
+    }
+   },
+   "deepseek-v4-flash": {
+    "risk": 7.678545833712177,
+    "risk_three_optimal": 7.5217682218324935,
+    "risk_COH": 6.332927124850977,
+    "COH_better": true,
+    "gap_remaining": 0.8834903150147452,
+    "bound_perfect_group_means": 6.380679149086622,
+    "COH_better_than_that": true,
+    "COH_better_after_one_level": {
+     "P": true,
+     "G": true,
+     "I": true
+    }
+   },
+   "glm-5.2": {
+    "risk": 7.19236490581769,
+    "risk_three_optimal": 7.134287597364874,
+    "risk_COH": 6.332927124850977,
+    "COH_better": true,
+    "gap_remaining": 0.9324240686888472,
+    "bound_perfect_group_means": 6.292070955929472,
+    "COH_better_than_that": false,
+    "COH_better_after_one_level": {
+     "P": true,
+     "G": true,
+     "I": true
+    }
+   },
+   "gemma-4-31b-it": {
+    "risk": 7.6322186727919625,
+    "risk_three_optimal": 7.574064326396542,
+    "risk_COH": 6.332927124850977,
+    "COH_better": true,
+    "gap_remaining": 0.9552414956538591,
+    "bound_perfect_group_means": 6.337510455589672,
+    "COH_better_than_that": true,
+    "COH_better_after_one_level": {
+     "P": true,
+     "G": true,
+     "I": true
+    }
+   },
+   "qwen3.8-27b": {
+    "risk": 8.315313258000911,
+    "risk_three_optimal": 7.813217000161569,
+    "risk_COH": 6.332927124850977,
+    "COH_better": true,
+    "gap_remaining": 0.7467212620976467,
+    "bound_perfect_group_means": 6.366195937647838,
+    "COH_better_than_that": true,
+    "COH_better_after_one_level": {
+     "P": true,
+     "G": true,
+     "I": true
+    }
+   },
+   "glm-5.3-flash": {
+    "risk": 7.308047029652789,
+    "risk_three_optimal": 7.261662544732469,
+    "risk_COH": 6.332927124850977,
+    "COH_better": true,
+    "gap_remaining": 0.9524320191887098,
+    "bound_perfect_group_means": 6.351036084819288,
+    "COH_better_than_that": true,
+    "COH_better_after_one_level": {
+     "P": true,
+     "G": true,
+     "I": true
+    }
+   },
+   "gemma-4-26b-a4b-it": {
+    "risk": 8.19194955270782,
+    "risk_three_optimal": 7.7192656243713484,
+    "risk_COH": 6.332927124850977,
+    "COH_better": true,
+    "gap_remaining": 0.7457352201600919,
+    "bound_perfect_group_means": 6.352359140778239,
+    "COH_better_than_that": true,
+    "COH_better_after_one_level": {
+     "P": true,
+     "G": true,
+     "I": true
+    }
+   },
+   "nemotron-SEA-LION-v4.8-120b-a12b": {
+    "risk": 8.192020250636928,
+    "risk_three_optimal": 7.776821000312409,
+    "risk_COH": 6.332927124850977,
+    "COH_better": true,
+    "gap_remaining": 0.7766657062168475,
+    "bound_perfect_group_means": 6.3511037927089635,
+    "COH_better_than_that": true,
+    "COH_better_after_one_level": {
+     "P": true,
+     "G": true,
+     "I": true
+    }
+   },
+   "qwen-SEA-LION-v5-397b-a17b-plus": {
+    "risk": 7.7658050888680785,
+    "risk_three_optimal": 7.595237613581663,
+    "risk_COH": 6.332927124850977,
+    "COH_better": true,
+    "gap_remaining": 0.8809616174093247,
+    "bound_perfect_group_means": 6.335331036506645,
+    "COH_better_than_that": true,
+    "COH_better_after_one_level": {
+     "P": true,
+     "G": true,
+     "I": true
+    }
+   }
+  }
+ },
+ "summary": {
+  "comparisons": 53,
+  "COH_better_than_three_optimal": 53,
+  "median_gap_remaining": 0.8594568722078537,
+  "COH_better_than_perfect_group_means_bound": 25,
+  "COH_better_after_optimal_single_level": {
+   "P": 53,
+   "G": 53,
+   "I": 53
+  }
+ }
+}
